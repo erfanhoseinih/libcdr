@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(libepub C)
+project(libcdr C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -19,19 +19,19 @@ link_directories(${LIBZIP_LIBRARY_DIRS})
 add_definitions(${LIBZIP_CFLAGS_OTHER})
 
 
-set(LIBEPUB_SOURCES
-    src/libepub.c
+set(LIBCDR_SOURCES
+    src/cdr.c
 )
 
 
-add_library(epub STATIC ${LIBEPUB_SOURCES})
+add_library(cdr STATIC ${LIBCDR_SOURCES})
 
-target_link_libraries(epub PRIVATE ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})
+target_link_libraries(cdr PRIVATE ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})
 
  
-add_executable(epub_test main.c)
+add_executable(cdr_test main.c)
 
-install(TARGETS epub DESTINATION lib)
+install(TARGETS cdr DESTINATION lib)
 install(DIRECTORY include/ DESTINATION include FILES_MATCHING PATTERN "*.h")
 
-target_link_libraries(epub_test PRIVATE libepub ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})
+target_link_libraries(cdr_test PRIVATE cdr ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})

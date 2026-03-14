@@ -1,0 +1,8 @@
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/cdr.dir
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/cdr_test.dir
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/edit_cache.dir
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/rebuild_cache.dir
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/list_install_components.dir
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/install.dir
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/install/local.dir
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/CMakeFiles/install/strip.dir

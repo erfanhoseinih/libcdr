@@ -1,0 +1,6 @@
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/lib/libcdr.a
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/decode.h
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/structs.h
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/utils.h
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/io.h
+/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/cdr.h

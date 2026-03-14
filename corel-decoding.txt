@@ -1,0 +1,96 @@
+
+
+ 
+ 
+
+
+
+
+in python exrtract without folder  -- 1
+decode all xml files and text files -- 2
+docode RIFF and other file and content files -- 3
+
+ 
+
+
+
+size of w darsad % and h ellipes shape is double
+ 
+ 
+  0.363559685593584 
+ 
+ 
+  0.242373123729056
+  
+ 
+  0.12118656186452 
+ 
+  0.100098326701057
+
+ 
+  0.0060593280932264
+
+ 
+  6.0593280932264e-07
+
+ 
+
+
+ 
+
+
+1cm w / h
+signed int
+center of canvas is 0 x / y
+
+100 000
+ 
+16 cm
+253 000
+
+15 cm
+153 000
+
+14
+ 53 000
+ 
+
+127000
+
+-1778000
+
+49240
+99240
+
+ 
+ 
+
+626 before Layer 1
+ 
+before 148
+
+64
+   16
+   48
+   
+4
+4 this number say how many run for example 5 should be multi 8 = 40
+
+16
+
+8
+
+{}
+ 
+after all obj we have 176 range data
+
+after obj 4 byte for number of shape 
+
+after number of shape 4 byte for width size shape
+after width size shape 4 byte for height size shape
+
+end file 43
+
+
+
+ 

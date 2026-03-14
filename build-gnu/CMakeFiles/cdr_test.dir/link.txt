@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/cdr_test.dir/link.d CMakeFiles/cdr_test.dir/main.c.o -o cdr_test  libcdr.a -lxml2 -lzip
