@@ -1,6 +1,8 @@
-/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/lib/libcdr.a
-/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/decode.h
-/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/structs.h
-/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/utils.h
-/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/io.h
-/home/erfan/Desktop/projects/c/projects/libcdr/build-gnu/include/cdr.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/lib/libcdr.a
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/decode.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/io.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/parse.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/structs.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/tokens.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/utils.h

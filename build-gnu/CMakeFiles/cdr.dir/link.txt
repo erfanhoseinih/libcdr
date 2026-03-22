@@ -1,2 +1,2 @@
-/usr/bin/ar qc libcdr.a CMakeFiles/cdr.dir/src/cdr.c.o
+/usr/bin/ar qc libcdr.a CMakeFiles/cdr.dir/src/cdr.c.o CMakeFiles/cdr.dir/src/decode.c.o CMakeFiles/cdr.dir/src/io.c.o CMakeFiles/cdr.dir/src/parse.c.o CMakeFiles/cdr.dir/src/utils.c.o
 /usr/bin/ranlib libcdr.a

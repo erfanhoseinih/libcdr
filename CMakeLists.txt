@@ -21,9 +21,12 @@ add_definitions(${LIBZIP_CFLAGS_OTHER})
 
 set(LIBCDR_SOURCES
     src/cdr.c
+    src/decode.c
+    src/io.c
+    src/parse.c
+    src/utils.c
 )
-
-
+ 
 add_library(cdr STATIC ${LIBCDR_SOURCES})
 
 target_link_libraries(cdr PRIVATE ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})
@@ -35,3 +38,5 @@ install(TARGETS cdr DESTINATION lib)
 install(DIRECTORY include/ DESTINATION include FILES_MATCHING PATTERN "*.h")
 
 target_link_libraries(cdr_test PRIVATE cdr ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})
+
+target_compile_definitions(cdr PRIVATE _XOPEN_SOURCE=700)

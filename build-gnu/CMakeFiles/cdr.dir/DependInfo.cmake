@@ -8,7 +8,11 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/erfan/Desktop/projects/c/projects/libcdr/src/cdr.c" "CMakeFiles/cdr.dir/src/cdr.c.o" "gcc" "CMakeFiles/cdr.dir/src/cdr.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/cdr.c" "CMakeFiles/cdr.dir/src/cdr.c.o" "gcc" "CMakeFiles/cdr.dir/src/cdr.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/decode.c" "CMakeFiles/cdr.dir/src/decode.c.o" "gcc" "CMakeFiles/cdr.dir/src/decode.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/io.c" "CMakeFiles/cdr.dir/src/io.c.o" "gcc" "CMakeFiles/cdr.dir/src/io.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/parse.c" "CMakeFiles/cdr.dir/src/parse.c.o" "gcc" "CMakeFiles/cdr.dir/src/parse.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/utils.c" "CMakeFiles/cdr.dir/src/utils.c.o" "gcc" "CMakeFiles/cdr.dir/src/utils.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

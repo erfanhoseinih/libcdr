@@ -1,132 +1,108 @@
-#include <zip.h>
-#include <sys/stat.h>
-#include <string.h>
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <zip.h>
 
 #include "structs.h"
 #include "decode.h"
 #include "utils.h"
+#include "parse.h"
 
-CDR cdr_open(char *filename)
+int cdr_extract(CDR *cdr)
 {
-    CDR cdr = {0};
-
     int err = 0;
-    zip_t *archive = zip_open(filename, ZIP_RDONLY, &err);
+
+    zip_t *archive = zip_open(cdr->path, ZIP_RDONLY, &err);
 
     if (!archive)
     {
-        fprintf(stderr, "error to open CDR file.\n");
-        return cdr;
+        fprintf(stderr, "Failed to open CDR file\n");
+        return -1;
     }
 
-    zip_int64_t numEntries = zip_get_num_entries(archive, 0);
+    cdr->archive.zip = archive;
+    cdr->archive.num_entries = zip_get_num_entries(archive, 0);
 
-    cdr.name = filename;
-    cdr.num_entries = numEntries;
-    cdr.data = archive;
-    cdr.riff_files = malloc(128 * sizeof(CDRRiffFile));
-    cdr.riff_file_count = 0;
 
-    return cdr;
+    return 0;
 }
 
-CDR cdr_extract(CDR cdr)
+void cdr_close(CDR *cdr)
 {
-    
-    const char *outputDir = "./output";
-    
-    for (zip_int64_t i = 0; i < cdr.num_entries; i++)
+    if (!cdr)
+        return;
+
+    if (cdr->archive.zip)
     {
-        
-        const char *name = zip_get_name(cdr.data, i, 0);
-        
-        if (name)
+        zip_close(cdr->archive.zip);
+        cdr->archive.zip = NULL;
+    }
+
+    if (cdr->root)
+    {
+        free(cdr->root->chunks);
+        free(cdr->root->lists);
+        free(cdr->root);
+        cdr->root = NULL;
+    }
+
+    if (cdr->pages)
+    {
+        for (size_t i = 0; i < cdr->page_count; i++)
         {
-            
-            zip_file_t *file = zip_fopen(cdr.data, name, 0);
+            CDR_Page *page = &cdr->pages[i];
 
-            if (file)
+            for (size_t j = 0; j < page->layer_count; j++)
             {
-
-                if (strstr(name, "root.dat") != NULL)
-                {
-
-                    zip_stat_t sb;
-                    zip_stat_init(&sb);
-                    zip_stat(cdr.data, name, 0, &sb);
-
-                    char *temp_data = malloc(sb.size);
-                    zip_fread(file, temp_data, sb.size);
-
-                    char temp_path[] = "/tmp/cdr_root_XXXXXX";
-                    int fd = mkstemp(temp_path);
-                    if (fd == -1)
-                    {
-                        perror("mkstemp failed");
-                        exit(1);
-                    }
-
-                    FILE *temp_fp = fdopen(fd, "wb+");
-                    if (!temp_fp)
-                    {
-                        perror("fdopen failed");
-                        close(fd);
-                        exit(1);
-                    }
-
-                    fwrite(temp_data, 1, sb.size, temp_fp);
-                    rewind(temp_fp);
-
-                    CDRRiffFile cdrRiffFile;
-                    cdrRiffFile.data = temp_fp;
-                    cdrRiffFile.filename = strdup(name);
-                    cdr.riff_files[cdr.riff_file_count] = cdrRiffFile;
-                    cdr.riff_file_count++;
-
-                    free(temp_data);
-                }
-
-
-
-                char outputFilePath[512];
-                snprintf(outputFilePath, sizeof(outputFilePath), "%s/%s", outputDir, name);
-
-                char *dir = strdup(outputFilePath);
-                for (char *p = dir + 1; *p; p++)
-                {
-                    if (*p == '/')
-                    {
-                        *p = '\0';
-                        mkdir(dir, S_IRWXU);
-                        *p = '/';
-                    }
-                }
-                free(dir);
-
-                FILE *outFile = fopen(outputFilePath, "wb");
-
-                if (outFile)
-                {
-                    char buffer[1024];
-                    zip_uint64_t bytesRead;
-                    while ((bytesRead = zip_fread(file, buffer, sizeof(buffer))) > 0)
-                    {
-                        fwrite(buffer, 1, bytesRead, outFile);
-                    }
-                    fclose(outFile);
-                }
-                zip_fclose(file);
+                free(page->layers[j].objects);
+                page->layers[j].objects = NULL;
             }
+
+            free(page->layers);
+            page->layers = NULL;
         }
+
+        free(cdr->pages);
+        cdr->pages = NULL;
+    }
+}
+
+void cdr_destroy(CDR *cdr)
+{
+    if (!cdr)
+        return;
+
+    cdr_close(cdr);
+    free(cdr);
+}
+
+CDR *cdr_open(const char *path)
+{
+    CDR *cdr = calloc(1, sizeof(CDR));
+    if (!cdr)
+        return NULL;
+
+    cdr->path = path;
+    cdr->root = calloc(1, sizeof(CDR_Root));
+
+    if (cdr_extract(cdr) != 0)
+    {
+        free(cdr);
+        return NULL;
+    }
+
+    if (cdr_parse(cdr) != 0)
+    {
+        cdr_close(cdr);
+        free(cdr);
+        return NULL;
+    }
+
+    if (cdr_decode(cdr) != 0)
+    {
+        cdr_destroy(cdr);
+        return NULL;
     }
 
     return cdr;
-}
-
-void cdr_close(CDR cdr)
-{
-    zip_close(cdr.data);
-    free(cdr.riff_files);
 }

@@ -1,18 +1,13 @@
 
 
- 
- 
 
 
 
 
-in python exrtract without folder  -- 1
-decode all xml files and text files -- 2
-docode RIFF and other file and content files -- 3
-
- 
-
-
+add in spid 12 get length
+add in spid 12 get length
+add in spid 12 get length
+add in spid -4 get length
 
 size of w darsad % and h ellipes shape is double
  
@@ -64,21 +59,36 @@ center of canvas is 0 x / y
 
  
  
+ 
+
+ 
+
 
 626 before Layer 1
  
-before 148
+before 148 or 136
 
 64
-   16
-   48
+   16 GUID 
+   48 
    
-4
-4 this number say how many run for example 5 should be multi 8 = 40
+4 this is id and this is for length obj and + 140 or 144 and this is like starter for lengths
 
-16
+4 this number say how much storage length numbers in here
 
-8
+4 this mustly value is 20  
+
+4 this one is length for length numbers
+
+....
+
+
+
+
+
+int middle object {} we have id 4 byte and 4 byte for length 
+282
+1A 01 00 00
 
 {}
  
@@ -94,3 +104,29 @@ end file 43
 
 
  
+
+
+
+
+
+// File in zip: mimetype
+// File in zip: content/data/data1.dat
+// File in zip: content/data/masterPage.dat
+// File in zip: content/data/page1.dat
+// File in zip: content/dataFileList.dat
+// File in zip: content/root.dat
+// File in zip: previews/thumbnail.png
+// File in zip: previews/page1.png
+// File in zip: color/color.xml
+// Parsed XML: color/color.xml
+// File in zip: META-INF/textinfo.xml
+// Parsed XML: META-INF/textinfo.xml
+// File in zip: color/docPalette.xml
+// Parsed XML: color/docPalette.xml
+// File in zip: styles/document.cdss
+// File in zip: META-INF/metadata.xml
+// Parsed XML: META-INF/metadata.xml
+// File in zip: META-INF/links.xml
+// Parsed XML: META-INF/links.xml
+// File in zip: META-INF/container.xml
+// Parsed XML: META-INF/container.xml

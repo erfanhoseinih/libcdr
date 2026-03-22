@@ -5,9 +5,23 @@
 #include <stdint.h>
 #include <zip.h>
 
-/**
- * Represents a chunk of RIFF file.
- */
+typedef struct tm CDR_Time;
+
+typedef struct 
+{
+    uint32_t file_id;   // num1
+    uint32_t object_id; // num2
+    uint32_t offset;    // num3
+    uint32_t unknown;   // احتمالا flags
+}LODA; // Load Object Data
+
+typedef struct
+{
+    char magic[4];
+    uint32_t size;
+    char format[4];
+} CDR_Riff_Header;
+
 typedef struct
 {
     char id[4];
@@ -17,9 +31,6 @@ typedef struct
     uint8_t *data;
 } CDR_Riff_Chunk;
 
-/**
- * Represents a LIST section in a RIFF file.
- */
 typedef struct
 {
     char id[4];
@@ -28,24 +39,16 @@ typedef struct
     long offset;
     int layer_num;
 } CDR_Riff_List;
+ 
+typedef struct
+{
+    unsigned char *buffer;
+    size_t size;
+} CDR_File_Buffer;
 
 typedef struct
 {
-    char riff_id[4];
-    uint32_t file_size;
-    char format[4];
-} CDR_Riff_Header;
-
-/**
- * Holds decoded RIFF data from a CDR RIFF file.
- * 
- * Start with WL: Old Format - used before 1992
- * Start with RIFF: RIFF Format - used after 1992
- */
-
-typedef struct
-{
-    FILE *data;
+    CDR_File_Buffer raw;
     CDR_Riff_Header header;
     int size;
     int chunk_count;
@@ -77,7 +80,7 @@ typedef struct
     size_t segment_count;
     CDR_Segment *segments;
 
-    int closed; // مسیر بسته یا باز
+    int closed;
 
 } CDR_Path;
 
@@ -134,12 +137,11 @@ typedef struct
 
 typedef struct
 {
-    unsigned char *buffer;
-    size_t file_size;
+
     zip_t *zip;
     int num_entries;
 
-} CDR_File;
+} CDR_Archive;
 
 typedef enum
 {
@@ -198,17 +200,24 @@ typedef struct
 {
     int version;
 
+    CDR_Time create_date;
+    CDR_Time modify_date;
+
+    char *identifier;
+    char *instance_id;
+    char *document_id;
+
     size_t page_count;
     CDR_Page *pages;
 
-    float width;
-    float height;
+    int width;
+    int height;
 
     char *title;
     char *author;
 
     const char *path;
-    CDR_File file;
+    CDR_Archive archive;
 
     CDR_Root *root;
 

@@ -8,8 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/erfan/Desktop/projects/c/projects/libcdr/main.c" "CMakeFiles/cdr_test.dir/main.c.o" "gcc" "CMakeFiles/cdr_test.dir/main.c.o.d"
-  "" "cdr_test" "gcc" "CMakeFiles/cdr_test.dir/link.d"
+  "/mnt/e/projects/c/projects/libcdr/main.c" "CMakeFiles/cdr_test.dir/main.c.o" "gcc" "CMakeFiles/cdr_test.dir/main.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

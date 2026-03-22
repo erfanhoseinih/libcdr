@@ -1,6 +1,14 @@
 file(REMOVE_RECURSE
   "CMakeFiles/cdr.dir/src/cdr.c.o"
   "CMakeFiles/cdr.dir/src/cdr.c.o.d"
+  "CMakeFiles/cdr.dir/src/decode.c.o"
+  "CMakeFiles/cdr.dir/src/decode.c.o.d"
+  "CMakeFiles/cdr.dir/src/io.c.o"
+  "CMakeFiles/cdr.dir/src/io.c.o.d"
+  "CMakeFiles/cdr.dir/src/parse.c.o"
+  "CMakeFiles/cdr.dir/src/parse.c.o.d"
+  "CMakeFiles/cdr.dir/src/utils.c.o"
+  "CMakeFiles/cdr.dir/src/utils.c.o.d"
   "libcdr.a"
   "libcdr.pdb"
 )
