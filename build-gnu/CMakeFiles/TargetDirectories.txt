@@ -6,3 +6,10 @@
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/install.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/install/local.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/install/strip.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/miniz.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/edit_cache.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/rebuild_cache.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/list_install_components.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/install.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/install/local.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/install/strip.dir

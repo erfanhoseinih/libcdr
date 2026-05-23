@@ -1,0 +1,633 @@
+
+#ifndef CDR_CODEC_H
+#define CDR_CODEC_H
+
+#include <stdio.h>
+#include <stdint.h>
+#include <stddef.h>
+
+#include "zip.h"
+#include "riff.h"
+
+/* =========================
+ * VERSION / GENERATION
+ * ========================= */
+
+typedef enum
+{
+    CDR_GEN_V1 = 0, // v0 - v13
+    CDR_GEN_V2,     // v14 - v15
+    CDR_GEN_V3      // v16+
+} CDR_Codec_Generation;
+
+typedef struct
+{
+    size_t offset;
+    size_t size;
+    uint8_t *data;
+} CDR_Codec_Table;
+
+/* =========================
+ * LAYOUT LAYER (Binary Structure)
+ * ========================= */
+
+typedef enum
+{
+    CDR_LODA_RECT_v3 = 1,
+    CDR_LODA_ELLIPSE_v3 = 2,
+    CDR_LODA_CURVE_v3 = 3,
+    CDR_LODA_TEXT_v3 = 4,
+    CDR_LODA_BITMAP_v3 = 5,
+    CDR_LODA_TABLE_v3 = 6,
+    CDR_LODA_POLYGON_v3 = 20,
+    CDR_LODA_COMMON_SHAPE_v3 = 37
+
+} CDR_Layout_Shape_Type_v3;
+
+typedef struct
+{
+    int32_t width;
+    int32_t height;
+
+    int32_t start_angle;
+    int32_t end_angle;
+
+    int32_t num1;
+
+} CDR_Layout_Loda_Geometry_Ellipse_v3;
+
+typedef struct
+{
+
+    CDR_Layout_Loda_Geometry_Ellipse_v3 geometry;
+
+    char *styles;
+    size_t styles_size;
+
+} CDR_Layout_Loda_Ellipse_v3;
+
+typedef struct
+{
+    double width;
+    double height;
+    double param1;
+    double param2;
+
+    int32_t param3;
+    int32_t param4;
+    double corneradius1;
+    int32_t cornermode1;
+    int32_t param6;
+
+    int32_t param7;
+    int32_t param8;
+    double corneradius2;
+    int32_t cornermode2;
+    int32_t param9;
+
+    int32_t param10;
+    int32_t param11;
+    double corneradius3;
+    int32_t cornermode3;
+    int32_t param12;
+
+    int32_t param13;
+    int32_t param14;
+    double corneradius4;
+    int32_t cornermode4;
+    int32_t param15;
+
+} CDR_Layout_Loda_Geometry_Rect_v3;
+
+typedef struct
+{
+
+    CDR_Layout_Loda_Geometry_Rect_v3 geometry;
+
+    char *styles;
+    size_t styles_size;
+
+} CDR_Layout_Loda_Rect_v3;
+
+typedef enum
+{
+    // 0x04 = On-Curve Start Point
+    CDR_NODE_START = 0x04,
+
+    // 0x0C = On-Curve Start + Close Flag
+    CDR_NODE_START_CLOSE_DIRECT = 0x0C,
+
+    // 0x0D = On-Curve Start + Close Flag + Duplicate First Point
+    CDR_NODE_START_CLOSE_DUPLICATE = 0x0D,
+
+    // 0x44 = On-Curve Smooth Point
+    CDR_NODE_SMOOTH = 0x44,
+
+    // 0x48 = Smooth End Point + Close Flag
+    CDR_NODE_END_CLOSE_DIRECT = 0x48,
+
+    // 0x49 = Smooth End Point + Close Flag + Duplicate First Point
+    CDR_NODE_END_CLOSE_DUPLICATE = 0x49,
+
+    // 0x84 = On-Curve Anchor with Handle Info
+    CDR_NODE_ANCHOR_WITH_HANDLE = 0x84,
+
+    // 0x85 = Same as above + Duplicate Flag
+    CDR_NODE_ANCHOR_WITH_HANDLE_DUP = 0x85,
+
+    // 0x94 = On-Curve Cusp Anchor with Handles
+    CDR_NODE_CUSP_WITH_HANDLE = 0x94,
+
+    // 0xC0 = Off-Curve Bezier Handle
+    CDR_NODE_HANDLE = 0xC0,
+
+    // 0xC5 = Off-Curve Handle + Duplicate Flag
+    CDR_NODE_HANDLE_DUP = 0xC5
+
+} CDR_Layout_Loda_Geometry_Curve_Type_v3;
+
+typedef struct
+{
+    int32_t x;
+    int32_t y;
+    uint8_t type;
+} CDR_Point_v3;
+
+typedef struct
+{
+    uint32_t point_count;
+
+    CDR_Point_v3 *points;
+
+} CDR_Layout_Loda_Geometry_Curve_v3;
+
+typedef struct
+{
+
+    CDR_Layout_Loda_Geometry_Curve_v3 geometry;
+
+    char *styles;
+    size_t styles_size;
+
+} CDR_Layout_Loda_Curve_v3;
+
+typedef struct
+{
+    uint32_t sides_count;
+
+    uint32_t param1;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+    float param5;
+    float param6;
+    float param7;
+    uint32_t param8;
+    uint32_t param9;
+    uint32_t param10;
+    uint32_t param11;
+
+} CDR_Layout_Loda_Setting_Polygon_v3;
+
+typedef struct
+{
+    uint32_t point_count;
+    uint32_t px1;
+    uint32_t py1;
+    uint32_t px2;
+    uint32_t py2;
+    uint32_t px3;
+    uint32_t py3;
+    uint32_t param1;
+
+} CDR_Layout_Loda_Geometry_Polygon_v3;
+
+typedef struct
+{
+    CDR_Layout_Loda_Setting_Polygon_v3 setting;
+
+    CDR_Layout_Loda_Geometry_Polygon_v3 geometry;
+    char *styles;
+    size_t styles_size;
+} CDR_Layout_Loda_Polygon_v3;
+
+typedef struct
+{
+
+    char *styles;
+    size_t styles_size;
+
+} CDR_Layout_Loda_Text_v3;
+
+typedef struct
+{
+
+    char *styles;
+    size_t styles_size;
+
+} CDR_Layout_Loda_Table_v3;
+
+
+typedef struct
+{
+    uint32_t param1;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+    uint32_t param5;
+    uint32_t param6;
+    uint32_t param7;
+    uint32_t param8;
+    uint32_t param9;
+    uint32_t width;
+    uint32_t height;
+    uint32_t param12;
+    uint32_t id;
+    uint32_t param14;
+    uint32_t param15;
+    uint32_t param16;
+    uint32_t param17;
+    uint32_t param18;
+    uint32_t param19;
+    uint32_t param20;
+    uint32_t param21;
+    uint32_t param22;
+    uint32_t param23;
+    uint32_t param24;
+    uint32_t param25;
+    uint32_t param26;
+    uint32_t param27;
+    uint32_t param28;
+    uint32_t param29;
+    uint32_t param30;
+
+} CDR_Layout_Loda_Geometry_Bitmap_v3;
+
+typedef struct
+{
+
+    char *styles;
+    size_t styles_size;
+
+    CDR_Layout_Loda_Geometry_Bitmap_v3 geometry;
+
+} CDR_Layout_Loda_Bitmap_v3;
+
+typedef struct
+{
+
+    char *styles;
+    size_t styles_size;
+
+} CDR_Layout_Loda_Common_Shape_v3;
+
+
+typedef union
+
+{
+    CDR_Layout_Loda_Rect_v3 rect;
+    CDR_Layout_Loda_Ellipse_v3 ellipse;
+    CDR_Layout_Loda_Curve_v3 curve;
+    CDR_Layout_Loda_Text_v3 text;
+    CDR_Layout_Loda_Bitmap_v3 bitmap;
+    CDR_Layout_Loda_Table_v3 table;
+    CDR_Layout_Loda_Polygon_v3 polygon;
+    CDR_Layout_Loda_Common_Shape_v3 common_shape;
+} CDR_Layout_Loda_Shape;
+
+// ....
+
+typedef struct CDR_Layout_Loda
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    uint32_t table_count;
+    uint32_t table_offset;
+    uint32_t table_size;
+    CDR_Layout_Shape_Type_v3 shape_type;
+    CDR_Codec_Table *tables;
+
+    uint32_t shape_index;
+
+    CDR_Layout_Loda_Shape data;
+
+} CDR_Layout_Loda;
+
+typedef struct CDR_Layout_Trfd_Data
+{
+
+    uint32_t param1;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+    uint32_t param5;
+    uint32_t param6;
+    uint32_t param7;
+    uint32_t param8;
+
+    double param9;
+    double param10;
+    double param11;
+    double param12;
+    double param13;
+    double param14;
+    double param15;
+    double param16;
+
+} CDR_Layout_Trfd_Data;
+
+typedef struct CDR_Layout_Trfd
+{
+
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset; // offset inside content file
+    uint32_t data_size;   // actual internal chunk size
+
+    CDR_Layout_Trfd_Data data;
+
+} CDR_Layout_Trfd;
+
+
+typedef struct CDR_Layout_Ftil_Data
+{
+
+    double param1;
+    double param2;
+    double param3;
+    double param4;
+    double param5;
+    double param6;
+ 
+} CDR_Layout_Ftil_Data;
+
+
+typedef struct CDR_Layout_Ftil
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    CDR_Layout_Ftil_Data data;
+} CDR_Layout_Ftil;
+
+typedef struct CDR_Layout_Usdn
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+} CDR_Layout_Usdn;
+
+typedef struct CDR_Layout_Spid
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    // GUID store in here
+    uint8_t guid[16];
+} CDR_Layout_Spid;
+
+typedef struct CDR_Layout_OBBX
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    // ???
+
+    double xmin;
+    double xmax;
+    double ymin;
+    double ymax;
+
+    double param1;
+    double param2;
+    double param3;
+    double param4;
+
+} CDR_Layout_OBBX;
+
+typedef struct CDR_Layout_Bbox
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    double xmin;
+    double xmax;
+    double ymin;
+    double ymax;
+
+} CDR_Layout_Bbox;
+
+typedef struct CDR_Layout_Txsm
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    uint32_t param1;
+
+    char *string;
+    size_t string_size;
+
+    char *text;
+
+} CDR_Layout_Txsm;
+
+typedef struct CDR_Layout_Txtj
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+} CDR_Layout_Txtj;
+
+typedef struct CDR_Layout_Flags
+{
+    uint32_t size;
+    uint32_t offset;
+
+} CDR_Layout_Flags;
+
+typedef struct CDR_Layout_Object
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    CDR_Layout_Flags flags;
+    CDR_Layout_Spid spid;
+    CDR_Layout_Bbox bbox;
+    CDR_Layout_OBBX obbx;
+    CDR_Layout_Usdn usdn;
+
+    CDR_Layout_Loda loda;
+    CDR_Layout_Ftil ftil;
+    CDR_Layout_Trfd trfd;
+    bool has_txsm;
+    CDR_Layout_Txsm txsm;
+    bool has_txtj;
+    CDR_Layout_Txtj txtj;
+
+} CDR_Layout_Object;
+
+typedef struct CDR_Layout_Layer
+{
+    uint32_t flags;
+    uint32_t layer_id;
+    size_t object_count;
+    CDR_Layout_Object **objects;
+} CDR_Layout_Layer;
+
+typedef struct CDR_Layout_Page
+{
+    uint32_t page_id;
+    uint32_t flags;
+
+    uint32_t bbox_offset;
+    uint32_t obbox_offset;
+
+    size_t layer_count;
+    CDR_Layout_Layer **layers;
+} CDR_Layout_Page;
+
+typedef struct CDR_Layout_Ptrt
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+} CDR_Layout_Ptrt;
+
+typedef struct CDR_Layout_Pref
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+} CDR_Layout_Pref;
+
+typedef struct CDR_Layout_Mcfg
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    uint32_t width;
+    uint32_t height;
+} CDR_Layout_Mcfg;
+
+typedef struct CDR_Layout_Doc
+{
+    CDR_Layout_Mcfg mcfg;
+    CDR_Layout_Pref pref;
+    CDR_Layout_Ptrt ptrt;
+} CDR_Layout_Doc;
+
+typedef struct CDR_Layout_Root
+{
+    char format[4];
+    int version;
+
+    CDR_Layout_Doc doc;
+
+    size_t page_count;
+    CDR_Layout_Page **pages;
+} CDR_Layout_Root;
+
+typedef struct
+{
+    CDR_Layout_Page *current_page;
+    CDR_Layout_Layer *current_layer;
+    CDR_Layout_Object *current_object;
+    CDR_Layout_Shape_Type_v3 current_shape_type;
+} CDR_Codec_Context;
+
+/* =========================
+ * CODEC ENGINE (CORE)
+ * ========================= */
+
+typedef struct CDR_Codec
+{
+    /* version detection */
+    CDR_Codec_Generation generation;
+
+    /* raw input */
+    CDR_Buffer raw;
+
+    /* optional archive layer */
+    CDR_Zip_Archive archive;
+
+    /* RIFF parser state */
+    CDR_Riff *riff;
+
+    CDR_File *files;
+    size_t file_count;
+
+    /* parsed binary structure */
+    CDR_Layout_Root *layout;
+
+    CDR_Codec_Context *ctx;
+
+} CDR_Codec;
+
+int cdr_codec_zlib_decompress(const uint8_t *input, size_t input_size,
+                              uint8_t *output, size_t *output_size);
+
+CDR_Codec *cdr_init_codec();
+
+CDR_Layout_Page *cdr_create_codec_page();
+
+int cdr_add_codec_page(CDR_Codec *codec, CDR_Layout_Page *page);
+
+CDR_Layout_Layer *cdr_create_codec_layer();
+
+int cdr_add_codec_layer(CDR_Layout_Page *page, CDR_Layout_Layer *layer);
+
+CDR_Layout_Object *cdr_create_codec_object();
+
+int cdr_add_codec_object(CDR_Layout_Layer *layer, CDR_Layout_Object *obj);
+
+int cdr_set_codec_gen(CDR_Codec *codec, CDR_Codec_Generation gen);
+
+#endif /* CDR_CODEC_H */

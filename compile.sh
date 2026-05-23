@@ -2,19 +2,21 @@
 
 if [ $1 == "-run" ];then
 
-	rm -rf build-gnu
+	# sudo rm -rf build-gnu
 
-	mkdir build-gnu
+	# mkdir build-gnu
 
-	cmake . -B build-gnu -DCMAKE_INSTALL_PREFIX=$(pwd)/build-gnu 
+	# cmake . -B build-gnu -DCMAKE_INSTALL_PREFIX="${PWD}/build-gnu" 
 
-	cmake --build build-gnu -j$(nproc)
+	cmake --build build-gnu -j$(nproc) 
 
-	cmake --install build-gnu
+	sudo cmake --install build-gnu 
 
-	gcc main.c -o main -I/usr/include/libxml2  -I./build-gnu/include -L./build-gnu/lib -lrt -lcdr -lxml2 -lzip  
+	./build-gnu/cdr_test
+ 
+	gcc -O3  main.c -o main -L./miniz/build -I"${PWD}/include" -L"${PWD}/build-gnu" -lrt -lcdr -lminiz -lm
 	
-	./main  
+	sudo ./main  
 
  
 

@@ -1,6 +1,12 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/cdr_test.dir/main.c.o"
-  "CMakeFiles/cdr_test.dir/main.c.o.d"
+  "CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o"
+  "CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o.d"
+  "CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o"
+  "CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o.d"
+  "CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o"
+  "CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o.d"
+  "CMakeFiles/cdr_test.dir/tests/test_main.c.o"
+  "CMakeFiles/cdr_test.dir/tests/test_main.c.o.d"
   "cdr_test"
   "cdr_test.pdb"
 )

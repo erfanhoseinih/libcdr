@@ -1,42 +1,89 @@
 cmake_minimum_required(VERSION 3.15)
-project(libcdr C)
+
+project(libcdr LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-
-include_directories(${PROJECT_SOURCE_DIR}/include)
-
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(LIBXML2 REQUIRED libxml-2.0)
-pkg_check_modules(LIBZIP REQUIRED libzip)
-
-include_directories(${LIBXML2_INCLUDE_DIRS})
-link_directories(${LIBXML2_LIBRARY_DIRS})
-add_definitions(${LIBXML2_CFLAGS_OTHER})
-
-include_directories(${LIBZIP_INCLUDE_DIRS})
-link_directories(${LIBZIP_LIBRARY_DIRS})
-add_definitions(${LIBZIP_CFLAGS_OTHER})
-
+ 
 
 set(LIBCDR_SOURCES
-    src/cdr.c
-    src/decode.c
-    src/io.c
-    src/parse.c
-    src/utils.c
+
+    src/api/convert.c
+    src/api/document.c
+    src/api/load.c
+    src/api/save.c
+
+
+    src/core/codec.c
+    src/core/context.c
+    src/core/read.c
+    src/core/detect.c
+    src/core/tokens.c
+    src/core/utils.c
+    src/core/io.c
+
+    src/riff/riff_reader.c
+    src/riff/riff_utils.c
+    src/riff/riff_writer.c
+
+    src/xml/xml.c
+
+    src/json/json.c
+    src/json/json_utils.c
+
+    
+    src/deflate/deflate.c
+    
+    src/zip/zip.c
+
+    src/decode/decode.c
+    src/decode/parse.c
+
+    src/export/svg.c
+
 )
- 
+
 add_library(cdr STATIC ${LIBCDR_SOURCES})
 
-target_link_libraries(cdr PRIVATE ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})
+target_include_directories(cdr
+    PUBLIC
+        ${PROJECT_SOURCE_DIR}/include
+        ${PROJECT_SOURCE_DIR}/src/core
+        ${PROJECT_SOURCE_DIR}/miniz
+        ${PROJECT_SOURCE_DIR}/miniz/build
+        ${PROJECT_SOURCE_DIR}/src
+        ${PROJECT_SOURCE_DIR}/src/decode
+        ${PROJECT_SOURCE_DIR}/src/riff
+        ${PROJECT_SOURCE_DIR}/src/xml
+        ${PROJECT_SOURCE_DIR}/src/json
+        ${PROJECT_SOURCE_DIR}/src/zip
+        ${PROJECT_SOURCE_DIR}/src/deflate
+    PRIVATE
 
+)
  
-add_executable(cdr_test main.c)
-
-install(TARGETS cdr DESTINATION lib)
-install(DIRECTORY include/ DESTINATION include FILES_MATCHING PATTERN "*.h")
-
-target_link_libraries(cdr_test PRIVATE cdr ${LIBXML2_LIBRARIES} ${LIBZIP_LIBRARIES})
 
 target_compile_definitions(cdr PRIVATE _XOPEN_SOURCE=700)
+
+add_subdirectory(miniz)
+
+target_link_libraries(cdr PRIVATE miniz m)
+  
+
+add_executable(cdr_test
+    tests/test_main.c
+    tests/core/test_zip.c
+    tests/core/test_detect.c
+    tests/parser/test_parse_file.c
+)
+
+ 
+target_link_libraries(cdr_test PRIVATE cdr)
+
+install(TARGETS cdr DESTINATION lib)
+
+install(
+    DIRECTORY include/
+    DESTINATION include
+    FILES_MATCHING PATTERN "*.h"
+)

@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/mnt/e/projects/c/projects/libcdr/include -I/usr/include/libxml2
+C_INCLUDES = -I/mnt/e/projects/c/projects/libcdr/include -I/mnt/e/projects/c/projects/libcdr/src/core -I/mnt/e/projects/c/projects/libcdr/miniz -I/mnt/e/projects/c/projects/libcdr/miniz/build -I/mnt/e/projects/c/projects/libcdr/src -I/mnt/e/projects/c/projects/libcdr/src/decode -I/mnt/e/projects/c/projects/libcdr/src/riff -I/mnt/e/projects/c/projects/libcdr/src/xml -I/mnt/e/projects/c/projects/libcdr/src/json -I/mnt/e/projects/c/projects/libcdr/src/zip -I/mnt/e/projects/c/projects/libcdr/src/deflate
 
-C_FLAGS = -std=gnu11
+C_FLAGS = -O3 -DNDEBUG -std=gnu11
 
