@@ -17,10 +17,11 @@ int cdr_detect_format(CDR *cdr)
     rewind(cdr->file->fp);
 
     if (n >= 4 && memcmp(header, CDR_MAGIC_RIFF, 4) == 0)
-        cdr->format = CDR_FMT_RIFF;
-    else if (n >= 2 && header[0] == 'P' && header[1] == 'K')
-        cdr->format = CDR_FMT_ZIP;
-
+        cdr->codec->format = CDR_FORMAT_RIFF;
+    else if (n >= 2 && memcmp(header, CDR_MAGIC_ZIP, 2) == 0)
+        cdr->codec->format = CDR_FORMAT_ZIP;
+    else if (n >= 2 && memcmp(header, CDR_MAGIC_WL, 2) == 0)
+        cdr->codec->format = CDR_FORMAT_WL;
     return 0;
 }
 
@@ -61,12 +62,17 @@ static void cdr_scan_version_buffer(CDR *cdr, CDR_Buffer *buffer)
     }
 }
 
+static void cdr_scan_version_wl(CDR *cdr, CDR_Buffer *buffer)
+{
+    cdr->version = cdr_read_int(buffer->data + 2, 2);
+}
+
 int cdr_detect_version(CDR *cdr)
 {
     if (!cdr)
         return -1;
 
-    if (cdr->format == CDR_FMT_ZIP)
+    if (cdr->codec->format == CDR_FORMAT_ZIP)
     {
         CDR_Buffer file = {0};
 
@@ -83,9 +89,13 @@ int cdr_detect_version(CDR *cdr)
             free(file.data);
         }
     }
-    else if (cdr->format == CDR_FMT_RIFF)
+    else if (cdr->codec->format == CDR_FORMAT_RIFF)
     {
         cdr_scan_version_buffer(cdr, &cdr->codec->raw);
+    }
+    else if (cdr->codec->format == CDR_FORMAT_WL)
+    {
+        cdr_scan_version_wl(cdr, &cdr->codec->raw);
     }
 
     return 0;

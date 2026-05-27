@@ -10,15 +10,28 @@
 #include "riff.h"
 
 /* =========================
- * VERSION / GENERATION
+ * FORMAT / GENERATION
  * ========================= */
 
 typedef enum
 {
-    CDR_GEN_V1 = 0, // v0 - v13
-    CDR_GEN_V2,     // v14 - v15
-    CDR_GEN_V3      // v16+
-} CDR_Codec_Generation;
+    CDR_FORMAT_UNKNOWN = 0,
+    CDR_FORMAT_ZIP,
+    CDR_FORMAT_RIFF,
+    CDR_FORMAT_WL
+} CDR_Format;
+
+typedef enum
+{
+    CDR_FORMAT_GEN_1 = 0, // v1 - v2  WL old format
+    CDR_FORMAT_GEN_2,     // v3 - v13 RIFF format
+    CDR_FORMAT_GEN_3,     // v14 - v15 RIFF + ZIP
+    CDR_FORMAT_GEN_4      // v16+ RIFF + ZIP + extract content data
+} CDR_Format_Generation;
+
+/* =========================
+ * Table (Binary Structure)
+ * ========================= */
 
 typedef struct
 {
@@ -26,6 +39,16 @@ typedef struct
     size_t size;
     uint8_t *data;
 } CDR_Codec_Table;
+
+typedef struct
+{
+    char magic[2];
+    uint8_t version[2];
+    size_t table_size;
+
+    // size_t *table_offsets;
+
+} CDR_Codec_WL;
 
 /* =========================
  * LAYOUT LAYER (Binary Structure)
@@ -227,7 +250,6 @@ typedef struct
 
 } CDR_Layout_Loda_Table_v3;
 
-
 typedef struct
 {
     uint32_t param1;
@@ -280,7 +302,6 @@ typedef struct
     size_t styles_size;
 
 } CDR_Layout_Loda_Common_Shape_v3;
-
 
 typedef union
 
@@ -355,7 +376,6 @@ typedef struct CDR_Layout_Trfd
 
 } CDR_Layout_Trfd;
 
-
 typedef struct CDR_Layout_Ftil_Data
 {
 
@@ -365,9 +385,8 @@ typedef struct CDR_Layout_Ftil_Data
     double param4;
     double param5;
     double param6;
- 
-} CDR_Layout_Ftil_Data;
 
+} CDR_Layout_Ftil_Data;
 
 typedef struct CDR_Layout_Ftil
 {
@@ -589,8 +608,10 @@ typedef struct
 
 typedef struct CDR_Codec
 {
+    CDR_Format format;
+
     /* version detection */
-    CDR_Codec_Generation generation;
+    CDR_Format_Generation generation;
 
     /* raw input */
     CDR_Buffer raw;
@@ -600,6 +621,8 @@ typedef struct CDR_Codec
 
     /* RIFF parser state */
     CDR_Riff *riff;
+
+    CDR_Codec_WL *wl;
 
     CDR_File *files;
     size_t file_count;
@@ -628,6 +651,6 @@ CDR_Layout_Object *cdr_create_codec_object();
 
 int cdr_add_codec_object(CDR_Layout_Layer *layer, CDR_Layout_Object *obj);
 
-int cdr_set_codec_gen(CDR_Codec *codec, CDR_Codec_Generation gen);
+int cdr_set_codec_gen(CDR_Codec *codec, CDR_Format_Generation gen);
 
 #endif /* CDR_CODEC_H */

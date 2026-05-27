@@ -39,7 +39,7 @@ void test_detect_format_riff()
 
     cdr_detect_format(&cdr);
 
-    assert(cdr.format == CDR_FMT_RIFF);
+    assert(cdr.codec->format == CDR_FORMAT_RIFF);
 
     fclose(file.fp);
 }
@@ -57,7 +57,7 @@ void test_detect_format_zip()
 
     cdr_detect_format(&cdr);
 
-    assert(cdr.format == CDR_FMT_ZIP);
+    assert(cdr.codec->format == CDR_FORMAT_ZIP);
 
     fclose(file.fp);
 }
@@ -125,7 +125,7 @@ void test_detect_version_riff()
 
     CDR cdr = {0};
     cdr.codec = &codec;
-    cdr.format = CDR_FMT_RIFF;
+    cdr.codec->format = CDR_FORMAT_RIFF;
 
     cdr_detect_version(&cdr);
 

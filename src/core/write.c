@@ -14,8 +14,6 @@
 
 int cdr_write(CDR *cdr)
 {
-
  
-
     return 0;
 }

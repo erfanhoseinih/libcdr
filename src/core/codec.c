@@ -1,12 +1,11 @@
 
 
-#include <stdlib.h> 
+#include <stdlib.h>
 #include "codec.h"
-
 
 CDR_Codec *cdr_init_codec()
 {
-    // اول حافظه خود codec را می‌سازیم
+ 
     CDR_Codec *codec = (CDR_Codec *)calloc(1, sizeof(CDR_Codec));
     if (!codec)
     {
@@ -14,7 +13,7 @@ CDR_Codec *cdr_init_codec()
         return NULL;
     }
 
-    // ساخت Layout Root
+ 
     codec->layout = (CDR_Layout_Root *)calloc(1, sizeof(CDR_Layout_Root));
     if (!codec->layout)
     {
@@ -23,9 +22,18 @@ CDR_Codec *cdr_init_codec()
         return NULL;
     }
 
-    // ساخت Decode Context
+ 
     codec->ctx = (CDR_Codec_Context *)calloc(1, sizeof(CDR_Codec_Context));
     if (!codec->ctx)
+    {
+        fprintf(stderr, "cdr_init_codec: cannot allocate decode context\n");
+        free(codec->layout);
+        free(codec);
+        return NULL;
+    }
+ 
+    codec->wl = (CDR_Codec_WL *)calloc(1, sizeof(CDR_Codec_WL));
+    if (!codec->wl)
     {
         fprintf(stderr, "cdr_init_codec: cannot allocate decode context\n");
         free(codec->layout);
@@ -144,7 +152,7 @@ int cdr_add_codec_object(CDR_Layout_Layer *layer, CDR_Layout_Object *obj)
     return 0;
 }
 
-int cdr_set_codec_gen(CDR_Codec *codec, CDR_Codec_Generation gen)
+int cdr_set_codec_gen(CDR_Codec *codec, CDR_Format_Generation gen)
 {
     codec->generation = gen;
 }

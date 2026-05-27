@@ -9,13 +9,7 @@
 typedef struct CDR_Codec CDR_Codec;
 typedef struct tm CDR_Time;
 
-typedef enum
-{
-    CDR_FMT_UNKNOWN = 0,
-    CDR_FMT_ZIP,
-    CDR_FMT_RIFF
 
-} CDR_Format;
 
 typedef enum
 {
@@ -125,8 +119,8 @@ typedef struct
 
 typedef struct
 {
-    unsigned char *data; // raw bytes یا buffer
-    size_t size;         // طول buffer
+    unsigned char *data;  
+    size_t size;        
 
     float x;
     float y;
@@ -202,7 +196,6 @@ typedef struct
 
 typedef struct
 {
-    CDR_Format format;
     CDR_Version version;
 
     bool has_create_date;

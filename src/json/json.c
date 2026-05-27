@@ -263,7 +263,7 @@ const char *cdr_json_get_string(CDR_JSON *root, const char *key)
 
 double cdr_json_get_number(CDR_JSON *root, const char *key)
 {
-    CDR_JSON *v = json_get_object(root, key);
+    CDR_JSON *v = cdr_json_get_object(root, key);
     if (v && v->type == JSON_NUMBER)
         return v->data.number;
     return 0.0;
@@ -271,7 +271,7 @@ double cdr_json_get_number(CDR_JSON *root, const char *key)
 
 int cdr_json_get_bool(CDR_JSON *root, const char *key)
 {
-    CDR_JSON *v = json_get_object(root, key);
+    CDR_JSON *v = cdr_json_get_object(root, key);
     if (v && v->type == JSON_BOOL)
         return v->data.boolean;
     return 0;

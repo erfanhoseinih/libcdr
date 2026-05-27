@@ -22,6 +22,7 @@ int cdr_open(CDR *cdr, const char *path)
     cdr->file->path = strdup(path);
     cdr->file->filename = cdr_get_filename_from_path(path);
 
+    
     cdr->codec = cdr_init_codec();
 
     if (!cdr->file->path)

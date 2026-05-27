@@ -61,7 +61,7 @@ void print_guid(uint8_t *guid)
            guid[10], guid[11], guid[12], guid[13], guid[14], guid[15]);
 }
 
-void cdr_print_riff_list(CDR_Riff_Node *list, CDR_Codec_Generation gen, int depth)
+void cdr_print_riff_list(CDR_Riff_Node *list, CDR_Format_Generation gen, int depth)
 {
     const char *color = cdr_token_color(list->token);
     switch (list->token)
@@ -93,7 +93,7 @@ void cdr_print_riff_list(CDR_Riff_Node *list, CDR_Codec_Generation gen, int dept
     }
 }
 
-void cdr_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Codec_Generation gen)
+void cdr_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Format_Generation gen)
 {
 
     int values_len = chunk->size < 4 ? 1 : chunk->size / 4;
@@ -115,7 +115,7 @@ void cdr_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Codec_Generation gen)
     // tags[0] = "value1";
     // tags[1] = "value2";
     // tags[2] = "value3";
-    if (gen == CDR_GEN_V3)
+    if (gen == CDR_FORMAT_GEN_3)
     {
         printf("file_id=%d size_object=%d offset_object=%d value4=%d", values[0], values[1], values[2], values[3]);
     }
@@ -127,7 +127,7 @@ void cdr_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Codec_Generation gen)
     free(values);
 }
 
-void cdr_print_riff_chunk(CDR_Riff_Node *chunk, CDR_Codec_Generation gen)
+void cdr_print_riff_chunk(CDR_Riff_Node *chunk, CDR_Format_Generation gen)
 {
     CDR_TokenType token = chunk->token;
 
@@ -248,7 +248,7 @@ void cdr_print_riff_chunk(CDR_Riff_Node *chunk, CDR_Codec_Generation gen)
     }
 }
 
-void cdr_riff_print_tree(CDR_Riff_Node *node, CDR_Codec_Generation gen, int depth)
+void cdr_riff_print_tree(CDR_Riff_Node *node, CDR_Format_Generation gen, int depth)
 {
     while (node)
     {
@@ -266,7 +266,7 @@ void cdr_riff_print_tree(CDR_Riff_Node *node, CDR_Codec_Generation gen, int dept
     }
 }
 
-void cdr_print_riff(CDR_Riff *riff, CDR_Codec_Generation gen)
+void cdr_print_riff(CDR_Riff *riff, CDR_Format_Generation gen)
 {
     printf("RIFF Structure\n");
     printf("Buffer Size: %lu\n", riff->raw.size);
@@ -295,7 +295,7 @@ void cdr_print_trfd(CDR_Layout_Trfd *trfd)
     if (sy < 1e-9)
         sy = 0.0;
 
-    // حذف Scale از ماتریس
+    //  
     double norm_a = (sx != 0) ? (a / sx) : 1.0;
     double norm_b = (sx != 0) ? (b / sx) : 0.0;
     double norm_c = (sy != 0) ? (c / sy) : 0.0;
@@ -415,7 +415,7 @@ void cdr_print_info(CDR *cdr)
     printf("\n");
     printf("filename: %s\n", cdr->file->filename);
     printf("Path: %s\n", cdr->file->path);
-    printf("Format: %s\n", cdr->format == CDR_FMT_RIFF ? "RIFF" : "ZIP (xml , riff)");
+    printf("Format: %s\n", cdr->codec->format == CDR_FORMAT_RIFF ? "RIFF" : "ZIP (xml , riff)");
     printf("Version: %d\n", cdr->version);
     if (cdr->has_create_date)
     {
@@ -432,13 +432,13 @@ void cdr_print_info(CDR *cdr)
         printf("Author: %s\n", cdr->author);
     }
 
-    if (cdr->codec->generation == CDR_GEN_V3)
+    if (cdr->codec->generation == CDR_FORMAT_GEN_3)
     {
         printf("Width: %d (%.2f cm)\n", cdr->codec->layout->doc.mcfg.width, ((double)(cdr->codec->layout->doc.mcfg.width) / 100000));
         printf("Height: %d (%.2f cm)\n", cdr->codec->layout->doc.mcfg.height, ((double)(cdr->codec->layout->doc.mcfg.height) / 100000));
     }
 
-    else if (cdr->codec->generation == CDR_GEN_V1)
+    else if (cdr->codec->generation == CDR_FORMAT_GEN_1)
     {
         printf("Width: %d (%.3f inches)\n", cdr->codec->layout->doc.mcfg.width, ((double)(cdr->codec->layout->doc.mcfg.width) / 1000));
         printf("Height: %d (%.3f inches)\n", cdr->codec->layout->doc.mcfg.height, ((double)(cdr->codec->layout->doc.mcfg.height) / 1000));
@@ -495,7 +495,7 @@ void cdr_print_info(CDR *cdr)
                 printf("        -----------------------------------\n");
                 printf("          Size        : %d\n", object->size);
                 printf("          Offset      : %d\n", object->offset);
-                if (cdr->codec->generation == CDR_GEN_V3)
+                if (cdr->codec->generation == CDR_FORMAT_GEN_3)
                 {
                     printf("\n          Data\n");
                     printf("            File       : %s\n", cdr->codec->files[object->data_file_id].filename);

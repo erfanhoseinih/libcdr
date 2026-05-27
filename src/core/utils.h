@@ -14,7 +14,7 @@
 
 const char *cdr_get_filename_from_path(const char *path);
 
-void cdr_print_riff(CDR_Riff *riff, CDR_Codec_Generation gen);
+void cdr_print_riff(CDR_Riff *riff, CDR_Format_Generation gen);
 
 void cdr_print_info(CDR *cdr);
 

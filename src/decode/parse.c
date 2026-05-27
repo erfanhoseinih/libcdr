@@ -149,7 +149,7 @@ int cdr_parse(CDR *cdr)
 int cdr_parse_chuck_mcfg(CDR_Codec *codec, CDR_Layout_Mcfg *mcfg, uint8_t *ptr)
 {
 
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
 
         uint32_t file_id = cdr_read_int(ptr + 0, 4);
@@ -160,7 +160,7 @@ int cdr_parse_chuck_mcfg(CDR_Codec *codec, CDR_Layout_Mcfg *mcfg, uint8_t *ptr)
         mcfg->height = cdr_read_int(ptr + 16, 4);
     }
 
-    else if(current_gen == CDR_GEN_V1)
+    else if(current_gen == CDR_FORMAT_GEN_1)
     {
         mcfg->width = cdr_read_int(ptr  , 2);
         mcfg->height = cdr_read_int(ptr + 2, 2);
@@ -170,7 +170,7 @@ int cdr_parse_chuck_mcfg(CDR_Codec *codec, CDR_Layout_Mcfg *mcfg, uint8_t *ptr)
 int cdr_parse_chuck_bbox(CDR_Codec *codec, CDR_Layout_Bbox *bbox, uint8_t *ptr)
 {
 
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
 
         bbox->data_file_id = cdr_read_int(ptr + 0, 4);
@@ -202,7 +202,7 @@ int cdr_parse_chuck_bbox(CDR_Codec *codec, CDR_Layout_Bbox *bbox, uint8_t *ptr)
 
 int cdr_parse_chuck_obbx(CDR_Codec *codec, CDR_Layout_OBBX *obbx, uint8_t *ptr)
 {
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
         obbx->data_file_id = cdr_read_int(ptr + 0, 4);
         obbx->data_size = cdr_read_int(ptr + 4, 4);
@@ -237,7 +237,7 @@ int cdr_parse_chuck_obbx(CDR_Codec *codec, CDR_Layout_OBBX *obbx, uint8_t *ptr)
 
 int cdr_parse_chuck_spid(CDR_Codec *codec, CDR_Layout_Spid *spid, uint8_t *ptr)
 {
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
         spid->data_file_id = cdr_read_int(ptr + 0, 4);
         spid->data_size = cdr_read_int(ptr + 4, 4);
@@ -255,7 +255,7 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
 
     int pos = 0;
 
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
         loda->data_file_id = cdr_read_int(ptr + 0, 4);
         loda->data_size = cdr_read_int(ptr + 4, 4);
@@ -587,7 +587,7 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
         }
     }
 
-    else if (current_gen == CDR_GEN_V2)
+    else if (current_gen == CDR_FORMAT_GEN_2)
     {
  
         int size = cdr_read_int(ptr + pos, 4);
@@ -915,7 +915,7 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
         }
     }
 
-    else if (current_gen == CDR_GEN_V1)
+    else if (current_gen == CDR_FORMAT_GEN_1)
     {
         pos += 2;
         pos += 2;
@@ -948,7 +948,7 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
 
 int cdr_parse_chuck_ftil(CDR_Codec *codec, CDR_Layout_Ftil *ftil, uint8_t *ptr)
 {
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
         ftil->data_file_id = cdr_read_int(ptr + 0, 4);
         ftil->data_size = cdr_read_int(ptr + 4, 4);
@@ -982,7 +982,7 @@ int cdr_parse_chuck_ftil(CDR_Codec *codec, CDR_Layout_Ftil *ftil, uint8_t *ptr)
 
 int cdr_parse_chuck_trfd(CDR_Codec *codec, CDR_Layout_Trfd *trfd, uint8_t *ptr)
 {
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
         trfd->data_file_id = cdr_read_int(ptr + 0, 4);
         trfd->data_size = cdr_read_int(ptr + 4, 4);
@@ -998,7 +998,7 @@ int cdr_parse_chuck_trfd(CDR_Codec *codec, CDR_Layout_Trfd *trfd, uint8_t *ptr)
 
 int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
 {
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
         txsm->data_file_id = cdr_read_int(ptr + 0, 4);
         txsm->data_size = cdr_read_int(ptr + 4, 4);
@@ -1031,7 +1031,7 @@ int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
 int cdr_parse_chuck_txtj(CDR_Codec *codec, CDR_Layout_Txtj *txtj, uint8_t *ptr)
 {
 
-    if (current_gen == CDR_GEN_V3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
         txtj->data_file_id = cdr_read_int(ptr + 0, 4);
         txtj->data_size = cdr_read_int(ptr + 4, 4);

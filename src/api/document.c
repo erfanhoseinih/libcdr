@@ -33,7 +33,7 @@ CDR *cdr_create(void)
     if (!cdr)
         return NULL;
 
-    cdr->format = CDR_FMT_RIFF;
+ 
     cdr->version = CDR_VER_2700;
 
     return cdr;

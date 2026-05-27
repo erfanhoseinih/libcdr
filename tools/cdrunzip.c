@@ -25,7 +25,7 @@ int main(int argc, char **argv)
 
     mkdir_if_needed(outdir);
 
-    CDR_Zip zip;
+    CDR_Zip * zip;
     if (cdr_zip_open(&zip, input) != 0)
     {
         printf("Failed to open CDR\n");

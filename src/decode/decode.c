@@ -14,7 +14,7 @@
 static const char *filename;
 ///////////////////////////////
 
-CDR_Codec_Generation current_gen;
+CDR_Format_Generation current_gen;
 
 int cdr_add_codec_file(CDR_Codec *codec, CDR_File file)
 {
@@ -319,7 +319,7 @@ int cdr_chunk_decode(CDR_Codec *codec, CDR_Riff_Node *node)
     }
 }
 
-int cdr_parse_data_tree(CDR_Codec *codec, CDR_Riff_Node *node)
+int cdr_parse_riff_tree(CDR_Codec *codec, CDR_Riff_Node *node)
 {
     while (node)
     {
@@ -328,7 +328,7 @@ int cdr_parse_data_tree(CDR_Codec *codec, CDR_Riff_Node *node)
         {
             CDR_Riff *riff;
             cdr_decode_cmpr(node, &riff);
-            cdr_parse_data_tree(codec, riff->root);
+            cdr_parse_riff_tree(codec, riff->root);
         }
         else
         {
@@ -336,34 +336,60 @@ int cdr_parse_data_tree(CDR_Codec *codec, CDR_Riff_Node *node)
         }
 
         if (node->children)
-            cdr_parse_data_tree(codec, node->children);
+            cdr_parse_riff_tree(codec, node->children);
 
         node = node->next;
     }
     return 0;
 }
 
-int cdr_parse_data(CDR_Codec *codec)
+int cdr_parse_riff(CDR_Codec *codec)
 {
     CDR_Riff_Node *root = codec->riff->root;
-    cdr_parse_data_tree(codec, root);
+    cdr_parse_riff_tree(codec, root);
 }
+
+int cdr_parse_wl(CDR_Codec *codec)
+{
+    if (codec->raw.size < sizeof(CDR_Codec_WL)) return -1;
+
+    uint8_t *ptr = codec->raw.data;
+    
+ 
+    memcpy(codec->wl, ptr, sizeof(CDR_Codec_WL));
+
+ 
+    printf("Magic: %.2s\n", codec->wl->magic);
+    printf("Version: %d\n", codec->wl->version[0], codec->wl->version[1]);
+
+    return 0;
+}
+
 
 int cdr_decode(CDR *cdr)
 {
 
     CDR_Codec *codec = cdr->codec;
     // parse all xml files
-    if (cdr->version > 1300 && cdr->format == CDR_FMT_ZIP)
+    if (cdr->version > 1300 && cdr->codec->format == CDR_FORMAT_ZIP)
     {
         cdr_parse(cdr);
     }
 
     // decode riff file gen1
-    if (cdr->version <= 1300)
+
+    if (cdr->version <= 200)
     {
-        cdr_set_codec_gen(codec, CDR_GEN_V1);
-        current_gen = CDR_GEN_V1;
+        cdr_set_codec_gen(codec, CDR_FORMAT_GEN_1);
+        current_gen = CDR_FORMAT_GEN_1;
+        codec->riff = calloc(1, sizeof(CDR_Riff));
+        cdr_riff_decode(codec->riff, codec->raw);
+    }
+
+    if (cdr->version > 200 && cdr->version <= 1300)
+    {
+        cdr_set_codec_gen(codec, CDR_FORMAT_GEN_2);
+        current_gen = CDR_FORMAT_GEN_1;
         codec->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(codec->riff, codec->raw);
     }
@@ -372,8 +398,8 @@ int cdr_decode(CDR *cdr)
     CDR_Buffer riff_buffer;
     if (cdr->version > 1300 && cdr->version < 1600)
     {
-        cdr_set_codec_gen(codec, CDR_GEN_V2);
-        current_gen = CDR_GEN_V2;
+        cdr_set_codec_gen(codec, CDR_FORMAT_GEN_3);
+        current_gen = CDR_FORMAT_GEN_2;
         cdr_zip_read_file(&codec->archive, "content/riffData.cdr", &riff_buffer);
         codec->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(codec->riff, riff_buffer);
@@ -382,21 +408,25 @@ int cdr_decode(CDR *cdr)
     // decode riff file gen3
     if (cdr->version >= 1600)
     {
-        cdr_set_codec_gen(codec, CDR_GEN_V3);
-        current_gen = CDR_GEN_V3;
+        cdr_set_codec_gen(codec, CDR_FORMAT_GEN_4);
+        current_gen = CDR_FORMAT_GEN_3;
         cdr_init_codec_files(codec);
         cdr_zip_read_file(&codec->archive, "content/root.dat", &riff_buffer);
         codec->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(codec->riff, riff_buffer);
-        // char path[256];
-        // snprintf(path, sizeof(path),
-        //          "./%s.riff.dat", cdr->file->filename);
-        // cdr_riff_write_to_path(path, codec->riff);
     }
 
     filename = cdr->file->filename;
 
-    cdr_parse_data(codec);
+    if (cdr->version > 200)
+    {
+        cdr_parse_riff(codec);
+    }
+    else
+    {
+        // WL format parse section
+        cdr_parse_wl(codec);
+    }
 
     return 0;
 }

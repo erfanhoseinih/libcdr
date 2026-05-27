@@ -9,7 +9,10 @@
    ========================================================= */
 
 static const uint8_t CDR_MAGIC_RIFF[4] = {'R', 'I', 'F', 'F'};
+static const uint8_t CDR_MAGIC_ZIP[2] = {'P', 'K'};
 static const uint8_t CDR_MAGIC_WL[2] = {'W', 'L'};
+static const uint8_t CDR_MAGIC_DEFLATED[1] = {0x78};
+
 static const uint8_t CDR_FORMAT[3] = {'C', 'D', 'R'};
 
 /* =========================================================
@@ -74,7 +77,7 @@ static const uint8_t CDR_CHUNK_FTIL[4] = {'f', 't', 'i', 'l'};
 static const uint8_t CDR_CHUNK_TRFD[4] = {'t', 'r', 'f', 'd'};
 static const uint8_t CDR_CHUNK_TXSM[4] = {'t', 'x', 's', 'm'};
 static const uint8_t CDR_CHUNK_TXTJ[4] = {'t', 'x', 't', 'j'};
- 
+
 /* =========================================================
    STYLE / FILTER CHUNKS
    ========================================================= */
@@ -128,7 +131,7 @@ static const uint8_t CDR_CMPR_HEADER[4] = {
 /* object */
 #define CDR_CLR_OBJECT "\x1b[38;5;208m" // yellow
 
-/* geometry (خیلی مهم) */
+/* geometry  */
 #define CDR_CLR_GEOMETRY "\x1b[1;32m" // green
 
 /* transform / rendering */

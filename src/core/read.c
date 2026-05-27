@@ -20,18 +20,23 @@ int cdr_read(CDR *cdr)
 
     cdr_detect_format(cdr);
 
-    if (cdr->format == CDR_FMT_ZIP)
+    if (cdr->codec->format == CDR_FORMAT_ZIP)
     {
         cdr_zip_open_file(&cdr->codec->archive, cdr->file->fp);
     }
 
-    if (cdr->format == CDR_FMT_RIFF)
+    if (cdr->codec->format == CDR_FORMAT_RIFF)
+    {
+        cdr_io_read_file(cdr->file, &cdr->codec->raw);
+    }
+
+    if (cdr->codec->format == CDR_FORMAT_WL)
     {
         cdr_io_read_file(cdr->file, &cdr->codec->raw);
     }
 
     cdr_detect_version(cdr);
-
+ 
     cdr_decode(cdr);
 
     return 0;

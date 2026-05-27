@@ -26,21 +26,23 @@ int main()
 
     // cdr_destroy(cdr);
 
+    // // loading cdr file functions flow
 
+    // CDR *cdr = cdr_create();
 
+    // cdr_load(cdr, "./tests/data/assets/v27/1_base/empty_document/empty_v27.cdr");
 
-    // loading cdr file functions flow
+    // cdr_print_info(cdr);
+
+    // cdr_destroy(cdr);
 
     CDR *cdr = cdr_create();
 
-    cdr_load(cdr, "./tests/data/assets/v27/1_base/empty_document/empty_v27.cdr");
+    cdr_load(cdr, "./tests/data/assets/v01/curve_v1.CDR");
 
-    cdr_print_info(cdr);
+    // cdr_print_info(cdr);
 
-    cdr_destroy(cdr);
-
-
-    
+    // cdr_destroy(cdr);
 
     return 0;
 }

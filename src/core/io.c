@@ -85,7 +85,7 @@ int cdr_io_write_file(CDR_File *file, const CDR_Buffer *in)
     if (written != in->size)
         return 1;
 
-    /* اطمینان از flush شدن بافر stdio به دیسک/stream */
+ 
     if (fflush(file->fp) != 0)
         return 1;
 
