@@ -188,6 +188,45 @@ cdr_test/fast:
 .PHONY : cdr_test/fast
 
 #=============================================================================
+# Target rules for targets named cdr2svg
+
+# Build rule for target.
+cdr2svg: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cdr2svg
+.PHONY : cdr2svg
+
+# fast build rule for target.
+cdr2svg/fast:
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/build
+.PHONY : cdr2svg/fast
+
+#=============================================================================
+# Target rules for targets named cdrunzip
+
+# Build rule for target.
+cdrunzip: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cdrunzip
+.PHONY : cdrunzip
+
+# fast build rule for target.
+cdrunzip/fast:
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/build
+.PHONY : cdrunzip/fast
+
+#=============================================================================
+# Target rules for targets named cdrconcat
+
+# Build rule for target.
+cdrconcat: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cdrconcat
+.PHONY : cdrconcat
+
+# fast build rule for target.
+cdrconcat/fast:
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/build
+.PHONY : cdrconcat/fast
+
+#=============================================================================
 # Target rules for targets named miniz
 
 # Build rule for target.
@@ -800,29 +839,29 @@ tests/parser/test_parse_file.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.s
 .PHONY : tests/parser/test_parse_file.c.s
 
-tests/test_main.o: tests/test_main.c.o
-.PHONY : tests/test_main.o
+tests/tests.o: tests/tests.c.o
+.PHONY : tests/tests.o
 
 # target to build an object file
-tests/test_main.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/test_main.c.o
-.PHONY : tests/test_main.c.o
+tests/tests.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/tests.c.o
+.PHONY : tests/tests.c.o
 
-tests/test_main.i: tests/test_main.c.i
-.PHONY : tests/test_main.i
+tests/tests.i: tests/tests.c.i
+.PHONY : tests/tests.i
 
 # target to preprocess a source file
-tests/test_main.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/test_main.c.i
-.PHONY : tests/test_main.c.i
+tests/tests.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/tests.c.i
+.PHONY : tests/tests.c.i
 
-tests/test_main.s: tests/test_main.c.s
-.PHONY : tests/test_main.s
+tests/tests.s: tests/tests.c.s
+.PHONY : tests/tests.s
 
 # target to generate assembly for a file
-tests/test_main.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/test_main.c.s
-.PHONY : tests/test_main.c.s
+tests/tests.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/tests.c.s
+.PHONY : tests/tests.c.s
 
 # Help Target
 help:
@@ -837,7 +876,10 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... cdr"
+	@echo "... cdr2svg"
 	@echo "... cdr_test"
+	@echo "... cdrconcat"
+	@echo "... cdrunzip"
 	@echo "... miniz"
 	@echo "... src/api/convert.o"
 	@echo "... src/api/convert.i"
@@ -914,9 +956,9 @@ help:
 	@echo "... tests/parser/test_parse_file.o"
 	@echo "... tests/parser/test_parse_file.i"
 	@echo "... tests/parser/test_parse_file.s"
-	@echo "... tests/test_main.o"
-	@echo "... tests/test_main.i"
-	@echo "... tests/test_main.s"
+	@echo "... tests/tests.o"
+	@echo "... tests/tests.i"
+	@echo "... tests/tests.s"
 .PHONY : help
 
 

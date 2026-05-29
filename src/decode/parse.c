@@ -64,7 +64,7 @@ static void parse_metadata_tag(CDR_XML_Node *n, CDR *cdr)
     }
     else if (xml_name_is(n, "NumPages"))
     {
-        cdr->page_count = atoi((char *)txt);
+        // cdr->page_count = atoi((char *)txt);
     }
     else if (xml_name_is(n, "PageWidth"))
     {
@@ -573,18 +573,18 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
             break;
         }
 
-        printf("\n\n");
-        for (int i = 0; i < loda->table_count - 1; i++)
-        {
+        // printf("\n\n");
+        // for (int i = 0; i < loda->table_count - 1; i++)
+        // {
 
-            printf("loda table %d offset %ld size %ld\n", i, loda->tables[i].offset, loda->tables[i].size);
+        //     printf("loda table %d offset %ld size %ld\n", i, loda->tables[i].offset, loda->tables[i].size);
 
-            for (int j = 0; j < loda->tables[i].size; j += 4)
-            {
-                int tablevalue = cdr_read_int(ptr + loda->tables[i].offset + j, 4);
-                printf("  %d  %.2f\n", tablevalue, ((double)tablevalue / 100000));
-            }
-        }
+        //     for (int j = 0; j < loda->tables[i].size; j += 4)
+        //     {
+        //         int tablevalue = cdr_read_int(ptr + loda->tables[i].offset + j, 4);
+        //         printf("  %d  %.2f\n", tablevalue, ((double)tablevalue / 100000));
+        //     }
+        // }
     }
 
     else if (current_gen == CDR_FORMAT_GEN_2)
@@ -925,23 +925,23 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
     }
 
     // printf("\n\n");
-    printf("%d\n", loda->size);
-    printf("\n\n");
-    for (int i = 0; i < loda->size; i += 4)
-    {
-        // printf("%d\n", i);
-        int value = cdr_read_int(ptr + i, 4);
-        printf("  %d \n", value);
-    }
-    printf("\n\n");
-    for (int i = 0; i < loda->size; i += 2)
-    {
-        // printf("%d\n", i);
-        int value = cdr_read_int(ptr + i, 2);
-        printf("  %d \n", value);
-    }
+    // printf("%d\n", loda->size);
+    // printf("\n\n");
+    // for (int i = 0; i < loda->size; i += 4)
+    // {
+    //     // printf("%d\n", i);
+    //     int value = cdr_read_int(ptr + i, 4);
+    //     printf("  %d \n", value);
+    // }
+    // printf("\n\n");
+    // for (int i = 0; i < loda->size; i += 2)
+    // {
+    //     // printf("%d\n", i);
+    //     int value = cdr_read_int(ptr + i, 2);
+    //     printf("  %d \n", value);
+    // }
 
-    printf("\n\n");
+    // printf("\n\n");
 
     return 0;
 }

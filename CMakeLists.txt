@@ -61,9 +61,11 @@ target_include_directories(cdr
     PRIVATE
 
 )
- 
+
 
 target_compile_definitions(cdr PRIVATE _XOPEN_SOURCE=700)
+
+add_subdirectory(tools)
 
 add_subdirectory(miniz)
 
@@ -71,7 +73,7 @@ target_link_libraries(cdr PRIVATE miniz m)
   
 
 add_executable(cdr_test
-    tests/test_main.c
+    tests/tests.c
     tests/core/test_zip.c
     tests/core/test_detect.c
     tests/parser/test_parse_file.c

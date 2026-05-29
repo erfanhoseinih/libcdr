@@ -32,17 +32,43 @@ int main()
 
     // cdr_load(cdr, "./tests/data/assets/v27/1_base/empty_document/empty_v27.cdr");
 
-    // cdr_print_info(cdr);
+    // cdr_debug_print(cdr);
 
     // cdr_destroy(cdr);
 
     CDR *cdr = cdr_create();
+    cdr_load(cdr, "./tests/data/assets/v27/2_shapes/1_rect/rect_v27.cdr");
+    // cdr_debug_print(cdr);
+    cdr_print(cdr);
+    cdr_destroy(cdr);
 
-    cdr_load(cdr, "./tests/data/assets/v01/curve_v1.CDR");
+    
+    cdr = cdr_create();
+    cdr_load(cdr, "./tests/data/assets/v27/2_shapes/2_ellipes/ellipse_v27.cdr");
+    // cdr_debug_print(cdr);
+    cdr_print(cdr);
+    cdr_destroy(cdr);
 
-    // cdr_print_info(cdr);
 
-    // cdr_destroy(cdr);
+    cdr = cdr_create();
+    cdr_load(cdr, "./tests/data/assets/v27/2_shapes/3_curve/curve_27.cdr");
+    // cdr_debug_print(cdr);
+    cdr_print(cdr);
+    cdr_destroy(cdr);
+
+
+    cdr = cdr_create();
+    cdr_load(cdr, "./tests/data/assets/v27/2_shapes/4_text/text_v27.cdr");
+    cdr_debug_print(cdr);
+    cdr_print(cdr);
+    cdr_destroy(cdr);
+
+
+    cdr = cdr_create();
+    cdr_load(cdr, "./tests/data/assets/v27/2_shapes/5_bitmap/bitmap_v27.cdr");
+    // cdr_debug_print(cdr);
+    cdr_print(cdr);
+    cdr_destroy(cdr);
 
     return 0;
 }

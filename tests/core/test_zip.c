@@ -11,8 +11,6 @@ int test_zip_open(void)
         return -1;
     }
 
-    printf("entries: %d\n", cdr_zip_num_entries(&zip));
-
     cdr_zip_close(&zip);
 
     return 0;

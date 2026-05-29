@@ -410,7 +410,7 @@ void cdr_print_node_type(unsigned char type)
     }
 }
 
-void cdr_print_info(CDR *cdr)
+void cdr_debug_print(CDR *cdr)
 {
     printf("\n");
     printf("filename: %s\n", cdr->file->filename);
@@ -812,8 +812,8 @@ static void print_object(CDR_Object *obj, int indent)
                 obj->data.text.y);
             break;
 
-        case CDR_OBJ_IMAGE:
-            printf("IMAGE size=%zu x=%.2f y=%.2f w=%.2f h=%.2f\n",
+        case CDR_OBJ_BITMAP:
+            printf("BITMAP size=%zu x=%.2f y=%.2f w=%.2f h=%.2f\n",
                 obj->data.image.size,
                 obj->data.image.x,
                 obj->data.image.y,
@@ -821,8 +821,8 @@ static void print_object(CDR_Object *obj, int indent)
                 obj->data.image.height);
             break;
 
-        case CDR_OBJ_PATH:
-            printf("PATH\n");
+        case CDR_OBJ_CURVE:
+            printf("CURVE\n");
             break;
 
         default:
@@ -840,6 +840,8 @@ void cdr_print(CDR *cdr)
     }
 
     printf("CDR Document\n");
+    printf("filename: %s\n", cdr->file->filename);
+    printf("Path: %s\n", cdr->file->path);
     printf("Version: %d\n", cdr->version);
     printf("Pages: %zu\n", cdr->page_count);
 
@@ -848,17 +850,17 @@ void cdr_print(CDR *cdr)
         CDR_Page *page = &cdr->pages[i];
 
         print_indent(1);
-        printf("1\n");
-        // printf("Page %zu (%.2f x %.2f)\n",
-        //     i,
-        //     page->width,
-        //     page->height);
+   
+        printf("Page %zu (%.2f x %.2f)\n",
+            i,
+            page->width,
+            page->height);
 
     
-        printf("%ld \n ", page->layer_count);
+ 
         for (size_t j = 0; j < page->layer_count; j++)
         {
-                printf("3\n");
+         
             CDR_Layer *layer = &page->layers[j];
 
             print_indent(2);
@@ -867,11 +869,10 @@ void cdr_print(CDR *cdr)
                 layer->name ? layer->name : "",
                 layer->visible,
                 layer->locked);
-    printf("4\n");
+ 
             for (size_t k = 0; k < layer->object_count; k++)
             {
                 print_object(&layer->objects[k], 3);
-                    printf("5\n");
             }
         }
     }

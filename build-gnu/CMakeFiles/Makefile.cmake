@@ -12,6 +12,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/3.28.3/CMakeSystem.cmake"
   "/mnt/e/projects/c/projects/libcdr/miniz/CMakeLists.txt"
   "/mnt/e/projects/c/projects/libcdr/miniz/miniz.pc.in"
+  "/mnt/e/projects/c/projects/libcdr/tools/CMakeLists.txt"
   "/usr/share/cmake-3.28/Modules/CMakeCInformation.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake"
@@ -50,6 +51,7 @@ set(CMAKE_MAKEFILE_OUTPUTS
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
   "CMakeFiles/CMakeDirectoryInformation.cmake"
+  "tools/CMakeFiles/CMakeDirectoryInformation.cmake"
   "miniz/miniz_export.h"
   "miniz/miniz.pc"
   "miniz/CMakeFiles/CMakeDirectoryInformation.cmake"
@@ -59,5 +61,8 @@ set(CMAKE_MAKEFILE_PRODUCTS
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/cdr.dir/DependInfo.cmake"
   "CMakeFiles/cdr_test.dir/DependInfo.cmake"
+  "tools/CMakeFiles/cdr2svg.dir/DependInfo.cmake"
+  "tools/CMakeFiles/cdrunzip.dir/DependInfo.cmake"
+  "tools/CMakeFiles/cdrconcat.dir/DependInfo.cmake"
   "miniz/CMakeFiles/miniz.dir/DependInfo.cmake"
   )

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "zip.h"
+#include "zip/zip.h" // اصلاح مسیر اینکلود
 
 int main(int argc, char **argv)
 {
@@ -15,37 +15,52 @@ int main(int argc, char **argv)
     const char *output = argv[2];
 
     FILE *out = fopen(output, "wb");
-    if (!out)
+    if (!out) {
+        perror("Failed to open output file");
         return 1;
+    }
 
     unsigned char delimiter[16];
     memset(delimiter, 0xFF, sizeof(delimiter));
 
-    CDR_Zip * zip;
+    // ۱. استفاده از ساختار صحیح مطابق zip.h
+    CDR_Zip_Archive archive = {0};
 
-    if (cdr_zip_open(&zip, input) != 0)
+    // ۲. پاس دادن آدرس ساختار به تابع open
+    if (cdr_zip_open(&archive, input) != 0) {
+        fprintf(stderr, "Failed to open CDR: %s\n", input);
+        fclose(out);
         return 1;
+    }
 
-    int count = cdr_zip_get_file_count(&zip);
+    // ۳. استفاده از نام تابع صحیح (num_entries)
+    int count = cdr_zip_num_entries(&archive);
 
     for (int i = 0; i < count; i++)
     {
-        const char *name = cdr_zip_get_name(&zip, i);
+        // ۴. اصلاح تمام فراخوانی‌ها برای استفاده از آدرس archive
+        const char *name = cdr_zip_get_name(&archive, i);
+        if (!name) continue;
 
         CDR_Buffer file = {0};
-        if (cdr_zip_read_file(&zip, name, &file) != 0)
+        if (cdr_zip_read_file(&archive, name, &file) != 0)
             continue;
 
         fwrite(delimiter, 1, 16, out);
         fwrite(file.data, 1, file.size, out);
 
-        free(file.data);
+        // آزاد کردن حافظه بافر اختصاص یافته توسط کتابخانه
+        if (file.data) {
+            free(file.data);
+        }
     }
 
     fclose(out);
-    cdr_zip_close(&zip);
+    
+    // ۵. بستن آرشیو با آدرس ساختار
+    cdr_zip_close(&archive);
 
-    printf("Output: %s\n", output);
+    printf("Concatenation complete. Output: %s\n", output);
 
     return 0;
 }

@@ -69,19 +69,19 @@ include CMakeFiles/cdr_test.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/cdr_test.dir/flags.make
 
-CMakeFiles/cdr_test.dir/tests/test_main.c.o: CMakeFiles/cdr_test.dir/flags.make
-CMakeFiles/cdr_test.dir/tests/test_main.c.o: /mnt/e/projects/c/projects/libcdr/tests/test_main.c
-CMakeFiles/cdr_test.dir/tests/test_main.c.o: CMakeFiles/cdr_test.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/cdr_test.dir/tests/test_main.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr_test.dir/tests/test_main.c.o -MF CMakeFiles/cdr_test.dir/tests/test_main.c.o.d -o CMakeFiles/cdr_test.dir/tests/test_main.c.o -c /mnt/e/projects/c/projects/libcdr/tests/test_main.c
+CMakeFiles/cdr_test.dir/tests/tests.c.o: CMakeFiles/cdr_test.dir/flags.make
+CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests/tests.c
+CMakeFiles/cdr_test.dir/tests/tests.c.o: CMakeFiles/cdr_test.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/cdr_test.dir/tests/tests.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr_test.dir/tests/tests.c.o -MF CMakeFiles/cdr_test.dir/tests/tests.c.o.d -o CMakeFiles/cdr_test.dir/tests/tests.c.o -c /mnt/e/projects/c/projects/libcdr/tests/tests.c
 
-CMakeFiles/cdr_test.dir/tests/test_main.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr_test.dir/tests/test_main.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/tests/test_main.c > CMakeFiles/cdr_test.dir/tests/test_main.c.i
+CMakeFiles/cdr_test.dir/tests/tests.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr_test.dir/tests/tests.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/tests/tests.c > CMakeFiles/cdr_test.dir/tests/tests.c.i
 
-CMakeFiles/cdr_test.dir/tests/test_main.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr_test.dir/tests/test_main.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/tests/test_main.c -o CMakeFiles/cdr_test.dir/tests/test_main.c.s
+CMakeFiles/cdr_test.dir/tests/tests.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr_test.dir/tests/tests.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/tests/tests.c -o CMakeFiles/cdr_test.dir/tests/tests.c.s
 
 CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o: CMakeFiles/cdr_test.dir/flags.make
 CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o: /mnt/e/projects/c/projects/libcdr/tests/core/test_zip.c
@@ -127,7 +127,7 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.s: cmake_force
 
 # Object files for target cdr_test
 cdr_test_OBJECTS = \
-"CMakeFiles/cdr_test.dir/tests/test_main.c.o" \
+"CMakeFiles/cdr_test.dir/tests/tests.c.o" \
 "CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o" \
 "CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o" \
 "CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o"
@@ -135,7 +135,7 @@ cdr_test_OBJECTS = \
 # External object files for target cdr_test
 cdr_test_EXTERNAL_OBJECTS =
 
-cdr_test: CMakeFiles/cdr_test.dir/tests/test_main.c.o
+cdr_test: CMakeFiles/cdr_test.dir/tests/tests.c.o
 cdr_test: CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o
 cdr_test: CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
 cdr_test: CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o

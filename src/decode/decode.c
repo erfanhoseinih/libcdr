@@ -121,6 +121,7 @@ uint32_t *cdr_cmpr_decode_sizes_part(const uint8_t *buf, size_t size, size_t *ou
 
 int cdr_decode_cmpr(CDR_Riff_Node *node, CDR_Riff **out_riff)
 {
+    int err;
     uint8_t *ptr = node->data;
 
     uint32_t C1 = cdr_read_int(ptr + 0, 4);
@@ -139,9 +140,18 @@ int cdr_decode_cmpr(CDR_Riff_Node *node, CDR_Riff **out_riff)
     part2.data = malloc(U2);
     part2.size = U2;
 
-    cdr_deflate_decompress(cmp_part1, C1, &part1.data, &part1.size);
-    cdr_deflate_decompress(cmp_part2, C2, &part2.data, &part2.size);
-
+    err = cdr_deflate_decompress(cmp_part1, C1, &part1.data, &part1.size);
+    if (err)
+    {
+        printf("error deflate cmp_part1, err: %d\n", err);
+        return 1;
+    }
+    err = cdr_deflate_decompress(cmp_part2, C2, &part2.data, &part2.size);
+    if (err)
+    {
+        printf("error deflate cmp_part2, err: %d\n", err);
+        return 1;
+    }
     uint32_t *riff_sizes = NULL;
 
     if (part2.size > 0)
@@ -171,13 +181,13 @@ int cdr_decode_cmpr(CDR_Riff_Node *node, CDR_Riff **out_riff)
             riff->root = riff_node;
         }
         *out_riff = riff;
-        char path[256];
+        // char path[256];
 
-        snprintf(path, sizeof(path),
-                 "./%s.riff.dat", filename);
-        cdr_riff_write_to_path(path, riff);
-        cdr_print_riff(riff, current_gen);
-        printf("\n\n");
+        // snprintf(path, sizeof(path),
+        //          "./%s.riff.dat", filename);
+        // cdr_riff_write_to_path(path, riff);
+        // cdr_print_riff(riff, current_gen);
+        // printf("\n\n");
     }
 
     free(part1.data);
@@ -291,6 +301,7 @@ int cdr_chunk_decode(CDR_Codec *codec, CDR_Riff_Node *node)
     case CDR_TOKEN_PAGE:
     {
         CDR_Layout_Page *page = cdr_create_codec_page();
+
         cdr_add_codec_page(codec, page);
         codec->ctx->current_page = page;
         break;
@@ -326,8 +337,9 @@ int cdr_parse_riff_tree(CDR_Codec *codec, CDR_Riff_Node *node)
 
         if (node->token == CDR_TOKEN_CMPR)
         {
-            CDR_Riff *riff;
+            CDR_Riff *riff = calloc(1, sizeof(CDR_Riff));
             cdr_decode_cmpr(node, &riff);
+
             cdr_parse_riff_tree(codec, riff->root);
         }
         else
@@ -351,16 +363,191 @@ int cdr_parse_riff(CDR_Codec *codec)
 
 int cdr_parse_wl(CDR_Codec *codec)
 {
-    if (codec->raw.size < sizeof(CDR_Codec_WL)) return -1;
+    if (codec->raw.size < sizeof(CDR_Codec_WL))
+        return -1;
 
     uint8_t *ptr = codec->raw.data;
-    
- 
+
     memcpy(codec->wl, ptr, sizeof(CDR_Codec_WL));
 
- 
     printf("Magic: %.2s\n", codec->wl->magic);
-    printf("Version: %d\n", codec->wl->version[0], codec->wl->version[1]);
+    printf("Version: %d\n", codec->wl->version);
+
+    return 0;
+}
+
+/**
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ */
+
+static int cdr_layout_object_get_bbox(const CDR_Layout_Object *o,
+                                      float *x, float *y, float *w, float *h)
+{
+    if (!o || !x || !y || !w || !h)
+        return -1;
+
+    /* اگر bbox شما valid flag دارد اینجا چک کنید */
+    /* مثال فرضی: o->bbox.x0/y0/x1/y1 */
+    float x0 = o->bbox.xmin;
+    float y0 = o->bbox.ymin;
+    float x1 = o->bbox.xmax;
+    float y1 = o->bbox.ymax;
+
+    *x = x0;
+    *y = y0;
+    *w = (x1 - x0);
+    *h = (y1 - y0);
+
+    if (*w < 0)
+        *w = -*w;
+    if (*h < 0)
+        *h = -*h;
+
+    return 0;
+}
+
+
+static CDR_ObjectType cdr_map_shape_type(CDR_Layout_Shape_Type_v3 shape_type)
+{
+    switch (shape_type)
+    {
+        case CDR_LODA_RECT_v3:
+            return CDR_OBJ_RECT;
+
+        case CDR_LODA_ELLIPSE_v3:
+            return CDR_OBJ_ELLIPSE;
+
+  
+        case CDR_LODA_CURVE_v3:   return CDR_OBJ_CURVE;
+        case CDR_LODA_TEXT_v3:    return CDR_OBJ_TEXT;
+        case CDR_LODA_BITMAP_v3:  return CDR_OBJ_BITMAP;
+        case CDR_LODA_POLYGON_v3: return CDR_OBJ_POLYGON;
+      
+
+        default:
+            return CDR_OBJ_UNKNOWN; /* یا اگر UNKNOWN نداری: CDR_OBJ_COMMON_SHAPE / CDR_OBJ_RECT */
+    }
+}
+
+int cdr_load_document(CDR *cdr)
+{
+    if (!cdr || !cdr->codec || !cdr->codec->layout)
+        return -1;
+
+    CDR_Codec *codec = cdr->codec;
+    CDR_Layout_Root *layout = codec->layout;
+
+    for (size_t p = 0; p < layout->page_count; p++)
+    {
+        CDR_Layout_Page *src_page = layout->pages[p];
+
+        float page_w = layout->doc.mcfg.width;
+        float page_h = layout->doc.mcfg.height;
+
+        CDR_Page *dst_page;
+        if (p == 0) /* master page */
+            dst_page = cdr_master_page_set(cdr, page_w, page_h);
+        else
+            dst_page = cdr_page_add(cdr, page_w, page_h);
+
+        if (!dst_page)
+            return -1;
+
+        for (size_t l = 0; l < src_page->layer_count; l++)
+        {
+            CDR_Layout_Layer *src_layer = src_page->layers[l];
+
+            const char *layer_name = NULL;
+            CDR_Layer *dst_layer = cdr_layer_add(dst_page, layer_name ? layer_name : "Layer");
+            if (!dst_layer)
+                return -1;
+
+            for (size_t o = 0; o < src_layer->object_count; o++)
+            {
+                CDR_Layout_Object *src_obj = src_layer->objects[o];
+                CDR_ObjectType obj_type = cdr_map_shape_type(src_obj->loda.shape_type);
+
+                float x = 0.0f, y = 0.0f, w = 0.0f, h = 0.0f;
+                int has_bbox = (cdr_layout_object_get_bbox(src_obj, &x, &y, &w, &h) == 0);
+
+                switch (obj_type)
+                {
+                    case CDR_OBJ_RECT:
+                        if (has_bbox)
+                        {
+                            if (!cdr_rect(dst_layer, x, y, w, h))
+                                return -1;
+                        }
+                        else
+                        {
+                            if (!cdr_object_add(dst_layer, CDR_OBJ_RECT))
+                                return -1;
+                        }
+                        break;
+
+                    case CDR_OBJ_ELLIPSE:
+                        if (has_bbox)
+                        {
+                            if (!cdr_ellipse(dst_layer, x, y, w, h))
+                                return -1;
+                        }
+                        else
+                        {
+                            if (!cdr_object_add(dst_layer, CDR_OBJ_ELLIPSE))
+                                return -1;
+                        }
+                        break;
+
+                    case CDR_OBJ_CURVE:
+                        if (!cdr_object_add(dst_layer, CDR_OBJ_CURVE))
+                            return -1;
+                        break;
+
+                    case CDR_OBJ_TEXT:
+                        if (!cdr_object_add(dst_layer, CDR_OBJ_TEXT))
+                            return -1;
+                        break;
+
+                    case CDR_OBJ_BITMAP:
+                        if (!cdr_object_add(dst_layer, CDR_OBJ_BITMAP))
+                            return -1;
+                        break;
+
+                    case CDR_OBJ_POLYGON:
+                        if (!cdr_object_add(dst_layer, CDR_OBJ_POLYGON))
+                            return -1;
+                        break;
+
+                    case CDR_OBJ_UNKNOWN:
+                    default:
+                        if (!cdr_object_add(dst_layer, CDR_OBJ_UNKNOWN))
+                            return -1;
+                        break;
+                }
+            }
+        }
+    }
 
     return 0;
 }
@@ -377,7 +564,6 @@ int cdr_decode(CDR *cdr)
     }
 
     // decode riff file gen1
-
     if (cdr->version <= 200)
     {
         cdr_set_codec_gen(codec, CDR_FORMAT_GEN_1);
@@ -385,7 +571,7 @@ int cdr_decode(CDR *cdr)
         codec->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(codec->riff, codec->raw);
     }
-
+    // decode riff file gen2
     if (cdr->version > 200 && cdr->version <= 1300)
     {
         cdr_set_codec_gen(codec, CDR_FORMAT_GEN_2);
@@ -394,7 +580,7 @@ int cdr_decode(CDR *cdr)
         cdr_riff_decode(codec->riff, codec->raw);
     }
 
-    // decode riff file gen2
+    // decode riff file gen3
     CDR_Buffer riff_buffer;
     if (cdr->version > 1300 && cdr->version < 1600)
     {
@@ -405,7 +591,7 @@ int cdr_decode(CDR *cdr)
         cdr_riff_decode(codec->riff, riff_buffer);
     }
 
-    // decode riff file gen3
+    // decode riff file gen4
     if (cdr->version >= 1600)
     {
         cdr_set_codec_gen(codec, CDR_FORMAT_GEN_4);
@@ -418,15 +604,13 @@ int cdr_decode(CDR *cdr)
 
     filename = cdr->file->filename;
 
+    // WL and RIFF format parse section
     if (cdr->version > 200)
-    {
         cdr_parse_riff(codec);
-    }
     else
-    {
-        // WL format parse section
         cdr_parse_wl(codec);
-    }
+
+    cdr_load_document(cdr);
 
     return 0;
 }

@@ -1,3 +1,7 @@
 
 
-libxml2/
+libxml2/build-gnu/
+miniz/build/
+main
+*.a
+*.o

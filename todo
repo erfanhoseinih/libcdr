@@ -1,16 +1,8 @@
  
-1. add more functions if was necessry
-2. rename if need to do that
-3. sorting and remove extra things like files and functions
-4. add unit and basic functions test
-5. finlly add last all test!!! to see how to decode and convert to svg 
-6. thats it!!! 
+1. finlly add last all test!!! to see how to decode and convert to svg 
+2. thats it!!! 
 
-7. add pdf vertor module if you done libpdf 
+3. add pdf vertor module if you done libpdf 
 
-8. done!
-
+4. done!
  
-
-
-for i in $(seq -w 1 27); do mkdir -p $i; done

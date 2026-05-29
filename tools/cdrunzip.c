@@ -3,13 +3,17 @@
 #include <sys/stat.h>
 #include "zip/zip.h"
 
+// برای سازگاری با سیستم‌های مختلف (ویندوز/لینوکس)
+#ifdef _WIN32
+#include <direct.h>
+#define MKDIR(path) _mkdir(path)
+#else
+#define MKDIR(path) mkdir(path, 0755)
+#endif
+
 static void mkdir_if_needed(const char *path)
 {
-#ifdef _WIN32
-    _mkdir(path);
-#else
-    mkdir(path, 0755);
-#endif
+    MKDIR(path);
 }
 
 int main(int argc, char **argv)
@@ -25,21 +29,28 @@ int main(int argc, char **argv)
 
     mkdir_if_needed(outdir);
 
-    CDR_Zip * zip;
-    if (cdr_zip_open(&zip, input) != 0)
+    // ۱. تعریف نمونه ساختار آرشیو (به جای CDR_Zip*)
+    CDR_Zip_Archive archive = {0}; 
+
+    // ۲. استفاده از آدرس ساختار در تابع open
+    if (cdr_zip_open(&archive, input) != 0)
     {
         printf("Failed to open CDR\n");
         return 1;
     }
 
-    int count = cdr_zip_get_file_count(&zip);
+    // ۳. استفاده از نام تابع درست طبق هدر
+    int count = cdr_zip_num_entries(&archive);
 
     for (int i = 0; i < count; i++)
     {
-        const char *name = cdr_zip_get_name(&zip, i);
+        const char *name = cdr_zip_get_name(&archive, i);
+        if (!name) continue;
 
         CDR_Buffer file = {0};
-        if (cdr_zip_read_file(&zip, name, &file) != 0)
+        
+        // ۴. خواندن فایل با استفاده از آرشیو
+        if (cdr_zip_read_file(&archive, name, &file) != 0)
             continue;
 
         char path[1024];
@@ -52,10 +63,12 @@ int main(int argc, char **argv)
             fclose(f);
         }
 
+        // آزادسازی حافظه بافر (اگر در implementation شما نیاز است)
         free(file.data);
     }
 
-    cdr_zip_close(&zip);
+    // ۵. بستن آرشیو
+    cdr_zip_close(&archive);
 
     printf("Done\n");
 

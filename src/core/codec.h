@@ -43,7 +43,7 @@ typedef struct
 typedef struct
 {
     char magic[2];
-    uint8_t version[2];
+    uint16_t version ;
     size_t table_size;
 
     // size_t *table_offsets;

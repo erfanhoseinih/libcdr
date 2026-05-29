@@ -49,6 +49,68 @@ void cdr_destroy(CDR *cdr)
 }
 
 
+void cdr_page_clear(CDR_Page *page)
+{
+    if (!page)
+        return;
+
+    if (page->layers)
+    {
+        for (size_t i = 0; i < page->layer_count; i++)
+        {
+            CDR_Layer *layer = &page->layers[i];
+            
+            if (layer->name)
+            {
+                free(layer->name);
+                layer->name = NULL;
+            }
+
+            if (layer->objects)
+            {
+                /* اگر اشیاء داخل لایه هم منابع پوینتری (مثل متن یا مسیر) دارند، اینجا باید آزاد شوند */
+                for (size_t j = 0; j < layer->object_count; j++)
+                {
+                    /* cdr_object_clear(&layer->objects[j]); */
+                }
+                free(layer->objects);
+                layer->objects = NULL;
+            }
+        }
+        free(page->layers);
+        page->layers = NULL;
+    }
+
+    page->layer_count = 0;
+}
+
+
+CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height)
+{
+    if (!cdr)
+        return NULL;
+
+    /* اگر از قبل صفحه مستر تنظیم شده بود، محتوای داینامیک آن (لایه‌ها/آبجکت‌ها) را آزاد می‌کنیم */
+    if (cdr->has_master_page)
+    {
+        cdr_page_clear(&cdr->master_page);
+    }
+
+    /* ریست کردن ساختار تعبیه شده */
+    memset(&cdr->master_page, 0, sizeof(CDR_Page));
+
+    cdr->master_page.index = -1; /* ایندکس خاص برای مشخص کردن صفحه مستر */
+    cdr->master_page.width = width;
+    cdr->master_page.height = height;
+
+    /* فعال کردن فلگ وجود صفحه مستر */
+    cdr->has_master_page = true;
+
+    /* بازگرداندن اشاره‌گر به این فیلد تعبیه شده */
+    return &cdr->master_page;
+}
+
+
 /* ----------------------------- page --------------------------------- */
 
 CDR_Page *cdr_page_add(CDR *cdr, float width, float height)
@@ -220,9 +282,9 @@ CDR_Object *cdr_text(
     return obj;
 }
 
-/* ----------------------------- image ------------------------------- */
+/* ----------------------------- bitmap ------------------------------- */
 
-CDR_Object *cdr_image(
+CDR_Object *cdr_bitmap(
     CDR_Layer *layer,
     const void *data,
     size_t size,
@@ -231,7 +293,7 @@ CDR_Object *cdr_image(
     float width,
     float height)
 {
-    CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_IMAGE);
+    CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_BITMAP);
 
     if (!obj)
         return NULL;

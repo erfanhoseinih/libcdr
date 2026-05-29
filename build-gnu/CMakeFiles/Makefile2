@@ -65,16 +65,19 @@ CMAKE_BINARY_DIR = /mnt/e/projects/c/projects/libcdr/build-gnu
 # The main recursive "all" target.
 all: CMakeFiles/cdr.dir/all
 all: CMakeFiles/cdr_test.dir/all
+all: tools/all
 all: miniz/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
+preinstall: tools/preinstall
 preinstall: miniz/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
 clean: CMakeFiles/cdr.dir/clean
 clean: CMakeFiles/cdr_test.dir/clean
+clean: tools/clean
 clean: miniz/clean
 .PHONY : clean
 
@@ -92,6 +95,25 @@ miniz/preinstall:
 # Recursive "clean" directory target.
 miniz/clean: miniz/CMakeFiles/miniz.dir/clean
 .PHONY : miniz/clean
+
+#=============================================================================
+# Directory level rules for directory tools
+
+# Recursive "all" directory target.
+tools/all: tools/CMakeFiles/cdr2svg.dir/all
+tools/all: tools/CMakeFiles/cdrunzip.dir/all
+tools/all: tools/CMakeFiles/cdrconcat.dir/all
+.PHONY : tools/all
+
+# Recursive "preinstall" directory target.
+tools/preinstall:
+.PHONY : tools/preinstall
+
+# Recursive "clean" directory target.
+tools/clean: tools/CMakeFiles/cdr2svg.dir/clean
+tools/clean: tools/CMakeFiles/cdrunzip.dir/clean
+tools/clean: tools/CMakeFiles/cdrconcat.dir/clean
+.PHONY : tools/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/cdr.dir
@@ -123,11 +145,11 @@ CMakeFiles/cdr.dir/clean:
 # Target rules for target CMakeFiles/cdr_test.dir
 
 # All Build rule for target.
-CMakeFiles/cdr_test.dir/all: miniz/CMakeFiles/miniz.dir/all
 CMakeFiles/cdr_test.dir/all: CMakeFiles/cdr.dir/all
+CMakeFiles/cdr_test.dir/all: miniz/CMakeFiles/miniz.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=24,25,26,27,28 "Built target cdr_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=26,27,28,29,30 "Built target cdr_test"
 .PHONY : CMakeFiles/cdr_test.dir/all
 
 # Build rule for subdir invocation for target.
@@ -147,13 +169,94 @@ CMakeFiles/cdr_test.dir/clean:
 .PHONY : CMakeFiles/cdr_test.dir/clean
 
 #=============================================================================
+# Target rules for target tools/CMakeFiles/cdr2svg.dir
+
+# All Build rule for target.
+tools/CMakeFiles/cdr2svg.dir/all: CMakeFiles/cdr.dir/all
+tools/CMakeFiles/cdr2svg.dir/all: miniz/CMakeFiles/miniz.dir/all
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/depend
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=24,25 "Built target cdr2svg"
+.PHONY : tools/CMakeFiles/cdr2svg.dir/all
+
+# Build rule for subdir invocation for target.
+tools/CMakeFiles/cdr2svg.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 30
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdr2svg.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 0
+.PHONY : tools/CMakeFiles/cdr2svg.dir/rule
+
+# Convenience name for target.
+cdr2svg: tools/CMakeFiles/cdr2svg.dir/rule
+.PHONY : cdr2svg
+
+# clean rule for target.
+tools/CMakeFiles/cdr2svg.dir/clean:
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/clean
+.PHONY : tools/CMakeFiles/cdr2svg.dir/clean
+
+#=============================================================================
+# Target rules for target tools/CMakeFiles/cdrunzip.dir
+
+# All Build rule for target.
+tools/CMakeFiles/cdrunzip.dir/all: CMakeFiles/cdr.dir/all
+tools/CMakeFiles/cdrunzip.dir/all: miniz/CMakeFiles/miniz.dir/all
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/depend
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=33,34 "Built target cdrunzip"
+.PHONY : tools/CMakeFiles/cdrunzip.dir/all
+
+# Build rule for subdir invocation for target.
+tools/CMakeFiles/cdrunzip.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 30
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdrunzip.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 0
+.PHONY : tools/CMakeFiles/cdrunzip.dir/rule
+
+# Convenience name for target.
+cdrunzip: tools/CMakeFiles/cdrunzip.dir/rule
+.PHONY : cdrunzip
+
+# clean rule for target.
+tools/CMakeFiles/cdrunzip.dir/clean:
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/clean
+.PHONY : tools/CMakeFiles/cdrunzip.dir/clean
+
+#=============================================================================
+# Target rules for target tools/CMakeFiles/cdrconcat.dir
+
+# All Build rule for target.
+tools/CMakeFiles/cdrconcat.dir/all: CMakeFiles/cdr.dir/all
+tools/CMakeFiles/cdrconcat.dir/all: miniz/CMakeFiles/miniz.dir/all
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/depend
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=31,32 "Built target cdrconcat"
+.PHONY : tools/CMakeFiles/cdrconcat.dir/all
+
+# Build rule for subdir invocation for target.
+tools/CMakeFiles/cdrconcat.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 30
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdrconcat.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 0
+.PHONY : tools/CMakeFiles/cdrconcat.dir/rule
+
+# Convenience name for target.
+cdrconcat: tools/CMakeFiles/cdrconcat.dir/rule
+.PHONY : cdrconcat
+
+# clean rule for target.
+tools/CMakeFiles/cdrconcat.dir/clean:
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/clean
+.PHONY : tools/CMakeFiles/cdrconcat.dir/clean
+
+#=============================================================================
 # Target rules for target miniz/CMakeFiles/miniz.dir
 
 # All Build rule for target.
 miniz/CMakeFiles/miniz.dir/all:
 	$(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/depend
 	$(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=29,30,31,32,33 "Built target miniz"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=35,36,37,38,39 "Built target miniz"
 .PHONY : miniz/CMakeFiles/miniz.dir/all
 
 # Build rule for subdir invocation for target.

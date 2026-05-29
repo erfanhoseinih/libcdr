@@ -9,8 +9,6 @@
 typedef struct CDR_Codec CDR_Codec;
 typedef struct tm CDR_Time;
 
-
-
 typedef enum
 {
     CDR_VER_UNKNOWN = 0,
@@ -119,8 +117,8 @@ typedef struct
 
 typedef struct
 {
-    unsigned char *data;  
-    size_t size;        
+    unsigned char *data;
+    size_t size;
 
     float x;
     float y;
@@ -143,13 +141,18 @@ typedef struct
 
 typedef enum
 {
-    CDR_OBJ_PATH,
+    CDR_OBJ_UNKNOWN = 0,
     CDR_OBJ_RECT,
     CDR_OBJ_ELLIPSE,
+    CDR_OBJ_CURVE,
     CDR_OBJ_TEXT,
-    CDR_OBJ_IMAGE
+    CDR_OBJ_BITMAP,
+    CDR_OBJ_TABLE,
+    CDR_OBJ_POLYGON,
+    CDR_OBJ_COMMON_SHAPE
+    
 } CDR_ObjectType;
-
+ 
 typedef struct
 {
     float m[6];
@@ -221,11 +224,12 @@ typedef struct
     size_t page_count;
     CDR_Page *pages;
 
+    bool has_master_page;
+    CDR_Page master_page;
+
 } CDR;
 
-  
-
-void cdr_print_info(CDR *cdr);
+void cdr_debug_print(CDR *cdr);
 
 int cdr_load(CDR *cdr, const char *path);
 void cdr_destroy(CDR *cdr);
@@ -233,8 +237,8 @@ void cdr_print(CDR *cdr);
 
 int cdr_export_svg(CDR *cdr, const char *filename);
 
-
 CDR *cdr_create(void);
+CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height);
 CDR_Page *cdr_page_add(CDR *cdr, float width, float height);
 CDR_Layer *cdr_layer_add(CDR_Page *page, const char *name);
 CDR_Object *cdr_object_add(CDR_Layer *layer, CDR_ObjectType type);
@@ -259,7 +263,7 @@ CDR_Object *cdr_text(
     float x,
     float y);
 
-CDR_Object *cdr_image(
+CDR_Object *cdr_bitmap(
     CDR_Layer *layer,
     const void *data,
     size_t size,
