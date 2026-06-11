@@ -1,6 +1,6 @@
 CMakeFiles/cdr.dir/src/decode/parse.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/decode/parse.c \
- /usr/include/stdc-predef.h /usr/include/string.h \
+ /usr/include/stdc-predef.h /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -10,10 +10,7 @@ CMakeFiles/cdr.dir/src/decode/parse.c.o: \
  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
- /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
- /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
- /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /usr/include/stdlib.h /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+ /usr/include/x86_64-linux-gnu/bits/waitflags.h \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
  /usr/include/x86_64-linux-gnu/bits/floatn.h \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
@@ -41,13 +38,16 @@ CMakeFiles/cdr.dir/src/decode/parse.c.o: \
  /usr/include/x86_64-linux-gnu/bits/endian.h \
  /usr/include/x86_64-linux-gnu/bits/endianness.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+ /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+ /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/include/math.h /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
- /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls.h /usr/include/string.h \
+ /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
  /mnt/e/projects/c/projects/libcdr/src/core/utils.h /usr/include/stdio.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
@@ -75,6 +75,7 @@ CMakeFiles/cdr.dir/src/decode/parse.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
  /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
  /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \

@@ -66,4 +66,5 @@ CMakeFiles/cdr.dir/src/api/document.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h
+ /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/core/ustring.h

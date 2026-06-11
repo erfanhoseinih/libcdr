@@ -15,12 +15,12 @@ static void svg_write_rect(FILE *f, CDR_Object *obj)
 static void svg_write_ellipse(FILE *f, CDR_Object *obj)
 {
     fprintf(f,
-        "<ellipse cx=\"%f\" cy=\"%f\" rx=\"%f\" ry=\"%f\" "
+        "<ellipse cx=\"%d\" cy=\"%d\" rx=\"%d\" ry=\"%d\" "
         "fill=\"none\" stroke=\"black\" />\n",
-        obj->data.ellipse.cx,
-        obj->data.ellipse.cy,
-        obj->data.ellipse.rx,
-        obj->data.ellipse.ry);
+        obj->data.ellipse.width,
+        obj->data.ellipse.height,
+        obj->data.ellipse.start_angle,
+        obj->data.ellipse.end_angle);
 }
 
 static void svg_write_text(FILE *f, CDR_Object *obj)

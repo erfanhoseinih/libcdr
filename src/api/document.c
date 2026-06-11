@@ -13,12 +13,14 @@ static void *cdr_realloc_array(void *ptr, size_t new_count, size_t size)
 
 static char *cdr_strdup(const char *s)
 {
-    if (!s) return NULL;
+    if (!s)
+        return NULL;
 
     size_t len = strlen(s) + 1;
     char *d = malloc(len);
 
-    if (!d) return NULL;
+    if (!d)
+        return NULL;
 
     memcpy(d, s, len);
     return d;
@@ -33,7 +35,6 @@ CDR *cdr_create(void)
     if (!cdr)
         return NULL;
 
- 
     cdr->version = CDR_VER_2700;
 
     return cdr;
@@ -48,7 +49,6 @@ void cdr_destroy(CDR *cdr)
     free(cdr);
 }
 
-
 void cdr_page_clear(CDR_Page *page)
 {
     if (!page)
@@ -59,7 +59,7 @@ void cdr_page_clear(CDR_Page *page)
         for (size_t i = 0; i < page->layer_count; i++)
         {
             CDR_Layer *layer = &page->layers[i];
-            
+
             if (layer->name)
             {
                 free(layer->name);
@@ -83,7 +83,6 @@ void cdr_page_clear(CDR_Page *page)
 
     page->layer_count = 0;
 }
-
 
 CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height)
 {
@@ -110,7 +109,6 @@ CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height)
     return &cdr->master_page;
 }
 
-
 /* ----------------------------- page --------------------------------- */
 
 CDR_Page *cdr_page_add(CDR *cdr, float width, float height)
@@ -123,8 +121,7 @@ CDR_Page *cdr_page_add(CDR *cdr, float width, float height)
     CDR_Page *pages = cdr_realloc_array(
         cdr->pages,
         new_count,
-        sizeof(CDR_Page)
-    );
+        sizeof(CDR_Page));
 
     if (!pages)
         return NULL;
@@ -156,8 +153,7 @@ CDR_Layer *cdr_layer_add(CDR_Page *page, const char *name)
     CDR_Layer *layers = cdr_realloc_array(
         page->layers,
         new_count,
-        sizeof(CDR_Layer)
-    );
+        sizeof(CDR_Layer));
 
     if (!layers)
         return NULL;
@@ -189,8 +185,7 @@ CDR_Object *cdr_object_add(CDR_Layer *layer, CDR_ObjectType type)
     CDR_Object *objects = cdr_realloc_array(
         layer->objects,
         new_count,
-        sizeof(CDR_Object)
-    );
+        sizeof(CDR_Object));
 
     if (!objects)
         return NULL;
@@ -237,20 +232,20 @@ CDR_Object *cdr_rect(
 
 CDR_Object *cdr_ellipse(
     CDR_Layer *layer,
-    float cx,
-    float cy,
-    float rx,
-    float ry)
+    float width,
+    float height,
+    float start_angle,
+    float end_angle)
 {
     CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_ELLIPSE);
 
     if (!obj)
         return NULL;
-
-    obj->data.ellipse.cx = cx;
-    obj->data.ellipse.cy = cy;
-    obj->data.ellipse.rx = rx;
-    obj->data.ellipse.ry = ry;
+ 
+    obj->data.ellipse.width = width;
+    obj->data.ellipse.height = height;
+    obj->data.ellipse.start_angle = start_angle;
+    obj->data.ellipse.end_angle = end_angle;
 
     return obj;
 }
@@ -298,24 +293,234 @@ CDR_Object *cdr_bitmap(
     if (!obj)
         return NULL;
 
-    obj->data.image.data = malloc(size);
+    obj->data.bitmap.data = malloc(size);
 
-    if (!obj->data.image.data)
+    if (!obj->data.bitmap.data)
         return NULL;
 
-    memcpy(obj->data.image.data, data, size);
+    memcpy(obj->data.bitmap.data, data, size);
 
-    obj->data.image.size = size;
+    obj->data.bitmap.size = size;
 
-    obj->data.image.x = x;
-    obj->data.image.y = y;
+    obj->data.bitmap.x = x;
+    obj->data.bitmap.y = y;
 
-    obj->data.image.width = width;
-    obj->data.image.height = height;
+    obj->data.bitmap.width = width;
+    obj->data.bitmap.height = height;
 
-    obj->data.image.mime_type = NULL;
+    obj->data.bitmap.mime_type = NULL;
 
     return obj;
 }
 
+/* ----------------------------- polygon ------------------------------- */
 
+CDR_Object *cdr_polygon(
+    CDR_Layer *layer,
+    float cx)
+{
+    CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_POLYGON);
+    if (!obj)
+        return NULL;
+
+    obj->data.polygon.cx = cx;
+    // فیلدهای دیگر بعداً اینجا اضافه شوند
+    return obj;
+}
+
+/* ----------------------------- curve ------------------------------- */
+
+CDR_Object *cdr_curve(CDR_Layer *layer)
+{
+    CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_CURVE);
+    if (!obj)
+        return NULL;
+
+    obj->data.curve.nodes = NULL;
+    obj->data.curve.node_count = 0;
+    obj->data.curve.segments = NULL;
+    obj->data.curve.segment_count = 0;
+    obj->data.curve.closed = 0;
+
+    return obj;
+}
+
+ 
+int cdr_curve_add_node(CDR_Object *obj, float x, float y, int type)
+{
+    if (!obj || obj->type != CDR_OBJ_CURVE)
+        return -1;
+
+    CDR_Curve *curve = &obj->data.curve;
+    size_t new_count = curve->node_count + 1;
+
+    CDR_Node *new_nodes = (CDR_Node *)cdr_realloc_array(
+        curve->nodes,
+        new_count,
+        sizeof(CDR_Node));
+
+    if (!new_nodes)
+        return -1;
+
+    curve->nodes = new_nodes;
+    curve->nodes[curve->node_count].x = x;
+    curve->nodes[curve->node_count].y = y;
+    curve->nodes[curve->node_count].type = type;
+    curve->node_count = new_count;
+
+    return 0;
+}
+
+/* ----------------------------- table ------------------------------- */
+
+CDR_Object *cdr_table(
+    CDR_Layer *layer,
+    float cx)
+{
+    CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_TABLE);
+    if (!obj)
+        return NULL;
+
+    obj->data.table.cx = cx;
+    return obj;
+}
+
+
+static CDR_Color cdr_color_none(void)
+{
+    CDR_Color c;
+
+    c.type = CDR_PAINT_NONE;
+    c.r = 0;
+    c.g = 0;
+    c.b = 0;
+    c.a = 255;
+
+    return c;
+}
+
+static CDR_Color cdr_color_rgba(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+{
+    CDR_Color c;
+
+    c.type = CDR_PAINT_COLOR;
+    c.r = r;
+    c.g = g;
+    c.b = b;
+    c.a = a;
+
+    return c;
+}
+
+static CDR_Style cdr_style_default(void)
+{
+    CDR_Style style;
+
+    style.fill = cdr_color_none();
+    style.stroke = cdr_color_rgba(0, 0, 0, 255);
+
+    style.stroke_width = 1.0f;
+
+    style.opacity = 1.0f;
+    style.fill_opacity = 1.0f;
+    style.stroke_opacity = 1.0f;
+
+    return style;
+}
+
+static int cdr_hex_to_color(const char *hex, CDR_Color *out)
+{
+    unsigned int r, g, b;
+
+    if (!hex || !out)
+        return 0;
+
+    if (hex[0] == '#')
+        hex++;
+
+    if (strlen(hex) != 6)
+        return 0;
+
+    if (sscanf(hex, "%02x%02x%02x", &r, &g, &b) != 3)
+        return 0;
+
+    out->type = CDR_PAINT_COLOR;
+    out->r = (unsigned char)r;
+    out->g = (unsigned char)g;
+    out->b = (unsigned char)b;
+    out->a = 255;
+
+    return 1;
+}
+
+void cdr_object_set_fill(CDR_Object *obj, const char *hex)
+{
+    if (!obj)
+        return;
+
+    if (!cdr_hex_to_color(hex, &obj->style.fill))
+        obj->style.fill = cdr_color_none();
+}
+
+void cdr_object_set_no_fill(CDR_Object *obj)
+{
+    if (!obj)
+        return;
+
+    obj->style.fill = cdr_color_none();
+}
+
+void cdr_object_set_stroke(CDR_Object *obj, const char *hex, float width)
+{
+    if (!obj)
+        return;
+
+    if (!cdr_hex_to_color(hex, &obj->style.stroke))
+        obj->style.stroke = cdr_color_none();
+
+    obj->style.stroke_width = width;
+}
+
+void cdr_object_set_no_stroke(CDR_Object *obj)
+{
+    if (!obj)
+        return;
+
+    obj->style.stroke = cdr_color_none();
+    obj->style.stroke_width = 0.0f;
+}
+
+static float cdr_clamp01(float v)
+{
+    if (v < 0.0f)
+        return 0.0f;
+
+    if (v > 1.0f)
+        return 1.0f;
+
+    return v;
+}
+
+void cdr_object_set_opacity(CDR_Object *obj, float opacity)
+{
+    if (!obj)
+        return;
+
+    obj->style.opacity = cdr_clamp01(opacity);
+}
+
+void cdr_object_set_fill_opacity(CDR_Object *obj, float opacity)
+{
+    if (!obj)
+        return;
+
+    obj->style.fill_opacity = cdr_clamp01(opacity);
+}
+
+void cdr_object_set_stroke_opacity(CDR_Object *obj, float opacity)
+{
+    if (!obj)
+        return;
+
+    obj->style.stroke_opacity = cdr_clamp01(opacity);
+}

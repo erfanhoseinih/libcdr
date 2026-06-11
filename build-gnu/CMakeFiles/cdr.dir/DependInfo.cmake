@@ -18,6 +18,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/e/projects/c/projects/libcdr/src/core/io.c" "CMakeFiles/cdr.dir/src/core/io.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/io.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/read.c" "CMakeFiles/cdr.dir/src/core/read.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/read.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/tokens.c" "CMakeFiles/cdr.dir/src/core/tokens.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/tokens.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/core/ustring.c" "CMakeFiles/cdr.dir/src/core/ustring.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/ustring.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/utils.c" "CMakeFiles/cdr.dir/src/core/utils.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/utils.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/decode/decode.c" "CMakeFiles/cdr.dir/src/decode/decode.c.o" "gcc" "CMakeFiles/cdr.dir/src/decode/decode.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/decode/parse.c" "CMakeFiles/cdr.dir/src/decode/parse.c.o" "gcc" "CMakeFiles/cdr.dir/src/decode/parse.c.o.d"

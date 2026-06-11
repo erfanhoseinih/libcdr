@@ -69,6 +69,7 @@ CMakeFiles/cdr.dir/src/riff/riff_reader.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
  /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
  /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/core/tokens.h

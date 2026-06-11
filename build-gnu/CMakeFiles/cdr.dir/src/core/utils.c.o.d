@@ -68,7 +68,12 @@ CMakeFiles/cdr.dir/src/core/utils.c.o: \
  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
- /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls.h /usr/include/wchar.h \
+ /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
+ /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+ /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
+ /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+ /usr/include/x86_64-linux-gnu/bits/wchar2.h \
  /mnt/e/projects/c/projects/libcdr/src/decode/decode.h \
  /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
@@ -77,6 +82,7 @@ CMakeFiles/cdr.dir/src/core/utils.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
  /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
  /mnt/e/projects/c/projects/libcdr/src/core/tokens.h

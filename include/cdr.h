@@ -49,6 +49,33 @@ typedef enum
     CDR_VER_2700 = 2700  /* CorelDRAW 2025 */
 } CDR_Version;
 
+
+typedef enum {
+    CDR_PAINT_NONE = 0,
+    CDR_PAINT_COLOR
+} CDR_PaintType;
+
+typedef struct {
+    CDR_PaintType type;
+
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
+    unsigned char a;
+} CDR_Color;
+
+typedef struct {
+    CDR_Color fill;
+    CDR_Color stroke;
+
+    float stroke_width;
+
+    float opacity;
+    float fill_opacity;
+    float stroke_opacity;
+} CDR_Style;
+
+
 typedef struct
 {
     uint8_t *data;
@@ -86,7 +113,7 @@ typedef struct
 
     int closed;
 
-} CDR_Path;
+} CDR_Curve;
 
 typedef struct
 {
@@ -128,16 +155,27 @@ typedef struct
 
     char *mime_type; // image/png, image/jpeg, ...
 
-} CDR_Image;
+} CDR_Bitmap;
+
+typedef struct
+{
+  
+    int32_t width;
+    int32_t height;
+
+    int32_t start_angle;
+    int32_t end_angle;
+} CDR_Ellipse;
 
 typedef struct
 {
     float cx;
-    float cy; // center
-    float rx; // radius x
-    float ry; // radius y
+} CDR_Table;
 
-} CDR_Ellipse;
+typedef struct
+{
+    float cx;
+} CDR_Polygon;
 
 typedef enum
 {
@@ -150,9 +188,9 @@ typedef enum
     CDR_OBJ_TABLE,
     CDR_OBJ_POLYGON,
     CDR_OBJ_COMMON_SHAPE
-    
+
 } CDR_ObjectType;
- 
+
 typedef struct
 {
     float m[6];
@@ -162,13 +200,17 @@ typedef struct CDR_Object
 {
     CDR_ObjectType type;
     CDR_Transform transform;
+    CDR_Style style;
     union
     {
-        CDR_Path path;
         CDR_Rect rect;
         CDR_Ellipse ellipse;
+        CDR_Curve curve;
         CDR_Text text;
-        CDR_Image image;
+        CDR_Bitmap bitmap;
+        CDR_Table table;
+        CDR_Polygon polygon;
+
     } data;
 
 } CDR_Object;
@@ -232,44 +274,60 @@ typedef struct
 void cdr_debug_print(CDR *cdr);
 
 int cdr_load(CDR *cdr, const char *path);
+
 void cdr_destroy(CDR *cdr);
+
 void cdr_print(CDR *cdr);
 
 int cdr_export_svg(CDR *cdr, const char *filename);
 
 CDR *cdr_create(void);
+
 CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height);
+
 CDR_Page *cdr_page_add(CDR *cdr, float width, float height);
+
 CDR_Layer *cdr_layer_add(CDR_Page *page, const char *name);
+
 CDR_Object *cdr_object_add(CDR_Layer *layer, CDR_ObjectType type);
 
-CDR_Object *cdr_rect(
-    CDR_Layer *layer,
-    float x,
-    float y,
-    float w,
-    float h);
+CDR_Object *cdr_rect(CDR_Layer *layer, float x, float y, float w, float h);
 
-CDR_Object *cdr_ellipse(
-    CDR_Layer *layer,
-    float cx,
-    float cy,
-    float rx,
-    float ry);
+CDR_Object *cdr_ellipse(CDR_Layer *layer, float cx, float cy, float rx, float ry);
 
-CDR_Object *cdr_text(
-    CDR_Layer *layer,
-    const char *text,
-    float x,
-    float y);
+CDR_Object *cdr_text(CDR_Layer *layer, const char *text, float x, float y);
 
-CDR_Object *cdr_bitmap(
-    CDR_Layer *layer,
-    const void *data,
-    size_t size,
-    float x,
-    float y,
-    float w,
-    float h);
+CDR_Object *cdr_bitmap(CDR_Layer *layer, const void *data, size_t size, float x, float y, float w, float h);
 
+CDR_Object *cdr_polygon(CDR_Layer *layer, float cx);
+
+CDR_Object *cdr_curve(CDR_Layer *layer);
+
+int cdr_curve_add_node(CDR_Object *obj, float x, float y, int type);
+
+CDR_Object *cdr_table(CDR_Layer *layer, float cx);
+
+static CDR_Color cdr_color_none(void);
+
+static CDR_Color cdr_color_rgba(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
+
+static CDR_Style cdr_style_default(void);
+
+static int cdr_hex_to_color(const char *hex, CDR_Color *out);
+
+void cdr_object_set_fill(CDR_Object *obj, const char *hex);
+
+void cdr_object_set_no_fill(CDR_Object *obj);
+
+void cdr_object_set_stroke(CDR_Object *obj, const char *hex, float width);
+
+void cdr_object_set_no_stroke(CDR_Object *obj);
+
+static float cdr_clamp01(float v);
+
+void cdr_object_set_opacity(CDR_Object *obj, float opacity);
+
+void cdr_object_set_fill_opacity(CDR_Object *obj, float opacity);
+
+void cdr_object_set_stroke_opacity(CDR_Object *obj, float opacity);
 #endif

@@ -4,12 +4,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <wchar.h>
+ 
+
+#include "string.h"
 
 #include "decode.h"
 #include "utils.h"
 #include "tokens.h"
 #include "codec.h"
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 const char *cdr_get_filename_from_path(const char *path)
 {
@@ -45,7 +52,7 @@ double cdr_read_double(const unsigned char *buf)
     return value;
 }
 
-static void print_indent(int depth)
+void print_indent(int depth)
 {
     for (int i = 0; i < depth * 2; i++)
         printf(" ");
@@ -115,7 +122,7 @@ void cdr_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Format_Generation gen)
     // tags[0] = "value1";
     // tags[1] = "value2";
     // tags[2] = "value3";
-    if (gen == CDR_FORMAT_GEN_3)
+    if (gen == CDR_FORMAT_GEN_4)
     {
         printf("file_id=%d size_object=%d offset_object=%d value4=%d", values[0], values[1], values[2], values[3]);
     }
@@ -295,7 +302,7 @@ void cdr_print_trfd(CDR_Layout_Trfd *trfd)
     if (sy < 1e-9)
         sy = 0.0;
 
-    //  
+    //
     double norm_a = (sx != 0) ? (a / sx) : 1.0;
     double norm_b = (sx != 0) ? (b / sx) : 0.0;
     double norm_c = (sy != 0) ? (c / sy) : 0.0;
@@ -353,9 +360,7 @@ void cdr_print_trfd(CDR_Layout_Trfd *trfd)
 
     printf("\n");
 }
-
-#include <stdio.h>
-
+ 
 void cdr_print_node_type(unsigned char type)
 {
     switch (type)
@@ -536,9 +541,9 @@ void cdr_debug_print(CDR *cdr)
 
                 switch (object->loda.shape_type)
                 {
-                case CDR_LODA_ELLIPSE_v3:
+                case CDR_LODA_ELLIPSE:
                 {
-                    CDR_Layout_Loda_Ellipse_v3 *e = &object->loda.data.ellipse;
+                    CDR_Layout_Loda_Ellipse *e = &object->loda.data.ellipse;
                     printf("            ---- Ellipse ----\n");
                     printf("            Width       : %d (%.3f cm)\n", e->geometry.width, fabs((double)e->geometry.width / 100000));
                     printf("            Height      : %d (%.3f cm)\n", e->geometry.height, fabs((double)e->geometry.height / 100000));
@@ -556,9 +561,9 @@ void cdr_debug_print(CDR *cdr)
                     break;
                 }
 
-                case CDR_LODA_RECT_v3:
+                case CDR_LODA_RECT:
                 {
-                    CDR_Layout_Loda_Rect_v3 *r = &object->loda.data.rect;
+                    CDR_Layout_Loda_Rect *r = &object->loda.data.rect;
 
                     printf("            ---- Rectangle ----\n");
                     printf("            Width        : %f (%.3f cm)\n", r->geometry.width, r->geometry.width / 100000);
@@ -595,9 +600,9 @@ void cdr_debug_print(CDR *cdr)
                     break;
                 }
 
-                case CDR_LODA_CURVE_v3:
+                case CDR_LODA_CURVE:
                 {
-                    CDR_Layout_Loda_Curve_v3 *c = &object->loda.data.curve;
+                    CDR_Layout_Loda_Curve *c = &object->loda.data.curve;
                     printf("            ---- Curve ----\n");
                     printf("            Point count   : %u\n", c->geometry.point_count);
                     if (c->geometry.points)
@@ -622,9 +627,9 @@ void cdr_debug_print(CDR *cdr)
                     break;
                 }
 
-                case CDR_LODA_TEXT_v3:
+                case CDR_LODA_TEXT:
                 {
-                    CDR_Layout_Loda_Text_v3 *t = &object->loda.data.text;
+                    CDR_Layout_Loda_Text *t = &object->loda.data.text;
                     printf("            ---- Text ----\n");
                     // printf("%ld\n", t->styles_size);
                     if (t->styles && t->styles_size > 0)
@@ -633,9 +638,9 @@ void cdr_debug_print(CDR *cdr)
                     }
                     break;
                 }
-                case CDR_LODA_TABLE_v3:
+                case CDR_LODA_TABLE:
                 {
-                    CDR_Layout_Loda_Table_v3 *t = &object->loda.data.table;
+                    CDR_Layout_Loda_Table *t = &object->loda.data.table;
                     printf("            ---- Table ----\n");
                     if (t->styles && t->styles_size > 0)
                     {
@@ -644,9 +649,9 @@ void cdr_debug_print(CDR *cdr)
                     break;
                 }
 
-                case CDR_LODA_POLYGON_v3:
+                case CDR_LODA_POLYGON:
                 {
-                    CDR_Layout_Loda_Polygon_v3 *p = &object->loda.data.polygon;
+                    CDR_Layout_Loda_Polygon *p = &object->loda.data.polygon;
 
                     printf("            ---- Polygon ----\n");
                     printf("            Sides count  : %u\n", p->setting.sides_count);
@@ -676,9 +681,9 @@ void cdr_debug_print(CDR *cdr)
                     break;
                 }
 
-                case CDR_LODA_COMMON_SHAPE_v3:
+                case CDR_LODA_COMMON_SHAPE:
                 {
-                    CDR_Layout_Loda_Common_Shape_v3 *p = &object->loda.data.common_shape;
+                    CDR_Layout_Loda_Common_Shape *p = &object->loda.data.common_shape;
 
                     printf("            ---- Common Shape ----\n");
 
@@ -690,9 +695,9 @@ void cdr_debug_print(CDR *cdr)
                     break;
                 }
 
-                case CDR_LODA_BITMAP_v3:
+                case CDR_LODA_BITMAP:
                 {
-                    CDR_Layout_Loda_Bitmap_v3 *p = &object->loda.data.bitmap;
+                    CDR_Layout_Loda_Bitmap *p = &object->loda.data.bitmap;
 
                     printf("            ---- Bitmap ----\n");
                     printf("            Param1       : %u\n", p->geometry.param1);
@@ -756,7 +761,20 @@ void cdr_debug_print(CDR *cdr)
                     printf("\n          TXSM\n");
                     printf("            Offset       : %u\n", object->txsm.data_offset);
                     printf("            Size         : %u\n", object->txsm.data_size);
-                    printf("            Data         : %s\n", object->txsm.string);
+                    int needs_free = 0;
+                    char *utf8 = cdr_string_to_utf8(&object->txsm.json, &needs_free);
+
+                    if (utf8)
+                    {
+                        printf("            Data         : %s\n", utf8);
+                        if (needs_free)
+                            free(utf8);
+                    }
+                    else
+                    {
+                        printf("            Data         : (null)\n");
+                    }
+
                     printf("            Text         : %s\n", object->txsm.text);
                 }
 
@@ -768,111 +786,6 @@ void cdr_debug_print(CDR *cdr)
                 }
 
                 printf("\n");
-            }
-        }
-    }
-}
-
-
-
-
-
-
-
-
-
-
- 
-static void print_object(CDR_Object *obj, int indent)
-{
-    print_indent(indent);
-
-    switch (obj->type)
-    {
-        case CDR_OBJ_RECT:
-            printf("RECT x=%.2f y=%.2f w=%.2f h=%.2f\n",
-                obj->data.rect.x,
-                obj->data.rect.y,
-                obj->data.rect.width,
-                obj->data.rect.height);
-            break;
-
-        case CDR_OBJ_ELLIPSE:
-            printf("ELLIPSE cx=%.2f cy=%.2f rx=%.2f ry=%.2f\n",
-                obj->data.ellipse.cx,
-                obj->data.ellipse.cy,
-                obj->data.ellipse.rx,
-                obj->data.ellipse.ry);
-            break;
-
-        case CDR_OBJ_TEXT:
-            printf("TEXT \"%s\" x=%.2f y=%.2f\n",
-                obj->data.text.text ? obj->data.text.text : "",
-                obj->data.text.x,
-                obj->data.text.y);
-            break;
-
-        case CDR_OBJ_BITMAP:
-            printf("BITMAP size=%zu x=%.2f y=%.2f w=%.2f h=%.2f\n",
-                obj->data.image.size,
-                obj->data.image.x,
-                obj->data.image.y,
-                obj->data.image.width,
-                obj->data.image.height);
-            break;
-
-        case CDR_OBJ_CURVE:
-            printf("CURVE\n");
-            break;
-
-        default:
-            printf("UNKNOWN OBJECT\n");
-            break;
-    }
-}
-
-void cdr_print(CDR *cdr)
-{
-    if (!cdr)
-    {
-        printf("CDR: NULL\n");
-        return;
-    }
-
-    printf("CDR Document\n");
-    printf("filename: %s\n", cdr->file->filename);
-    printf("Path: %s\n", cdr->file->path);
-    printf("Version: %d\n", cdr->version);
-    printf("Pages: %zu\n", cdr->page_count);
-
-    for (size_t i = 0; i < cdr->page_count; i++)
-    {
-        CDR_Page *page = &cdr->pages[i];
-
-        print_indent(1);
-   
-        printf("Page %zu (%.2f x %.2f)\n",
-            i,
-            page->width,
-            page->height);
-
-    
- 
-        for (size_t j = 0; j < page->layer_count; j++)
-        {
-         
-            CDR_Layer *layer = &page->layers[j];
-
-            print_indent(2);
-            printf("Layer %zu \"%s\" visible=%d locked=%d\n",
-                j,
-                layer->name ? layer->name : "",
-                layer->visible,
-                layer->locked);
- 
-            for (size_t k = 0; k < layer->object_count; k++)
-            {
-                print_object(&layer->objects[k], 3);
             }
         }
     }

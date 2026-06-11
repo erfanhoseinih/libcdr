@@ -57,6 +57,7 @@ static void cdr_scan_version_buffer(CDR *cdr, CDR_Buffer *buffer)
         if (!cdr_get_version(buffer->data + i, &version))
         {
             cdr->version = version;
+            cdr->codec->layout->version = version;
             break;
         }
     }

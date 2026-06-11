@@ -479,6 +479,30 @@ src/core/tokens.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/tokens.c.s
 .PHONY : src/core/tokens.c.s
 
+src/core/ustring.o: src/core/ustring.c.o
+.PHONY : src/core/ustring.o
+
+# target to build an object file
+src/core/ustring.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/ustring.c.o
+.PHONY : src/core/ustring.c.o
+
+src/core/ustring.i: src/core/ustring.c.i
+.PHONY : src/core/ustring.i
+
+# target to preprocess a source file
+src/core/ustring.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/ustring.c.i
+.PHONY : src/core/ustring.c.i
+
+src/core/ustring.s: src/core/ustring.c.s
+.PHONY : src/core/ustring.s
+
+# target to generate assembly for a file
+src/core/ustring.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/ustring.c.s
+.PHONY : src/core/ustring.c.s
+
 src/core/utils.o: src/core/utils.c.o
 .PHONY : src/core/utils.o
 
@@ -911,6 +935,9 @@ help:
 	@echo "... src/core/tokens.o"
 	@echo "... src/core/tokens.i"
 	@echo "... src/core/tokens.s"
+	@echo "... src/core/ustring.o"
+	@echo "... src/core/ustring.i"
+	@echo "... src/core/ustring.s"
 	@echo "... src/core/utils.o"
 	@echo "... src/core/utils.i"
 	@echo "... src/core/utils.s"

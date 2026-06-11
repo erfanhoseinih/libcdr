@@ -66,6 +66,7 @@ CMakeFiles/cdr.dir/src/core/context.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
  /mnt/e/projects/c/projects/libcdr/src/core/io.h \
  /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/decode/decode.h \

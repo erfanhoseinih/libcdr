@@ -8,7 +8,7 @@
 
 #include "zip.h"
 #include "riff.h"
-
+#include "ustring.h"
 /* =========================
  * FORMAT / GENERATION
  * ========================= */
@@ -43,7 +43,7 @@ typedef struct
 typedef struct
 {
     char magic[2];
-    uint16_t version ;
+    uint16_t version;
     size_t table_size;
 
     // size_t *table_offsets;
@@ -56,16 +56,16 @@ typedef struct
 
 typedef enum
 {
-    CDR_LODA_RECT_v3 = 1,
-    CDR_LODA_ELLIPSE_v3 = 2,
-    CDR_LODA_CURVE_v3 = 3,
-    CDR_LODA_TEXT_v3 = 4,
-    CDR_LODA_BITMAP_v3 = 5,
-    CDR_LODA_TABLE_v3 = 6,
-    CDR_LODA_POLYGON_v3 = 20,
-    CDR_LODA_COMMON_SHAPE_v3 = 37
+    CDR_LODA_RECT  = 1,
+    CDR_LODA_ELLIPSE  = 2,
+    CDR_LODA_CURVE  = 3,
+    CDR_LODA_TEXT  = 4,
+    CDR_LODA_BITMAP  = 5,
+    CDR_LODA_TABLE  = 6,
+    CDR_LODA_POLYGON  = 20,
+    CDR_LODA_COMMON_SHAPE  = 37
 
-} CDR_Layout_Shape_Type_v3;
+} CDR_Layout_Shape_Type ;
 
 typedef struct
 {
@@ -77,17 +77,17 @@ typedef struct
 
     int32_t num1;
 
-} CDR_Layout_Loda_Geometry_Ellipse_v3;
+} CDR_Layout_Loda_Geometry_Ellipse ;
 
 typedef struct
 {
 
-    CDR_Layout_Loda_Geometry_Ellipse_v3 geometry;
+    CDR_Layout_Loda_Geometry_Ellipse  geometry;
 
     char *styles;
     size_t styles_size;
 
-} CDR_Layout_Loda_Ellipse_v3;
+} CDR_Layout_Loda_Ellipse ;
 
 typedef struct
 {
@@ -120,17 +120,17 @@ typedef struct
     int32_t cornermode4;
     int32_t param15;
 
-} CDR_Layout_Loda_Geometry_Rect_v3;
+} CDR_Layout_Loda_Geometry_Rect ;
 
 typedef struct
 {
 
-    CDR_Layout_Loda_Geometry_Rect_v3 geometry;
+    CDR_Layout_Loda_Geometry_Rect  geometry;
 
     char *styles;
     size_t styles_size;
 
-} CDR_Layout_Loda_Rect_v3;
+} CDR_Layout_Loda_Rect ;
 
 typedef enum
 {
@@ -167,32 +167,32 @@ typedef enum
     // 0xC5 = Off-Curve Handle + Duplicate Flag
     CDR_NODE_HANDLE_DUP = 0xC5
 
-} CDR_Layout_Loda_Geometry_Curve_Type_v3;
+} CDR_Layout_Loda_Geometry_Curve_Type ;
 
 typedef struct
 {
     int32_t x;
     int32_t y;
     uint8_t type;
-} CDR_Point_v3;
+} CDR_Point ;
 
 typedef struct
 {
     uint32_t point_count;
 
-    CDR_Point_v3 *points;
+    CDR_Point  *points;
 
-} CDR_Layout_Loda_Geometry_Curve_v3;
+} CDR_Layout_Loda_Geometry_Curve ;
 
 typedef struct
 {
 
-    CDR_Layout_Loda_Geometry_Curve_v3 geometry;
+    CDR_Layout_Loda_Geometry_Curve  geometry;
 
     char *styles;
     size_t styles_size;
 
-} CDR_Layout_Loda_Curve_v3;
+} CDR_Layout_Loda_Curve ;
 
 typedef struct
 {
@@ -210,7 +210,7 @@ typedef struct
     uint32_t param10;
     uint32_t param11;
 
-} CDR_Layout_Loda_Setting_Polygon_v3;
+} CDR_Layout_Loda_Setting_Polygon ;
 
 typedef struct
 {
@@ -223,24 +223,16 @@ typedef struct
     uint32_t py3;
     uint32_t param1;
 
-} CDR_Layout_Loda_Geometry_Polygon_v3;
+} CDR_Layout_Loda_Geometry_Polygon ;
 
 typedef struct
 {
-    CDR_Layout_Loda_Setting_Polygon_v3 setting;
+    CDR_Layout_Loda_Setting_Polygon  setting;
 
-    CDR_Layout_Loda_Geometry_Polygon_v3 geometry;
+    CDR_Layout_Loda_Geometry_Polygon  geometry;
     char *styles;
     size_t styles_size;
-} CDR_Layout_Loda_Polygon_v3;
-
-typedef struct
-{
-
-    char *styles;
-    size_t styles_size;
-
-} CDR_Layout_Loda_Text_v3;
+} CDR_Layout_Loda_Polygon ;
 
 typedef struct
 {
@@ -248,7 +240,15 @@ typedef struct
     char *styles;
     size_t styles_size;
 
-} CDR_Layout_Loda_Table_v3;
+} CDR_Layout_Loda_Text ;
+
+typedef struct
+{
+
+    char *styles;
+    size_t styles_size;
+
+} CDR_Layout_Loda_Table ;
 
 typedef struct
 {
@@ -283,7 +283,7 @@ typedef struct
     uint32_t param29;
     uint32_t param30;
 
-} CDR_Layout_Loda_Geometry_Bitmap_v3;
+} CDR_Layout_Loda_Geometry_Bitmap ;
 
 typedef struct
 {
@@ -291,9 +291,9 @@ typedef struct
     char *styles;
     size_t styles_size;
 
-    CDR_Layout_Loda_Geometry_Bitmap_v3 geometry;
+    CDR_Layout_Loda_Geometry_Bitmap  geometry;
 
-} CDR_Layout_Loda_Bitmap_v3;
+} CDR_Layout_Loda_Bitmap ;
 
 typedef struct
 {
@@ -301,19 +301,19 @@ typedef struct
     char *styles;
     size_t styles_size;
 
-} CDR_Layout_Loda_Common_Shape_v3;
+} CDR_Layout_Loda_Common_Shape ;
 
 typedef union
 
 {
-    CDR_Layout_Loda_Rect_v3 rect;
-    CDR_Layout_Loda_Ellipse_v3 ellipse;
-    CDR_Layout_Loda_Curve_v3 curve;
-    CDR_Layout_Loda_Text_v3 text;
-    CDR_Layout_Loda_Bitmap_v3 bitmap;
-    CDR_Layout_Loda_Table_v3 table;
-    CDR_Layout_Loda_Polygon_v3 polygon;
-    CDR_Layout_Loda_Common_Shape_v3 common_shape;
+    CDR_Layout_Loda_Rect  rect;
+    CDR_Layout_Loda_Ellipse  ellipse;
+    CDR_Layout_Loda_Curve curve;
+    CDR_Layout_Loda_Text text;
+    CDR_Layout_Loda_Bitmap bitmap;
+    CDR_Layout_Loda_Table table;
+    CDR_Layout_Loda_Polygon polygon;
+    CDR_Layout_Loda_Common_Shape common_shape;
 } CDR_Layout_Loda_Shape;
 
 // ....
@@ -330,7 +330,7 @@ typedef struct CDR_Layout_Loda
     uint32_t table_count;
     uint32_t table_offset;
     uint32_t table_size;
-    CDR_Layout_Shape_Type_v3 shape_type;
+    CDR_Layout_Shape_Type shape_type;
     CDR_Codec_Table *tables;
 
     uint32_t shape_index;
@@ -473,9 +473,7 @@ typedef struct CDR_Layout_Txsm
 
     uint32_t param1;
 
-    char *string;
-    size_t string_size;
-
+    CDR_String json;
     char *text;
 
 } CDR_Layout_Txsm;
@@ -599,7 +597,7 @@ typedef struct
     CDR_Layout_Page *current_page;
     CDR_Layout_Layer *current_layer;
     CDR_Layout_Object *current_object;
-    CDR_Layout_Shape_Type_v3 current_shape_type;
+    CDR_Layout_Shape_Type current_shape_type;
 } CDR_Codec_Context;
 
 /* =========================

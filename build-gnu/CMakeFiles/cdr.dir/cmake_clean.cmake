@@ -19,6 +19,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cdr.dir/src/core/read.c.o.d"
   "CMakeFiles/cdr.dir/src/core/tokens.c.o"
   "CMakeFiles/cdr.dir/src/core/tokens.c.o.d"
+  "CMakeFiles/cdr.dir/src/core/ustring.c.o"
+  "CMakeFiles/cdr.dir/src/core/ustring.c.o.d"
   "CMakeFiles/cdr.dir/src/core/utils.c.o"
   "CMakeFiles/cdr.dir/src/core/utils.c.o.d"
   "CMakeFiles/cdr.dir/src/decode/decode.c.o"

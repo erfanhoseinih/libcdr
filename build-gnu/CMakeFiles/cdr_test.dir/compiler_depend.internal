@@ -8,6 +8,7 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
  /mnt/e/projects/c/projects/libcdr/src/core/detect.h
  /mnt/e/projects/c/projects/libcdr/src/core/io.h
  /mnt/e/projects/c/projects/libcdr/src/core/tokens.h
+ /mnt/e/projects/c/projects/libcdr/src/core/ustring.h
  /mnt/e/projects/c/projects/libcdr/src/core/utils.h
  /mnt/e/projects/c/projects/libcdr/src/decode/decode.h
  /mnt/e/projects/c/projects/libcdr/src/riff/riff.h
@@ -156,6 +157,7 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o
  /mnt/e/projects/c/projects/libcdr/src/core/context.h
  /mnt/e/projects/c/projects/libcdr/src/core/read.h
  /mnt/e/projects/c/projects/libcdr/src/core/tokens.h
+ /mnt/e/projects/c/projects/libcdr/src/core/ustring.h
  /mnt/e/projects/c/projects/libcdr/src/riff/riff.h
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h

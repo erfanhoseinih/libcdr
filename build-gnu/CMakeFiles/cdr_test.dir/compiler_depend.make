@@ -7,6 +7,7 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o: /mnt/e/projects/c/projects/l
   /mnt/e/projects/c/projects/libcdr/src/core/detect.h \
   /mnt/e/projects/c/projects/libcdr/src/core/io.h \
   /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
   /mnt/e/projects/c/projects/libcdr/src/decode/decode.h \
   /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
@@ -153,6 +154,7 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o: /mnt/e/projects/c/proj
   /mnt/e/projects/c/projects/libcdr/src/core/context.h \
   /mnt/e/projects/c/projects/libcdr/src/core/read.h \
   /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
   /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h \
   /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
@@ -311,12 +313,6 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /usr/include/features-time64.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
-
-/usr/include/endian.h:
-
-/usr/include/x86_64-linux-gnu/bits/endianness.h:
-
 /usr/include/assert.h:
 
 /mnt/e/projects/c/projects/libcdr/include/cdr.h:
@@ -329,9 +325,17 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /mnt/e/projects/c/projects/libcdr/src/zip/zip.h:
 
+/mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h:
+
 /mnt/e/projects/c/projects/libcdr/src/core/io.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
+
+/mnt/e/projects/c/projects/libcdr/src/core/read.h:
+
+/usr/include/x86_64-linux-gnu/bits/endian.h:
+
+/usr/include/string.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
 
@@ -357,6 +361,10 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /mnt/e/projects/c/projects/libcdr/src/core/detect.h:
 
+/mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h:
+
+/usr/include/time.h:
+
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
@@ -367,17 +375,13 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
-/mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h:
+/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
 
-/mnt/e/projects/c/projects/libcdr/src/core/read.h:
+/usr/include/endian.h:
 
-/usr/include/string.h:
+/mnt/e/projects/c/projects/libcdr/src/core/ustring.h:
 
-/usr/include/x86_64-linux-gnu/bits/endian.h:
-
-/usr/include/time.h:
-
-/mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h:
+/usr/include/x86_64-linux-gnu/bits/endianness.h:
 
 /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h:
 
@@ -399,9 +403,9 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
 
-/mnt/e/projects/c/projects/libcdr/src/decode/decode.h:
-
 /mnt/e/projects/c/projects/libcdr/src/core/tokens.h:
+
+/mnt/e/projects/c/projects/libcdr/src/decode/decode.h:
 
 /usr/include/x86_64-linux-gnu/bits/select-decl.h:
 

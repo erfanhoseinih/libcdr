@@ -21,6 +21,7 @@ set(LIBCDR_SOURCES
     src/core/tokens.c
     src/core/utils.c
     src/core/io.c
+    src/core/ustring.c
 
     src/riff/riff_reader.c
     src/riff/riff_utils.c

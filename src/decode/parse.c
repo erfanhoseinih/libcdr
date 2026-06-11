@@ -1,8 +1,9 @@
 
-#include <string.h>
+
 #include <stdlib.h>
 #include <time.h>
 #include <math.h>
+#include <string.h>
 
 #include "utils.h"
 #include "zip.h"
@@ -149,7 +150,7 @@ int cdr_parse(CDR *cdr)
 int cdr_parse_chuck_mcfg(CDR_Codec *codec, CDR_Layout_Mcfg *mcfg, uint8_t *ptr)
 {
 
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
 
         uint32_t file_id = cdr_read_int(ptr + 0, 4);
@@ -160,9 +161,9 @@ int cdr_parse_chuck_mcfg(CDR_Codec *codec, CDR_Layout_Mcfg *mcfg, uint8_t *ptr)
         mcfg->height = cdr_read_int(ptr + 16, 4);
     }
 
-    else if(current_gen == CDR_FORMAT_GEN_1)
+    else if (current_gen == CDR_FORMAT_GEN_2)
     {
-        mcfg->width = cdr_read_int(ptr  , 2);
+        mcfg->width = cdr_read_int(ptr, 2);
         mcfg->height = cdr_read_int(ptr + 2, 2);
     }
 }
@@ -170,7 +171,7 @@ int cdr_parse_chuck_mcfg(CDR_Codec *codec, CDR_Layout_Mcfg *mcfg, uint8_t *ptr)
 int cdr_parse_chuck_bbox(CDR_Codec *codec, CDR_Layout_Bbox *bbox, uint8_t *ptr)
 {
 
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
 
         bbox->data_file_id = cdr_read_int(ptr + 0, 4);
@@ -202,7 +203,7 @@ int cdr_parse_chuck_bbox(CDR_Codec *codec, CDR_Layout_Bbox *bbox, uint8_t *ptr)
 
 int cdr_parse_chuck_obbx(CDR_Codec *codec, CDR_Layout_OBBX *obbx, uint8_t *ptr)
 {
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
         obbx->data_file_id = cdr_read_int(ptr + 0, 4);
         obbx->data_size = cdr_read_int(ptr + 4, 4);
@@ -237,7 +238,7 @@ int cdr_parse_chuck_obbx(CDR_Codec *codec, CDR_Layout_OBBX *obbx, uint8_t *ptr)
 
 int cdr_parse_chuck_spid(CDR_Codec *codec, CDR_Layout_Spid *spid, uint8_t *ptr)
 {
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
         spid->data_file_id = cdr_read_int(ptr + 0, 4);
         spid->data_size = cdr_read_int(ptr + 4, 4);
@@ -250,17 +251,83 @@ int cdr_parse_chuck_spid(CDR_Codec *codec, CDR_Layout_Spid *spid, uint8_t *ptr)
     return 0;
 }
 
+int cdr_parse_json_style(CDR_Layout_Loda *loda, const uint32_t tsize, const uint8_t *tdata)
+{
+    switch (loda->shape_type)
+    {
+    case CDR_LODA_ELLIPSE:
+        loda->data.ellipse.styles = malloc(tsize + 1);
+        memcpy(loda->data.ellipse.styles, tdata + 8, tsize - 8);
+        loda->data.ellipse.styles[tsize] = 0;
+        loda->data.ellipse.styles_size = tsize;
+        break;
+
+    case CDR_LODA_POLYGON:
+        loda->data.polygon.styles = malloc(tsize + 1);
+        memcpy(loda->data.polygon.styles, tdata + 8, tsize - 8 - 1);
+        loda->data.polygon.styles[tsize] = 0;
+        loda->data.polygon.styles_size = tsize;
+        break;
+    case CDR_LODA_RECT:
+        loda->data.rect.styles = malloc(tsize + 1);
+        memcpy(loda->data.rect.styles, tdata + 8, tsize - 8 - 1);
+        loda->data.rect.styles[tsize] = 0;
+        loda->data.rect.styles_size = tsize;
+        break;
+
+    case CDR_LODA_CURVE:
+        loda->data.curve.styles = malloc(tsize + 1);
+        memcpy(loda->data.curve.styles, tdata + 8, tsize - 8);
+        loda->data.curve.styles[tsize - 8] = 0;
+        loda->data.curve.styles_size = tsize - 8;
+        break;
+
+    case CDR_LODA_TEXT:
+        loda->data.text.styles = malloc(tsize + 1);
+        memcpy(loda->data.text.styles, tdata + 8, tsize - 8 - 1);
+        loda->data.text.styles[tsize] = 0;
+        loda->data.text.styles_size = tsize;
+        break;
+
+    case CDR_LODA_TABLE:
+        loda->data.table.styles = malloc(tsize + 1);
+        memcpy(loda->data.table.styles, tdata + 8, tsize - 8 - 1);
+        loda->data.table.styles[tsize] = 0;
+        loda->data.table.styles_size = tsize;
+        break;
+
+    case CDR_LODA_BITMAP:
+        loda->data.bitmap.styles = malloc(tsize + 1);
+        memcpy(loda->data.bitmap.styles, tdata + 8, tsize - 8 - 1);
+        loda->data.bitmap.styles[tsize] = 0;
+        loda->data.bitmap.styles_size = tsize;
+        break;
+
+    case CDR_LODA_COMMON_SHAPE:
+        loda->data.common_shape.styles = malloc(tsize + 1);
+        memcpy(loda->data.common_shape.styles, tdata + 8, tsize - 8 - 1);
+        loda->data.common_shape.styles[tsize] = 0;
+        loda->data.common_shape.styles_size = tsize;
+        break;
+    default:
+        break;
+    }
+}
+
 int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
 {
 
     int pos = 0;
 
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4 || current_gen == CDR_FORMAT_GEN_3)
     {
-        loda->data_file_id = cdr_read_int(ptr + 0, 4);
-        loda->data_size = cdr_read_int(ptr + 4, 4);
-        loda->data_offset = cdr_read_int(ptr + 8, 4);
-        ptr = codec->files[loda->data_file_id].raw.data + loda->data_offset;
+        if (current_gen == CDR_FORMAT_GEN_4)
+        {
+            loda->data_file_id = cdr_read_int(ptr + 0, 4);
+            loda->data_size = cdr_read_int(ptr + 4, 4);
+            loda->data_offset = cdr_read_int(ptr + 8, 4);
+            ptr = codec->files[loda->data_file_id].raw.data + loda->data_offset;
+        }
 
         int size = cdr_read_int(ptr + pos, 4);
         pos += 4;
@@ -313,18 +380,18 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
         printf("\n\n");
         switch (loda->shape_type)
         {
-        case CDR_LODA_ELLIPSE_v3:
+        case CDR_LODA_ELLIPSE:
             for (int i = 0; i < loda->table_count - 1; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
 
                 // ---- Geometry (Ellipse) ----
-                if (tsize == sizeof(CDR_Layout_Loda_Geometry_Ellipse_v3))
+                if (tsize == sizeof(CDR_Layout_Loda_Geometry_Ellipse))
                 {
                     memcpy(&loda->data.ellipse.geometry,
                            tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Ellipse_v3));
+                           sizeof(CDR_Layout_Loda_Geometry_Ellipse));
                     continue;
                 }
 
@@ -336,44 +403,32 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 // check JSON
                 if (ISJSON(p))
                 {
-                    const uint8_t *p2 = tdata + 4;
-                    uint32_t num1 = cdr_read_int(p2, 4);
-                    if (num1 == tsize - 8)
-                    {
-                        // allocate buffer inside ellipse struct
-                        loda->data.ellipse.styles = malloc(tsize + 1);
-
-                        memcpy(loda->data.ellipse.styles, tdata + 8, tsize - 8);
-                        loda->data.ellipse.styles[tsize] = 0; // null terminate
-
-                        loda->data.ellipse.styles_size = tsize;
-                    }
-
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
 
             break;
 
-        case CDR_LODA_POLYGON_v3:
+        case CDR_LODA_POLYGON:
             for (int i = 0; i < loda->table_count - 1; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
 
-                if (tsize == sizeof(CDR_Layout_Loda_Setting_Polygon_v3))
+                if (tsize == sizeof(CDR_Layout_Loda_Setting_Polygon))
                 {
                     memcpy(&loda->data.polygon.setting,
                            tdata,
-                           sizeof(CDR_Layout_Loda_Setting_Polygon_v3));
+                           sizeof(CDR_Layout_Loda_Setting_Polygon));
                     continue;
                 }
 
-                if (tsize == (sizeof(CDR_Layout_Loda_Geometry_Polygon_v3) - 1))
+                if (tsize == (sizeof(CDR_Layout_Loda_Geometry_Polygon) - 1))
                 {
                     memcpy(&loda->data.polygon.geometry,
                            tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Polygon_v3));
+                           sizeof(CDR_Layout_Loda_Geometry_Polygon));
                     continue;
                 }
 
@@ -382,29 +437,23 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 // check JSON
                 if (ISJSON(p))
                 {
-                    // allocate buffer inside polygon struct
-                    loda->data.polygon.styles = malloc(tsize + 1);
-                    memcpy(loda->data.polygon.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.polygon.styles[tsize] = 0; // null terminate
-
-                    loda->data.polygon.styles_size = tsize;
-
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
 
             break;
-        case CDR_LODA_RECT_v3:
+        case CDR_LODA_RECT:
             for (int i = 0; i < loda->table_count - 1; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
 
-                if (tsize == sizeof(CDR_Layout_Loda_Geometry_Rect_v3))
+                if (tsize == sizeof(CDR_Layout_Loda_Geometry_Rect))
                 {
                     memcpy(&loda->data.rect.geometry,
                            tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Rect_v3));
+                           sizeof(CDR_Layout_Loda_Geometry_Rect));
                     continue;
                 }
 
@@ -413,19 +462,14 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 // check JSON
                 if (ISJSON(p))
                 {
-                    // allocate buffer inside rect struct
-                    loda->data.rect.styles = malloc(tsize + 1);
-                    memcpy(loda->data.rect.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.rect.styles[tsize] = 0; // null terminate
-
-                    loda->data.rect.styles_size = tsize;
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
 
             break;
 
-        case CDR_LODA_CURVE_v3:
+        case CDR_LODA_CURVE:
         {
             for (int i = 0; i < loda->table_count - 1; i++)
             {
@@ -443,7 +487,7 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                     const uint8_t *coord_ptr = tdata + 4;
                     const uint8_t *flag_ptr = coord_ptr + node_count * 8;
 
-                    loda->data.curve.geometry.points = malloc(sizeof(CDR_Point_v3) * node_count);
+                    loda->data.curve.geometry.points = malloc(sizeof(CDR_Point) * node_count);
 
                     for (uint32_t n = 0; n < node_count; n++)
                     {
@@ -461,18 +505,14 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 // JSON styles table
                 if (ISJSON(p))
                 {
-                    loda->data.curve.styles = malloc(tsize + 1);
-                    memcpy(loda->data.curve.styles, tdata + 8, tsize - 8);
-                    loda->data.curve.styles[tsize - 8] = 0;
-
-                    loda->data.curve.styles_size = tsize - 8;
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
         }
         break;
 
-        case CDR_LODA_TEXT_v3:
+        case CDR_LODA_TEXT:
             for (int i = 0; i < loda->table_count - 1; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
@@ -483,19 +523,14 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 // check JSON
                 if (ISJSON(p))
                 {
-                    // allocate buffer inside text struct
-                    loda->data.text.styles = malloc(tsize + 1);
-                    memcpy(loda->data.text.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.text.styles[tsize] = 0; // null terminate
-
-                    loda->data.text.styles_size = tsize;
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
 
             break;
 
-        case CDR_LODA_TABLE_v3:
+        case CDR_LODA_TABLE:
             for (int i = 0; i < loda->table_count - 1; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
@@ -506,19 +541,14 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 // check JSON
                 if (ISJSON(p))
                 {
-                    // allocate buffer inside table struct
-                    loda->data.table.styles = malloc(tsize + 1);
-                    memcpy(loda->data.table.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.table.styles[tsize] = 0; // null terminate
-
-                    loda->data.table.styles_size = tsize;
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
 
             break;
 
-        case CDR_LODA_BITMAP_v3:
+        case CDR_LODA_BITMAP:
             for (int i = 0; i < loda->table_count - 1; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
@@ -529,25 +559,20 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 {
                     memcpy(&loda->data.bitmap.geometry,
                            tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Bitmap_v3));
+                           sizeof(CDR_Layout_Loda_Geometry_Bitmap));
                     continue;
                 }
                 // check JSON
                 if (ISJSON(p))
                 {
-                    // allocate buffer inside table struct
-                    loda->data.bitmap.styles = malloc(tsize + 1);
-                    memcpy(loda->data.bitmap.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.bitmap.styles[tsize] = 0; // null terminate
-
-                    loda->data.bitmap.styles_size = tsize;
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
 
             break;
 
-        case CDR_LODA_COMMON_SHAPE_v3:
+        case CDR_LODA_COMMON_SHAPE:
             for (int i = 0; i < loda->table_count - 1; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
@@ -558,12 +583,7 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 // check JSON
                 if (ISJSON(p))
                 {
-                    // allocate buffer inside common_shape struct
-                    loda->data.common_shape.styles = malloc(tsize + 1);
-                    memcpy(loda->data.common_shape.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.common_shape.styles[tsize] = 0; // null terminate
-
-                    loda->data.common_shape.styles_size = tsize;
+                    cdr_parse_json_style(loda, tsize, tdata);
                     continue;
                 }
             }
@@ -588,334 +608,6 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
     }
 
     else if (current_gen == CDR_FORMAT_GEN_2)
-    {
- 
-        int size = cdr_read_int(ptr + pos, 4);
-        pos += 4;
-
-        loda->table_count = cdr_read_int(ptr + pos, 4);
-        pos += 4;
-
-        loda->table_offset = cdr_read_int(ptr + pos, 4);
-        pos += 4;
-
-        loda->table_size = cdr_read_int(ptr + pos, 4);
-        pos += 4;
-
-        loda->shape_type = cdr_read_int(ptr + pos, 4);
-        pos += 4;
-
-        loda->tables = calloc(loda->table_count + 1, sizeof(CDR_Codec_Table));
-        size_t table_count = 0;
-
-        for (int i = 0; i < loda->table_size - loda->table_offset; i += 4)
-        {
-            loda->tables[table_count].offset = cdr_read_int(ptr + pos + i, 4);
-            table_count++;
-        }
-        for (int i = 0; i < loda->table_count - 1; i++)
-        {
-            loda->tables[i].size = loda->tables[i + 1].offset - loda->tables[i].offset;
-            loda->tables[i].data = ptr + loda->tables[i].offset;
-        }
-        pos += loda->table_size - loda->table_offset;
-
-        int value4 = cdr_read_int(ptr + pos, 4);
-        // printf("loda value4 %d\n", value4);
-        pos += 4;
-
-        int value5 = cdr_read_int(ptr + pos, 4);
-        // printf("loda value5 %d\n", value5);
-        pos += 4;
-
-        int value6 = cdr_read_int(ptr + pos, 4);
-        // printf("loda value6 %d\n", value6);
-        pos += 4;
-
-        int value7 = cdr_read_int(ptr + pos, 4);
-        // printf("loda value7 %d\n", value7);
-        pos += 4;
-
-        int value8 = cdr_read_int(ptr + pos, 4);
-
-        printf("\n\n");
-        switch (loda->shape_type)
-        {
-        case CDR_LODA_ELLIPSE_v3:
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                // ---- Geometry (Ellipse) ----
-                if (tsize == sizeof(CDR_Layout_Loda_Geometry_Ellipse_v3))
-                {
-                    memcpy(&loda->data.ellipse.geometry,
-                           tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Ellipse_v3));
-                    continue;
-                }
-
-                // ---- JSON styles ----
-                // skip whitespace
-
-                const uint8_t *p = tdata + 8;
-
-                // check JSON
-                if (ISJSON(p))
-                {
-                    const uint8_t *p2 = tdata + 4;
-                    uint32_t num1 = cdr_read_int(p2, 4);
-                    if (num1 == tsize - 8)
-                    {
-                        // allocate buffer inside ellipse struct
-                        loda->data.ellipse.styles = malloc(tsize + 1);
-
-                        memcpy(loda->data.ellipse.styles, tdata + 8, tsize - 8);
-                        loda->data.ellipse.styles[tsize] = 0; // null terminate
-
-                        loda->data.ellipse.styles_size = tsize;
-                    }
-
-                    continue;
-                }
-            }
-
-            break;
-
-        case CDR_LODA_POLYGON_v3:
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                if (tsize == sizeof(CDR_Layout_Loda_Setting_Polygon_v3))
-                {
-                    memcpy(&loda->data.polygon.setting,
-                           tdata,
-                           sizeof(CDR_Layout_Loda_Setting_Polygon_v3));
-                    continue;
-                }
-
-                if (tsize == (sizeof(CDR_Layout_Loda_Geometry_Polygon_v3) - 1))
-                {
-                    memcpy(&loda->data.polygon.geometry,
-                           tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Polygon_v3));
-                    continue;
-                }
-
-                const uint8_t *p = tdata + 8;
-
-                // check JSON
-                if (ISJSON(p))
-                {
-                    // allocate buffer inside polygon struct
-                    loda->data.polygon.styles = malloc(tsize + 1);
-                    memcpy(loda->data.polygon.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.polygon.styles[tsize] = 0; // null terminate
-
-                    loda->data.polygon.styles_size = tsize;
-
-                    continue;
-                }
-            }
-
-            break;
-        case CDR_LODA_RECT_v3:
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                if (tsize == sizeof(CDR_Layout_Loda_Geometry_Rect_v3))
-                {
-                    memcpy(&loda->data.rect.geometry,
-                           tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Rect_v3));
-                    continue;
-                }
-
-                const uint8_t *p = tdata + 8;
-
-                // check JSON
-                if (ISJSON(p))
-                {
-                    // allocate buffer inside rect struct
-                    loda->data.rect.styles = malloc(tsize + 1);
-                    memcpy(loda->data.rect.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.rect.styles[tsize] = 0; // null terminate
-
-                    loda->data.rect.styles_size = tsize;
-                    continue;
-                }
-            }
-
-            break;
-
-        case CDR_LODA_CURVE_v3:
-        {
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                const uint8_t *p = tdata + 8;
-
-                uint32_t node_count = cdr_read_int(tdata, 4);
-
-                if (node_count * 8 + node_count + 4 == tsize)
-                {
-                    loda->data.curve.geometry.point_count = node_count;
-
-                    const uint8_t *coord_ptr = tdata + 4;
-                    const uint8_t *flag_ptr = coord_ptr + node_count * 8;
-
-                    loda->data.curve.geometry.points = malloc(sizeof(CDR_Point_v3) * node_count);
-
-                    for (uint32_t n = 0; n < node_count; n++)
-                    {
-                        int32_t x = cdr_read_int(coord_ptr, 4);
-                        int32_t y = cdr_read_int(coord_ptr + 4, 4);
-
-                        coord_ptr += 8;
-
-                        loda->data.curve.geometry.points[n].x = x;
-                        loda->data.curve.geometry.points[n].y = y;
-                        loda->data.curve.geometry.points[n].type = flag_ptr[n];
-                    }
-                }
-
-                // JSON styles table
-                if (ISJSON(p))
-                {
-                    loda->data.curve.styles = malloc(tsize + 1);
-                    memcpy(loda->data.curve.styles, tdata + 8, tsize - 8);
-                    loda->data.curve.styles[tsize - 8] = 0;
-
-                    loda->data.curve.styles_size = tsize - 8;
-                    continue;
-                }
-            }
-        }
-        break;
-
-        case CDR_LODA_TEXT_v3:
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                const uint8_t *p = tdata + 8;
-
-                // check JSON
-                if (ISJSON(p))
-                {
-                    // allocate buffer inside text struct
-                    loda->data.text.styles = malloc(tsize + 1);
-                    memcpy(loda->data.text.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.text.styles[tsize] = 0; // null terminate
-
-                    loda->data.text.styles_size = tsize;
-                    continue;
-                }
-            }
-
-            break;
-
-        case CDR_LODA_TABLE_v3:
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                const uint8_t *p = tdata + 8;
-
-                // check JSON
-                if (ISJSON(p))
-                {
-                    // allocate buffer inside table struct
-                    loda->data.table.styles = malloc(tsize + 1);
-                    memcpy(loda->data.table.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.table.styles[tsize] = 0; // null terminate
-
-                    loda->data.table.styles_size = tsize;
-                    continue;
-                }
-            }
-
-            break;
-
-        case CDR_LODA_BITMAP_v3:
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                const uint8_t *p = tdata + 8;
-                if (tsize == 125)
-                {
-                    memcpy(&loda->data.bitmap.geometry,
-                           tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Bitmap_v3));
-                    continue;
-                }
-                // check JSON
-                if (ISJSON(p))
-                {
-                    // allocate buffer inside table struct
-                    loda->data.bitmap.styles = malloc(tsize + 1);
-                    memcpy(loda->data.bitmap.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.bitmap.styles[tsize] = 0; // null terminate
-
-                    loda->data.bitmap.styles_size = tsize;
-                    continue;
-                }
-            }
-
-            break;
-
-        case CDR_LODA_COMMON_SHAPE_v3:
-            for (int i = 0; i < loda->table_count - 1; i++)
-            {
-                const uint32_t tsize = loda->tables[i].size;
-                const uint8_t *tdata = loda->tables[i].data;
-
-                const uint8_t *p = tdata + 8;
-
-                // check JSON
-                if (ISJSON(p))
-                {
-                    // allocate buffer inside common_shape struct
-                    loda->data.common_shape.styles = malloc(tsize + 1);
-                    memcpy(loda->data.common_shape.styles, tdata + 8, tsize - 8 - 1);
-                    loda->data.common_shape.styles[tsize] = 0; // null terminate
-
-                    loda->data.common_shape.styles_size = tsize;
-                    continue;
-                }
-            }
-
-            break;
-        default:
-            break;
-        }
-
-        printf("\n\n");
-        for (int i = 0; i < loda->table_count - 1; i++)
-        {
-
-            printf("loda table %d offset %ld size %ld\n", i, loda->tables[i].offset, loda->tables[i].size);
-
-            for (int j = 0; j < loda->tables[i].size; j += 4)
-            {
-                int tablevalue = cdr_read_int(ptr + loda->tables[i].offset + j, 4);
-                printf("  %d  %.2f\n", tablevalue, ((double)tablevalue / 100000));
-            }
-        }
-    }
-
-    else if (current_gen == CDR_FORMAT_GEN_1)
     {
         pos += 2;
         pos += 2;
@@ -943,12 +635,14 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
 
     // printf("\n\n");
 
+    codec->ctx->current_shape_type = loda->shape_type;
+
     return 0;
 }
 
 int cdr_parse_chuck_ftil(CDR_Codec *codec, CDR_Layout_Ftil *ftil, uint8_t *ptr)
 {
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
         ftil->data_file_id = cdr_read_int(ptr + 0, 4);
         ftil->data_size = cdr_read_int(ptr + 4, 4);
@@ -982,7 +676,7 @@ int cdr_parse_chuck_ftil(CDR_Codec *codec, CDR_Layout_Ftil *ftil, uint8_t *ptr)
 
 int cdr_parse_chuck_trfd(CDR_Codec *codec, CDR_Layout_Trfd *trfd, uint8_t *ptr)
 {
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
         trfd->data_file_id = cdr_read_int(ptr + 0, 4);
         trfd->data_size = cdr_read_int(ptr + 4, 4);
@@ -998,7 +692,7 @@ int cdr_parse_chuck_trfd(CDR_Codec *codec, CDR_Layout_Trfd *trfd, uint8_t *ptr)
 
 int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
 {
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
         txsm->data_file_id = cdr_read_int(ptr + 0, 4);
         txsm->data_size = cdr_read_int(ptr + 4, 4);
@@ -1007,22 +701,53 @@ int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
         ptr = codec->files[txsm->data_file_id].raw.data + txsm->data_offset;
     }
 
-    if (codec->ctx->current_shape_type == CDR_LODA_TEXT_v3)
+    if (codec->ctx->current_shape_type == CDR_LODA_TEXT)
     {
+
         int json_offset = 119;
         uint32_t json_size = cdr_read_int(ptr + json_offset, 4);
-        // printf("json_size %d \n", json_size);
-        // txsm->string = ptr + json_offset + 4;
-        txsm->string = malloc(json_size + 1);
-        memcpy(txsm->string, ptr + json_offset + 4, json_size);
-        txsm->string[json_size] = 0; // null terminate
 
-        txsm->string_size = json_size;
-        // printf("%d \n", json_offset + 4 + json_size);
-        uint32_t text_size = cdr_read_int(ptr + json_offset + 4 + json_size + 48, 4);
-        // printf("text_size %d\n", text_size);
-        txsm->text = ptr + json_offset + 4 + json_size + 48 + (text_size * 8 + 8);
-        // printf("%c \n",txsm->text[0]);
+        if (codec->layout->version == 1600)
+        {
+            json_size *= 2;
+
+            uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
+            if (!json_utf16)
+                return 1; // یا error handling پروژه
+
+            memcpy(json_utf16, ptr + json_offset + 4, json_size);
+
+            // null terminator برای UTF-16
+            json_utf16[json_size / sizeof(uint16_t)] = 0;
+
+            cdr_string_set_utf16(&txsm->json, json_utf16, json_size);
+
+            uint32_t text_size = cdr_read_int(ptr + json_offset + 4 + json_size + 20, 4);
+            text_size *= 2;
+
+            uint32_t text_size2 = cdr_read_int(
+                ptr + json_offset + 4 + json_size + 20 + text_size + 4,
+                4);
+
+            txsm->text = ptr + json_offset + 4 + json_size + 20 + text_size + 4 + (text_size2 * 8 + 8);
+        }
+        else
+        {
+            char *json_utf8 = malloc(json_size + 1);
+            if (!json_utf8)
+                return 1; // یا error handling پروژه
+
+            memcpy(json_utf8, ptr + json_offset + 4, json_size);
+
+            // null terminator برای UTF-8
+            json_utf8[json_size] = '\0';
+
+            cdr_string_set_utf8(&txsm->json, json_utf8, json_size);
+
+            uint32_t text_size = cdr_read_int(ptr + json_offset + 4 + json_size + 48, 4);
+
+            txsm->text = ptr + json_offset + 4 + json_size + 48 + (text_size * 8 + 8);
+        }
     }
 
     return 0;
@@ -1031,7 +756,7 @@ int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
 int cdr_parse_chuck_txtj(CDR_Codec *codec, CDR_Layout_Txtj *txtj, uint8_t *ptr)
 {
 
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_4)
     {
         txtj->data_file_id = cdr_read_int(ptr + 0, 4);
         txtj->data_size = cdr_read_int(ptr + 4, 4);

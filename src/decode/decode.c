@@ -324,7 +324,7 @@ int cdr_chunk_decode(CDR_Codec *codec, CDR_Riff_Node *node)
         cdr_parse_list_obj(codec, object, node->children);
         cdr_add_codec_object(codec->ctx->current_layer, object);
         codec->ctx->current_object = object;
-        codec->ctx->current_shape_type = object->loda.shape_type;
+
         break;
     }
     }
@@ -427,26 +427,27 @@ static int cdr_layout_object_get_bbox(const CDR_Layout_Object *o,
     return 0;
 }
 
-
-static CDR_ObjectType cdr_map_shape_type(CDR_Layout_Shape_Type_v3 shape_type)
+static CDR_ObjectType cdr_map_shape_type(CDR_Layout_Shape_Type shape_type)
 {
     switch (shape_type)
     {
-        case CDR_LODA_RECT_v3:
-            return CDR_OBJ_RECT;
+    case CDR_LODA_RECT:
+        return CDR_OBJ_RECT;
 
-        case CDR_LODA_ELLIPSE_v3:
-            return CDR_OBJ_ELLIPSE;
+    case CDR_LODA_ELLIPSE:
+        return CDR_OBJ_ELLIPSE;
 
-  
-        case CDR_LODA_CURVE_v3:   return CDR_OBJ_CURVE;
-        case CDR_LODA_TEXT_v3:    return CDR_OBJ_TEXT;
-        case CDR_LODA_BITMAP_v3:  return CDR_OBJ_BITMAP;
-        case CDR_LODA_POLYGON_v3: return CDR_OBJ_POLYGON;
-      
+    case CDR_LODA_CURVE:
+        return CDR_OBJ_CURVE;
+    case CDR_LODA_TEXT:
+        return CDR_OBJ_TEXT;
+    case CDR_LODA_BITMAP:
+        return CDR_OBJ_BITMAP;
+    case CDR_LODA_POLYGON:
+        return CDR_OBJ_POLYGON;
 
-        default:
-            return CDR_OBJ_UNKNOWN; /* یا اگر UNKNOWN نداری: CDR_OBJ_COMMON_SHAPE / CDR_OBJ_RECT */
+    default:
+        return CDR_OBJ_UNKNOWN; /* یا اگر UNKNOWN نداری: CDR_OBJ_COMMON_SHAPE / CDR_OBJ_RECT */
     }
 }
 
@@ -493,57 +494,92 @@ int cdr_load_document(CDR *cdr)
 
                 switch (obj_type)
                 {
-                    case CDR_OBJ_RECT:
-                        if (has_bbox)
-                        {
-                            if (!cdr_rect(dst_layer, x, y, w, h))
-                                return -1;
-                        }
-                        else
-                        {
-                            if (!cdr_object_add(dst_layer, CDR_OBJ_RECT))
-                                return -1;
-                        }
-                        break;
+                case CDR_OBJ_RECT:
+                    if (has_bbox)
+                    {
+                        CDR_Layout_Loda_Rect *r = &src_obj->loda.data.rect;
+                        if (!cdr_rect(dst_layer, x, y, r->geometry.width, r->geometry.height))
+                            return -1;
+                    }
+                    else
+                    {
+                        if (!cdr_object_add(dst_layer, CDR_OBJ_RECT))
+                            return -1;
+                    }
+                    break;
 
-                    case CDR_OBJ_ELLIPSE:
-                        if (has_bbox)
-                        {
-                            if (!cdr_ellipse(dst_layer, x, y, w, h))
-                                return -1;
-                        }
-                        else
-                        {
-                            if (!cdr_object_add(dst_layer, CDR_OBJ_ELLIPSE))
-                                return -1;
-                        }
-                        break;
+                case CDR_OBJ_ELLIPSE:
 
-                    case CDR_OBJ_CURVE:
+                    if (has_bbox)
+                    {
+                        CDR_Layout_Loda_Ellipse *e = &src_obj->loda.data.ellipse;
+
+                        if (!cdr_ellipse(dst_layer, e->geometry.width, e->geometry.height, e->geometry.start_angle, e->geometry.end_angle))
+                            return -1;
+                    }
+                    else
+                    {
+                        if (!cdr_object_add(dst_layer, CDR_OBJ_ELLIPSE))
+                            return -1;
+                    }
+                    break;
+
+                case CDR_OBJ_CURVE:
+                    if (has_bbox)
+                    {
+
+                        CDR_Layout_Loda_Curve *c = &src_obj->loda.data.curve;
+                        CDR_Object *obj = cdr_curve(dst_layer);
+                        if (!obj)
+                            return -1;
+
+                        if (c->geometry.points)
+                        {
+                            for (uint32_t i = 0; i < c->geometry.point_count; i++)
+                            {
+                                cdr_curve_add_node(obj, c->geometry.points[i].x, c->geometry.points[i].y, c->geometry.points[i].type);
+                            }
+                        }
+                    }
+                    else
+                    {
                         if (!cdr_object_add(dst_layer, CDR_OBJ_CURVE))
                             return -1;
-                        break;
+                    }
 
-                    case CDR_OBJ_TEXT:
+                    break;
+
+                case CDR_OBJ_TEXT:
+                    if (has_bbox)
+                    {
+                        
+                        CDR_Layout_Loda_Text *t = &src_obj->loda.data.text;
+                        if (!cdr_text(dst_layer, src_obj->txsm.text, 0, 0))
+                            return -1;
+                    }
+                    else
+                    {
                         if (!cdr_object_add(dst_layer, CDR_OBJ_TEXT))
                             return -1;
-                        break;
+                    }
 
-                    case CDR_OBJ_BITMAP:
-                        if (!cdr_object_add(dst_layer, CDR_OBJ_BITMAP))
-                            return -1;
-                        break;
+                    break;
 
-                    case CDR_OBJ_POLYGON:
-                        if (!cdr_object_add(dst_layer, CDR_OBJ_POLYGON))
-                            return -1;
-                        break;
+                case CDR_OBJ_BITMAP:
+                    if (!cdr_object_add(dst_layer, CDR_OBJ_BITMAP))
+                        return -1;
+                    break;
 
-                    case CDR_OBJ_UNKNOWN:
-                    default:
-                        if (!cdr_object_add(dst_layer, CDR_OBJ_UNKNOWN))
-                            return -1;
-                        break;
+                case CDR_OBJ_POLYGON:
+                    if (!cdr_object_add(dst_layer, CDR_OBJ_POLYGON))
+                        return -1;
+                    break;
+
+                case CDR_OBJ_UNKNOWN:
+                default:
+                    if (!cdr_object_add(dst_layer, CDR_OBJ_UNKNOWN))
+                        return -1;
+                    break;
                 }
             }
         }
@@ -551,7 +587,6 @@ int cdr_load_document(CDR *cdr)
 
     return 0;
 }
-
 
 int cdr_decode(CDR *cdr)
 {
@@ -575,7 +610,7 @@ int cdr_decode(CDR *cdr)
     if (cdr->version > 200 && cdr->version <= 1300)
     {
         cdr_set_codec_gen(codec, CDR_FORMAT_GEN_2);
-        current_gen = CDR_FORMAT_GEN_1;
+        current_gen = CDR_FORMAT_GEN_2;
         codec->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(codec->riff, codec->raw);
     }
@@ -585,7 +620,7 @@ int cdr_decode(CDR *cdr)
     if (cdr->version > 1300 && cdr->version < 1600)
     {
         cdr_set_codec_gen(codec, CDR_FORMAT_GEN_3);
-        current_gen = CDR_FORMAT_GEN_2;
+        current_gen = CDR_FORMAT_GEN_3;
         cdr_zip_read_file(&codec->archive, "content/riffData.cdr", &riff_buffer);
         codec->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(codec->riff, riff_buffer);
@@ -595,7 +630,7 @@ int cdr_decode(CDR *cdr)
     if (cdr->version >= 1600)
     {
         cdr_set_codec_gen(codec, CDR_FORMAT_GEN_4);
-        current_gen = CDR_FORMAT_GEN_3;
+        current_gen = CDR_FORMAT_GEN_4;
         cdr_init_codec_files(codec);
         cdr_zip_read_file(&codec->archive, "content/root.dat", &riff_buffer);
         codec->riff = calloc(1, sizeof(CDR_Riff));
