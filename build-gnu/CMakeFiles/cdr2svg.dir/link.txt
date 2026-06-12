@@ -1,1 +1,0 @@
-/usr/bin/cc -O3 -DNDEBUG CMakeFiles/cdr2svg.dir/tools/cdr2svg.c.o -o cdr2svg 

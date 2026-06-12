@@ -1,8 +1,8 @@
-# Install script for directory: /mnt/e/projects/c/projects/libcdr/miniz
+# Install script for directory: /mnt/c/Users/erfan/Desktop/libcdr/miniz
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/mnt/e/projects/c/projects/libcdr/build-gnu")
+  set(CMAKE_INSTALL_PREFIX "/mnt/c/Users/erfan/Desktop/libcdr/build-gnu")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 

@@ -60,10 +60,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/e/projects/c/projects/libcdr
+CMAKE_SOURCE_DIR = /mnt/c/Users/erfan/Desktop/libcdr
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/e/projects/c/projects/libcdr/build-gnu
+CMAKE_BINARY_DIR = /mnt/c/Users/erfan/Desktop/libcdr/build-gnu
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -135,14 +135,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles /mnt/e/projects/c/projects/libcdr/build-gnu/miniz//CMakeFiles/progress.marks
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 0
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz//CMakeFiles/progress.marks
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/clean
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/clean
 .PHONY : clean
 
 # The main clean target
@@ -151,22 +151,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/preinstall
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/preinstall
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 miniz/CMakeFiles/miniz.dir/rule:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/CMakeFiles/miniz.dir/rule
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 miniz/CMakeFiles/miniz.dir/rule
 .PHONY : miniz/CMakeFiles/miniz.dir/rule
 
 # Convenience name for target.
@@ -175,7 +175,7 @@ miniz: miniz/CMakeFiles/miniz.dir/rule
 
 # fast build rule for target.
 miniz/fast:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/build
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/build
 .PHONY : miniz/fast
 
 miniz.o: miniz.c.o
@@ -183,7 +183,7 @@ miniz.o: miniz.c.o
 
 # target to build an object file
 miniz.c.o:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz.c.o
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz.c.o
 .PHONY : miniz.c.o
 
 miniz.i: miniz.c.i
@@ -191,7 +191,7 @@ miniz.i: miniz.c.i
 
 # target to preprocess a source file
 miniz.c.i:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz.c.i
 .PHONY : miniz.c.i
 
 miniz.s: miniz.c.s
@@ -199,7 +199,7 @@ miniz.s: miniz.c.s
 
 # target to generate assembly for a file
 miniz.c.s:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz.c.s
 .PHONY : miniz.c.s
 
 miniz_tdef.o: miniz_tdef.c.o
@@ -207,7 +207,7 @@ miniz_tdef.o: miniz_tdef.c.o
 
 # target to build an object file
 miniz_tdef.c.o:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o
 .PHONY : miniz_tdef.c.o
 
 miniz_tdef.i: miniz_tdef.c.i
@@ -215,7 +215,7 @@ miniz_tdef.i: miniz_tdef.c.i
 
 # target to preprocess a source file
 miniz_tdef.c.i:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tdef.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tdef.c.i
 .PHONY : miniz_tdef.c.i
 
 miniz_tdef.s: miniz_tdef.c.s
@@ -223,7 +223,7 @@ miniz_tdef.s: miniz_tdef.c.s
 
 # target to generate assembly for a file
 miniz_tdef.c.s:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tdef.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tdef.c.s
 .PHONY : miniz_tdef.c.s
 
 miniz_tinfl.o: miniz_tinfl.c.o
@@ -231,7 +231,7 @@ miniz_tinfl.o: miniz_tinfl.c.o
 
 # target to build an object file
 miniz_tinfl.c.o:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o
 .PHONY : miniz_tinfl.c.o
 
 miniz_tinfl.i: miniz_tinfl.c.i
@@ -239,7 +239,7 @@ miniz_tinfl.i: miniz_tinfl.c.i
 
 # target to preprocess a source file
 miniz_tinfl.c.i:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.i
 .PHONY : miniz_tinfl.c.i
 
 miniz_tinfl.s: miniz_tinfl.c.s
@@ -247,7 +247,7 @@ miniz_tinfl.s: miniz_tinfl.c.s
 
 # target to generate assembly for a file
 miniz_tinfl.c.s:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.s
 .PHONY : miniz_tinfl.c.s
 
 miniz_zip.o: miniz_zip.c.o
@@ -255,7 +255,7 @@ miniz_zip.o: miniz_zip.c.o
 
 # target to build an object file
 miniz_zip.c.o:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_zip.c.o
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_zip.c.o
 .PHONY : miniz_zip.c.o
 
 miniz_zip.i: miniz_zip.c.i
@@ -263,7 +263,7 @@ miniz_zip.i: miniz_zip.c.i
 
 # target to preprocess a source file
 miniz_zip.c.i:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_zip.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_zip.c.i
 .PHONY : miniz_zip.c.i
 
 miniz_zip.s: miniz_zip.c.s
@@ -271,7 +271,7 @@ miniz_zip.s: miniz_zip.c.s
 
 # target to generate assembly for a file
 miniz_zip.c.s:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_zip.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/miniz_zip.c.s
 .PHONY : miniz_zip.c.s
 
 # Help Target
@@ -310,6 +310,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

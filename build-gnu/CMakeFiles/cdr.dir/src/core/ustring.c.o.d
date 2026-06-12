@@ -1,7 +1,7 @@
 CMakeFiles/cdr.dir/src/core/ustring.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/core/ustring.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.c \
  /usr/include/stdc-predef.h \
- /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \

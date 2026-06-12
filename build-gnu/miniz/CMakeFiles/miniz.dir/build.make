@@ -56,10 +56,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/e/projects/c/projects/libcdr
+CMAKE_SOURCE_DIR = /mnt/c/Users/erfan/Desktop/libcdr
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/e/projects/c/projects/libcdr/build-gnu
+CMAKE_BINARY_DIR = /mnt/c/Users/erfan/Desktop/libcdr/build-gnu
 
 # Include any dependencies generated for this target.
 include miniz/CMakeFiles/miniz.dir/depend.make
@@ -73,60 +73,60 @@ include miniz/CMakeFiles/miniz.dir/progress.make
 include miniz/CMakeFiles/miniz.dir/flags.make
 
 miniz/CMakeFiles/miniz.dir/miniz.c.o: miniz/CMakeFiles/miniz.dir/flags.make
-miniz/CMakeFiles/miniz.dir/miniz.c.o: /mnt/e/projects/c/projects/libcdr/miniz/miniz.c
+miniz/CMakeFiles/miniz.dir/miniz.c.o: /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.c
 miniz/CMakeFiles/miniz.dir/miniz.c.o: miniz/CMakeFiles/miniz.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object miniz/CMakeFiles/miniz.dir/miniz.c.o"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz.c.o -MF CMakeFiles/miniz.dir/miniz.c.o.d -o CMakeFiles/miniz.dir/miniz.c.o -c /mnt/e/projects/c/projects/libcdr/miniz/miniz.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object miniz/CMakeFiles/miniz.dir/miniz.c.o"
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz.c.o -MF CMakeFiles/miniz.dir/miniz.c.o.d -o CMakeFiles/miniz.dir/miniz.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.c
 
 miniz/CMakeFiles/miniz.dir/miniz.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/miniz.dir/miniz.c.i"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/miniz/miniz.c > CMakeFiles/miniz.dir/miniz.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.c > CMakeFiles/miniz.dir/miniz.c.i
 
 miniz/CMakeFiles/miniz.dir/miniz.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/miniz.dir/miniz.c.s"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/miniz/miniz.c -o CMakeFiles/miniz.dir/miniz.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.c -o CMakeFiles/miniz.dir/miniz.c.s
 
 miniz/CMakeFiles/miniz.dir/miniz_zip.c.o: miniz/CMakeFiles/miniz.dir/flags.make
-miniz/CMakeFiles/miniz.dir/miniz_zip.c.o: /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.c
+miniz/CMakeFiles/miniz.dir/miniz_zip.c.o: /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.c
 miniz/CMakeFiles/miniz.dir/miniz_zip.c.o: miniz/CMakeFiles/miniz.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object miniz/CMakeFiles/miniz.dir/miniz_zip.c.o"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz_zip.c.o -MF CMakeFiles/miniz.dir/miniz_zip.c.o.d -o CMakeFiles/miniz.dir/miniz_zip.c.o -c /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object miniz/CMakeFiles/miniz.dir/miniz_zip.c.o"
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz_zip.c.o -MF CMakeFiles/miniz.dir/miniz_zip.c.o.d -o CMakeFiles/miniz.dir/miniz_zip.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.c
 
 miniz/CMakeFiles/miniz.dir/miniz_zip.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/miniz.dir/miniz_zip.c.i"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.c > CMakeFiles/miniz.dir/miniz_zip.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.c > CMakeFiles/miniz.dir/miniz_zip.c.i
 
 miniz/CMakeFiles/miniz.dir/miniz_zip.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/miniz.dir/miniz_zip.c.s"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.c -o CMakeFiles/miniz.dir/miniz_zip.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.c -o CMakeFiles/miniz.dir/miniz_zip.c.s
 
 miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o: miniz/CMakeFiles/miniz.dir/flags.make
-miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o: /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.c
+miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o: /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tinfl.c
 miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o: miniz/CMakeFiles/miniz.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o -MF CMakeFiles/miniz.dir/miniz_tinfl.c.o.d -o CMakeFiles/miniz.dir/miniz_tinfl.c.o -c /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o"
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o -MF CMakeFiles/miniz.dir/miniz_tinfl.c.o.d -o CMakeFiles/miniz.dir/miniz_tinfl.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tinfl.c
 
 miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/miniz.dir/miniz_tinfl.c.i"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.c > CMakeFiles/miniz.dir/miniz_tinfl.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tinfl.c > CMakeFiles/miniz.dir/miniz_tinfl.c.i
 
 miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/miniz.dir/miniz_tinfl.c.s"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.c -o CMakeFiles/miniz.dir/miniz_tinfl.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tinfl.c -o CMakeFiles/miniz.dir/miniz_tinfl.c.s
 
 miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o: miniz/CMakeFiles/miniz.dir/flags.make
-miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o: /mnt/e/projects/c/projects/libcdr/miniz/miniz_tdef.c
+miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o: /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tdef.c
 miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o: miniz/CMakeFiles/miniz.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o -MF CMakeFiles/miniz.dir/miniz_tdef.c.o.d -o CMakeFiles/miniz.dir/miniz_tdef.c.o -c /mnt/e/projects/c/projects/libcdr/miniz/miniz_tdef.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o"
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o -MF CMakeFiles/miniz.dir/miniz_tdef.c.o.d -o CMakeFiles/miniz.dir/miniz_tdef.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tdef.c
 
 miniz/CMakeFiles/miniz.dir/miniz_tdef.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/miniz.dir/miniz_tdef.c.i"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/miniz/miniz_tdef.c > CMakeFiles/miniz.dir/miniz_tdef.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tdef.c > CMakeFiles/miniz.dir/miniz_tdef.c.i
 
 miniz/CMakeFiles/miniz.dir/miniz_tdef.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/miniz.dir/miniz_tdef.c.s"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/miniz/miniz_tdef.c -o CMakeFiles/miniz.dir/miniz_tdef.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tdef.c -o CMakeFiles/miniz.dir/miniz_tdef.c.s
 
 # Object files for target miniz
 miniz_OBJECTS = \
@@ -144,19 +144,19 @@ miniz/libminiz.a: miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o
 miniz/libminiz.a: miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o
 miniz/libminiz.a: miniz/CMakeFiles/miniz.dir/build.make
 miniz/libminiz.a: miniz/CMakeFiles/miniz.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C static library libminiz.a"
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && $(CMAKE_COMMAND) -P CMakeFiles/miniz.dir/cmake_clean_target.cmake
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/miniz.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C static library libminiz.a"
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && $(CMAKE_COMMAND) -P CMakeFiles/miniz.dir/cmake_clean_target.cmake
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/miniz.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 miniz/CMakeFiles/miniz.dir/build: miniz/libminiz.a
 .PHONY : miniz/CMakeFiles/miniz.dir/build
 
 miniz/CMakeFiles/miniz.dir/clean:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu/miniz && $(CMAKE_COMMAND) -P CMakeFiles/miniz.dir/cmake_clean.cmake
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz && $(CMAKE_COMMAND) -P CMakeFiles/miniz.dir/cmake_clean.cmake
 .PHONY : miniz/CMakeFiles/miniz.dir/clean
 
 miniz/CMakeFiles/miniz.dir/depend:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /mnt/e/projects/c/projects/libcdr /mnt/e/projects/c/projects/libcdr/miniz /mnt/e/projects/c/projects/libcdr/build-gnu /mnt/e/projects/c/projects/libcdr/build-gnu/miniz /mnt/e/projects/c/projects/libcdr/build-gnu/miniz/CMakeFiles/miniz.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /mnt/c/Users/erfan/Desktop/libcdr /mnt/c/Users/erfan/Desktop/libcdr/miniz /mnt/c/Users/erfan/Desktop/libcdr/build-gnu /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz/CMakeFiles/miniz.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : miniz/CMakeFiles/miniz.dir/depend
 

@@ -1,7 +1,7 @@
 CMakeFiles/cdr.dir/src/core/tokens.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.c \
  /usr/include/stdc-predef.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \

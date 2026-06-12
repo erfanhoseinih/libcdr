@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/e/projects/c/projects/libcdr
+CMAKE_SOURCE_DIR = /mnt/c/Users/erfan/Desktop/libcdr
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/e/projects/c/projects/libcdr/build-gnu
+CMAKE_BINARY_DIR = /mnt/c/Users/erfan/Desktop/libcdr/build-gnu
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,14 +132,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles /mnt/e/projects/c/projects/libcdr/build-gnu/tools//CMakeFiles/progress.marks
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 0
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/tools//CMakeFiles/progress.marks
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/clean
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/preinstall
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/preinstall
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 tools/CMakeFiles/cdr2svg.dir/rule:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdr2svg.dir/rule
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdr2svg.dir/rule
 .PHONY : tools/CMakeFiles/cdr2svg.dir/rule
 
 # Convenience name for target.
@@ -172,12 +172,12 @@ cdr2svg: tools/CMakeFiles/cdr2svg.dir/rule
 
 # fast build rule for target.
 cdr2svg/fast:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/build
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/build
 .PHONY : cdr2svg/fast
 
 # Convenience name for target.
 tools/CMakeFiles/cdrunzip.dir/rule:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdrunzip.dir/rule
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdrunzip.dir/rule
 .PHONY : tools/CMakeFiles/cdrunzip.dir/rule
 
 # Convenience name for target.
@@ -186,12 +186,12 @@ cdrunzip: tools/CMakeFiles/cdrunzip.dir/rule
 
 # fast build rule for target.
 cdrunzip/fast:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/build
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/build
 .PHONY : cdrunzip/fast
 
 # Convenience name for target.
 tools/CMakeFiles/cdrconcat.dir/rule:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdrconcat.dir/rule
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdrconcat.dir/rule
 .PHONY : tools/CMakeFiles/cdrconcat.dir/rule
 
 # Convenience name for target.
@@ -200,7 +200,7 @@ cdrconcat: tools/CMakeFiles/cdrconcat.dir/rule
 
 # fast build rule for target.
 cdrconcat/fast:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/build
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/build
 .PHONY : cdrconcat/fast
 
 cdr2svg.o: cdr2svg.c.o
@@ -208,7 +208,7 @@ cdr2svg.o: cdr2svg.c.o
 
 # target to build an object file
 cdr2svg.c.o:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.o
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.o
 .PHONY : cdr2svg.c.o
 
 cdr2svg.i: cdr2svg.c.i
@@ -216,7 +216,7 @@ cdr2svg.i: cdr2svg.c.i
 
 # target to preprocess a source file
 cdr2svg.c.i:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.i
 .PHONY : cdr2svg.c.i
 
 cdr2svg.s: cdr2svg.c.s
@@ -224,7 +224,7 @@ cdr2svg.s: cdr2svg.c.s
 
 # target to generate assembly for a file
 cdr2svg.c.s:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdr2svg.dir/build.make tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.s
 .PHONY : cdr2svg.c.s
 
 cdrconcat.o: cdrconcat.c.o
@@ -232,7 +232,7 @@ cdrconcat.o: cdrconcat.c.o
 
 # target to build an object file
 cdrconcat.c.o:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.o
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.o
 .PHONY : cdrconcat.c.o
 
 cdrconcat.i: cdrconcat.c.i
@@ -240,7 +240,7 @@ cdrconcat.i: cdrconcat.c.i
 
 # target to preprocess a source file
 cdrconcat.c.i:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.i
 .PHONY : cdrconcat.c.i
 
 cdrconcat.s: cdrconcat.c.s
@@ -248,7 +248,7 @@ cdrconcat.s: cdrconcat.c.s
 
 # target to generate assembly for a file
 cdrconcat.c.s:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrconcat.dir/build.make tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.s
 .PHONY : cdrconcat.c.s
 
 cdrunzip.o: cdrunzip.c.o
@@ -256,7 +256,7 @@ cdrunzip.o: cdrunzip.c.o
 
 # target to build an object file
 cdrunzip.c.o:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o
 .PHONY : cdrunzip.c.o
 
 cdrunzip.i: cdrunzip.c.i
@@ -264,7 +264,7 @@ cdrunzip.i: cdrunzip.c.i
 
 # target to preprocess a source file
 cdrunzip.c.i:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.i
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.i
 .PHONY : cdrunzip.c.i
 
 cdrunzip.s: cdrunzip.c.s
@@ -272,7 +272,7 @@ cdrunzip.s: cdrunzip.c.s
 
 # target to generate assembly for a file
 cdrunzip.c.s:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.s
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.s
 .PHONY : cdrunzip.c.s
 
 # Help Target
@@ -310,6 +310,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

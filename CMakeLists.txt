@@ -22,6 +22,7 @@ set(LIBCDR_SOURCES
     src/core/utils.c
     src/core/io.c
     src/core/ustring.c
+    src/core/color.c
 
     src/riff/riff_reader.c
     src/riff/riff_utils.c

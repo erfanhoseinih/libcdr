@@ -60,6 +60,7 @@ void cdr_close(CDR *cdr)
         cdr->pages = NULL;
     }
 }
+
 static const char *paint_type_name(CDR_PaintType type)
 {
     switch (type)
@@ -67,7 +68,7 @@ static const char *paint_type_name(CDR_PaintType type)
     case CDR_PAINT_NONE:
         return "none";
 
-    case CDR_PAINT_COLOR:
+    case CDR_PAINT_SOLID:
         return "color";
 
     default:
@@ -89,7 +90,7 @@ static void print_color_inline(const char *name, const CDR_Color *color)
         return;
     }
 
-    if (color->type == CDR_PAINT_COLOR)
+    if (color->type == CDR_PAINT_SOLID)
     {
         printf("%s=#%02X%02X%02X", name, color->r, color->g, color->b);
 
@@ -123,7 +124,6 @@ static void print_style(const CDR_Style *style, int indent)
 
     printf("\n");
 }
-
 
 static void print_object(CDR_Object *obj, int indent)
 {

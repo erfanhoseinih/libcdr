@@ -403,7 +403,7 @@ static CDR_Color cdr_color_rgba(unsigned char r, unsigned char g, unsigned char 
 {
     CDR_Color c;
 
-    c.type = CDR_PAINT_COLOR;
+    c.type = CDR_PAINT_SOLID;
     c.r = r;
     c.g = g;
     c.b = b;
@@ -428,30 +428,6 @@ static CDR_Style cdr_style_default(void)
     return style;
 }
 
-static int cdr_hex_to_color(const char *hex, CDR_Color *out)
-{
-    unsigned int r, g, b;
-
-    if (!hex || !out)
-        return 0;
-
-    if (hex[0] == '#')
-        hex++;
-
-    if (strlen(hex) != 6)
-        return 0;
-
-    if (sscanf(hex, "%02x%02x%02x", &r, &g, &b) != 3)
-        return 0;
-
-    out->type = CDR_PAINT_COLOR;
-    out->r = (unsigned char)r;
-    out->g = (unsigned char)g;
-    out->b = (unsigned char)b;
-    out->a = 255;
-
-    return 1;
-}
 
 void cdr_object_set_fill(CDR_Object *obj, const char *hex)
 {

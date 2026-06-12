@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/e/projects/c/projects/libcdr/tools/cdrunzip.c" "tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o" "gcc" "tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o.d"
+  "/mnt/c/Users/erfan/Desktop/libcdr/tools/cdrunzip.c" "tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o" "gcc" "tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

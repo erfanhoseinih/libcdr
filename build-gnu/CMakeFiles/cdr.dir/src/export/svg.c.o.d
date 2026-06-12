@@ -1,5 +1,5 @@
 CMakeFiles/cdr.dir/src/export/svg.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/export/svg.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/export/svg.c \
  /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -26,7 +26,7 @@ CMakeFiles/cdr.dir/src/export/svg.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/include/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \

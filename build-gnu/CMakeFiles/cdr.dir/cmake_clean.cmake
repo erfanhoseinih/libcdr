@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cdr.dir/src/api/save.c.o.d"
   "CMakeFiles/cdr.dir/src/core/codec.c.o"
   "CMakeFiles/cdr.dir/src/core/codec.c.o.d"
+  "CMakeFiles/cdr.dir/src/core/color.c.o"
+  "CMakeFiles/cdr.dir/src/core/color.c.o.d"
   "CMakeFiles/cdr.dir/src/core/context.c.o"
   "CMakeFiles/cdr.dir/src/core/context.c.o.d"
   "CMakeFiles/cdr.dir/src/core/detect.c.o"

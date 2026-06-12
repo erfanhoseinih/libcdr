@@ -1,7 +1,7 @@
 CMakeFiles/cdr.dir/src/core/io.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/core/io.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/io.c \
  /usr/include/stdc-predef.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h /usr/include/stdio.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/include/cdr.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -45,7 +45,7 @@ CMakeFiles/cdr.dir/src/core/io.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/src/core/io.h /usr/include/stdlib.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/io.h /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
  /usr/include/x86_64-linux-gnu/sys/types.h \

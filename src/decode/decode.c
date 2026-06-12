@@ -451,6 +451,77 @@ static CDR_ObjectType cdr_map_shape_type(CDR_Layout_Shape_Type shape_type)
     }
 }
 
+int cdr_parse_color_string(const char *s, CDR_ParsedColor *out)
+{
+    char model[16] = {0};
+    char source[16] = {0};
+    char id[64] = {0};
+
+    float a = 0.0f;
+    float b = 0.0f;
+    float c = 0.0f;
+    float d = 0.0f;
+    float extra = 0.0f;
+
+    if (!s || !out)
+        return 0;
+
+    memset(out, 0, sizeof(*out));
+
+    int n = sscanf(s,
+                   "%15[^,],%15[^,],%f,%f,%f,%f,%f,%63s",
+                   model,
+                   source,
+                   &a,
+                   &b,
+                   &c,
+                   &d,
+                   &extra,
+                   id);
+
+    if (n != 8)
+        return 0;
+
+    strncpy(out->model, model, sizeof(out->model) - 1);
+    strncpy(out->source, source, sizeof(out->source) - 1);
+
+    out->c = a;
+    out->m = b;
+    out->y = c;
+    out->k = d;
+    out->extra = extra;
+
+    strncpy(out->id, id, sizeof(out->id) - 1);
+
+    out->valid = 1;
+    return 1;
+}
+
+int cdr_parse_outline_json(CDR_JSON *json, CDR_ParsedOutline *out)
+{
+    const char *color_str;
+    const char *width_str;
+
+    if (!json || !out)
+        return 0;
+
+    memset(out, 0, sizeof(*out));
+
+    color_str = cdr_json_get_string(json, "color");
+    width_str = cdr_json_get_string(json, "width");
+
+    if (!cdr_parse_color_string(color_str, &out->color))
+        return 0;
+
+    if (width_str)
+        out->width = strtof(width_str, NULL);
+    else
+        out->width = 0.0f;
+
+    out->valid = 1;
+    return 1;
+}
+
 int cdr_load_document(CDR *cdr)
 {
     if (!cdr || !cdr->codec || !cdr->codec->layout)
@@ -497,9 +568,23 @@ int cdr_load_document(CDR *cdr)
                 case CDR_OBJ_RECT:
                     if (has_bbox)
                     {
-                        CDR_Layout_Loda_Rect *r = &src_obj->loda.data.rect;
-                        if (!cdr_rect(dst_layer, x, y, r->geometry.width, r->geometry.height))
+                        CDR_Layout_Loda_Rect *rl = &src_obj->loda.data.rect;
+                        CDR_Object *rect = cdr_rect(dst_layer, x, y, rl->geometry.width, rl->geometry.height);
+                        if (!rect)
                             return -1;
+
+                        CDR_JSON *fill = cdr_json_get_object(rl->styles, "fill");
+                        const char *secondaryColor = cdr_json_get_string(fill, "secondaryColor");
+                        cdr_json_print(fill);
+                        CDR_ParsedColor color;
+                        cdr_parse_color_string(secondaryColor, &color);
+                         
+                        printf("%s %d \n",secondaryColor,color.valid); 
+                       
+                        cdr_object_set_fill(rect,"");
+                        printf("%s\n",rect->style.fill);
+                        CDR_JSON *outline = cdr_json_get_object(rl->styles, "outline");
+                        cdr_json_print(outline);
                     }
                     else
                     {
@@ -552,7 +637,7 @@ int cdr_load_document(CDR *cdr)
                 case CDR_OBJ_TEXT:
                     if (has_bbox)
                     {
-                        
+
                         CDR_Layout_Loda_Text *t = &src_obj->loda.data.text;
                         if (!cdr_text(dst_layer, src_obj->txsm.text, 0, 0))
                             return -1;

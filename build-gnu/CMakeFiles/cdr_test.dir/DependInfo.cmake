@@ -8,10 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/e/projects/c/projects/libcdr/tests/core/test_detect.c" "CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o.d"
-  "/mnt/e/projects/c/projects/libcdr/tests/core/test_zip.c" "CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o.d"
-  "/mnt/e/projects/c/projects/libcdr/tests/parser/test_parse_file.c" "CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o.d"
-  "/mnt/e/projects/c/projects/libcdr/tests/tests.c" "CMakeFiles/cdr_test.dir/tests/tests.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/tests.c.o.d"
+  "/mnt/c/Users/erfan/Desktop/libcdr/tests/core/test_detect.c" "CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o.d"
+  "/mnt/c/Users/erfan/Desktop/libcdr/tests/core/test_zip.c" "CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o.d"
+  "/mnt/c/Users/erfan/Desktop/libcdr/tests/parser/test_parse_file.c" "CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o.d"
+  "/mnt/c/Users/erfan/Desktop/libcdr/tests/tests.c" "CMakeFiles/cdr_test.dir/tests/tests.c.o" "gcc" "CMakeFiles/cdr_test.dir/tests/tests.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

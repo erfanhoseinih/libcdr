@@ -7,6 +7,7 @@
 #include <stddef.h>
 
 #include "zip.h"
+#include "json.h"
 #include "riff.h"
 #include "ustring.h"
 /* =========================
@@ -56,38 +57,16 @@ typedef struct
 
 typedef enum
 {
-    CDR_LODA_RECT  = 1,
-    CDR_LODA_ELLIPSE  = 2,
-    CDR_LODA_CURVE  = 3,
-    CDR_LODA_TEXT  = 4,
-    CDR_LODA_BITMAP  = 5,
-    CDR_LODA_TABLE  = 6,
-    CDR_LODA_POLYGON  = 20,
-    CDR_LODA_COMMON_SHAPE  = 37
+    CDR_LODA_RECT = 1,
+    CDR_LODA_ELLIPSE = 2,
+    CDR_LODA_CURVE = 3,
+    CDR_LODA_TEXT = 4,
+    CDR_LODA_BITMAP = 5,
+    CDR_LODA_TABLE = 6,
+    CDR_LODA_POLYGON = 20,
+    CDR_LODA_COMMON_SHAPE = 37
 
-} CDR_Layout_Shape_Type ;
-
-typedef struct
-{
-    int32_t width;
-    int32_t height;
-
-    int32_t start_angle;
-    int32_t end_angle;
-
-    int32_t num1;
-
-} CDR_Layout_Loda_Geometry_Ellipse ;
-
-typedef struct
-{
-
-    CDR_Layout_Loda_Geometry_Ellipse  geometry;
-
-    char *styles;
-    size_t styles_size;
-
-} CDR_Layout_Loda_Ellipse ;
+} CDR_Layout_Shape_Type;
 
 typedef struct
 {
@@ -120,17 +99,44 @@ typedef struct
     int32_t cornermode4;
     int32_t param15;
 
-} CDR_Layout_Loda_Geometry_Rect ;
+} CDR_Layout_Loda_Geometry_Rect;
 
 typedef struct
 {
 
-    CDR_Layout_Loda_Geometry_Rect  geometry;
+    CDR_Layout_Loda_Geometry_Rect geometry;
 
-    char *styles;
-    size_t styles_size;
+    CDR_JSON *styles;
 
-} CDR_Layout_Loda_Rect ;
+} CDR_Layout_Loda_Rect;
+
+typedef struct
+{
+    int32_t width;
+    int32_t height;
+
+    int32_t start_angle;
+    int32_t end_angle;
+
+    int32_t num1;
+
+} CDR_Layout_Loda_Geometry_Ellipse;
+
+typedef struct
+{
+
+    CDR_Layout_Loda_Geometry_Ellipse geometry;
+
+    CDR_JSON *styles;
+
+} CDR_Layout_Loda_Ellipse;
+
+typedef struct
+{
+    int32_t x;
+    int32_t y;
+    uint8_t type;
+} CDR_Point;
 
 typedef enum
 {
@@ -167,32 +173,23 @@ typedef enum
     // 0xC5 = Off-Curve Handle + Duplicate Flag
     CDR_NODE_HANDLE_DUP = 0xC5
 
-} CDR_Layout_Loda_Geometry_Curve_Type ;
-
-typedef struct
-{
-    int32_t x;
-    int32_t y;
-    uint8_t type;
-} CDR_Point ;
+} CDR_Layout_Loda_Geometry_Curve_Type;
 
 typedef struct
 {
     uint32_t point_count;
+    CDR_Point *points;
 
-    CDR_Point  *points;
-
-} CDR_Layout_Loda_Geometry_Curve ;
+} CDR_Layout_Loda_Geometry_Curve;
 
 typedef struct
 {
 
-    CDR_Layout_Loda_Geometry_Curve  geometry;
+    CDR_Layout_Loda_Geometry_Curve geometry;
 
-    char *styles;
-    size_t styles_size;
+    CDR_JSON *styles;
 
-} CDR_Layout_Loda_Curve ;
+} CDR_Layout_Loda_Curve;
 
 typedef struct
 {
@@ -210,7 +207,7 @@ typedef struct
     uint32_t param10;
     uint32_t param11;
 
-} CDR_Layout_Loda_Setting_Polygon ;
+} CDR_Layout_Loda_Setting_Polygon;
 
 typedef struct
 {
@@ -223,32 +220,30 @@ typedef struct
     uint32_t py3;
     uint32_t param1;
 
-} CDR_Layout_Loda_Geometry_Polygon ;
+} CDR_Layout_Loda_Geometry_Polygon;
 
 typedef struct
 {
-    CDR_Layout_Loda_Setting_Polygon  setting;
+    CDR_Layout_Loda_Setting_Polygon setting;
 
-    CDR_Layout_Loda_Geometry_Polygon  geometry;
-    char *styles;
-    size_t styles_size;
-} CDR_Layout_Loda_Polygon ;
+    CDR_Layout_Loda_Geometry_Polygon geometry;
 
-typedef struct
-{
-
-    char *styles;
-    size_t styles_size;
-
-} CDR_Layout_Loda_Text ;
+    CDR_JSON *styles;
+} CDR_Layout_Loda_Polygon;
 
 typedef struct
 {
 
-    char *styles;
-    size_t styles_size;
+    CDR_JSON *styles;
 
-} CDR_Layout_Loda_Table ;
+} CDR_Layout_Loda_Text;
+
+typedef struct
+{
+
+    CDR_JSON *styles;
+
+} CDR_Layout_Loda_Table;
 
 typedef struct
 {
@@ -283,31 +278,28 @@ typedef struct
     uint32_t param29;
     uint32_t param30;
 
-} CDR_Layout_Loda_Geometry_Bitmap ;
+} CDR_Layout_Loda_Geometry_Bitmap;
 
 typedef struct
 {
 
-    char *styles;
-    size_t styles_size;
+    CDR_JSON *styles;
 
-    CDR_Layout_Loda_Geometry_Bitmap  geometry;
+    CDR_Layout_Loda_Geometry_Bitmap geometry;
 
-} CDR_Layout_Loda_Bitmap ;
+} CDR_Layout_Loda_Bitmap;
 
 typedef struct
 {
+    CDR_JSON *styles;
 
-    char *styles;
-    size_t styles_size;
-
-} CDR_Layout_Loda_Common_Shape ;
+} CDR_Layout_Loda_Common_Shape;
 
 typedef union
 
 {
-    CDR_Layout_Loda_Rect  rect;
-    CDR_Layout_Loda_Ellipse  ellipse;
+    CDR_Layout_Loda_Rect rect;
+    CDR_Layout_Loda_Ellipse ellipse;
     CDR_Layout_Loda_Curve curve;
     CDR_Layout_Loda_Text text;
     CDR_Layout_Loda_Bitmap bitmap;
@@ -316,7 +308,7 @@ typedef union
     CDR_Layout_Loda_Common_Shape common_shape;
 } CDR_Layout_Loda_Shape;
 
-// ....
+ 
 
 typedef struct CDR_Layout_Loda
 {
@@ -631,6 +623,28 @@ typedef struct CDR_Codec
     CDR_Codec_Context *ctx;
 
 } CDR_Codec;
+
+typedef struct
+{
+    int valid;
+    char model[16];
+    char source[16];
+
+    float c;
+    float m;
+    float y;
+    float k;
+
+    float extra; /* مثل tint / shade / opacity factor */
+    char id[64];
+} CDR_ParsedColor;
+
+typedef struct
+{
+    int valid;
+    CDR_ParsedColor color;
+    float width;
+} CDR_ParsedOutline;
 
 int cdr_codec_zlib_decompress(const uint8_t *input, size_t input_size,
                               uint8_t *output, size_t *output_size);

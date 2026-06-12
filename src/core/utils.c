@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <math.h>
 #include <wchar.h>
- 
 
 #include "string.h"
 
@@ -360,7 +359,7 @@ void cdr_print_trfd(CDR_Layout_Trfd *trfd)
 
     printf("\n");
 }
- 
+
 void cdr_print_node_type(unsigned char type)
 {
     switch (type)
@@ -554,9 +553,10 @@ void cdr_debug_print(CDR *cdr)
                     end_angle = end_angle == 360 ? 0 : end_angle;
                     printf("            End Angle   : %d (%.2f deg)\n", e->geometry.end_angle, end_angle);
                     printf("            Param1      : %d\n", e->geometry.num1);
-                    if (e->styles && e->styles_size > 0)
+                    if (e->styles)
                     {
-                        printf("            Styles JSON  : %s\n", e->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(e->styles);
                     }
                     break;
                 }
@@ -593,9 +593,10 @@ void cdr_debug_print(CDR *cdr)
                     printf("            corneradius4 : %f \n", r->geometry.corneradius4);
                     printf("            cornermode4  : %d \n", r->geometry.cornermode4);
                     printf("            Param15      : %d \n", r->geometry.param15);
-                    if (r->styles && r->styles_size > 0)
+                    if (r->styles)
                     {
-                        printf("            Styles JSON  : %s\n", r->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(r->styles);
                     }
                     break;
                 }
@@ -620,9 +621,10 @@ void cdr_debug_print(CDR *cdr)
                         printf("              (no point data)\n");
                     }
 
-                    if (c->styles && c->styles_size > 0)
+                           if (c->styles)
                     {
-                        printf("            Styles JSON  : %s\n", c->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(c->styles);
                     }
                     break;
                 }
@@ -632,9 +634,10 @@ void cdr_debug_print(CDR *cdr)
                     CDR_Layout_Loda_Text *t = &object->loda.data.text;
                     printf("            ---- Text ----\n");
                     // printf("%ld\n", t->styles_size);
-                    if (t->styles && t->styles_size > 0)
+                        if (t->styles)
                     {
-                        printf("            Styles JSON  : %s\n", t->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(t->styles);
                     }
                     break;
                 }
@@ -642,9 +645,10 @@ void cdr_debug_print(CDR *cdr)
                 {
                     CDR_Layout_Loda_Table *t = &object->loda.data.table;
                     printf("            ---- Table ----\n");
-                    if (t->styles && t->styles_size > 0)
+                        if (t->styles)
                     {
-                        printf("            Styles JSON  : %s\n", t->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(t->styles);
                     }
                     break;
                 }
@@ -673,9 +677,10 @@ void cdr_debug_print(CDR *cdr)
                     printf("            Point y2     : %u\n", p->geometry.py2);
                     printf("            Point x3     : %u\n", p->geometry.px3);
                     printf("            Point y3     : %u\n", p->geometry.py3);
-                    if (p->styles && p->styles_size > 0)
+                          if (p->styles)
                     {
-                        printf("            Styles JSON  : %s\n", p->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(p->styles);
                     }
 
                     break;
@@ -683,13 +688,14 @@ void cdr_debug_print(CDR *cdr)
 
                 case CDR_LODA_COMMON_SHAPE:
                 {
-                    CDR_Layout_Loda_Common_Shape *p = &object->loda.data.common_shape;
+                    CDR_Layout_Loda_Common_Shape *c = &object->loda.data.common_shape;
 
                     printf("            ---- Common Shape ----\n");
 
-                    if (p->styles && p->styles_size > 0)
+                          if (c->styles)
                     {
-                        printf("            Styles JSON  : %s\n", p->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(c->styles);
                     }
 
                     break;
@@ -697,43 +703,44 @@ void cdr_debug_print(CDR *cdr)
 
                 case CDR_LODA_BITMAP:
                 {
-                    CDR_Layout_Loda_Bitmap *p = &object->loda.data.bitmap;
+                    CDR_Layout_Loda_Bitmap *b = &object->loda.data.bitmap;
 
                     printf("            ---- Bitmap ----\n");
-                    printf("            Param1       : %u\n", p->geometry.param1);
-                    printf("            Param2       : %u\n", p->geometry.param2);
-                    printf("            Param3       : %u\n", p->geometry.param3);
-                    printf("            Param4       : %d\n", p->geometry.param4);
-                    printf("            Param5       : %d\n", p->geometry.param5);
-                    printf("            Param6       : %d\n", p->geometry.param6);
-                    printf("            Param7       : %d\n", p->geometry.param7);
-                    printf("            Param8       : %u\n", p->geometry.param8);
-                    printf("            Param9       : %u\n", p->geometry.param9);
-                    printf("            width        : %u\n", p->geometry.width);
-                    printf("            height       : %u\n", p->geometry.height);
-                    printf("            Param12      : %u\n", p->geometry.param12);
-                    printf("            id           : %u\n", p->geometry.id);
-                    printf("            Param14      : %u\n", p->geometry.param14);
-                    printf("            Param15      : %u\n", p->geometry.param15);
-                    printf("            Param16      : %u\n", p->geometry.param16);
-                    printf("            Param17      : %u\n", p->geometry.param17);
-                    printf("            Param18      : %u\n", p->geometry.param18);
-                    printf("            Param19      : %u\n", p->geometry.param19);
-                    printf("            Param20      : %u\n", p->geometry.param20);
-                    printf("            Param21      : %u\n", p->geometry.param21);
-                    printf("            Param22      : %u\n", p->geometry.param22);
-                    printf("            Param23      : %u\n", p->geometry.param23);
-                    printf("            Param24      : %u\n", p->geometry.param24);
-                    printf("            Param25      : %u\n", p->geometry.param25);
-                    printf("            Param26      : %u\n", p->geometry.param26);
-                    printf("            Param27      : %u\n", p->geometry.param27);
-                    printf("            Param28      : %u\n", p->geometry.param28);
-                    printf("            Param29      : %u\n", p->geometry.param29);
-                    printf("            Param30      : %u\n", p->geometry.param30);
+                    printf("            Param1       : %u\n", b->geometry.param1);
+                    printf("            Param2       : %u\n", b->geometry.param2);
+                    printf("            Param3       : %u\n", b->geometry.param3);
+                    printf("            Param4       : %d\n", b->geometry.param4);
+                    printf("            Param5       : %d\n", b->geometry.param5);
+                    printf("            Param6       : %d\n", b->geometry.param6);
+                    printf("            Param7       : %d\n", b->geometry.param7);
+                    printf("            Param8       : %u\n", b->geometry.param8);
+                    printf("            Param9       : %u\n", b->geometry.param9);
+                    printf("            width        : %u\n", b->geometry.width);
+                    printf("            height       : %u\n", b->geometry.height);
+                    printf("            Param12      : %u\n", b->geometry.param12);
+                    printf("            id           : %u\n", b->geometry.id);
+                    printf("            Param14      : %u\n", b->geometry.param14);
+                    printf("            Param15      : %u\n", b->geometry.param15);
+                    printf("            Param16      : %u\n", b->geometry.param16);
+                    printf("            Param17      : %u\n", b->geometry.param17);
+                    printf("            Param18      : %u\n", b->geometry.param18);
+                    printf("            Param19      : %u\n", b->geometry.param19);
+                    printf("            Param20      : %u\n", b->geometry.param20);
+                    printf("            Param21      : %u\n", b->geometry.param21);
+                    printf("            Param22      : %u\n", b->geometry.param22);
+                    printf("            Param23      : %u\n", b->geometry.param23);
+                    printf("            Param24      : %u\n", b->geometry.param24);
+                    printf("            Param25      : %u\n", b->geometry.param25);
+                    printf("            Param26      : %u\n", b->geometry.param26);
+                    printf("            Param27      : %u\n", b->geometry.param27);
+                    printf("            Param28      : %u\n", b->geometry.param28);
+                    printf("            Param29      : %u\n", b->geometry.param29);
+                    printf("            Param30      : %u\n", b->geometry.param30);
 
-                    if (p->styles && p->styles_size > 0)
+                       if (b->styles)
                     {
-                        printf("            Styles JSON  : %s\n", p->styles);
+                        printf("            Styles JSON  : " );
+                        cdr_json_print(b->styles);
                     }
 
                     break;

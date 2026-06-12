@@ -1,5 +1,5 @@
 CMakeFiles/cdr.dir/src/deflate/deflate.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/deflate/deflate.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/deflate/deflate.c \
  /usr/include/stdc-predef.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
@@ -36,8 +36,8 @@ CMakeFiles/cdr.dir/src/deflate/deflate.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
- /mnt/e/projects/c/projects/libcdr/miniz/miniz.h \
- /mnt/e/projects/c/projects/libcdr/miniz/build/miniz_export.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz/miniz_export.h \
  /usr/include/time.h /usr/include/x86_64-linux-gnu/bits/time.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
@@ -46,7 +46,7 @@ CMakeFiles/cdr.dir/src/deflate/deflate.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
- /mnt/e/projects/c/projects/libcdr/miniz/miniz_common.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_common.h \
  /usr/include/assert.h /usr/include/string.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
  /usr/include/stdio.h /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
@@ -60,7 +60,7 @@ CMakeFiles/cdr.dir/src/deflate/deflate.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
- /mnt/e/projects/c/projects/libcdr/miniz/miniz_tdef.h \
- /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.h \
- /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.h \
- /mnt/e/projects/c/projects/libcdr/src/deflate/deflate.h
+ /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tdef.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tinfl.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/deflate/deflate.h

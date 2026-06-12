@@ -1,2 +1,2 @@
-/mnt/e/projects/c/projects/libcdr/build-gnu/lib/libcdr.a
-/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr.h
+/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/lib/libcdr.a
+/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/include/cdr.h

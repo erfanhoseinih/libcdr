@@ -1,8 +1,8 @@
 CMakeFiles/cdr.dir/src/core/utils.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/core/utils.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.c \
  /usr/include/stdc-predef.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h /usr/include/stdio.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/include/cdr.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -74,15 +74,16 @@ CMakeFiles/cdr.dir/src/core/utils.c.o: \
  /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
- /mnt/e/projects/c/projects/libcdr/src/decode/decode.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
- /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
- /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h
+ /mnt/c/Users/erfan/Desktop/libcdr/src/decode/decode.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_reader.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_types.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_utils.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_writer.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.h

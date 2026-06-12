@@ -250,64 +250,49 @@ int cdr_parse_chuck_spid(CDR_Codec *codec, CDR_Layout_Spid *spid, uint8_t *ptr)
 
     return 0;
 }
-
+ 
 int cdr_parse_json_style(CDR_Layout_Loda *loda, const uint32_t tsize, const uint8_t *tdata)
 {
     switch (loda->shape_type)
     {
     case CDR_LODA_ELLIPSE:
-        loda->data.ellipse.styles = malloc(tsize + 1);
-        memcpy(loda->data.ellipse.styles, tdata + 8, tsize - 8);
-        loda->data.ellipse.styles[tsize] = 0;
-        loda->data.ellipse.styles_size = tsize;
+
+        loda->data.ellipse.styles = cdr_json_parse(tdata + 8);
         break;
 
     case CDR_LODA_POLYGON:
-        loda->data.polygon.styles = malloc(tsize + 1);
-        memcpy(loda->data.polygon.styles, tdata + 8, tsize - 8 - 1);
-        loda->data.polygon.styles[tsize] = 0;
-        loda->data.polygon.styles_size = tsize;
+
+        loda->data.polygon.styles = cdr_json_parse(tdata + 8);
         break;
     case CDR_LODA_RECT:
-        loda->data.rect.styles = malloc(tsize + 1);
-        memcpy(loda->data.rect.styles, tdata + 8, tsize - 8 - 1);
-        loda->data.rect.styles[tsize] = 0;
-        loda->data.rect.styles_size = tsize;
+
+        loda->data.rect.styles = cdr_json_parse(tdata + 8);
+
         break;
 
     case CDR_LODA_CURVE:
-        loda->data.curve.styles = malloc(tsize + 1);
-        memcpy(loda->data.curve.styles, tdata + 8, tsize - 8);
-        loda->data.curve.styles[tsize - 8] = 0;
-        loda->data.curve.styles_size = tsize - 8;
+
+        loda->data.curve.styles = cdr_json_parse(tdata + 8);
         break;
 
     case CDR_LODA_TEXT:
-        loda->data.text.styles = malloc(tsize + 1);
-        memcpy(loda->data.text.styles, tdata + 8, tsize - 8 - 1);
-        loda->data.text.styles[tsize] = 0;
-        loda->data.text.styles_size = tsize;
+
+        loda->data.text.styles = cdr_json_parse(tdata + 8);
         break;
 
     case CDR_LODA_TABLE:
-        loda->data.table.styles = malloc(tsize + 1);
-        memcpy(loda->data.table.styles, tdata + 8, tsize - 8 - 1);
-        loda->data.table.styles[tsize] = 0;
-        loda->data.table.styles_size = tsize;
+
+        loda->data.table.styles = cdr_json_parse(tdata + 8);
         break;
 
     case CDR_LODA_BITMAP:
-        loda->data.bitmap.styles = malloc(tsize + 1);
-        memcpy(loda->data.bitmap.styles, tdata + 8, tsize - 8 - 1);
-        loda->data.bitmap.styles[tsize] = 0;
-        loda->data.bitmap.styles_size = tsize;
+
+        loda->data.bitmap.styles = cdr_json_parse(tdata + 8);
         break;
 
     case CDR_LODA_COMMON_SHAPE:
-        loda->data.common_shape.styles = malloc(tsize + 1);
-        memcpy(loda->data.common_shape.styles, tdata + 8, tsize - 8 - 1);
-        loda->data.common_shape.styles[tsize] = 0;
-        loda->data.common_shape.styles_size = tsize;
+
+        loda->data.common_shape.styles = cdr_json_parse(tdata + 8);
         break;
     default:
         break;

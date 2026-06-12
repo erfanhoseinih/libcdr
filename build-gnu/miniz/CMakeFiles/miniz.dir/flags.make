@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = -D_GNU_SOURCE
 
-C_INCLUDES = -I/mnt/e/projects/c/projects/libcdr/miniz -I/mnt/e/projects/c/projects/libcdr/build-gnu/miniz
+C_INCLUDES = -I/mnt/c/Users/erfan/Desktop/libcdr/miniz -I/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz
 
 C_FLAGS =  -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic -O3 -DNDEBUG -std=gnu90
 

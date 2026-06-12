@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/e/projects/c/projects/libcdr
+CMAKE_SOURCE_DIR = /mnt/c/Users/erfan/Desktop/libcdr
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/e/projects/c/projects/libcdr/build-gnu
+CMAKE_BINARY_DIR = /mnt/c/Users/erfan/Desktop/libcdr/build-gnu
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,9 +132,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles /mnt/e/projects/c/projects/libcdr/build-gnu//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles /mnt/c/Users/erfan/Desktop/libcdr/build-gnu//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -358,6 +358,30 @@ src/core/codec.s: src/core/codec.c.s
 src/core/codec.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/codec.c.s
 .PHONY : src/core/codec.c.s
+
+src/core/color.o: src/core/color.c.o
+.PHONY : src/core/color.o
+
+# target to build an object file
+src/core/color.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/color.c.o
+.PHONY : src/core/color.c.o
+
+src/core/color.i: src/core/color.c.i
+.PHONY : src/core/color.i
+
+# target to preprocess a source file
+src/core/color.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/color.c.i
+.PHONY : src/core/color.c.i
+
+src/core/color.s: src/core/color.c.s
+.PHONY : src/core/color.s
+
+# target to generate assembly for a file
+src/core/color.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/color.c.s
+.PHONY : src/core/color.c.s
 
 src/core/context.o: src/core/context.c.o
 .PHONY : src/core/context.o
@@ -920,6 +944,9 @@ help:
 	@echo "... src/core/codec.o"
 	@echo "... src/core/codec.i"
 	@echo "... src/core/codec.s"
+	@echo "... src/core/color.o"
+	@echo "... src/core/color.i"
+	@echo "... src/core/color.s"
 	@echo "... src/core/context.o"
 	@echo "... src/core/context.i"
 	@echo "... src/core/context.s"

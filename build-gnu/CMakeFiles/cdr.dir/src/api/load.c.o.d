@@ -1,5 +1,5 @@
 CMakeFiles/cdr.dir/src/api/load.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/api/load.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/api/load.c \
  /usr/include/stdc-predef.h /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -32,7 +32,7 @@ CMakeFiles/cdr.dir/src/api/load.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h /usr/include/stdio.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/include/cdr.h /usr/include/stdio.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
@@ -57,16 +57,17 @@ CMakeFiles/cdr.dir/src/api/load.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/src/core/context.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/context.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.h \
  /usr/include/string.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
- /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
- /mnt/e/projects/c/projects/libcdr/src/core/read.h
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_reader.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_types.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_utils.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_writer.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/read.h

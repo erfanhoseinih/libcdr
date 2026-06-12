@@ -37,7 +37,6 @@ CDR_File *cdr_io_open(const char *path)
     return file;
 }
 
-
 size_t cdr_io_file_size(CDR_File *file)
 {
 

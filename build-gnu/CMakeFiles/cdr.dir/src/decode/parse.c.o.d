@@ -1,5 +1,5 @@
 CMakeFiles/cdr.dir/src/decode/parse.c.o: \
- /mnt/e/projects/c/projects/libcdr/src/decode/parse.c \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/decode/parse.c \
  /usr/include/stdc-predef.h /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -48,7 +48,7 @@ CMakeFiles/cdr.dir/src/decode/parse.c.o: \
  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls.h /usr/include/string.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /mnt/e/projects/c/projects/libcdr/src/core/utils.h /usr/include/stdio.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.h /usr/include/stdio.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
@@ -60,24 +60,24 @@ CMakeFiles/cdr.dir/src/decode/parse.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
- /mnt/e/projects/c/projects/libcdr/src/decode/decode.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/decode/decode.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/include/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
- /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
- /mnt/e/projects/c/projects/libcdr/src/xml/xml.h \
- /mnt/e/projects/c/projects/libcdr/src/json/json.h
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_reader.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_types.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_utils.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_writer.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.h \
+ /mnt/c/Users/erfan/Desktop/libcdr/src/xml/xml.h

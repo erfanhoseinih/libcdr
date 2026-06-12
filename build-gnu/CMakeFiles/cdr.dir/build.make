@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/e/projects/c/projects/libcdr
+CMAKE_SOURCE_DIR = /mnt/c/Users/erfan/Desktop/libcdr
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/e/projects/c/projects/libcdr/build-gnu
+CMAKE_BINARY_DIR = /mnt/c/Users/erfan/Desktop/libcdr/build-gnu
 
 # Include any dependencies generated for this target.
 include CMakeFiles/cdr.dir/depend.make
@@ -70,326 +70,340 @@ include CMakeFiles/cdr.dir/progress.make
 include CMakeFiles/cdr.dir/flags.make
 
 CMakeFiles/cdr.dir/src/api/convert.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/api/convert.c.o: /mnt/e/projects/c/projects/libcdr/src/api/convert.c
+CMakeFiles/cdr.dir/src/api/convert.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/api/convert.c
 CMakeFiles/cdr.dir/src/api/convert.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/cdr.dir/src/api/convert.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/convert.c.o -MF CMakeFiles/cdr.dir/src/api/convert.c.o.d -o CMakeFiles/cdr.dir/src/api/convert.c.o -c /mnt/e/projects/c/projects/libcdr/src/api/convert.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/cdr.dir/src/api/convert.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/convert.c.o -MF CMakeFiles/cdr.dir/src/api/convert.c.o.d -o CMakeFiles/cdr.dir/src/api/convert.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/api/convert.c
 
 CMakeFiles/cdr.dir/src/api/convert.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/api/convert.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/api/convert.c > CMakeFiles/cdr.dir/src/api/convert.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/api/convert.c > CMakeFiles/cdr.dir/src/api/convert.c.i
 
 CMakeFiles/cdr.dir/src/api/convert.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/api/convert.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/api/convert.c -o CMakeFiles/cdr.dir/src/api/convert.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/api/convert.c -o CMakeFiles/cdr.dir/src/api/convert.c.s
 
 CMakeFiles/cdr.dir/src/api/document.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/api/document.c.o: /mnt/e/projects/c/projects/libcdr/src/api/document.c
+CMakeFiles/cdr.dir/src/api/document.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/api/document.c
 CMakeFiles/cdr.dir/src/api/document.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/cdr.dir/src/api/document.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/document.c.o -MF CMakeFiles/cdr.dir/src/api/document.c.o.d -o CMakeFiles/cdr.dir/src/api/document.c.o -c /mnt/e/projects/c/projects/libcdr/src/api/document.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/cdr.dir/src/api/document.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/document.c.o -MF CMakeFiles/cdr.dir/src/api/document.c.o.d -o CMakeFiles/cdr.dir/src/api/document.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/api/document.c
 
 CMakeFiles/cdr.dir/src/api/document.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/api/document.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/api/document.c > CMakeFiles/cdr.dir/src/api/document.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/api/document.c > CMakeFiles/cdr.dir/src/api/document.c.i
 
 CMakeFiles/cdr.dir/src/api/document.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/api/document.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/api/document.c -o CMakeFiles/cdr.dir/src/api/document.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/api/document.c -o CMakeFiles/cdr.dir/src/api/document.c.s
 
 CMakeFiles/cdr.dir/src/api/load.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/api/load.c.o: /mnt/e/projects/c/projects/libcdr/src/api/load.c
+CMakeFiles/cdr.dir/src/api/load.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/api/load.c
 CMakeFiles/cdr.dir/src/api/load.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/cdr.dir/src/api/load.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/load.c.o -MF CMakeFiles/cdr.dir/src/api/load.c.o.d -o CMakeFiles/cdr.dir/src/api/load.c.o -c /mnt/e/projects/c/projects/libcdr/src/api/load.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/cdr.dir/src/api/load.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/load.c.o -MF CMakeFiles/cdr.dir/src/api/load.c.o.d -o CMakeFiles/cdr.dir/src/api/load.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/api/load.c
 
 CMakeFiles/cdr.dir/src/api/load.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/api/load.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/api/load.c > CMakeFiles/cdr.dir/src/api/load.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/api/load.c > CMakeFiles/cdr.dir/src/api/load.c.i
 
 CMakeFiles/cdr.dir/src/api/load.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/api/load.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/api/load.c -o CMakeFiles/cdr.dir/src/api/load.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/api/load.c -o CMakeFiles/cdr.dir/src/api/load.c.s
 
 CMakeFiles/cdr.dir/src/api/save.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/api/save.c.o: /mnt/e/projects/c/projects/libcdr/src/api/save.c
+CMakeFiles/cdr.dir/src/api/save.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/api/save.c
 CMakeFiles/cdr.dir/src/api/save.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/cdr.dir/src/api/save.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/save.c.o -MF CMakeFiles/cdr.dir/src/api/save.c.o.d -o CMakeFiles/cdr.dir/src/api/save.c.o -c /mnt/e/projects/c/projects/libcdr/src/api/save.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/cdr.dir/src/api/save.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/api/save.c.o -MF CMakeFiles/cdr.dir/src/api/save.c.o.d -o CMakeFiles/cdr.dir/src/api/save.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/api/save.c
 
 CMakeFiles/cdr.dir/src/api/save.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/api/save.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/api/save.c > CMakeFiles/cdr.dir/src/api/save.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/api/save.c > CMakeFiles/cdr.dir/src/api/save.c.i
 
 CMakeFiles/cdr.dir/src/api/save.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/api/save.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/api/save.c -o CMakeFiles/cdr.dir/src/api/save.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/api/save.c -o CMakeFiles/cdr.dir/src/api/save.c.s
 
 CMakeFiles/cdr.dir/src/core/codec.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/codec.c.o: /mnt/e/projects/c/projects/libcdr/src/core/codec.c
+CMakeFiles/cdr.dir/src/core/codec.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.c
 CMakeFiles/cdr.dir/src/core/codec.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/cdr.dir/src/core/codec.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/codec.c.o -MF CMakeFiles/cdr.dir/src/core/codec.c.o.d -o CMakeFiles/cdr.dir/src/core/codec.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/codec.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/cdr.dir/src/core/codec.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/codec.c.o -MF CMakeFiles/cdr.dir/src/core/codec.c.o.d -o CMakeFiles/cdr.dir/src/core/codec.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.c
 
 CMakeFiles/cdr.dir/src/core/codec.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/codec.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/codec.c > CMakeFiles/cdr.dir/src/core/codec.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.c > CMakeFiles/cdr.dir/src/core/codec.c.i
 
 CMakeFiles/cdr.dir/src/core/codec.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/codec.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/codec.c -o CMakeFiles/cdr.dir/src/core/codec.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/codec.c -o CMakeFiles/cdr.dir/src/core/codec.c.s
 
 CMakeFiles/cdr.dir/src/core/context.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/context.c.o: /mnt/e/projects/c/projects/libcdr/src/core/context.c
+CMakeFiles/cdr.dir/src/core/context.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/context.c
 CMakeFiles/cdr.dir/src/core/context.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/cdr.dir/src/core/context.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/context.c.o -MF CMakeFiles/cdr.dir/src/core/context.c.o.d -o CMakeFiles/cdr.dir/src/core/context.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/context.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/cdr.dir/src/core/context.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/context.c.o -MF CMakeFiles/cdr.dir/src/core/context.c.o.d -o CMakeFiles/cdr.dir/src/core/context.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/context.c
 
 CMakeFiles/cdr.dir/src/core/context.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/context.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/context.c > CMakeFiles/cdr.dir/src/core/context.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/context.c > CMakeFiles/cdr.dir/src/core/context.c.i
 
 CMakeFiles/cdr.dir/src/core/context.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/context.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/context.c -o CMakeFiles/cdr.dir/src/core/context.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/context.c -o CMakeFiles/cdr.dir/src/core/context.c.s
 
 CMakeFiles/cdr.dir/src/core/read.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/read.c.o: /mnt/e/projects/c/projects/libcdr/src/core/read.c
+CMakeFiles/cdr.dir/src/core/read.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/read.c
 CMakeFiles/cdr.dir/src/core/read.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/cdr.dir/src/core/read.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/read.c.o -MF CMakeFiles/cdr.dir/src/core/read.c.o.d -o CMakeFiles/cdr.dir/src/core/read.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/read.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/cdr.dir/src/core/read.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/read.c.o -MF CMakeFiles/cdr.dir/src/core/read.c.o.d -o CMakeFiles/cdr.dir/src/core/read.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/read.c
 
 CMakeFiles/cdr.dir/src/core/read.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/read.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/read.c > CMakeFiles/cdr.dir/src/core/read.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/read.c > CMakeFiles/cdr.dir/src/core/read.c.i
 
 CMakeFiles/cdr.dir/src/core/read.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/read.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/read.c -o CMakeFiles/cdr.dir/src/core/read.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/read.c -o CMakeFiles/cdr.dir/src/core/read.c.s
 
 CMakeFiles/cdr.dir/src/core/detect.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/detect.c.o: /mnt/e/projects/c/projects/libcdr/src/core/detect.c
+CMakeFiles/cdr.dir/src/core/detect.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/detect.c
 CMakeFiles/cdr.dir/src/core/detect.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/cdr.dir/src/core/detect.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/detect.c.o -MF CMakeFiles/cdr.dir/src/core/detect.c.o.d -o CMakeFiles/cdr.dir/src/core/detect.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/detect.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/cdr.dir/src/core/detect.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/detect.c.o -MF CMakeFiles/cdr.dir/src/core/detect.c.o.d -o CMakeFiles/cdr.dir/src/core/detect.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/detect.c
 
 CMakeFiles/cdr.dir/src/core/detect.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/detect.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/detect.c > CMakeFiles/cdr.dir/src/core/detect.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/detect.c > CMakeFiles/cdr.dir/src/core/detect.c.i
 
 CMakeFiles/cdr.dir/src/core/detect.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/detect.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/detect.c -o CMakeFiles/cdr.dir/src/core/detect.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/detect.c -o CMakeFiles/cdr.dir/src/core/detect.c.s
 
 CMakeFiles/cdr.dir/src/core/tokens.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/tokens.c.o: /mnt/e/projects/c/projects/libcdr/src/core/tokens.c
+CMakeFiles/cdr.dir/src/core/tokens.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.c
 CMakeFiles/cdr.dir/src/core/tokens.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/cdr.dir/src/core/tokens.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/tokens.c.o -MF CMakeFiles/cdr.dir/src/core/tokens.c.o.d -o CMakeFiles/cdr.dir/src/core/tokens.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/tokens.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/cdr.dir/src/core/tokens.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/tokens.c.o -MF CMakeFiles/cdr.dir/src/core/tokens.c.o.d -o CMakeFiles/cdr.dir/src/core/tokens.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.c
 
 CMakeFiles/cdr.dir/src/core/tokens.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/tokens.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/tokens.c > CMakeFiles/cdr.dir/src/core/tokens.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.c > CMakeFiles/cdr.dir/src/core/tokens.c.i
 
 CMakeFiles/cdr.dir/src/core/tokens.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/tokens.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/tokens.c -o CMakeFiles/cdr.dir/src/core/tokens.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/tokens.c -o CMakeFiles/cdr.dir/src/core/tokens.c.s
 
 CMakeFiles/cdr.dir/src/core/utils.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/utils.c.o: /mnt/e/projects/c/projects/libcdr/src/core/utils.c
+CMakeFiles/cdr.dir/src/core/utils.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.c
 CMakeFiles/cdr.dir/src/core/utils.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/cdr.dir/src/core/utils.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/utils.c.o -MF CMakeFiles/cdr.dir/src/core/utils.c.o.d -o CMakeFiles/cdr.dir/src/core/utils.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/utils.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/cdr.dir/src/core/utils.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/utils.c.o -MF CMakeFiles/cdr.dir/src/core/utils.c.o.d -o CMakeFiles/cdr.dir/src/core/utils.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.c
 
 CMakeFiles/cdr.dir/src/core/utils.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/utils.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/utils.c > CMakeFiles/cdr.dir/src/core/utils.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.c > CMakeFiles/cdr.dir/src/core/utils.c.i
 
 CMakeFiles/cdr.dir/src/core/utils.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/utils.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/utils.c -o CMakeFiles/cdr.dir/src/core/utils.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/utils.c -o CMakeFiles/cdr.dir/src/core/utils.c.s
 
 CMakeFiles/cdr.dir/src/core/io.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/io.c.o: /mnt/e/projects/c/projects/libcdr/src/core/io.c
+CMakeFiles/cdr.dir/src/core/io.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/io.c
 CMakeFiles/cdr.dir/src/core/io.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/cdr.dir/src/core/io.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/io.c.o -MF CMakeFiles/cdr.dir/src/core/io.c.o.d -o CMakeFiles/cdr.dir/src/core/io.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/io.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/cdr.dir/src/core/io.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/io.c.o -MF CMakeFiles/cdr.dir/src/core/io.c.o.d -o CMakeFiles/cdr.dir/src/core/io.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/io.c
 
 CMakeFiles/cdr.dir/src/core/io.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/io.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/io.c > CMakeFiles/cdr.dir/src/core/io.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/io.c > CMakeFiles/cdr.dir/src/core/io.c.i
 
 CMakeFiles/cdr.dir/src/core/io.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/io.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/io.c -o CMakeFiles/cdr.dir/src/core/io.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/io.c -o CMakeFiles/cdr.dir/src/core/io.c.s
 
 CMakeFiles/cdr.dir/src/core/ustring.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/core/ustring.c.o: /mnt/e/projects/c/projects/libcdr/src/core/ustring.c
+CMakeFiles/cdr.dir/src/core/ustring.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.c
 CMakeFiles/cdr.dir/src/core/ustring.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/cdr.dir/src/core/ustring.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/ustring.c.o -MF CMakeFiles/cdr.dir/src/core/ustring.c.o.d -o CMakeFiles/cdr.dir/src/core/ustring.c.o -c /mnt/e/projects/c/projects/libcdr/src/core/ustring.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/cdr.dir/src/core/ustring.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/ustring.c.o -MF CMakeFiles/cdr.dir/src/core/ustring.c.o.d -o CMakeFiles/cdr.dir/src/core/ustring.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.c
 
 CMakeFiles/cdr.dir/src/core/ustring.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/ustring.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/core/ustring.c > CMakeFiles/cdr.dir/src/core/ustring.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.c > CMakeFiles/cdr.dir/src/core/ustring.c.i
 
 CMakeFiles/cdr.dir/src/core/ustring.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/ustring.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/core/ustring.c -o CMakeFiles/cdr.dir/src/core/ustring.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/ustring.c -o CMakeFiles/cdr.dir/src/core/ustring.c.s
+
+CMakeFiles/cdr.dir/src/core/color.c.o: CMakeFiles/cdr.dir/flags.make
+CMakeFiles/cdr.dir/src/core/color.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/core/color.c
+CMakeFiles/cdr.dir/src/core/color.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/cdr.dir/src/core/color.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/core/color.c.o -MF CMakeFiles/cdr.dir/src/core/color.c.o.d -o CMakeFiles/cdr.dir/src/core/color.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/core/color.c
+
+CMakeFiles/cdr.dir/src/core/color.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/core/color.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/core/color.c > CMakeFiles/cdr.dir/src/core/color.c.i
+
+CMakeFiles/cdr.dir/src/core/color.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/core/color.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/core/color.c -o CMakeFiles/cdr.dir/src/core/color.c.s
 
 CMakeFiles/cdr.dir/src/riff/riff_reader.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/riff/riff_reader.c.o: /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.c
+CMakeFiles/cdr.dir/src/riff/riff_reader.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_reader.c
 CMakeFiles/cdr.dir/src/riff/riff_reader.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/cdr.dir/src/riff/riff_reader.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/riff/riff_reader.c.o -MF CMakeFiles/cdr.dir/src/riff/riff_reader.c.o.d -o CMakeFiles/cdr.dir/src/riff/riff_reader.c.o -c /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object CMakeFiles/cdr.dir/src/riff/riff_reader.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/riff/riff_reader.c.o -MF CMakeFiles/cdr.dir/src/riff/riff_reader.c.o.d -o CMakeFiles/cdr.dir/src/riff/riff_reader.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_reader.c
 
 CMakeFiles/cdr.dir/src/riff/riff_reader.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/riff/riff_reader.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.c > CMakeFiles/cdr.dir/src/riff/riff_reader.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_reader.c > CMakeFiles/cdr.dir/src/riff/riff_reader.c.i
 
 CMakeFiles/cdr.dir/src/riff/riff_reader.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/riff/riff_reader.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.c -o CMakeFiles/cdr.dir/src/riff/riff_reader.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_reader.c -o CMakeFiles/cdr.dir/src/riff/riff_reader.c.s
 
 CMakeFiles/cdr.dir/src/riff/riff_utils.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/riff/riff_utils.c.o: /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.c
+CMakeFiles/cdr.dir/src/riff/riff_utils.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_utils.c
 CMakeFiles/cdr.dir/src/riff/riff_utils.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object CMakeFiles/cdr.dir/src/riff/riff_utils.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/riff/riff_utils.c.o -MF CMakeFiles/cdr.dir/src/riff/riff_utils.c.o.d -o CMakeFiles/cdr.dir/src/riff/riff_utils.c.o -c /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object CMakeFiles/cdr.dir/src/riff/riff_utils.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/riff/riff_utils.c.o -MF CMakeFiles/cdr.dir/src/riff/riff_utils.c.o.d -o CMakeFiles/cdr.dir/src/riff/riff_utils.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_utils.c
 
 CMakeFiles/cdr.dir/src/riff/riff_utils.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/riff/riff_utils.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.c > CMakeFiles/cdr.dir/src/riff/riff_utils.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_utils.c > CMakeFiles/cdr.dir/src/riff/riff_utils.c.i
 
 CMakeFiles/cdr.dir/src/riff/riff_utils.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/riff/riff_utils.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.c -o CMakeFiles/cdr.dir/src/riff/riff_utils.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_utils.c -o CMakeFiles/cdr.dir/src/riff/riff_utils.c.s
 
 CMakeFiles/cdr.dir/src/riff/riff_writer.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/riff/riff_writer.c.o: /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.c
+CMakeFiles/cdr.dir/src/riff/riff_writer.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_writer.c
 CMakeFiles/cdr.dir/src/riff/riff_writer.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object CMakeFiles/cdr.dir/src/riff/riff_writer.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/riff/riff_writer.c.o -MF CMakeFiles/cdr.dir/src/riff/riff_writer.c.o.d -o CMakeFiles/cdr.dir/src/riff/riff_writer.c.o -c /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object CMakeFiles/cdr.dir/src/riff/riff_writer.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/riff/riff_writer.c.o -MF CMakeFiles/cdr.dir/src/riff/riff_writer.c.o.d -o CMakeFiles/cdr.dir/src/riff/riff_writer.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_writer.c
 
 CMakeFiles/cdr.dir/src/riff/riff_writer.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/riff/riff_writer.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.c > CMakeFiles/cdr.dir/src/riff/riff_writer.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_writer.c > CMakeFiles/cdr.dir/src/riff/riff_writer.c.i
 
 CMakeFiles/cdr.dir/src/riff/riff_writer.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/riff/riff_writer.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.c -o CMakeFiles/cdr.dir/src/riff/riff_writer.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/riff/riff_writer.c -o CMakeFiles/cdr.dir/src/riff/riff_writer.c.s
 
 CMakeFiles/cdr.dir/src/xml/xml.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/xml/xml.c.o: /mnt/e/projects/c/projects/libcdr/src/xml/xml.c
+CMakeFiles/cdr.dir/src/xml/xml.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/xml/xml.c
 CMakeFiles/cdr.dir/src/xml/xml.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object CMakeFiles/cdr.dir/src/xml/xml.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/xml/xml.c.o -MF CMakeFiles/cdr.dir/src/xml/xml.c.o.d -o CMakeFiles/cdr.dir/src/xml/xml.c.o -c /mnt/e/projects/c/projects/libcdr/src/xml/xml.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building C object CMakeFiles/cdr.dir/src/xml/xml.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/xml/xml.c.o -MF CMakeFiles/cdr.dir/src/xml/xml.c.o.d -o CMakeFiles/cdr.dir/src/xml/xml.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/xml/xml.c
 
 CMakeFiles/cdr.dir/src/xml/xml.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/xml/xml.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/xml/xml.c > CMakeFiles/cdr.dir/src/xml/xml.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/xml/xml.c > CMakeFiles/cdr.dir/src/xml/xml.c.i
 
 CMakeFiles/cdr.dir/src/xml/xml.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/xml/xml.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/xml/xml.c -o CMakeFiles/cdr.dir/src/xml/xml.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/xml/xml.c -o CMakeFiles/cdr.dir/src/xml/xml.c.s
 
 CMakeFiles/cdr.dir/src/json/json.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/json/json.c.o: /mnt/e/projects/c/projects/libcdr/src/json/json.c
+CMakeFiles/cdr.dir/src/json/json.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.c
 CMakeFiles/cdr.dir/src/json/json.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building C object CMakeFiles/cdr.dir/src/json/json.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/json/json.c.o -MF CMakeFiles/cdr.dir/src/json/json.c.o.d -o CMakeFiles/cdr.dir/src/json/json.c.o -c /mnt/e/projects/c/projects/libcdr/src/json/json.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building C object CMakeFiles/cdr.dir/src/json/json.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/json/json.c.o -MF CMakeFiles/cdr.dir/src/json/json.c.o.d -o CMakeFiles/cdr.dir/src/json/json.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.c
 
 CMakeFiles/cdr.dir/src/json/json.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/json/json.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/json/json.c > CMakeFiles/cdr.dir/src/json/json.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.c > CMakeFiles/cdr.dir/src/json/json.c.i
 
 CMakeFiles/cdr.dir/src/json/json.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/json/json.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/json/json.c -o CMakeFiles/cdr.dir/src/json/json.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.c -o CMakeFiles/cdr.dir/src/json/json.c.s
 
 CMakeFiles/cdr.dir/src/json/json_utils.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/json/json_utils.c.o: /mnt/e/projects/c/projects/libcdr/src/json/json_utils.c
+CMakeFiles/cdr.dir/src/json/json_utils.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/json/json_utils.c
 CMakeFiles/cdr.dir/src/json/json_utils.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building C object CMakeFiles/cdr.dir/src/json/json_utils.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/json/json_utils.c.o -MF CMakeFiles/cdr.dir/src/json/json_utils.c.o.d -o CMakeFiles/cdr.dir/src/json/json_utils.c.o -c /mnt/e/projects/c/projects/libcdr/src/json/json_utils.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building C object CMakeFiles/cdr.dir/src/json/json_utils.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/json/json_utils.c.o -MF CMakeFiles/cdr.dir/src/json/json_utils.c.o.d -o CMakeFiles/cdr.dir/src/json/json_utils.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/json/json_utils.c
 
 CMakeFiles/cdr.dir/src/json/json_utils.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/json/json_utils.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/json/json_utils.c > CMakeFiles/cdr.dir/src/json/json_utils.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/json/json_utils.c > CMakeFiles/cdr.dir/src/json/json_utils.c.i
 
 CMakeFiles/cdr.dir/src/json/json_utils.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/json/json_utils.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/json/json_utils.c -o CMakeFiles/cdr.dir/src/json/json_utils.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/json/json_utils.c -o CMakeFiles/cdr.dir/src/json/json_utils.c.s
 
 CMakeFiles/cdr.dir/src/deflate/deflate.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/deflate/deflate.c.o: /mnt/e/projects/c/projects/libcdr/src/deflate/deflate.c
+CMakeFiles/cdr.dir/src/deflate/deflate.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/deflate/deflate.c
 CMakeFiles/cdr.dir/src/deflate/deflate.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building C object CMakeFiles/cdr.dir/src/deflate/deflate.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/deflate/deflate.c.o -MF CMakeFiles/cdr.dir/src/deflate/deflate.c.o.d -o CMakeFiles/cdr.dir/src/deflate/deflate.c.o -c /mnt/e/projects/c/projects/libcdr/src/deflate/deflate.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building C object CMakeFiles/cdr.dir/src/deflate/deflate.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/deflate/deflate.c.o -MF CMakeFiles/cdr.dir/src/deflate/deflate.c.o.d -o CMakeFiles/cdr.dir/src/deflate/deflate.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/deflate/deflate.c
 
 CMakeFiles/cdr.dir/src/deflate/deflate.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/deflate/deflate.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/deflate/deflate.c > CMakeFiles/cdr.dir/src/deflate/deflate.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/deflate/deflate.c > CMakeFiles/cdr.dir/src/deflate/deflate.c.i
 
 CMakeFiles/cdr.dir/src/deflate/deflate.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/deflate/deflate.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/deflate/deflate.c -o CMakeFiles/cdr.dir/src/deflate/deflate.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/deflate/deflate.c -o CMakeFiles/cdr.dir/src/deflate/deflate.c.s
 
 CMakeFiles/cdr.dir/src/zip/zip.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/zip/zip.c.o: /mnt/e/projects/c/projects/libcdr/src/zip/zip.c
+CMakeFiles/cdr.dir/src/zip/zip.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.c
 CMakeFiles/cdr.dir/src/zip/zip.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building C object CMakeFiles/cdr.dir/src/zip/zip.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/zip/zip.c.o -MF CMakeFiles/cdr.dir/src/zip/zip.c.o.d -o CMakeFiles/cdr.dir/src/zip/zip.c.o -c /mnt/e/projects/c/projects/libcdr/src/zip/zip.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building C object CMakeFiles/cdr.dir/src/zip/zip.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/zip/zip.c.o -MF CMakeFiles/cdr.dir/src/zip/zip.c.o.d -o CMakeFiles/cdr.dir/src/zip/zip.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.c
 
 CMakeFiles/cdr.dir/src/zip/zip.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/zip/zip.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/zip/zip.c > CMakeFiles/cdr.dir/src/zip/zip.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.c > CMakeFiles/cdr.dir/src/zip/zip.c.i
 
 CMakeFiles/cdr.dir/src/zip/zip.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/zip/zip.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/zip/zip.c -o CMakeFiles/cdr.dir/src/zip/zip.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.c -o CMakeFiles/cdr.dir/src/zip/zip.c.s
 
 CMakeFiles/cdr.dir/src/decode/decode.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/decode/decode.c.o: /mnt/e/projects/c/projects/libcdr/src/decode/decode.c
+CMakeFiles/cdr.dir/src/decode/decode.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/decode/decode.c
 CMakeFiles/cdr.dir/src/decode/decode.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building C object CMakeFiles/cdr.dir/src/decode/decode.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/decode/decode.c.o -MF CMakeFiles/cdr.dir/src/decode/decode.c.o.d -o CMakeFiles/cdr.dir/src/decode/decode.c.o -c /mnt/e/projects/c/projects/libcdr/src/decode/decode.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building C object CMakeFiles/cdr.dir/src/decode/decode.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/decode/decode.c.o -MF CMakeFiles/cdr.dir/src/decode/decode.c.o.d -o CMakeFiles/cdr.dir/src/decode/decode.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/decode/decode.c
 
 CMakeFiles/cdr.dir/src/decode/decode.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/decode/decode.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/decode/decode.c > CMakeFiles/cdr.dir/src/decode/decode.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/decode/decode.c > CMakeFiles/cdr.dir/src/decode/decode.c.i
 
 CMakeFiles/cdr.dir/src/decode/decode.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/decode/decode.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/decode/decode.c -o CMakeFiles/cdr.dir/src/decode/decode.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/decode/decode.c -o CMakeFiles/cdr.dir/src/decode/decode.c.s
 
 CMakeFiles/cdr.dir/src/decode/parse.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/decode/parse.c.o: /mnt/e/projects/c/projects/libcdr/src/decode/parse.c
+CMakeFiles/cdr.dir/src/decode/parse.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/decode/parse.c
 CMakeFiles/cdr.dir/src/decode/parse.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building C object CMakeFiles/cdr.dir/src/decode/parse.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/decode/parse.c.o -MF CMakeFiles/cdr.dir/src/decode/parse.c.o.d -o CMakeFiles/cdr.dir/src/decode/parse.c.o -c /mnt/e/projects/c/projects/libcdr/src/decode/parse.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building C object CMakeFiles/cdr.dir/src/decode/parse.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/decode/parse.c.o -MF CMakeFiles/cdr.dir/src/decode/parse.c.o.d -o CMakeFiles/cdr.dir/src/decode/parse.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/decode/parse.c
 
 CMakeFiles/cdr.dir/src/decode/parse.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/decode/parse.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/decode/parse.c > CMakeFiles/cdr.dir/src/decode/parse.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/decode/parse.c > CMakeFiles/cdr.dir/src/decode/parse.c.i
 
 CMakeFiles/cdr.dir/src/decode/parse.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/decode/parse.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/decode/parse.c -o CMakeFiles/cdr.dir/src/decode/parse.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/decode/parse.c -o CMakeFiles/cdr.dir/src/decode/parse.c.s
 
 CMakeFiles/cdr.dir/src/export/svg.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/export/svg.c.o: /mnt/e/projects/c/projects/libcdr/src/export/svg.c
+CMakeFiles/cdr.dir/src/export/svg.c.o: /mnt/c/Users/erfan/Desktop/libcdr/src/export/svg.c
 CMakeFiles/cdr.dir/src/export/svg.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building C object CMakeFiles/cdr.dir/src/export/svg.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/export/svg.c.o -MF CMakeFiles/cdr.dir/src/export/svg.c.o.d -o CMakeFiles/cdr.dir/src/export/svg.c.o -c /mnt/e/projects/c/projects/libcdr/src/export/svg.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building C object CMakeFiles/cdr.dir/src/export/svg.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/export/svg.c.o -MF CMakeFiles/cdr.dir/src/export/svg.c.o.d -o CMakeFiles/cdr.dir/src/export/svg.c.o -c /mnt/c/Users/erfan/Desktop/libcdr/src/export/svg.c
 
 CMakeFiles/cdr.dir/src/export/svg.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/export/svg.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/export/svg.c > CMakeFiles/cdr.dir/src/export/svg.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/erfan/Desktop/libcdr/src/export/svg.c > CMakeFiles/cdr.dir/src/export/svg.c.i
 
 CMakeFiles/cdr.dir/src/export/svg.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/export/svg.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/export/svg.c -o CMakeFiles/cdr.dir/src/export/svg.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/erfan/Desktop/libcdr/src/export/svg.c -o CMakeFiles/cdr.dir/src/export/svg.c.s
 
 # Object files for target cdr
 cdr_OBJECTS = \
@@ -405,6 +419,7 @@ cdr_OBJECTS = \
 "CMakeFiles/cdr.dir/src/core/utils.c.o" \
 "CMakeFiles/cdr.dir/src/core/io.c.o" \
 "CMakeFiles/cdr.dir/src/core/ustring.c.o" \
+"CMakeFiles/cdr.dir/src/core/color.c.o" \
 "CMakeFiles/cdr.dir/src/riff/riff_reader.c.o" \
 "CMakeFiles/cdr.dir/src/riff/riff_utils.c.o" \
 "CMakeFiles/cdr.dir/src/riff/riff_writer.c.o" \
@@ -432,6 +447,7 @@ libcdr.a: CMakeFiles/cdr.dir/src/core/tokens.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/core/utils.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/core/io.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/core/ustring.c.o
+libcdr.a: CMakeFiles/cdr.dir/src/core/color.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/riff/riff_reader.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/riff/riff_utils.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/riff/riff_writer.c.o
@@ -445,7 +461,7 @@ libcdr.a: CMakeFiles/cdr.dir/src/decode/parse.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/export/svg.c.o
 libcdr.a: CMakeFiles/cdr.dir/build.make
 libcdr.a: CMakeFiles/cdr.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Linking C static library libcdr.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Linking C static library libcdr.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/cdr.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/cdr.dir/link.txt --verbose=$(VERBOSE)
 
@@ -458,6 +474,6 @@ CMakeFiles/cdr.dir/clean:
 .PHONY : CMakeFiles/cdr.dir/clean
 
 CMakeFiles/cdr.dir/depend:
-	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /mnt/e/projects/c/projects/libcdr /mnt/e/projects/c/projects/libcdr /mnt/e/projects/c/projects/libcdr/build-gnu /mnt/e/projects/c/projects/libcdr/build-gnu /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/cdr.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /mnt/c/Users/erfan/Desktop/libcdr/build-gnu && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /mnt/c/Users/erfan/Desktop/libcdr /mnt/c/Users/erfan/Desktop/libcdr /mnt/c/Users/erfan/Desktop/libcdr/build-gnu /mnt/c/Users/erfan/Desktop/libcdr/build-gnu /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles/cdr.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/cdr.dir/depend
 

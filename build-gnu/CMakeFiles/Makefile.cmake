@@ -7,12 +7,12 @@ set(CMAKE_DEPENDS_GENERATOR "Unix Makefiles")
 # The top level Makefile was generated from the following files:
 set(CMAKE_MAKEFILE_DEPENDS
   "CMakeCache.txt"
-  "/mnt/e/projects/c/projects/libcdr/CMakeLists.txt"
+  "/mnt/c/Users/erfan/Desktop/libcdr/CMakeLists.txt"
   "CMakeFiles/3.28.3/CMakeCCompiler.cmake"
   "CMakeFiles/3.28.3/CMakeSystem.cmake"
-  "/mnt/e/projects/c/projects/libcdr/miniz/CMakeLists.txt"
-  "/mnt/e/projects/c/projects/libcdr/miniz/miniz.pc.in"
-  "/mnt/e/projects/c/projects/libcdr/tools/CMakeLists.txt"
+  "/mnt/c/Users/erfan/Desktop/libcdr/miniz/CMakeLists.txt"
+  "/mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.pc.in"
+  "/mnt/c/Users/erfan/Desktop/libcdr/tools/CMakeLists.txt"
   "/usr/share/cmake-3.28/Modules/CMakeCInformation.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake"
