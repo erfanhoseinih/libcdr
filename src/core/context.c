@@ -2,10 +2,36 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include <math.h>
+
 #include "cdr.h"
 #include "codec.h"
 #include "io.h"
 #include "utils.h"
+#include "measure.h"
+
+#define C_RESET "\033[0m"
+#define C_BOLD "\033[1m"
+#define C_DIM "\033[2m"
+
+#define C_RED "\033[31m"
+#define C_GREEN "\033[32m"
+#define C_YELLOW "\033[33m"
+#define C_BLUE "\033[34m"
+#define C_MAGENTA "\033[35m"
+#define C_CYAN "\033[36m"
+#define C_WHITE "\033[37m"
+
+#define C_GRAY "\033[90m"
+#define C_BRED "\033[91m"
+#define C_BGREEN "\033[92m"
+#define C_BYELLOW "\033[93m"
+#define C_BBLUE "\033[94m"
+#define C_BMAG "\033[95m"
+#define C_BCYAN "\033[96m"
+
+#define C_SHAPE "\033[38;5;45m"
 
 int cdr_open(CDR *cdr, const char *path)
 {
@@ -22,7 +48,6 @@ int cdr_open(CDR *cdr, const char *path)
     cdr->file->path = strdup(path);
     cdr->file->filename = cdr_get_filename_from_path(path);
 
-    
     cdr->codec = cdr_init_codec();
 
     if (!cdr->file->path)
@@ -80,27 +105,74 @@ static void print_color_inline(const char *name, const CDR_Color *color)
 {
     if (!color)
     {
-        printf("%s=NULL", name);
+        printf(C_GRAY "%s" C_RESET "=" C_RED "NULL" C_RESET, name);
         return;
     }
 
     if (color->type == CDR_PAINT_NONE)
     {
-        printf("%s=none", name);
+        printf(C_GRAY "%s" C_RESET "=" C_DIM "none" C_RESET, name);
         return;
     }
 
     if (color->type == CDR_PAINT_SOLID)
     {
-        printf("%s=#%02X%02X%02X", name, color->r, color->g, color->b);
+        printf(C_GRAY "%s" C_RESET "=" C_BGREEN "#%02X%02X%02X" C_RESET,
+               name, color->r, color->g, color->b);
 
         if (color->a != 255)
-            printf(" alpha=%u", color->a);
+            printf(" " C_YELLOW "alpha" C_RESET "=%u", color->a);
 
         return;
     }
 
-    printf("%s=%s", name, paint_type_name(color->type));
+    printf(C_GRAY "%s" C_RESET "=%s", name, paint_type_name(color->type));
+}
+
+static void print_transform(const CDR_Transform *t, int indent)
+{
+    if (!t)
+        return;
+
+    print_indent(indent);
+
+    printf(C_BMAG "TRANSFORM" C_RESET " ");
+
+    printf(C_CYAN "pos" C_RESET "=(" C_BGREEN "%.3f" C_RESET ", " C_BGREEN "%.3f" C_RESET ") ",
+           t->x / 100000, t->y / 100000);
+
+    printf(C_CYAN "size" C_RESET "=(" C_BGREEN "%.3f" C_RESET " x " C_BGREEN "%.3f" C_RESET ") ",
+           t->w / 100000, t->h / 100000);
+
+    printf(C_CYAN "scale" C_RESET "=(" C_YELLOW "%.3f" C_RESET ", " C_YELLOW "%.3f" C_RESET ") ",
+           t->scale_x, t->scale_y);
+
+    printf(C_CYAN "rot" C_RESET "=" C_BYELLOW "%.3f" C_RESET " ",
+           t->rotation);
+
+    printf(C_CYAN "skew" C_RESET "=(" C_YELLOW "%.3f" C_RESET ", " C_YELLOW "%.3f" C_RESET ") ",
+           t->skew_x, t->skew_y);
+
+    printf(C_CYAN "origin" C_RESET "=(" C_GRAY "%.3f" C_RESET ", " C_GRAY "%.3f" C_RESET ") ",
+           t->origin_x, t->origin_y);
+
+    printf(C_GRAY "flags" C_RESET "=[matrix:%d decomposed:%d origin:%d identity:%d flip_x:%d flip_y:%d] ",
+           t->has_matrix,
+           t->has_decomposed,
+           t->has_origin,
+           t->is_identity,
+           t->is_flipped_x,
+           t->is_flipped_y);
+
+    printf(C_CYAN "matrix" C_RESET "=(" C_GRAY "%.3f %.3f %.3f %.3f %.3f %.3f" C_RESET ")",
+           t->m[0],
+           t->m[1],
+           t->m[2],
+           t->m[3],
+           t->m[4],
+           t->m[5]);
+
+    printf("\n");
 }
 
 static void print_style(const CDR_Style *style, int indent)
@@ -110,17 +182,24 @@ static void print_style(const CDR_Style *style, int indent)
 
     print_indent(indent);
 
-    printf("STYLE ");
+    printf(C_BBLUE "STYLE" C_RESET " ");
 
     print_color_inline("fill", &style->fill);
     printf(" ");
 
     print_color_inline("stroke", &style->stroke);
 
-    printf(" stroke_width=%.2f", style->stroke_width);
-    printf(" opacity=%.2f", style->opacity);
-    printf(" fill_opacity=%.2f", style->fill_opacity);
-    printf(" stroke_opacity=%.2f", style->stroke_opacity);
+    printf(" " C_CYAN "stroke_width" C_RESET "=" C_YELLOW "%.3f" C_RESET,
+           style->stroke_width);
+
+    printf(" " C_CYAN "opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET,
+           style->opacity);
+
+    printf(" " C_CYAN "fill_opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET,
+           style->fill_opacity);
+
+    printf(" " C_CYAN "stroke_opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET,
+           style->stroke_opacity);
 
     printf("\n");
 }
@@ -135,17 +214,25 @@ static void print_object(CDR_Object *obj, int indent)
     switch (obj->type)
     {
     case CDR_OBJ_RECT:
-        printf("RECT x=%.2f y=%.2f w=%.2f h=%.2f rx=%.2f ry=%.2f\n",
-               obj->data.rect.x,
-               obj->data.rect.y,
-               obj->data.rect.width,
-               obj->data.rect.height,
+    {
+        double w = fabs(cdr_internal_to_cm(obj->data.rect.width));
+        double h = fabs(cdr_internal_to_cm(obj->data.rect.height));
+
+        printf(C_SHAPE "RECT" C_RESET " w=" C_YELLOW "%.2f cm" C_RESET
+                       " h=" C_YELLOW "%.2f cm" C_RESET
+                       " rx=%.2f ry=%.2f\n",
+               w,
+               h,
                obj->data.rect.rx,
                obj->data.rect.ry);
-        break;
+    }
+    break;
 
     case CDR_OBJ_ELLIPSE:
-        printf("ELLIPSE width=%d height=%d start_angle=%d end_angle=%d\n",
+        printf(C_SHAPE "ELLIPSE" C_RESET
+                       " width=" C_YELLOW "%d" C_RESET
+                       " height=" C_YELLOW "%d" C_RESET
+                       " start_angle=%d end_angle=%d\n",
                obj->data.ellipse.width,
                obj->data.ellipse.height,
                obj->data.ellipse.start_angle,
@@ -153,7 +240,12 @@ static void print_object(CDR_Object *obj, int indent)
         break;
 
     case CDR_OBJ_TEXT:
-        printf("TEXT \"%s\" x=%.2f y=%.2f font=\"%s\" size=%.2f bold=%d italic=%d underline=%d\n",
+        printf(C_SHAPE "TEXT" C_RESET " " C_WHITE "\"%s\"" C_RESET
+                       " x=" C_YELLOW "%.2f" C_RESET
+                       " y=" C_YELLOW "%.2f" C_RESET
+                       " font=" C_GREEN "\"%s\"" C_RESET
+                       " size=" C_YELLOW "%.2f" C_RESET
+                       " bold=%d italic=%d underline=%d\n",
                obj->data.text.text ? obj->data.text.text : "",
                obj->data.text.x,
                obj->data.text.y,
@@ -165,7 +257,10 @@ static void print_object(CDR_Object *obj, int indent)
         break;
 
     case CDR_OBJ_BITMAP:
-        printf("BITMAP size=%zu x=%.2f y=%.2f w=%.2f h=%.2f mime=\"%s\"\n",
+        printf(C_SHAPE "BITMAP" C_RESET
+                       " size=" C_YELLOW "%zu" C_RESET
+                       " x=%.2f y=%.2f w=%.2f h=%.2f"
+                       " mime=" C_GREEN "\"%s\"" C_RESET "\n",
                obj->data.bitmap.size,
                obj->data.bitmap.x,
                obj->data.bitmap.y,
@@ -175,7 +270,10 @@ static void print_object(CDR_Object *obj, int indent)
         break;
 
     case CDR_OBJ_CURVE:
-        printf("CURVE nodes=%zu segments=%zu closed=%d\n",
+        printf(C_SHAPE "CURVE" C_RESET
+                       " nodes=" C_YELLOW "%zu" C_RESET
+                       " segments=" C_YELLOW "%zu" C_RESET
+                       " closed=%d\n",
                obj->data.curve.node_count,
                obj->data.curve.segment_count,
                obj->data.curve.closed);
@@ -185,7 +283,10 @@ static void print_object(CDR_Object *obj, int indent)
             const CDR_Node *node = &obj->data.curve.nodes[i];
 
             print_indent(indent + 2);
-            printf("NODE[%zu] x=%.2f y=%.2f type=%d type_hex=0x%X\n",
+            printf(C_GRAY "NODE[%zu]" C_RESET
+                          " x=" C_YELLOW "%.2f" C_RESET
+                          " y=" C_YELLOW "%.2f" C_RESET
+                          " type=%d type_hex=" C_MAGENTA "0x%X" C_RESET "\n",
                    i,
                    node->x,
                    node->y,
@@ -198,7 +299,8 @@ static void print_object(CDR_Object *obj, int indent)
             const CDR_Segment *segment = &obj->data.curve.segments[i];
 
             print_indent(indent + 2);
-            printf("SEGMENT[%zu] start=%d end=%d\n",
+            printf(C_GRAY "SEGMENT[%zu]" C_RESET
+                          " start=%d end=%d\n",
                    i,
                    segment->start_node,
                    segment->end_node);
@@ -207,36 +309,50 @@ static void print_object(CDR_Object *obj, int indent)
         break;
 
     case CDR_OBJ_POLYGON:
-        printf("POLYGON cx=%.2f\n",
-               obj->data.polygon.cx);
+        printf(C_SHAPE "POLYGON" C_RESET
+                       " sides_count=" C_YELLOW "%d" C_RESET
+                       " sharpness=" C_YELLOW "%d" C_RESET "\n",
+               obj->data.polygon.sides_count,
+               obj->data.polygon.sharpness);
+
         break;
 
     case CDR_OBJ_TABLE:
-        printf("TABLE cx=%.2f\n",
-               obj->data.table.cx);
+        printf(C_SHAPE "TABLE" C_RESET
+                       " cx=" C_YELLOW "%.2f" C_RESET "\n",
+               obj->data.table.num);
+
         break;
 
     default:
-        printf("UNKNOWN OBJECT type=%d\n", obj->type);
+        printf(C_BRED "UNKNOWN OBJECT" C_RESET
+                      " type=" C_RED "%d" C_RESET "\n",
+               obj->type);
         break;
     }
 
     print_style(&obj->style, indent + 1);
+    print_transform(&obj->transform, indent + 1);
 }
-
 void cdr_print(CDR *cdr)
 {
     if (!cdr)
     {
-        printf("CDR: NULL\n");
+        printf(C_BRED "CDR: NULL" C_RESET "\n");
         return;
     }
 
-    printf("CDR Document\n");
-    printf("filename: %s\n", cdr->file->filename);
-    printf("Path: %s\n", cdr->file->path);
-    printf("Version: %d\n", cdr->version);
-    printf("Pages: %zu\n", cdr->page_count);
+    printf("\n");
+    printf(C_BCYAN "╔══════════════════════════════════════╗\n" C_RESET);
+    printf(C_BCYAN "║            CDR Document              ║\n" C_RESET);
+    printf(C_BCYAN "╚══════════════════════════════════════╝\n" C_RESET);
+
+    printf(C_CYAN "filename" C_RESET ": " C_WHITE "%s" C_RESET "\n", cdr->file->filename);
+    printf(C_CYAN "Path" C_RESET ": " C_GRAY "%s" C_RESET "\n", cdr->file->path);
+    printf(C_CYAN "Version" C_RESET ": " C_YELLOW "%d" C_RESET "\n", cdr->version);
+    printf(C_CYAN "Pages" C_RESET ": " C_YELLOW "%zu" C_RESET "\n", cdr->page_count);
+
+    printf("\n");
 
     for (size_t i = 0; i < cdr->page_count; i++)
     {
@@ -244,27 +360,38 @@ void cdr_print(CDR *cdr)
 
         print_indent(1);
 
-        printf("Page %zu (%.2f x %.2f)\n",
+        printf(C_BBLUE "Page %zu" C_RESET
+                       " (" C_YELLOW "%.2f" C_RESET
+                       " x " C_YELLOW "%.2f" C_RESET ")\n",
                i,
                page->width,
                page->height);
 
         for (size_t j = 0; j < page->layer_count; j++)
         {
-
             CDR_Layer *layer = &page->layers[j];
 
             print_indent(2);
-            printf("Layer %zu \"%s\" visible=%d locked=%d\n",
+
+            printf(C_BMAG "Layer %zu" C_RESET
+                          " " C_WHITE "\"%s\"" C_RESET
+                          " visible=%s%d%s"
+                          " locked=%s%d%s\n",
                    j,
                    layer->name ? layer->name : "",
+                   layer->visible ? C_BGREEN : C_BRED,
                    layer->visible,
-                   layer->locked);
+                   C_RESET,
+                   layer->locked ? C_BRED : C_BGREEN,
+                   layer->locked,
+                   C_RESET);
 
             for (size_t k = 0; k < layer->object_count; k++)
             {
                 print_object(&layer->objects[k], 3);
             }
         }
+
+        printf("\n");
     }
 }

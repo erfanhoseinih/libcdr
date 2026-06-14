@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/mnt/c/Users/erfan/Desktop/libcdr/include -I/mnt/c/Users/erfan/Desktop/libcdr/src -I/mnt/c/Users/erfan/Desktop/libcdr/src/core -I/mnt/c/Users/erfan/Desktop/libcdr/miniz -I/mnt/c/Users/erfan/Desktop/libcdr/miniz/build -I/mnt/c/Users/erfan/Desktop/libcdr/src/decode -I/mnt/c/Users/erfan/Desktop/libcdr/src/riff -I/mnt/c/Users/erfan/Desktop/libcdr/src/xml -I/mnt/c/Users/erfan/Desktop/libcdr/src/json -I/mnt/c/Users/erfan/Desktop/libcdr/src/zip -I/mnt/c/Users/erfan/Desktop/libcdr/src/deflate
+C_INCLUDES = -I/mnt/e/projects/c/projects/libcdr/include -I/mnt/e/projects/c/projects/libcdr/src -I/mnt/e/projects/c/projects/libcdr/src/core -I/mnt/e/projects/c/projects/libcdr/miniz -I/mnt/e/projects/c/projects/libcdr/miniz/build -I/mnt/e/projects/c/projects/libcdr/src/parse -I/mnt/e/projects/c/projects/libcdr/src/riff -I/mnt/e/projects/c/projects/libcdr/src/xml -I/mnt/e/projects/c/projects/libcdr/src/json -I/mnt/e/projects/c/projects/libcdr/src/zip -I/mnt/e/projects/c/projects/libcdr/src/deflate
 
 C_FLAGS = -O3 -DNDEBUG -std=gnu11
 

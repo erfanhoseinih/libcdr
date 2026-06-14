@@ -1,5 +1,5 @@
 CMakeFiles/cdr.dir/src/api/convert.c.o: \
- /mnt/c/Users/erfan/Desktop/libcdr/src/api/convert.c \
+ /mnt/e/projects/c/projects/libcdr/src/api/convert.c \
  /usr/include/stdc-predef.h /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -32,7 +32,7 @@ CMakeFiles/cdr.dir/src/api/convert.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
- /mnt/c/Users/erfan/Desktop/libcdr/include/cdr.h /usr/include/stdio.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr.h /usr/include/stdio.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \

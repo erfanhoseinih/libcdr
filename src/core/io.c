@@ -84,7 +84,6 @@ int cdr_io_write_file(CDR_File *file, const CDR_Buffer *in)
     if (written != in->size)
         return 1;
 
- 
     if (fflush(file->fp) != 0)
         return 1;
 

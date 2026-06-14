@@ -1,4 +1,4 @@
-prefix=/mnt/c/Users/erfan/Desktop/libcdr/build-gnu
+prefix=/mnt/e/projects/c/projects/libcdr/build-gnu
 exec_prefix=${prefix}
 libdir=${exec_prefix}/
 includedir=${prefix}//miniz

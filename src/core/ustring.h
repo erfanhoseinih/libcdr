@@ -73,4 +73,10 @@ void cdr_string_init(CDR_String *str);
  */
 void cdr_string_clear(CDR_String *str);
 
+double cdr_string_to_double(const char *s);
+
+float cdr_string_to_float(const char *s);
+
+int cdr_string_to_int(const char *s);
+
 #endif

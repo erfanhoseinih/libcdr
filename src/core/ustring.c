@@ -171,3 +171,52 @@ void cdr_string_debug_print(const char *label, const CDR_String *str)
         printf("%s: (null)\n", label ? label : "(null)");
     }
 }
+
+
+double cdr_string_to_double(const char *s)
+{
+    char *end;
+    double v;
+
+    if (!s)
+        return 0.0;
+
+    v = strtod(s, &end);
+
+    if (end == s)
+        return 0.0; /* conversion failed */
+
+    return v;
+}
+
+float cdr_string_to_float(const char *s)
+{
+    char *end;
+    float v;
+
+    if (!s)
+        return 0.0f;
+
+    v = strtof(s, &end);
+
+    if (end == s)
+        return 0.0f;
+
+    return v;
+}
+
+int cdr_string_to_int(const char *s)
+{
+    char *end;
+    long v;
+
+    if (!s)
+        return 0;
+
+    v = strtol(s, &end, 10);
+
+    if (end == s)
+        return 0;
+
+    return (int)v;
+}

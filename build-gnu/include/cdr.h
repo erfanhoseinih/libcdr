@@ -49,9 +49,8 @@ typedef enum
     CDR_VER_2700 = 2700  /* CorelDRAW 2025 */
 } CDR_Version;
 
- 
-
-typedef enum {
+typedef enum
+{
     CDR_PAINT_NONE = 0,
     CDR_PAINT_SOLID,
     CDR_PAINT_LINEAR_GRADIENT,
@@ -60,7 +59,8 @@ typedef enum {
     CDR_PAINT_UNKNOWN
 } CDR_PaintType;
 
-typedef enum {
+typedef enum
+{
     CDR_COLOR_MODEL_UNKNOWN = 0,
     CDR_COLOR_MODEL_RGB,
     CDR_COLOR_MODEL_CMYK,
@@ -69,7 +69,8 @@ typedef enum {
     CDR_COLOR_MODEL_LAB
 } CDR_ColorModel;
 
-typedef struct {
+typedef struct
+{
     char rgb_profile[64];
     char cmyk_profile[64];
     char grayscale_profile[64];
@@ -83,7 +84,8 @@ typedef struct {
     int has_grayscale_objects;
 } CDR_ColorContext;
 
-typedef struct {
+typedef struct
+{
     CDR_PaintType type;
 
     /*
@@ -131,14 +133,14 @@ typedef struct {
     /*
      * Metadata from original color definition.
      */
-    char source[16];  /* e.g. "USER" */
-    char id[64];      /* GUID */
-    char name[64];    /* spot/named color if available */
+    char source[16]; /* e.g. "USER" */
+    char id[64];     /* GUID */
+    char name[64];   /* spot/named color if available */
 
 } CDR_Color;
 
- 
-typedef struct {
+typedef struct
+{
     CDR_Color fill;
     CDR_Color stroke;
 
@@ -148,7 +150,6 @@ typedef struct {
     float fill_opacity;
     float stroke_opacity;
 } CDR_Style;
-
 
 typedef struct
 {
@@ -191,8 +192,7 @@ typedef struct
 
 typedef struct
 {
-    float x;
-    float y; // upper-left
+ 
     float width;
     float height;
 
@@ -233,7 +233,7 @@ typedef struct
 
 typedef struct
 {
-  
+
     int32_t width;
     int32_t height;
 
@@ -243,12 +243,13 @@ typedef struct
 
 typedef struct
 {
-    float cx;
+    float num;
 } CDR_Table;
 
 typedef struct
 {
-    float cx;
+    int sides_count;
+    int sharpness;
 } CDR_Polygon;
 
 typedef enum
@@ -265,9 +266,123 @@ typedef enum
 
 } CDR_ObjectType;
 
+typedef enum
+{
+    CDR_TRANSFORM_ORDER_TRS = 0, /* translate -> rotate -> scale */
+    CDR_TRANSFORM_ORDER_TSR,
+    CDR_TRANSFORM_ORDER_RTS,
+    CDR_TRANSFORM_ORDER_RST,
+    CDR_TRANSFORM_ORDER_STR,
+    CDR_TRANSFORM_ORDER_SRT,
+    CDR_TRANSFORM_ORDER_MATRIX /* unknown/custom matrix */
+} CDR_TransformOrder;
+
 typedef struct
 {
+    /*
+     * 2D affine transform matrix.
+     *
+     * Stored in SVG-compatible order:
+     *
+     *   m[0] = a
+     *   m[1] = b
+     *   m[2] = c
+     *   m[3] = d
+     *   m[4] = e / tx
+     *   m[5] = f / ty
+     *
+     * Matrix form:
+     *
+     *   | a c e |
+     *   | b d f |
+     *   | 0 0 1 |
+     *
+     * Point transform:
+     *
+     *   x' = a*x + c*y + e
+     *   y' = b*x + d*y + f
+     *
+     * SVG:
+     *
+     *   matrix(a b c d e f)
+     */
     float m[6];
+
+    /*
+     * Decomposed/readable values.
+     * These fields are useful for debugging, printing and exporters.
+     *
+     * They should be treated as cached/decomposed data.
+     * The matrix above should remain the authoritative value.
+     */
+
+    /* Translation / position */
+    double x;
+    double y;
+
+    float w;
+    float h;
+
+    /*
+     * Scale.
+     * scale_x = 1.0 and scale_y = 1.0 means no scale.
+     * Negative scale can represent mirror/flip.
+     */
+    float scale_x;
+    float scale_y;
+
+    /*
+     * Rotation angle in degrees.
+     * Positive direction depends on coordinate system.
+     * In SVG/math coordinate system it is usually counter-clockwise.
+     */
+    float rotation;
+
+    /*
+     * Skew/shear angles in degrees.
+     * Useful for italic text, slanted objects, transformed shapes, etc.
+     */
+    float skew_x;
+    float skew_y;
+
+    /*
+     * Pivot/origin point for rotation/scale.
+     * Many editors rotate/scale objects around their center or custom origin.
+     */
+    float origin_x;
+    float origin_y;
+
+    /*
+     * Optional object bounds after transform.
+     * Useful if parser already knows transformed bbox.
+     * Not always available.
+     */
+    float bbox_x;
+    float bbox_y;
+    float bbox_width;
+    float bbox_height;
+
+    /*
+     * Flags.
+     */
+    int has_matrix;     /* matrix data is valid */
+    int has_decomposed; /* x/y/scale/rotation/skew fields are valid */
+    int has_origin;     /* origin_x/origin_y are valid */
+    int has_bbox;       /* bbox fields are valid */
+
+    /*
+     * Convenience flags.
+     */
+    int is_identity;  /* no transform */
+    int is_flipped_x; /* mirrored horizontally */
+    int is_flipped_y; /* mirrored vertically */
+
+    /*
+     * Transform composition order if known.
+     * If data came only as matrix from CDR, use CDR_TRANSFORM_ORDER_MATRIX.
+     */
+    CDR_TransformOrder order;
+
 } CDR_Transform;
 
 typedef struct CDR_Object
@@ -373,7 +488,7 @@ CDR_Object *cdr_text(CDR_Layer *layer, const char *text, float x, float y);
 
 CDR_Object *cdr_bitmap(CDR_Layer *layer, const void *data, size_t size, float x, float y, float w, float h);
 
-CDR_Object *cdr_polygon(CDR_Layer *layer, float cx);
+CDR_Object *cdr_polygon(CDR_Layer *layer, int sides_count, int sharpness);
 
 CDR_Object *cdr_curve(CDR_Layer *layer);
 
@@ -386,8 +501,6 @@ static CDR_Color cdr_color_none(void);
 static CDR_Color cdr_color_rgba(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 
 static CDR_Style cdr_style_default(void);
-
-static int cdr_hex_to_color(const char *hex, CDR_Color *out);
 
 void cdr_object_set_fill(CDR_Object *obj, const char *hex);
 
@@ -404,4 +517,8 @@ void cdr_object_set_opacity(CDR_Object *obj, float opacity);
 void cdr_object_set_fill_opacity(CDR_Object *obj, float opacity);
 
 void cdr_object_set_stroke_opacity(CDR_Object *obj, float opacity);
+
+char *cdr_path_without_ext(const char *path);
+
+int cdr_debug_unzip(const char *input, const char *outdir);
 #endif

@@ -9,10 +9,9 @@
 #include "codec.h"
 #include "zip.h"
 #include "detect.h"
-#include "decode.h"
 #include "io.h"
 
-int cdr_write(CDR *cdr)
+int cdr_encode(CDR *cdr)
 {
     return 0;
 }

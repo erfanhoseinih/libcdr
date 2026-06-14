@@ -8,10 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.c" "miniz/CMakeFiles/miniz.dir/miniz.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz.c.o.d"
-  "/mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tdef.c" "miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o.d"
-  "/mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tinfl.c" "miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o.d"
-  "/mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.c" "miniz/CMakeFiles/miniz.dir/miniz_zip.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz_zip.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/miniz/miniz.c" "miniz/CMakeFiles/miniz.dir/miniz.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/miniz/miniz_tdef.c" "miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz_tdef.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.c" "miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz_tinfl.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.c" "miniz/CMakeFiles/miniz.dir/miniz_zip.c.o" "gcc" "miniz/CMakeFiles/miniz.dir/miniz_zip.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

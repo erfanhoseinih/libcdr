@@ -174,10 +174,9 @@ static CDR_XML_Attribute *cdr_xml_read_attribute(CDR_XML_Parser *p)
 
     cdr_xml_skip_space(p);
 
-    // 3) باید '=' بیاید
     if (p->pos >= p->length || p->data[p->pos] != '=')
     {
-        // XML invalid; می‌توانی stricter باشی یا فقط برگردی
+
         free(attrib->name);
         free(attrib);
         return NULL;

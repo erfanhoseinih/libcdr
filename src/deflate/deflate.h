@@ -4,7 +4,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
- 
 int cdr_deflate_decompress(
     const uint8_t *input,
     size_t input_size,

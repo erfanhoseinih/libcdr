@@ -7,11 +7,10 @@
 #include <inttypes.h>
 
 #include "codec.h"
-#include "decode.h"
+#include "parse.h"
 #include "utils.h"
 #include "tokens.h"
 #include "riff.h"
-
 
 static void print_fourcc(const char s[4])
 {

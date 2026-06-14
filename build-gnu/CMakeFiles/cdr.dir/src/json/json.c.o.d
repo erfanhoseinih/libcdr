@@ -1,5 +1,5 @@
 CMakeFiles/cdr.dir/src/json/json.c.o: \
- /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.c \
+ /mnt/e/projects/c/projects/libcdr/src/json/json.c \
  /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -48,4 +48,4 @@ CMakeFiles/cdr.dir/src/json/json.c.o: \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
  /usr/include/ctype.h /usr/include/x86_64-linux-gnu/bits/endian.h \
  /usr/include/x86_64-linux-gnu/bits/endianness.h \
- /mnt/c/Users/erfan/Desktop/libcdr/src/json/json.h
+ /mnt/e/projects/c/projects/libcdr/src/json/json.h

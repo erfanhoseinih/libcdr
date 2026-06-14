@@ -23,6 +23,11 @@ set(LIBCDR_SOURCES
     src/core/io.c
     src/core/ustring.c
     src/core/color.c
+    src/core/measure.c
+    src/core/debug.c
+    src/core/transform.c
+    
+
 
     src/riff/riff_reader.c
     src/riff/riff_utils.c
@@ -38,8 +43,10 @@ set(LIBCDR_SOURCES
     
     src/zip/zip.c
 
-    src/decode/decode.c
-    src/decode/parse.c
+    src/parse/layout_loader.c
+    src/parse/parse_chunks.c
+    src/parse/parse_metadata.c
+    src/parse/parse.c
 
     src/export/svg.c
 
@@ -54,7 +61,7 @@ target_include_directories(cdr
         ${PROJECT_SOURCE_DIR}/miniz
         ${PROJECT_SOURCE_DIR}/miniz/build
         ${PROJECT_SOURCE_DIR}/src
-        ${PROJECT_SOURCE_DIR}/src/decode
+        ${PROJECT_SOURCE_DIR}/src/parse
         ${PROJECT_SOURCE_DIR}/src/riff
         ${PROJECT_SOURCE_DIR}/src/xml
         ${PROJECT_SOURCE_DIR}/src/json

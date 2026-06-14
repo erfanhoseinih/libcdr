@@ -204,7 +204,7 @@ typedef struct
     float param7;
     uint32_t param8;
     uint32_t param9;
-    uint32_t param10;
+    uint32_t sharpness;
     uint32_t param11;
 
 } CDR_Layout_Loda_Setting_Polygon;
@@ -307,8 +307,6 @@ typedef union
     CDR_Layout_Loda_Polygon polygon;
     CDR_Layout_Loda_Common_Shape common_shape;
 } CDR_Layout_Loda_Shape;
-
- 
 
 typedef struct CDR_Layout_Loda
 {
@@ -486,6 +484,9 @@ typedef struct CDR_Layout_Flags
     uint32_t size;
     uint32_t offset;
 
+    uint8_t locked;
+    uint8_t visible;
+
 } CDR_Layout_Flags;
 
 typedef struct CDR_Layout_Object
@@ -515,7 +516,7 @@ typedef struct CDR_Layout_Object
 
 typedef struct CDR_Layout_Layer
 {
-    uint32_t flags;
+    CDR_Layout_Flags flags;
     uint32_t layer_id;
     size_t object_count;
     CDR_Layout_Object **objects;
@@ -590,6 +591,7 @@ typedef struct
     CDR_Layout_Layer *current_layer;
     CDR_Layout_Object *current_object;
     CDR_Layout_Shape_Type current_shape_type;
+    CDR_TokenType node_parent;
 } CDR_Codec_Context;
 
 /* =========================
@@ -635,7 +637,7 @@ typedef struct
     float y;
     float k;
 
-    float extra; /* مثل tint / shade / opacity factor */
+    float extra;
     char id[64];
 } CDR_ParsedColor;
 

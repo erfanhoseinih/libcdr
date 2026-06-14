@@ -2,6 +2,7 @@
 #include <string.h>
 #include "cdr.h"
 #include "context.h"
+#include "color.h"
 
 #define INITIAL_CAPACITY 4
 
@@ -89,23 +90,21 @@ CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height)
     if (!cdr)
         return NULL;
 
-    /* اگر از قبل صفحه مستر تنظیم شده بود، محتوای داینامیک آن (لایه‌ها/آبجکت‌ها) را آزاد می‌کنیم */
+ 
     if (cdr->has_master_page)
     {
         cdr_page_clear(&cdr->master_page);
     }
 
-    /* ریست کردن ساختار تعبیه شده */
+ 
     memset(&cdr->master_page, 0, sizeof(CDR_Page));
 
-    cdr->master_page.index = -1; /* ایندکس خاص برای مشخص کردن صفحه مستر */
+    cdr->master_page.index = -1;  
     cdr->master_page.width = width;
     cdr->master_page.height = height;
-
-    /* فعال کردن فلگ وجود صفحه مستر */
+ 
     cdr->has_master_page = true;
-
-    /* بازگرداندن اشاره‌گر به این فیلد تعبیه شده */
+ 
     return &cdr->master_page;
 }
 
@@ -217,8 +216,8 @@ CDR_Object *cdr_rect(
     if (!obj)
         return NULL;
 
-    obj->data.rect.x = x;
-    obj->data.rect.y = y;
+    obj->transform.x = x;
+    obj->transform.y = y;
     obj->data.rect.width = width;
     obj->data.rect.height = height;
 
@@ -241,7 +240,7 @@ CDR_Object *cdr_ellipse(
 
     if (!obj)
         return NULL;
- 
+
     obj->data.ellipse.width = width;
     obj->data.ellipse.height = height;
     obj->data.ellipse.start_angle = start_angle;
@@ -317,14 +316,15 @@ CDR_Object *cdr_bitmap(
 
 CDR_Object *cdr_polygon(
     CDR_Layer *layer,
-    float cx)
+    int sides_count, int sharpness)
 {
     CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_POLYGON);
     if (!obj)
         return NULL;
 
-    obj->data.polygon.cx = cx;
-    // فیلدهای دیگر بعداً اینجا اضافه شوند
+    obj->data.polygon.sides_count = sides_count;
+    obj->data.polygon.sharpness = sharpness;
+ 
     return obj;
 }
 
@@ -345,7 +345,6 @@ CDR_Object *cdr_curve(CDR_Layer *layer)
     return obj;
 }
 
- 
 int cdr_curve_add_node(CDR_Object *obj, float x, float y, int type)
 {
     if (!obj || obj->type != CDR_OBJ_CURVE)
@@ -381,10 +380,9 @@ CDR_Object *cdr_table(
     if (!obj)
         return NULL;
 
-    obj->data.table.cx = cx;
+    obj->data.table.num = cx;
     return obj;
 }
-
 
 static CDR_Color cdr_color_none(void)
 {
@@ -427,7 +425,6 @@ static CDR_Style cdr_style_default(void)
 
     return style;
 }
-
 
 void cdr_object_set_fill(CDR_Object *obj, const char *hex)
 {

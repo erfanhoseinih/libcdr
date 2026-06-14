@@ -1,7 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800.000000" height="600.000000" viewBox="0 0 800.000000 600.000000">
-<g id="Layer 1">
-<rect x="10.000000" y="10.000000" width="200.000000" height="100.000000" fill="none" stroke="black" />
-<ellipse cx="300" cy="200" rx="50" ry="50" fill="none" stroke="black" />
-<text x="400.000000" y="300.000000" font-size="12.000000">Hello</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200.0mm" height="200.0mm" viewBox="0 0 200.000000 200.000000">
+<rect width="100%" height="100%" fill="white"/>
+<g transform="scale(1,-1) translate(0,-200.000000)">
+<g id="layer_4" name="Layer" opacity="1.0">
+</g>
+<g id="layer_3" name="Layer" opacity="1.0">
+<rect x="16.33" y="15.10" width="169.23" height="25.48" fill="none" stroke="rgb(0,0,0)" stroke-width="0.176400" stroke-opacity="1.000000" />
+<rect x="104.94" y="9.01" width="92.41" height="109.52" fill="none" stroke="rgb(0,0,0)" stroke-width="0.176400" stroke-opacity="1.000000" />
+<rect x="49.42" y="24.22" width="78.72" height="86.33" fill="none" stroke="rgb(0,0,0)" stroke-width="0.176400" stroke-opacity="1.000000" />
+<rect x="71.09" y="5.97" width="5.70" height="75.68" fill="none" stroke="rgb(0,0,0)" stroke-width="0.176400" stroke-opacity="1.000000" />
+</g>
+<g id="layer_2" name="Layer" opacity="1.0">
+</g>
+<g id="layer_1" name="Layer" opacity="1.0">
+</g>
+<g id="layer_0" name="Layer" opacity="1.0">
+</g>
 </g>
 </svg>

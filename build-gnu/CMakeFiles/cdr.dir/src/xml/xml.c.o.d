@@ -1,5 +1,5 @@
 CMakeFiles/cdr.dir/src/xml/xml.c.o: \
- /mnt/c/Users/erfan/Desktop/libcdr/src/xml/xml.c \
+ /mnt/e/projects/c/projects/libcdr/src/xml/xml.c \
  /usr/include/stdc-predef.h /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -48,4 +48,4 @@ CMakeFiles/cdr.dir/src/xml/xml.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
- /mnt/c/Users/erfan/Desktop/libcdr/src/xml/xml.h
+ /mnt/e/projects/c/projects/libcdr/src/xml/xml.h

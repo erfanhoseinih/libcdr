@@ -1,5 +1,5 @@
 tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o: \
- /mnt/c/Users/erfan/Desktop/libcdr/tools/cdrunzip.c \
+ /mnt/e/projects/c/projects/libcdr/tools/cdrunzip.c \
  /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -64,8 +64,8 @@ tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o: \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/stat.h \
  /usr/include/x86_64-linux-gnu/bits/struct_stat.h \
- /mnt/c/Users/erfan/Desktop/libcdr/src/zip/zip.h \
- /mnt/c/Users/erfan/Desktop/libcdr/include/cdr.h \
+ /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \

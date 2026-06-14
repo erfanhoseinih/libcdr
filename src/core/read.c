@@ -9,7 +9,7 @@
 #include "codec.h"
 #include "zip.h"
 #include "detect.h"
-#include "decode.h"
+#include "parse.h"
 #include "io.h"
 
 int cdr_read(CDR *cdr)
@@ -37,7 +37,7 @@ int cdr_read(CDR *cdr)
 
     cdr_detect_version(cdr);
  
-    cdr_decode(cdr);
+    cdr_parse(cdr);
 
     return 0;
 }

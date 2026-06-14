@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "decode.h"
+#include "parse.h"
 #include "codec.h"
 #include "utils.h"
 #include "tokens.h"

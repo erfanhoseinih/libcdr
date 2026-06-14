@@ -1,8 +1,8 @@
 miniz/CMakeFiles/miniz.dir/miniz_zip.c.o: \
- /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.c \
+ /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.c \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz.h \
- /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz/miniz_export.h \
+ /mnt/e/projects/c/projects/libcdr/miniz/miniz.h \
+ /mnt/e/projects/c/projects/libcdr/build-gnu/miniz/miniz_export.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h /usr/include/time.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -28,7 +28,7 @@ miniz/CMakeFiles/miniz.dir/miniz_zip.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
- /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_common.h \
+ /mnt/e/projects/c/projects/libcdr/miniz/miniz_common.h \
  /usr/include/assert.h /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
  /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
@@ -73,9 +73,9 @@ miniz/CMakeFiles/miniz.dir/miniz_zip.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
- /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tdef.h \
- /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_tinfl.h \
- /mnt/c/Users/erfan/Desktop/libcdr/miniz/miniz_zip.h \
+ /mnt/e/projects/c/projects/libcdr/miniz/miniz_tdef.h \
+ /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.h \
+ /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.h \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/stat.h \
  /usr/include/x86_64-linux-gnu/bits/struct_stat.h \

@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/c/Users/erfan/Desktop/libcdr/tools/cdr2svg.c" "tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.o" "gcc" "tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/tools/cdr2svg.c" "tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.o" "gcc" "tools/CMakeFiles/cdr2svg.dir/cdr2svg.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

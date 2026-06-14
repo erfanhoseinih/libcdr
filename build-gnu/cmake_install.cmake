@@ -1,8 +1,8 @@
-# Install script for directory: /mnt/c/Users/erfan/Desktop/libcdr
+# Install script for directory: /mnt/e/projects/c/projects/libcdr
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/mnt/c/Users/erfan/Desktop/libcdr/build-gnu")
+  set(CMAKE_INSTALL_PREFIX "/mnt/e/projects/c/projects/libcdr/build-gnu")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -44,24 +44,24 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/tools/cmake_install.cmake")
+  include("/mnt/e/projects/c/projects/libcdr/build-gnu/tools/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/miniz/cmake_install.cmake")
+  include("/mnt/e/projects/c/projects/libcdr/build-gnu/miniz/cmake_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/libcdr.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "/mnt/e/projects/c/projects/libcdr/build-gnu/libcdr.a")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles/cdr.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
+  include("/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/cdr.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "/mnt/c/Users/erfan/Desktop/libcdr/include/" FILES_MATCHING REGEX "/[^/]*\\.h$")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "/mnt/e/projects/c/projects/libcdr/include/" FILES_MATCHING REGEX "/[^/]*\\.h$")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -72,5 +72,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/mnt/c/Users/erfan/Desktop/libcdr/build-gnu/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/mnt/e/projects/c/projects/libcdr/build-gnu/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/c/Users/erfan/Desktop/libcdr
+CMAKE_SOURCE_DIR = /mnt/e/projects/c/projects/libcdr
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/c/Users/erfan/Desktop/libcdr/build-gnu
+CMAKE_BINARY_DIR = /mnt/e/projects/c/projects/libcdr/build-gnu
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,9 +132,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles /mnt/c/Users/erfan/Desktop/libcdr/build-gnu//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles /mnt/e/projects/c/projects/libcdr/build-gnu//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/erfan/Desktop/libcdr/build-gnu/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -407,6 +407,30 @@ src/core/context.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/context.c.s
 .PHONY : src/core/context.c.s
 
+src/core/debug.o: src/core/debug.c.o
+.PHONY : src/core/debug.o
+
+# target to build an object file
+src/core/debug.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/debug.c.o
+.PHONY : src/core/debug.c.o
+
+src/core/debug.i: src/core/debug.c.i
+.PHONY : src/core/debug.i
+
+# target to preprocess a source file
+src/core/debug.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/debug.c.i
+.PHONY : src/core/debug.c.i
+
+src/core/debug.s: src/core/debug.c.s
+.PHONY : src/core/debug.s
+
+# target to generate assembly for a file
+src/core/debug.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/debug.c.s
+.PHONY : src/core/debug.c.s
+
 src/core/detect.o: src/core/detect.c.o
 .PHONY : src/core/detect.o
 
@@ -454,6 +478,30 @@ src/core/io.s: src/core/io.c.s
 src/core/io.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/io.c.s
 .PHONY : src/core/io.c.s
+
+src/core/measure.o: src/core/measure.c.o
+.PHONY : src/core/measure.o
+
+# target to build an object file
+src/core/measure.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/measure.c.o
+.PHONY : src/core/measure.c.o
+
+src/core/measure.i: src/core/measure.c.i
+.PHONY : src/core/measure.i
+
+# target to preprocess a source file
+src/core/measure.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/measure.c.i
+.PHONY : src/core/measure.c.i
+
+src/core/measure.s: src/core/measure.c.s
+.PHONY : src/core/measure.s
+
+# target to generate assembly for a file
+src/core/measure.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/measure.c.s
+.PHONY : src/core/measure.c.s
 
 src/core/read.o: src/core/read.c.o
 .PHONY : src/core/read.o
@@ -503,6 +551,30 @@ src/core/tokens.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/tokens.c.s
 .PHONY : src/core/tokens.c.s
 
+src/core/transform.o: src/core/transform.c.o
+.PHONY : src/core/transform.o
+
+# target to build an object file
+src/core/transform.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/transform.c.o
+.PHONY : src/core/transform.c.o
+
+src/core/transform.i: src/core/transform.c.i
+.PHONY : src/core/transform.i
+
+# target to preprocess a source file
+src/core/transform.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/transform.c.i
+.PHONY : src/core/transform.c.i
+
+src/core/transform.s: src/core/transform.c.s
+.PHONY : src/core/transform.s
+
+# target to generate assembly for a file
+src/core/transform.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/transform.c.s
+.PHONY : src/core/transform.c.s
+
 src/core/ustring.o: src/core/ustring.c.o
 .PHONY : src/core/ustring.o
 
@@ -550,54 +622,6 @@ src/core/utils.s: src/core/utils.c.s
 src/core/utils.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/utils.c.s
 .PHONY : src/core/utils.c.s
-
-src/decode/decode.o: src/decode/decode.c.o
-.PHONY : src/decode/decode.o
-
-# target to build an object file
-src/decode/decode.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/decode/decode.c.o
-.PHONY : src/decode/decode.c.o
-
-src/decode/decode.i: src/decode/decode.c.i
-.PHONY : src/decode/decode.i
-
-# target to preprocess a source file
-src/decode/decode.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/decode/decode.c.i
-.PHONY : src/decode/decode.c.i
-
-src/decode/decode.s: src/decode/decode.c.s
-.PHONY : src/decode/decode.s
-
-# target to generate assembly for a file
-src/decode/decode.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/decode/decode.c.s
-.PHONY : src/decode/decode.c.s
-
-src/decode/parse.o: src/decode/parse.c.o
-.PHONY : src/decode/parse.o
-
-# target to build an object file
-src/decode/parse.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/decode/parse.c.o
-.PHONY : src/decode/parse.c.o
-
-src/decode/parse.i: src/decode/parse.c.i
-.PHONY : src/decode/parse.i
-
-# target to preprocess a source file
-src/decode/parse.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/decode/parse.c.i
-.PHONY : src/decode/parse.c.i
-
-src/decode/parse.s: src/decode/parse.c.s
-.PHONY : src/decode/parse.s
-
-# target to generate assembly for a file
-src/decode/parse.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/decode/parse.c.s
-.PHONY : src/decode/parse.c.s
 
 src/deflate/deflate.o: src/deflate/deflate.c.o
 .PHONY : src/deflate/deflate.o
@@ -694,6 +718,102 @@ src/json/json_utils.s: src/json/json_utils.c.s
 src/json/json_utils.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/json/json_utils.c.s
 .PHONY : src/json/json_utils.c.s
+
+src/parse/layout_loader.o: src/parse/layout_loader.c.o
+.PHONY : src/parse/layout_loader.o
+
+# target to build an object file
+src/parse/layout_loader.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/layout_loader.c.o
+.PHONY : src/parse/layout_loader.c.o
+
+src/parse/layout_loader.i: src/parse/layout_loader.c.i
+.PHONY : src/parse/layout_loader.i
+
+# target to preprocess a source file
+src/parse/layout_loader.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/layout_loader.c.i
+.PHONY : src/parse/layout_loader.c.i
+
+src/parse/layout_loader.s: src/parse/layout_loader.c.s
+.PHONY : src/parse/layout_loader.s
+
+# target to generate assembly for a file
+src/parse/layout_loader.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/layout_loader.c.s
+.PHONY : src/parse/layout_loader.c.s
+
+src/parse/parse.o: src/parse/parse.c.o
+.PHONY : src/parse/parse.o
+
+# target to build an object file
+src/parse/parse.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse.c.o
+.PHONY : src/parse/parse.c.o
+
+src/parse/parse.i: src/parse/parse.c.i
+.PHONY : src/parse/parse.i
+
+# target to preprocess a source file
+src/parse/parse.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse.c.i
+.PHONY : src/parse/parse.c.i
+
+src/parse/parse.s: src/parse/parse.c.s
+.PHONY : src/parse/parse.s
+
+# target to generate assembly for a file
+src/parse/parse.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse.c.s
+.PHONY : src/parse/parse.c.s
+
+src/parse/parse_chunks.o: src/parse/parse_chunks.c.o
+.PHONY : src/parse/parse_chunks.o
+
+# target to build an object file
+src/parse/parse_chunks.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_chunks.c.o
+.PHONY : src/parse/parse_chunks.c.o
+
+src/parse/parse_chunks.i: src/parse/parse_chunks.c.i
+.PHONY : src/parse/parse_chunks.i
+
+# target to preprocess a source file
+src/parse/parse_chunks.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_chunks.c.i
+.PHONY : src/parse/parse_chunks.c.i
+
+src/parse/parse_chunks.s: src/parse/parse_chunks.c.s
+.PHONY : src/parse/parse_chunks.s
+
+# target to generate assembly for a file
+src/parse/parse_chunks.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_chunks.c.s
+.PHONY : src/parse/parse_chunks.c.s
+
+src/parse/parse_metadata.o: src/parse/parse_metadata.c.o
+.PHONY : src/parse/parse_metadata.o
+
+# target to build an object file
+src/parse/parse_metadata.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_metadata.c.o
+.PHONY : src/parse/parse_metadata.c.o
+
+src/parse/parse_metadata.i: src/parse/parse_metadata.c.i
+.PHONY : src/parse/parse_metadata.i
+
+# target to preprocess a source file
+src/parse/parse_metadata.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_metadata.c.i
+.PHONY : src/parse/parse_metadata.c.i
+
+src/parse/parse_metadata.s: src/parse/parse_metadata.c.s
+.PHONY : src/parse/parse_metadata.s
+
+# target to generate assembly for a file
+src/parse/parse_metadata.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_metadata.c.s
+.PHONY : src/parse/parse_metadata.c.s
 
 src/riff/riff_reader.o: src/riff/riff_reader.c.o
 .PHONY : src/riff/riff_reader.o
@@ -950,30 +1070,33 @@ help:
 	@echo "... src/core/context.o"
 	@echo "... src/core/context.i"
 	@echo "... src/core/context.s"
+	@echo "... src/core/debug.o"
+	@echo "... src/core/debug.i"
+	@echo "... src/core/debug.s"
 	@echo "... src/core/detect.o"
 	@echo "... src/core/detect.i"
 	@echo "... src/core/detect.s"
 	@echo "... src/core/io.o"
 	@echo "... src/core/io.i"
 	@echo "... src/core/io.s"
+	@echo "... src/core/measure.o"
+	@echo "... src/core/measure.i"
+	@echo "... src/core/measure.s"
 	@echo "... src/core/read.o"
 	@echo "... src/core/read.i"
 	@echo "... src/core/read.s"
 	@echo "... src/core/tokens.o"
 	@echo "... src/core/tokens.i"
 	@echo "... src/core/tokens.s"
+	@echo "... src/core/transform.o"
+	@echo "... src/core/transform.i"
+	@echo "... src/core/transform.s"
 	@echo "... src/core/ustring.o"
 	@echo "... src/core/ustring.i"
 	@echo "... src/core/ustring.s"
 	@echo "... src/core/utils.o"
 	@echo "... src/core/utils.i"
 	@echo "... src/core/utils.s"
-	@echo "... src/decode/decode.o"
-	@echo "... src/decode/decode.i"
-	@echo "... src/decode/decode.s"
-	@echo "... src/decode/parse.o"
-	@echo "... src/decode/parse.i"
-	@echo "... src/decode/parse.s"
 	@echo "... src/deflate/deflate.o"
 	@echo "... src/deflate/deflate.i"
 	@echo "... src/deflate/deflate.s"
@@ -986,6 +1109,18 @@ help:
 	@echo "... src/json/json_utils.o"
 	@echo "... src/json/json_utils.i"
 	@echo "... src/json/json_utils.s"
+	@echo "... src/parse/layout_loader.o"
+	@echo "... src/parse/layout_loader.i"
+	@echo "... src/parse/layout_loader.s"
+	@echo "... src/parse/parse.o"
+	@echo "... src/parse/parse.i"
+	@echo "... src/parse/parse.s"
+	@echo "... src/parse/parse_chunks.o"
+	@echo "... src/parse/parse_chunks.i"
+	@echo "... src/parse/parse_chunks.s"
+	@echo "... src/parse/parse_metadata.o"
+	@echo "... src/parse/parse_metadata.i"
+	@echo "... src/parse/parse_metadata.s"
 	@echo "... src/riff/riff_reader.o"
 	@echo "... src/riff/riff_reader.i"
 	@echo "... src/riff/riff_reader.s"
