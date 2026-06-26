@@ -19,7 +19,6 @@ static int cdr_layout_object_get_bbox(const CDR_Layout_Object *o, float *x, floa
     if (!o || !x || !y || !w || !h)
         return -1;
 
- 
     float x0 = o->bbox.xmin;
     float y0 = o->bbox.ymin;
     float x1 = o->bbox.xmax;
@@ -58,7 +57,7 @@ static CDR_ObjectType cdr_map_shape_type(CDR_Layout_Shape_Type shape_type)
         return CDR_OBJ_POLYGON;
 
     default:
-        return CDR_OBJ_UNKNOWN;  
+        return CDR_OBJ_UNKNOWN;
     }
 }
 
@@ -381,6 +380,16 @@ int cdr_load_document(CDR *cdr)
                     CDR_Object *polygon = cdr_polygon(dst_layer, pl->setting.sides_count, pl->setting.sharpness);
                     if (!polygon)
                         return -1;
+
+                    if (pl->geometry.points)
+                    {
+                        for (uint32_t i = 0; i < pl->geometry.point_count; i++)
+                        {
+                          
+                            cdr_polygon_add_node(polygon, pl->geometry.points[i].x, pl->geometry.points[i].y, pl->geometry.points[i].type);
+                        }
+                    }
+
                     cdr_load_document_style(polygon, pl->styles);
                     cdr_load_document_transform(polygon, src_obj, page_w, page_h);
                     break;

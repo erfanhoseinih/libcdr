@@ -3,8 +3,13 @@
 #include <string.h>
 #include <cdr.h>
 
-int main()
+int main(int argc, char *argv[])
 {
+  if (argc < 2)
+  {
+    fprintf(stderr, "Usage: %s <input_file> <output_file>\n", argv[0]);
+    return 1;
+  }
 
   // // // drawing functions flow
 
@@ -75,10 +80,10 @@ int main()
    */
 
   cdr = cdr_create();
-  cdr_load(cdr, "./tests/data/assets/v26/2_shapes/polygon.cdr");
+  cdr_load(cdr, argv[1]);
 
   cdr_export_svg(cdr, "./test.svg");
-  cdr_debug_print(cdr);
+  // cdr_debug_print(cdr);
   cdr_debug_unzip(cdr->file->path, cdr_path_without_ext(cdr->file->path));
   cdr_print(cdr);
   cdr_destroy(cdr);

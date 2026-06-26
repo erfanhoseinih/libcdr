@@ -192,7 +192,7 @@ typedef struct
 
 typedef struct
 {
- 
+
     float width;
     float height;
 
@@ -250,6 +250,10 @@ typedef struct
 {
     int sides_count;
     int sharpness;
+
+    size_t node_count;
+    CDR_Node *nodes;
+
 } CDR_Polygon;
 
 typedef enum
@@ -489,6 +493,8 @@ CDR_Object *cdr_text(CDR_Layer *layer, const char *text, float x, float y);
 CDR_Object *cdr_bitmap(CDR_Layer *layer, const void *data, size_t size, float x, float y, float w, float h);
 
 CDR_Object *cdr_polygon(CDR_Layer *layer, int sides_count, int sharpness);
+
+int cdr_polygon_add_node(CDR_Object *obj, float x, float y, int type);
 
 CDR_Object *cdr_curve(CDR_Layer *layer);
 

@@ -90,21 +90,19 @@ CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height)
     if (!cdr)
         return NULL;
 
- 
     if (cdr->has_master_page)
     {
         cdr_page_clear(&cdr->master_page);
     }
 
- 
     memset(&cdr->master_page, 0, sizeof(CDR_Page));
 
-    cdr->master_page.index = -1;  
+    cdr->master_page.index = -1;
     cdr->master_page.width = width;
     cdr->master_page.height = height;
- 
+
     cdr->has_master_page = true;
- 
+
     return &cdr->master_page;
 }
 
@@ -324,8 +322,34 @@ CDR_Object *cdr_polygon(
 
     obj->data.polygon.sides_count = sides_count;
     obj->data.polygon.sharpness = sharpness;
- 
+    obj->data.polygon.node_count = 0;
+
     return obj;
+}
+
+int cdr_polygon_add_node(CDR_Object *obj, float x, float y, int type)
+{
+    if (!obj || obj->type != CDR_OBJ_POLYGON)
+        return -1;
+
+    CDR_Polygon *polygon = &obj->data.polygon;
+    size_t new_count = polygon->node_count + 1;
+ 
+    CDR_Node *new_nodes = (CDR_Node *)cdr_realloc_array(
+        polygon->nodes,
+        new_count,
+        sizeof(CDR_Node));
+
+    if (!new_nodes)
+        return -1;
+
+    polygon->nodes = new_nodes;
+    polygon->nodes[polygon->node_count].x = x;
+    polygon->nodes[polygon->node_count].y = y;
+    polygon->nodes[polygon->node_count].type = type;
+    polygon->node_count = new_count;
+
+    return 0;
 }
 
 /* ----------------------------- curve ------------------------------- */

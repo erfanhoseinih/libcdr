@@ -354,11 +354,10 @@ int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
 
             uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
             if (!json_utf16)
-                return 1; 
+                return 1;
 
             memcpy(json_utf16, ptr + json_offset + 4, json_size);
 
-           
             json_utf16[json_size / sizeof(uint16_t)] = 0;
 
             cdr_string_set_utf16(&txsm->json, json_utf16, json_size);
@@ -376,11 +375,10 @@ int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
         {
             char *json_utf8 = malloc(json_size + 1);
             if (!json_utf8)
-                return 1;  
+                return 1;
 
             memcpy(json_utf8, ptr + json_offset + 4, json_size);
 
-        
             json_utf8[json_size] = '\0';
 
             cdr_string_set_utf8(&txsm->json, json_utf8, json_size);
@@ -518,11 +516,27 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                     continue;
                 }
 
-                if (tsize == (sizeof(CDR_Layout_Loda_Geometry_Polygon) - 1))
+                uint32_t node_count = cdr_read_int(tdata, 4);
+                if (tsize == ((node_count * 2 * 4) + 4 + node_count))
                 {
-                    memcpy(&loda->data.polygon.geometry,
-                           tdata,
-                           sizeof(CDR_Layout_Loda_Geometry_Polygon));
+                    loda->data.polygon.geometry.point_count = node_count;
+
+                    const uint8_t *coord_ptr = tdata + 4;
+                    const uint8_t *flag_ptr = coord_ptr + node_count * 8;
+
+                    loda->data.polygon.geometry.points = malloc(sizeof(CDR_Point) * node_count);
+
+                    for (uint32_t n = 0; n < node_count; n++)
+                    {
+                        int32_t x = cdr_read_int(coord_ptr, 4);
+                        int32_t y = cdr_read_int(coord_ptr + 4, 4);
+
+                        coord_ptr += 8;
+
+                        loda->data.polygon.geometry.points[n].x = x;
+                        loda->data.polygon.geometry.points[n].y = y;
+                        loda->data.polygon.geometry.points[n].type = flag_ptr[n];
+                    }
                     continue;
                 }
 

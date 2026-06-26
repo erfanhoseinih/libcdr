@@ -817,13 +817,18 @@ void cdr_debug_print(CDR *cdr)
                     // printf("            Param9       : %u\n", p->setting.param9);
                     printf("            Sharpness    : %u\n", p->setting.sharpness);
                     // printf("            Param11      : %u\n", p->setting.param11);
-                    printf("            Point count  : %u\n", p->geometry.point_count);
-                    printf("            Point x1     : %u\n", p->geometry.px1);
-                    printf("            Point y1     : %u\n", p->geometry.py1);
-                    printf("            Point x2     : %u\n", p->geometry.px2);
-                    printf("            Point y2     : %u\n", p->geometry.py2);
-                    printf("            Point x3     : %u\n", p->geometry.px3);
-                    printf("            Point y3     : %u\n", p->geometry.py3);
+                    printf("            Point count   : %u\n", p->geometry.point_count);
+                    if (p->geometry.points)
+                    {
+                        for (uint32_t i = 0; i < p->geometry.point_count; i++)
+                        {
+                            printf("              Point %u: (%d, %d)  type=",
+                                   i, p->geometry.points[i].x, p->geometry.points[i].y);
+                            cdr_print_node_type(p->geometry.points[i].type);
+                        }
+                        printf("\n");
+                    }
+                    
                     if (p->styles)
                     {
                         printf("            Styles JSON  : ");

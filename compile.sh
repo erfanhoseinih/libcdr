@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# مسیرهای پروژه
+ 
 BUILD_DIR="build-gnu"
 INSTALL_PREFIX="${PWD}/${BUILD_DIR}"
 TOOLS_DIR="${BUILD_DIR}/tools"
 
-# تابع بیلد پروژه
+ 
 build_project() {
     echo "--- Building Project ---"
     rm -rf $BUILD_DIR
@@ -16,13 +16,13 @@ build_project() {
     echo "--- Build Complete ---"
 }
 
-# اگر آرگومان -build باشد
+ 
 if [ "$1" == "-build" ]; then
     build_project
 
-# اگر آرگومان -run باشد
+ 
 elif [ "$1" == "-run" ]; then
-    # بررسی اینکه آیا بیلد وجود دارد یا خیر (اگر نبود بیلد کن)
+    
     if [ ! -d "$BUILD_DIR" ]; then
         build_project
     else
@@ -33,17 +33,14 @@ elif [ "$1" == "-run" ]; then
     echo "--- Running Tests ---"
     ./$BUILD_DIR/cdr_test
 
-    # کامپایل برنامه اصلی شما (main.c)
+ 
     echo "--- Compiling main.c ---"
-    gcc -O3 main.c -o main -L$INSTALL_PREFIX/lib -I$INSTALL_PREFIX/include -L$INSTALL_PREFIX/miniz  -lcdr -lminiz -lm -lrt
-    ./main
-
-    # حالا می‌توانید به راحتی ابزارهای دیگر را هم تست کنید
-    # مثلاً:
-    # ./$TOOLS_DIR/cdr2svg input.cdr output.svg
+    gcc  -O3  -Os -s main.c -o main -L$INSTALL_PREFIX/lib -I$INSTALL_PREFIX/include -L$INSTALL_PREFIX/miniz  -lcdr -lminiz -lm -lrt
+    ./main ./tests/data/assets/v26/3_shapes/polygon.cdr
+ 
     
 elif [ "$1" == "-tools" ]; then
-    # دسترسی سریع به ابزارها
+ 
     shift
     TOOL_NAME=$1
     shift

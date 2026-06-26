@@ -314,7 +314,34 @@ static void print_object(CDR_Object *obj, int indent)
                        " sharpness=" C_YELLOW "%d" C_RESET "\n",
                obj->data.polygon.sides_count,
                obj->data.polygon.sharpness);
+ 
+        for (size_t i = 0; i < obj->data.polygon.node_count; i++)
+        {
+            const CDR_Node *node = &obj->data.polygon.nodes[i];
 
+            print_indent(indent + 2);
+            printf(C_GRAY "NODE[%zu]" C_RESET
+                          " x=" C_YELLOW "%.2f" C_RESET
+                          " y=" C_YELLOW "%.2f" C_RESET
+                          " type=%d type_hex=" C_MAGENTA "0x%X" C_RESET "\n",
+                   i,
+                   node->x,
+                   node->y,
+                   node->type,
+                   node->type);
+        }
+
+        // for (size_t i = 0; i < obj->data.polygon.segment_count; i++)
+        // {
+        //     const CDR_Segment *segment = &obj->data.polygon.segments[i];
+
+        //     print_indent(indent + 2);
+        //     printf(C_GRAY "SEGMENT[%zu]" C_RESET
+        //                   " start=%d end=%d\n",
+        //            i,
+        //            segment->start_node,
+        //            segment->end_node);
+        // }
         break;
 
     case CDR_OBJ_TABLE:

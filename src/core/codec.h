@@ -212,14 +212,8 @@ typedef struct
 typedef struct
 {
     uint32_t point_count;
-    uint32_t px1;
-    uint32_t py1;
-    uint32_t px2;
-    uint32_t py2;
-    uint32_t px3;
-    uint32_t py3;
-    uint32_t param1;
-
+    CDR_Point *points;
+ 
 } CDR_Layout_Loda_Geometry_Polygon;
 
 typedef struct
