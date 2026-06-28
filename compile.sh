@@ -36,7 +36,7 @@ elif [ "$1" == "-run" ]; then
  
     echo "--- Compiling main.c ---"
     gcc  -O3  -Os -s main.c -o main -L$INSTALL_PREFIX/lib -I$INSTALL_PREFIX/include -L$INSTALL_PREFIX/miniz  -lcdr -lminiz -lm -lrt
-    ./main ./tests/data/assets/v26/3_shapes/polygon.cdr
+    ./main ./tests/data/assets/v26/3_shapes/curve.cdr
  
     
 elif [ "$1" == "-tools" ]; then

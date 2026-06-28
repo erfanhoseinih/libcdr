@@ -141,37 +141,37 @@ typedef struct
 typedef enum
 {
     // 0x04 = On-Curve Start Point
-    CDR_NODE_START = 0x04,
+    CDR_Codec_NODE_START = 0x04,
 
     // 0x0C = On-Curve Start + Close Flag
-    CDR_NODE_START_CLOSE_DIRECT = 0x0C,
+    CDR_Codec_NODE_START_CLOSE_DIRECT = 0x0C,
 
     // 0x0D = On-Curve Start + Close Flag + Duplicate First Point
-    CDR_NODE_START_CLOSE_DUPLICATE = 0x0D,
+    CDR_Codec_NODE_START_CLOSE_DUPLICATE = 0x0D,
 
     // 0x44 = On-Curve Smooth Point
-    CDR_NODE_SMOOTH = 0x44,
+    CDR_Codec_NODE_SMOOTH = 0x44,
 
     // 0x48 = Smooth End Point + Close Flag
-    CDR_NODE_END_CLOSE_DIRECT = 0x48,
+    CDR_Codec_NODE_END_CLOSE_DIRECT = 0x48,
 
     // 0x49 = Smooth End Point + Close Flag + Duplicate First Point
-    CDR_NODE_END_CLOSE_DUPLICATE = 0x49,
+    CDR_Codec_NODE_END_CLOSE_DUPLICATE = 0x49,
 
     // 0x84 = On-Curve Anchor with Handle Info
-    CDR_NODE_ANCHOR_WITH_HANDLE = 0x84,
+    CDR_Codec_NODE_ANCHOR_WITH_HANDLE = 0x84,
 
     // 0x85 = Same as above + Duplicate Flag
-    CDR_NODE_ANCHOR_WITH_HANDLE_DUP = 0x85,
+    CDR_Codec_NODE_ANCHOR_WITH_HANDLE_DUP = 0x85,
 
     // 0x94 = On-Curve Cusp Anchor with Handles
-    CDR_NODE_CUSP_WITH_HANDLE = 0x94,
+    CDR_Codec_NODE_CUSP_WITH_HANDLE = 0x94,
 
     // 0xC0 = Off-Curve Bezier Handle
-    CDR_NODE_HANDLE = 0xC0,
+    CDR_Codec_NODE_HANDLE = 0xC0,
 
     // 0xC5 = Off-Curve Handle + Duplicate Flag
-    CDR_NODE_HANDLE_DUP = 0xC5
+    CDR_Codec_NODE_HANDLE_DUP = 0xC5
 
 } CDR_Layout_Loda_Geometry_Curve_Type;
 

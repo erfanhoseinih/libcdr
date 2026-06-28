@@ -142,14 +142,16 @@ int cdr_load_document_transform(CDR_Object *object, CDR_Layout_Object *obj, floa
     t->has_matrix = 1;
 
     /* -------- object origin -------- */
-    double width = obj->bbox.xmax - obj->bbox.xmin;
-    double height = obj->bbox.ymax - obj->bbox.ymin;
+    double width = (obj->obbx.xmax - obj->obbx.xmin);
+    double height = obj->obbx.ymax - obj->obbx.ymin;
+    printf("obj->obbx.xmin %f\n", obj->obbx.xmin / 100000);
+    printf("obj->obbx.xmax %f\n", obj->obbx.xmax / 100000);
 
     t->w = width;
     t->h = height;
 
-    t->origin_x = obj->bbox.xmin + width * 0.5;
-    t->origin_y = obj->bbox.ymin + height * 0.5;
+    t->origin_x = obj->obbx.xmin + width * 0.5;
+    t->origin_y = obj->obbx.ymin + height * 0.5;
     t->has_origin = 1;
 
     t->x = (page_w * 0.5) + (t->origin_x) + 800;
@@ -164,6 +166,18 @@ int cdr_load_document_transform(CDR_Object *object, CDR_Layout_Object *obj, floa
         sy = 0.0;
     t->scale_x = sx;
     t->scale_y = sy;
+
+    double norm_a = (sx != 0) ? (a / sx) : 1.0;
+    double norm_b = (sx != 0) ? (b / sx) : 0.0;
+    double norm_c = (sy != 0) ? (c / sy) : 0.0;
+    double norm_d = (sy != 0) ? (d / sy) : 1.0;
+
+    // -----------------------------------------
+    // 2) Rotation
+    // -----------------------------------------
+    double angle_rad = atan2(norm_b, norm_a);
+    double angle_deg = angle_rad * 180.0 / M_PI;
+    t->rotation = angle_deg;
 
     return 1;
 }
@@ -385,7 +399,7 @@ int cdr_load_document(CDR *cdr)
                     {
                         for (uint32_t i = 0; i < pl->geometry.point_count; i++)
                         {
-                          
+
                             cdr_polygon_add_node(polygon, pl->geometry.points[i].x, pl->geometry.points[i].y, pl->geometry.points[i].type);
                         }
                     }

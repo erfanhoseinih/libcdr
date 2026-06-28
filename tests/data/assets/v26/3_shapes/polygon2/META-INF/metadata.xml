@@ -2,7 +2,7 @@
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
         <rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:cdrinfo="http://namespace.corel.com/cdr/metadata/1.0/fileinfo/" xmlns:crl="http://namespace.corel.com/zcf/metadata/1.0/" xmlns:cdt="http://namespace.corel.com/cdt/metadata/1.0/" xmlns:cdr="http://namespace.corel.com/cdr/metadata/1.0/">
-            <xmp:CreateDate>2026-06-13T15:38:07+03:30</xmp:CreateDate>
+            <xmp:CreateDate>2026-06-13T05:08:07-07:00</xmp:CreateDate>
             <xmp:ModifyDate>2026-06-13T15:38:24+03:30</xmp:ModifyDate>
             <xmp:MetadataDate>2026-06-13T15:38:24+03:30</xmp:MetadataDate>
             <dc:format>application/x-vnd.corel.zcf.draw.document+zip</dc:format>
@@ -17,8 +17,8 @@
             <dc:rights>
                 <rdf:Alt />
             </dc:rights>
-            <dc:identifier>c765d412-f7b0-43a1-acda-41411fdc8dcc</dc:identifier>
-            <xmpMM:InstanceID>c765d412-f7b0-43a1-acda-41411fdc8dcc</xmpMM:InstanceID>
+            <dc:identifier>f7491152-9aff-44c6-8bb8-be3cec53e979</dc:identifier>
+            <xmpMM:InstanceID>f7491152-9aff-44c6-8bb8-be3cec53e979</xmpMM:InstanceID>
             <xmpMM:DocumentID>d6e3ab30-6f10-4736-8d5f-52820ac11281</xmpMM:DocumentID>
             <xmp:Rating>0</xmp:Rating>
             <cdrinfo:FontsUsed>
@@ -42,19 +42,20 @@
             <crl:Subject>
                 <rdf:Alt />
             </crl:Subject>
-            <crl:Revision>2</crl:Revision>
+            <crl:Revision>3</crl:Revision>
             <crl:Category>
                 <rdf:Alt />
             </crl:Category>
             <cdr:ProductId>0</cdr:ProductId>
-            <cdr:AppVersion>2620</cdr:AppVersion>
-            <cdr:BuildNumber>170</cdr:BuildNumber>
+            <cdr:AppVersion>2610</cdr:AppVersion>
+            <cdr:BuildNumber>143</cdr:BuildNumber>
             <cdr:Platform>0</cdr:Platform>
             <cdrinfo:FontsEmbedded>false</cdrinfo:FontsEmbedded>
             <crl:Language>1033</crl:Language>
             <crl:DerivedFrom>
                 <rdf:Seq>
                     <rdf:li>7b6af458-a1e6-44f3-98a6-43fe94633e96</rdf:li>
+                    <rdf:li>c765d412-f7b0-43a1-acda-41411fdc8dcc</rdf:li>
                 </rdf:Seq>
             </crl:DerivedFrom>
             <cdrinfo:NumPages>1</cdrinfo:NumPages>
@@ -81,14 +82,14 @@
                 <inEff:Distortion>0</inEff:Distortion>
             </cdrinfo:Effects>
             <cdrinfo:Objects rdf:parseType="Resource" xmlns:inObj="http://namespace.corel.com/cdr/metadata/1.0/objectInfo/">
-                <inObj:Total>4</inObj:Total>
+                <inObj:Total>5</inObj:Total>
                 <inObj:Group>0</inObj:Group>
                 <inObj:Curve>0</inObj:Curve>
                 <inObj:Rect>1</inObj:Rect>
                 <inObj:Bitmap>0</inObj:Bitmap>
                 <inObj:Ellipse>2</inObj:Ellipse>
                 <inObj:MeshFill>0</inObj:MeshFill>
-                <inObj:Polygon>1</inObj:Polygon>
+                <inObj:Polygon>2</inObj:Polygon>
                 <inObj:OLELinked>0</inObj:OLELinked>
                 <inObj:OLEEmbedded>0</inObj:OLEEmbedded>
                 <inObj:Guideline>0</inObj:Guideline>
@@ -96,7 +97,7 @@
                 <inObj:SymbolInstances>0</inObj:SymbolInstances>
                 <inObj:Text>0</inObj:Text>
             </cdrinfo:Objects>
-            <cdrinfo:CurveInfo inCrv:MaxNodes="12" inCrv:Nodes="24" inCrv:Subpaths="1" xmlns:inCrv="http://namespace.corel.com/cdr/metadata/1.0/curveInfo/" />
+            <cdrinfo:CurveInfo inCrv:MaxNodes="10" inCrv:Nodes="30" inCrv:Subpaths="1" xmlns:inCrv="http://namespace.corel.com/cdr/metadata/1.0/curveInfo/" />
             <cdrinfo:BitmapInfo rdf:parseType="Resource">
                 <cdrinfo:Types>
                     <rdf:Bag />
@@ -123,7 +124,7 @@
                 <rdf:Bag />
             </cdrinfo:Styles>
             <cdrinfo:FillInfo rdf:parseType="Resource" xmlns:inFill="http://namespace.corel.com/cdr/metadata/1.0/fillInfo/">
-                <inFill:None>2</inFill:None>
+                <inFill:None>3</inFill:None>
                 <inFill:Uniform>2</inFill:Uniform>
                 <inFill:Fountain>0</inFill:Fountain>
                 <inFill:Texture>0</inFill:Texture>
@@ -146,7 +147,7 @@
             </cdrinfo:FillInfo>
             <cdrinfo:OutlineInfo rdf:parseType="Resource" xmlns:inOtl="http://namespace.corel.com/cdr/metadata/1.0/outlineInfo/">
                 <inOtl:None>0</inOtl:None>
-                <inOtl:Solid>4</inOtl:Solid>
+                <inOtl:Solid>5</inOtl:Solid>
                 <inOtl:Dashed>0</inOtl:Dashed>
                 <inOtl:Enhanced>0</inOtl:Enhanced>
                 <inOtl:BehindFill>0</inOtl:BehindFill>

@@ -203,7 +203,42 @@ static void print_style(const CDR_Style *style, int indent)
 
     printf("\n");
 }
+static const char *cdr_node_type_name(CDR_Node_Type type)
+{
+    switch (type)
+    {
+    case CDR_NODE_START:
+        return "START";
+    case CDR_NODE_START_CLOSE_DIRECT:
+        return "START_CLOSE_DIRECT";
+    case CDR_NODE_START_CLOSE_DUPLICATE:
+        return "START_CLOSE_DUPLICATE";
 
+    case CDR_NODE_SMOOTH:
+        return "SMOOTH";
+
+    case CDR_NODE_END_CLOSE_DIRECT:
+        return "END_CLOSE_DIRECT";
+    case CDR_NODE_END_CLOSE_DUPLICATE:
+        return "END_CLOSE_DUPLICATE";
+
+    case CDR_NODE_ANCHOR_WITH_HANDLE:
+        return "ANCHOR_WITH_HANDLE";
+    case CDR_NODE_ANCHOR_WITH_HANDLE_DUP:
+        return "ANCHOR_WITH_HANDLE_DUP";
+
+    case CDR_NODE_CUSP_WITH_HANDLE:
+        return "CUSP_WITH_HANDLE";
+
+    case CDR_NODE_HANDLE:
+        return "HANDLE";
+    case CDR_NODE_HANDLE_DUP:
+        return "HANDLE_DUP";
+
+    default:
+        return "UNKNOWN";
+    }
+}
 static void print_object(CDR_Object *obj, int indent)
 {
     if (!obj)
@@ -286,11 +321,12 @@ static void print_object(CDR_Object *obj, int indent)
             printf(C_GRAY "NODE[%zu]" C_RESET
                           " x=" C_YELLOW "%.2f" C_RESET
                           " y=" C_YELLOW "%.2f" C_RESET
-                          " type=%d type_hex=" C_MAGENTA "0x%X" C_RESET "\n",
+                          " type=%s"
+                          " type_hex=" C_MAGENTA "0x%X" C_RESET "\n",
                    i,
                    node->x,
                    node->y,
-                   node->type,
+                   cdr_node_type_name(node->type),
                    node->type);
         }
 
@@ -314,7 +350,7 @@ static void print_object(CDR_Object *obj, int indent)
                        " sharpness=" C_YELLOW "%d" C_RESET "\n",
                obj->data.polygon.sides_count,
                obj->data.polygon.sharpness);
- 
+
         for (size_t i = 0; i < obj->data.polygon.node_count; i++)
         {
             const CDR_Node *node = &obj->data.polygon.nodes[i];

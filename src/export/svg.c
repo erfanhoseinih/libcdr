@@ -1,11 +1,14 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
+#include <float.h>
+
 #include "cdr.h"
 #include "measure.h"
 
 double svg_x;
 double svg_y;
-
+ 
 static double g_page_h;
 
 static inline double svg_unit(double v)
@@ -103,7 +106,7 @@ static void svg_write_curve(FILE *f, CDR_Object *obj)
     fprintf(f, "/>\n");
 }
 
-#include "math.h"
+
 
 static void svg_write_rect(FILE *f, CDR_Object *obj)
 {
@@ -148,15 +151,18 @@ static void svg_write_ellipse(FILE *f, CDR_Object *obj)
     fprintf(f, "/>\n");
 }
 
-#define CDR_TO_SVG_SCALE 25.0
+ 
 
 static void svg_write_polygon(FILE *f, CDR_Object *obj)
 {
     CDR_Polygon *p = &obj->data.polygon;
+    double w = svg_unit(obj->transform.w);
+    double h = svg_unit(obj->transform.h);
 
     double xp = svg_unit(obj->transform.x);
-    double yp = svg_unit(obj->transform.y);
-
+    double yp = g_page_h - svg_unit(obj->transform.y);
+    printf("transform x %f y %f\n", xp / 10, yp / 10);
+    printf("transform w %f h %f\n", w / 10, h / 10);
     fprintf(f, "<polygon ");
 
     write_svg_style(f, obj);
@@ -165,35 +171,66 @@ static void svg_write_polygon(FILE *f, CDR_Object *obj)
 
     double step = (2.0 * M_PI) / p->sides_count;
 
-    for (int i = 0; i < p->sides_count; i++)
+    CDR_Node *points = calloc(p->sides_count * p->node_count, sizeof(CDR_Node));
+    size_t point_count = 0;
+
+    double xmin = DBL_MAX;
+    double xmax = -DBL_MAX;
+    double ymin = DBL_MAX;
+    double ymax = -DBL_MAX;
+
+    for (int i = p->sides_count; i > 0; i--)
     {
         double angle = i * step;
 
         double s = sin(angle);
         double c = cos(angle);
 
-        // فقط یک بار روی node ها
-        for (int j = p->node_count - 1; j > 0; j--)
+        for (int j = 0; j < p->node_count; j++)
         {
             CDR_Node *n = &p->nodes[j];
 
-            double x = svg_unit(n->x) / CDR_TO_SVG_SCALE;
-            double y = svg_unit(n->y) / CDR_TO_SVG_SCALE;
+            double x = (n->x) / 100000;
+            double y = (n->y) / 100000;
 
             double rx = x * c - y * s;
             double ry = x * s + y * c;
-            rx /= 1.03;
-            ry *= 1.03;
-            rx += xp;
-            ry += yp;
+            rx *= (w / 200);
+            ry *= (h / 200);
+            double fx = rx + xp;
+            double fy = ry + yp;
 
-            ry = g_page_h - ry;
+            if (fx < xmin)
+                xmin = fx;
+            if (fx > xmax)
+                xmax = fx;
 
-            fprintf(f, "%.4f,%.4f ", rx, ry);
+            if (fy < ymin)
+                ymin = fy;
+            if (fy > ymax)
+                ymax = fy;
+
+            points[point_count].x = rx;
+            points[point_count].y = ry;
+            point_count++;
         }
     }
 
-    fprintf(f, "\" />\n");
+    for (int i = 0; i < point_count; i++)
+    {
+
+        fprintf(f, "%.4f,%.4f ",
+                points[i].x * fabs(w / (xmax - xmin)) + xp,
+                (points[i].y * fabs(h / (ymax - ymin)) + ((h - h * fabs(h / (ymax - ymin))) / 2)) + yp);
+    }
+
+    fprintf(f, "\" \n");
+    printf("obj->transform.rotation %.2f\n", obj->transform.rotation);
+    fprintf(f,
+            " transform=\"rotate(%.2f %.4f %.4f)\" ", obj->transform.rotation,
+            xp, yp);
+
+    fprintf(f, " />\n");
 }
 
 static void svg_write_object(FILE *f, CDR_Object *obj)
