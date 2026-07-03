@@ -47,7 +47,7 @@ CDR_JSON *cdr_json_parse(const char *text);
 void cdr_json_free(CDR_JSON *json);
 
 CDR_JSON *cdr_json_get_object(CDR_JSON *root, const char *key);
-const char *cdr_json_get_string(CDR_JSON *root, const char *key);
+char *cdr_json_get_string(CDR_JSON *root, const char *key);
 double cdr_json_get_number(CDR_JSON *root, const char *key);
 int cdr_json_get_bool(CDR_JSON *root, const char *key);
 

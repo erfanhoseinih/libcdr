@@ -2,7 +2,7 @@
 set(CDR_TOOLS 
     cdr2svg 
     cdrunzip 
-    # folder2cdr 
+    folder2cdr 
     cdrconcat
 )
 

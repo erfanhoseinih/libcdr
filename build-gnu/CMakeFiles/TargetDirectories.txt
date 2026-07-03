@@ -8,6 +8,7 @@
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/install/strip.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/tools/CMakeFiles/cdr2svg.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/tools/CMakeFiles/cdrunzip.dir
+/mnt/e/projects/c/projects/libcdr/build-gnu/tools/CMakeFiles/folder2cdr.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/tools/CMakeFiles/cdrconcat.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/tools/CMakeFiles/edit_cache.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/tools/CMakeFiles/rebuild_cache.dir

@@ -3,13 +3,14 @@
 #include <math.h>
 #include <float.h>
 
+#include "font.h"
 #include "cdr.h"
 #include "measure.h"
 
 double svg_x;
 double svg_y;
- 
-static double g_page_h;
+
+static double g_page_h, g_page_w;
 
 static inline double svg_unit(double v)
 {
@@ -78,35 +79,109 @@ static void write_svg_transform(FILE *f, CDR_Object *obj)
         fprintf(f, " ");
 }
 
-static void svg_write_curve(FILE *f, CDR_Object *obj)
+static void svg_write_text(FILE *f, CDR_Object *obj)
 {
-    if (obj->data.curve.node_count < 2)
+    CDR_Text *t = &obj->data.text;
+
+    FT_Library library;
+    FT_Face face;
+
+    if (!cdr_font_open(t, &library, &face))
         return;
 
-    fprintf(f, "<path d=\"");
-    for (size_t i = 0; i < obj->data.curve.node_count; i++)
-    {
-        CDR_Node *node = &obj->data.curve.nodes[i];
+    GlyphCtx ctx;
 
+    cdr_font_init_context(&ctx,
+                          f,
+                          t,
+                          &obj->transform,
+                          g_page_w,
+                          g_page_h,
+                          face);
+
+    fprintf(f, "<path d=\"");
+
+    cdr_font_write_svg_path(face, &ctx);
+
+    fprintf(f, "\" ");
+
+    write_svg_style(f, obj);
+
+    fprintf(f, "/>\n");
+
+    cdr_font_close(library, face);
+}
+
+static void svg_write_curve(FILE *f, CDR_Object *obj)
+{
+    CDR_Curve *c = &obj->data.curve;
+
+    double a = obj->transform.m[0];
+    double b = obj->transform.m[1];
+    double cc = obj->transform.m[2];
+    double d = obj->transform.m[3];
+    double e = obj->transform.m[4];
+    double ff = obj->transform.m[5];
+
+    double ox = g_page_w / 2.0; /* نصف عرض صفحه */
+    double oy = g_page_h / 2.0; /* نصف ارتفاع صفحه */
+
+    fprintf(f, "<path d=\"");
+
+    for (int i = 0; i < c->node_count;)
+    {
         if (i == 0)
-            fprintf(f, "M %f %f ",
-                    svg_unit(node->x),
-                    svg_unit(node->y));
+        {
+            double rx = a * c->nodes[0].x + cc * c->nodes[0].y + e;
+            double ry = b * c->nodes[0].x + d * c->nodes[0].y + ff;
+
+            double x = svg_unit(rx) + ox;
+            double y = oy - svg_unit(ry);
+
+            fprintf(f, "M %.4f %.4f ", x, y);
+            i++;
+            continue;
+        }
+
+        if (i + 2 < c->node_count &&
+            (c->nodes[i].type == CDR_NODE_HANDLE ||
+             c->nodes[i].type == CDR_NODE_HANDLE_DUP))
+        {
+            CDR_Node *h1 = &c->nodes[i];
+            CDR_Node *h2 = &c->nodes[i + 1];
+            CDR_Node *e2 = &c->nodes[i + 2];
+
+            double rx1 = a * h1->x + cc * h1->y + e, ry1 = b * h1->x + d * h1->y + ff;
+            double rx2 = a * h2->x + cc * h2->y + e, ry2 = b * h2->x + d * h2->y + ff;
+            double rx3 = a * e2->x + cc * e2->y + e, ry3 = b * e2->x + d * e2->y + ff;
+
+            fprintf(f,
+                    "C %.4f %.4f %.4f %.4f %.4f %.4f ",
+                    svg_unit(rx1) + ox, oy - svg_unit(ry1),
+                    svg_unit(rx2) + ox, oy - svg_unit(ry2),
+                    svg_unit(rx3) + ox, oy - svg_unit(ry3));
+
+            i += 3;
+        }
         else
-            fprintf(f, "L %f %f ",
-                    svg_unit(node->x),
-                    svg_unit(node->y));
+        {
+            double rx = a * c->nodes[i].x + cc * c->nodes[i].y + e;
+            double ry = b * c->nodes[i].x + d * c->nodes[i].y + ff;
+
+            fprintf(f, "L %.4f %.4f ", svg_unit(rx) + ox, oy - svg_unit(ry));
+            i++;
+        }
     }
-    if (obj->data.curve.closed)
+
+    if (c->closed)
         fprintf(f, "Z");
 
     fprintf(f, "\" ");
-    // write_svg_transform(f, obj);
+
     write_svg_style(f, obj);
+
     fprintf(f, "/>\n");
 }
-
-
 
 static void svg_write_rect(FILE *f, CDR_Object *obj)
 {
@@ -151,38 +226,123 @@ static void svg_write_ellipse(FILE *f, CDR_Object *obj)
     fprintf(f, "/>\n");
 }
 
- 
+// static void svg_write_polygon(FILE *f, CDR_Object *obj)
+// {
+//     CDR_Polygon *p = &obj->data.polygon;
+//     double w = svg_unit(obj->transform.w);
+//     double h = svg_unit(obj->transform.h);
+
+//     double xp = svg_unit(obj->transform.x);
+//     double yp = g_page_h - svg_unit(obj->transform.y);
+//     printf("transform x %f y %f\n", xp / 10, yp / 10);
+//     printf("transform w %f h %f\n", w / 10, h / 10);
+//     fprintf(f, "<polygon ");
+
+//     write_svg_style(f, obj);
+
+//     fprintf(f, "points=\"");
+
+//     double step = (2.0 * M_PI) / p->sides_count;
+
+//     CDR_Node *points = calloc(p->sides_count * p->node_count, sizeof(CDR_Node));
+//     size_t point_count = 0;
+
+//     double xmin = DBL_MAX;
+//     double xmax = -DBL_MAX;
+//     double ymin = DBL_MAX;
+//     double ymax = -DBL_MAX;
+
+//     for (int i = p->sides_count; i > 0; i--)
+//     {
+//         double angle = i * step;
+
+//         double s = sin(angle);
+//         double c = cos(angle);
+
+//         for (int j = 0; j < p->node_count; j++)
+//         {
+//             CDR_Node *n = &p->nodes[j];
+
+//             double x = (n->x) / 100000;
+//             double y = (n->y) / 100000;
+
+//             double rx = x * c - y * s;
+//             double ry = x * s + y * c;
+//             rx *= (w / 200);
+//             ry *= (h / 200);
+//             double fx = rx + xp;
+//             double fy = ry + yp;
+
+//             if (fx < xmin)
+//                 xmin = fx;
+//             if (fx > xmax)
+//                 xmax = fx;
+
+//             if (fy < ymin)
+//                 ymin = fy;
+//             if (fy > ymax)
+//                 ymax = fy;
+
+//             points[point_count].x = rx;
+//             points[point_count].y = ry;
+//             point_count++;
+//         }
+//     }
+
+//     for (int i = 0; i < point_count; i++)
+//     {
+
+//         fprintf(f, "%.4f,%.4f ",
+//                 points[i].x * fabs(w / (xmax - xmin)) + xp,
+//                 (points[i].y * fabs(h / (ymax - ymin)) + ((h - h * fabs(h / (ymax - ymin))) / 2)) + yp);
+//     }
+
+//     fprintf(f, "\" \n");
+//     printf("obj->transform.rotation %.2f\n", obj->transform.rotation);
+//     fprintf(f,
+//             " transform=\"rotate(%.2f %.4f %.4f)\" ", obj->transform.rotation,
+//             xp, yp);
+
+//     fprintf(f, " />\n");
+// }
 
 static void svg_write_polygon(FILE *f, CDR_Object *obj)
 {
     CDR_Polygon *p = &obj->data.polygon;
-    double w = svg_unit(obj->transform.w);
-    double h = svg_unit(obj->transform.h);
 
-    double xp = svg_unit(obj->transform.x);
-    double yp = g_page_h - svg_unit(obj->transform.y);
-    printf("transform x %f y %f\n", xp / 10, yp / 10);
-    printf("transform w %f h %f\n", w / 10, h / 10);
-    fprintf(f, "<polygon ");
+    printf("p->param1 %f p->param2 %f p->param3 %d p->param4 %d\n", p->param1, p->param2, p->param3, p->param4);
 
-    write_svg_style(f, obj);
+    double a = obj->transform.m[0];
+    double b = obj->transform.m[1];
+    double cc = obj->transform.m[2];
+    double d = obj->transform.m[3];
 
-    fprintf(f, "points=\"");
+    double ox = g_page_w / 2.0;
+    double oy = g_page_h / 2.0;
+
+    if (p->sides_count <= 0 || p->node_count <= 0)
+    {
+        fprintf(stderr, "svg_write_polygon: sides_count/node_count نامعتبر\n");
+        return;
+    }
 
     double step = (2.0 * M_PI) / p->sides_count;
 
-    CDR_Node *points = calloc(p->sides_count * p->node_count, sizeof(CDR_Node));
-    size_t point_count = 0;
+    size_t total_points = (size_t)p->sides_count * (size_t)p->node_count;
+    CDR_Node *points = malloc(total_points * sizeof(CDR_Node));
+    if (!points)
+    {
+        fprintf(stderr, "svg_write_polygon: malloc شکست خورد\n");
+        return;
+    }
 
-    double xmin = DBL_MAX;
-    double xmax = -DBL_MAX;
-    double ymin = DBL_MAX;
-    double ymax = -DBL_MAX;
+    size_t point_count = 0;
+    double xmin = DBL_MAX, xmax = -DBL_MAX;
+    double ymin = DBL_MAX, ymax = -DBL_MAX;
 
     for (int i = p->sides_count; i > 0; i--)
     {
         double angle = i * step;
-
         double s = sin(angle);
         double c = cos(angle);
 
@@ -190,47 +350,239 @@ static void svg_write_polygon(FILE *f, CDR_Object *obj)
         {
             CDR_Node *n = &p->nodes[j];
 
-            double x = (n->x) / 100000;
-            double y = (n->y) / 100000;
+            double lx = n->x * c - n->y * s;
+            double ly = n->x * s + n->y * c;
 
-            double rx = x * c - y * s;
-            double ry = x * s + y * c;
-            rx *= (w / 200);
-            ry *= (h / 200);
-            double fx = rx + xp;
-            double fy = ry + yp;
+            if (lx < xmin)
+                xmin = lx;
+            if (lx > xmax)
+                xmax = lx;
+            if (ly < ymin)
+                ymin = ly;
+            if (ly > ymax)
+                ymax = ly;
 
-            if (fx < xmin)
-                xmin = fx;
-            if (fx > xmax)
-                xmax = fx;
-
-            if (fy < ymin)
-                ymin = fy;
-            if (fy > ymax)
-                ymax = fy;
-
-            points[point_count].x = rx;
-            points[point_count].y = ry;
+            points[point_count].x = lx;
+            points[point_count].y = ly;
             point_count++;
         }
     }
 
-    for (int i = 0; i < point_count; i++)
-    {
+    double src_w = xmax - xmin;
+    double src_h = ymax - ymin;
+    if (src_w == 0)
+        src_w = 1;
+    if (src_h == 0)
+        src_h = 1;
 
-        fprintf(f, "%.4f,%.4f ",
-                points[i].x * fabs(w / (xmax - xmin)) + xp,
-                (points[i].y * fabs(h / (ymax - ymin)) + ((h - h * fabs(h / (ymax - ymin))) / 2)) + yp);
+    double sx =  p->param1;
+    double sy =  p->param2;
+
+    printf("sx %f sy %f\n", sx, sy);
+
+    double cx = (xmin + xmax) * 0.5;
+    double cy = (ymin + ymax) * 0.5;
+
+    double origin_x = obj->transform.origin_x;
+    double origin_y = obj->transform.origin_y;
+
+    fprintf(f, "<polygon ");
+    write_svg_style(f, obj);
+    fprintf(f, "points=\"");
+
+    for (size_t i = 0; i < point_count; i++)
+    {
+        double lx = (points[i].x - cx) * sx;
+        double ly = (points[i].y - cy) * sy;
+
+        double rx = a * lx + cc * ly + origin_x;
+        double ry = b * lx + d * ly + origin_y;
+
+        double fx = svg_unit(rx) + ox;
+        double fy = oy - svg_unit(ry);
+
+        fprintf(f, "%.4f,%.4f ", fx, fy);
     }
 
-    fprintf(f, "\" \n");
-    printf("obj->transform.rotation %.2f\n", obj->transform.rotation);
-    fprintf(f,
-            " transform=\"rotate(%.2f %.4f %.4f)\" ", obj->transform.rotation,
-            xp, yp);
+    fprintf(f, "\" />\n");
 
-    fprintf(f, " />\n");
+    free(points);
+}
+
+static char *base64_encode(const unsigned char *data, size_t input_length, size_t *output_length)
+{
+    static const char table[] =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+    *output_length = 4 * ((input_length + 2) / 3);
+    char *encoded = malloc(*output_length + 1);
+    if (!encoded)
+        return NULL;
+
+    size_t j = 0;
+    size_t i;
+
+    /* Process 3-byte chunks */
+    for (i = 0; i + 2 < input_length; i += 3)
+    {
+        unsigned int triple = (data[i] << 16) | (data[i + 1] << 8) | data[i + 2];
+
+        encoded[j++] = table[(triple >> 18) & 0x3F];
+        encoded[j++] = table[(triple >> 12) & 0x3F];
+        encoded[j++] = table[(triple >> 6) & 0x3F];
+        encoded[j++] = table[triple & 0x3F];
+    }
+
+    /* Handle remaining bytes */
+    size_t remaining = input_length - i;
+
+    if (remaining == 1)
+    {
+        unsigned int triple = data[i] << 16;
+        encoded[j++] = table[(triple >> 18) & 0x3F];
+        encoded[j++] = table[(triple >> 12) & 0x3F];
+        encoded[j++] = '=';
+        encoded[j++] = '=';
+    }
+    else if (remaining == 2)
+    {
+        unsigned int triple = (data[i] << 16) | (data[i + 1] << 8);
+        encoded[j++] = table[(triple >> 18) & 0x3F];
+        encoded[j++] = table[(triple >> 12) & 0x3F];
+        encoded[j++] = table[(triple >> 6) & 0x3F];
+        encoded[j++] = '=';
+    }
+
+    encoded[j] = '\0';
+    return encoded;
+}
+
+#include "png.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+
+typedef struct
+{
+    unsigned char *data;
+    size_t size;
+    size_t capacity;
+} memory_buffer;
+
+static void buffer_write(void *context, void *data, int size)
+{
+    memory_buffer *buf = (memory_buffer *)context;
+
+    if (buf->size + size > buf->capacity)
+    {
+        buf->capacity = (buf->size + size) * 2;
+        buf->data = realloc(buf->data, buf->capacity);
+    }
+
+    memcpy(buf->data + buf->size, data, size);
+    buf->size += size;
+}
+/* داده RGB24 با row-padding رو به RGB24 بدون padding تبدیل می‌کنه */
+static unsigned char *strip_row_padding(const unsigned char *src,
+                                        int width, int height)
+{
+    int src_stride = ((width * 3) + 3) & ~3; /* مضرب 4 */
+    int dst_stride = width * 3;              /* بدون padding */
+
+    unsigned char *dst = malloc(dst_stride * height);
+    if (!dst)
+        return NULL;
+
+    for (int y = 0; y < height; y++)
+        memcpy(dst + y * dst_stride, src + y * src_stride, dst_stride);
+
+    for (int y = 0; y < height; y++)
+    {
+        const unsigned char *src_row = src + (height - 1 - y) * src_stride;
+        unsigned char *dst_row = dst + y * dst_stride;
+
+        for (int x = 0; x < width; x++)
+        {
+            dst_row[x * 3 + 0] = src_row[x * 3 + 2]; // B→R
+            dst_row[x * 3 + 1] = src_row[x * 3 + 1]; // G→G
+            dst_row[x * 3 + 2] = src_row[x * 3 + 0]; // R→B
+        }
+    }
+
+    return dst;
+}
+
+// تبدیل RGB به PNG
+static unsigned char *rgb_to_png(const unsigned char *pixels, int width, int height,
+                                 int stride_bytes, size_t *out_size)
+{
+    memory_buffer buf = {0};
+    buf.capacity = width * height * 3 + 1024;
+    buf.data = malloc(buf.capacity);
+
+    if (!buf.data)
+    {
+        *out_size = 0;
+        return NULL;
+    }
+
+    // comp=3 یعنی RGB
+    if (!stbi_write_png_to_func(buffer_write, &buf, width, height, 3,
+                                pixels, stride_bytes))
+    {
+        free(buf.data);
+        *out_size = 0;
+        return NULL;
+    }
+
+    *out_size = buf.size;
+    return buf.data;
+}
+
+static void svg_write_image(FILE *f, CDR_Object *obj)
+{
+    CDR_Bitmap *bmp = &obj->data.bitmap;
+
+    if (!bmp || !bmp->data || bmp->width <= 0 || bmp->height <= 0)
+        return;
+
+    unsigned char *rgb = strip_row_padding(bmp->data, bmp->width, bmp->height);
+    if (!rgb)
+        return;
+
+    size_t png_size;
+    unsigned char *png_data = rgb_to_png(rgb,
+                                         bmp->width,
+                                         bmp->height,
+                                         bmp->width * 3, /* stride بدون padding */
+                                         &png_size);
+    free(rgb);
+
+    if (!png_data)
+        return;
+
+    // Base64 encode
+    size_t b64_len;
+    char *b64 = base64_encode(png_data, png_size, &b64_len);
+    free(png_data); // png_data دیگه لازم نیست
+
+    if (!b64)
+        return;
+
+    // محاسبه position و size
+    double ox = g_page_w / 2.0;
+    double oy = g_page_h / 1.0;
+    double w = svg_unit(obj->transform.w);
+    double h = svg_unit(obj->transform.h);
+    double x = svg_unit(obj->transform.x) - w / 2;
+    double y = oy - svg_unit(obj->transform.y) + h / 2;
+
+    fprintf(f, "  <image x=\"%.4f\" y=\"%.4f\" width=\"%.4f\" height=\"%.4f\" "
+               "href=\"data:image/png;base64,%s\" />\n", // png شد نه bmp
+            x, y, w, h, b64);
+
+    free(b64);
 }
 
 static void svg_write_object(FILE *f, CDR_Object *obj)
@@ -250,13 +602,13 @@ static void svg_write_object(FILE *f, CDR_Object *obj)
         svg_write_polygon(f, obj);
         break;
     case CDR_OBJ_TEXT:
-        fprintf(f, "<text x=\"%f\" y=\"%f\" font-family=\"%s\" font-size=\"%f\" ",
-                obj->data.text.x, obj->data.text.y,
-                obj->data.text.font_name ? obj->data.text.font_name : "Arial",
-                obj->data.text.font_size);
-        write_svg_transform(f, obj);
-        write_svg_style(f, obj);
-        fprintf(f, ">%s</text>\n", obj->data.text.text ? obj->data.text.text : "");
+        svg_write_text(f, obj);
+        break;
+    case CDR_OBJ_BITMAP:
+        svg_write_image(f, obj);
+        break;
+    case CDR_OBJ_COMMON_SHAPE:
+        svg_write_curve(f, obj);
         break;
     default:
         break;
@@ -277,6 +629,7 @@ int cdr_export_svg(CDR *cdr, const char *filename)
     double page_w = svg_unit(page->width);
     double page_h = svg_unit(page->height);
     g_page_h = page_h;
+    g_page_w = page_w;
 
     fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
     fprintf(f,

@@ -214,6 +214,19 @@ cdrunzip/fast:
 .PHONY : cdrunzip/fast
 
 #=============================================================================
+# Target rules for targets named folder2cdr
+
+# Build rule for target.
+folder2cdr: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 folder2cdr
+.PHONY : folder2cdr
+
+# fast build rule for target.
+folder2cdr/fast:
+	$(MAKE) $(MAKESILENT) -f tools/CMakeFiles/folder2cdr.dir/build.make tools/CMakeFiles/folder2cdr.dir/build
+.PHONY : folder2cdr/fast
+
+#=============================================================================
 # Target rules for targets named cdrconcat
 
 # Build rule for target.
@@ -454,6 +467,30 @@ src/core/detect.s: src/core/detect.c.s
 src/core/detect.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/detect.c.s
 .PHONY : src/core/detect.c.s
+
+src/core/font.o: src/core/font.c.o
+.PHONY : src/core/font.o
+
+# target to build an object file
+src/core/font.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/font.c.o
+.PHONY : src/core/font.c.o
+
+src/core/font.i: src/core/font.c.i
+.PHONY : src/core/font.i
+
+# target to preprocess a source file
+src/core/font.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/font.c.i
+.PHONY : src/core/font.c.i
+
+src/core/font.s: src/core/font.c.s
+.PHONY : src/core/font.s
+
+# target to generate assembly for a file
+src/core/font.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/font.c.s
+.PHONY : src/core/font.c.s
 
 src/core/io.o: src/core/io.c.o
 .PHONY : src/core/io.o
@@ -1048,6 +1085,7 @@ help:
 	@echo "... cdr_test"
 	@echo "... cdrconcat"
 	@echo "... cdrunzip"
+	@echo "... folder2cdr"
 	@echo "... miniz"
 	@echo "... src/api/convert.o"
 	@echo "... src/api/convert.i"
@@ -1076,6 +1114,9 @@ help:
 	@echo "... src/core/detect.o"
 	@echo "... src/core/detect.i"
 	@echo "... src/core/detect.s"
+	@echo "... src/core/font.o"
+	@echo "... src/core/font.i"
+	@echo "... src/core/font.s"
 	@echo "... src/core/io.o"
 	@echo "... src/core/io.i"
 	@echo "... src/core/io.s"

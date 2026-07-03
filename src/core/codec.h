@@ -198,12 +198,13 @@ typedef struct
     uint32_t param1;
     uint32_t param2;
     uint32_t param3;
-    uint32_t param4;
-    float param5;
-    float param6;
-    float param7;
-    uint32_t param8;
-    uint32_t param9;
+    double param4; // 8 bytes
+    double param5; // 8 bytes
+    int param6;    // 4 bytes
+    int param7;    // 4 bytes
+    // int param8;    // 4 bytes
+    // int param9;    // 4 bytes
+
     uint32_t sharpness;
     uint32_t param11;
 
@@ -213,7 +214,7 @@ typedef struct
 {
     uint32_t point_count;
     CDR_Point *points;
- 
+
 } CDR_Layout_Loda_Geometry_Polygon;
 
 typedef struct
@@ -224,10 +225,17 @@ typedef struct
 
     CDR_JSON *styles;
 } CDR_Layout_Loda_Polygon;
-
 typedef struct
 {
-
+    uint32_t param1;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+    uint32_t param5;
+} CDR_Layout_Loda_Setting_Text;
+typedef struct
+{
+    CDR_Layout_Loda_Setting_Text setting;
     CDR_JSON *styles;
 
 } CDR_Layout_Loda_Text;
@@ -457,7 +465,8 @@ typedef struct CDR_Layout_Txsm
 
     uint32_t param1;
 
-    CDR_String json;
+    CDR_JSON **styles;
+    size_t style_count;
     char *text;
 
 } CDR_Layout_Txsm;
@@ -588,6 +597,30 @@ typedef struct
     CDR_TokenType node_parent;
 } CDR_Codec_Context;
 
+typedef struct
+{
+    uint32_t id;
+
+    uint32_t param1;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+
+    uint32_t size;
+
+    uint32_t width;
+    uint32_t height;
+
+    uint8_t *raw_image;
+    uint32_t raw_image_size;
+
+    uint8_t *pixels;
+    uint32_t pixel_count;
+
+    uint8_t *data; // raw or decoded buffer
+
+} CDR_Codec_Bitmap;
+
 /* =========================
  * CODEC ENGINE (CORE)
  * ========================= */
@@ -613,6 +646,8 @@ typedef struct CDR_Codec
     CDR_File *files;
     size_t file_count;
 
+    CDR_Codec_Bitmap *bitmaps;
+    size_t bitmap_count;
     /* parsed binary structure */
     CDR_Layout_Root *layout;
 
@@ -660,5 +695,7 @@ CDR_Layout_Object *cdr_create_codec_object();
 int cdr_add_codec_object(CDR_Layout_Layer *layer, CDR_Layout_Object *obj);
 
 int cdr_set_codec_gen(CDR_Codec *codec, CDR_Format_Generation gen);
+
+int cdr_codec_bitmap_get_by_id(CDR_Codec *codec, int id, CDR_Codec_Bitmap **out_bitmap);
 
 #endif /* CDR_CODEC_H */

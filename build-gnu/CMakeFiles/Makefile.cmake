@@ -30,6 +30,9 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
   "/usr/share/cmake-3.28/Modules/Compiler/GNU-C.cmake"
   "/usr/share/cmake-3.28/Modules/Compiler/GNU.cmake"
+  "/usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake"
+  "/usr/share/cmake-3.28/Modules/FindPackageMessage.cmake"
+  "/usr/share/cmake-3.28/Modules/FindPkgConfig.cmake"
   "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake"
   "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake"
   "/usr/share/cmake-3.28/Modules/Internal/CheckFlagCommonConfig.cmake"
@@ -63,6 +66,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/cdr_test.dir/DependInfo.cmake"
   "tools/CMakeFiles/cdr2svg.dir/DependInfo.cmake"
   "tools/CMakeFiles/cdrunzip.dir/DependInfo.cmake"
+  "tools/CMakeFiles/folder2cdr.dir/DependInfo.cmake"
   "tools/CMakeFiles/cdrconcat.dir/DependInfo.cmake"
   "miniz/CMakeFiles/miniz.dir/DependInfo.cmake"
   )

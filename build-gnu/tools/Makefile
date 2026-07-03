@@ -190,6 +190,20 @@ cdrunzip/fast:
 .PHONY : cdrunzip/fast
 
 # Convenience name for target.
+tools/CMakeFiles/folder2cdr.dir/rule:
+	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/folder2cdr.dir/rule
+.PHONY : tools/CMakeFiles/folder2cdr.dir/rule
+
+# Convenience name for target.
+folder2cdr: tools/CMakeFiles/folder2cdr.dir/rule
+.PHONY : folder2cdr
+
+# fast build rule for target.
+folder2cdr/fast:
+	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/folder2cdr.dir/build.make tools/CMakeFiles/folder2cdr.dir/build
+.PHONY : folder2cdr/fast
+
+# Convenience name for target.
 tools/CMakeFiles/cdrconcat.dir/rule:
 	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tools/CMakeFiles/cdrconcat.dir/rule
 .PHONY : tools/CMakeFiles/cdrconcat.dir/rule
@@ -275,6 +289,30 @@ cdrunzip.c.s:
 	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/cdrunzip.dir/build.make tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.s
 .PHONY : cdrunzip.c.s
 
+folder2cdr.o: folder2cdr.c.o
+.PHONY : folder2cdr.o
+
+# target to build an object file
+folder2cdr.c.o:
+	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/folder2cdr.dir/build.make tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.o
+.PHONY : folder2cdr.c.o
+
+folder2cdr.i: folder2cdr.c.i
+.PHONY : folder2cdr.i
+
+# target to preprocess a source file
+folder2cdr.c.i:
+	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/folder2cdr.dir/build.make tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.i
+.PHONY : folder2cdr.c.i
+
+folder2cdr.s: folder2cdr.c.s
+.PHONY : folder2cdr.s
+
+# target to generate assembly for a file
+folder2cdr.c.s:
+	cd /mnt/e/projects/c/projects/libcdr/build-gnu && $(MAKE) $(MAKESILENT) -f tools/CMakeFiles/folder2cdr.dir/build.make tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.s
+.PHONY : folder2cdr.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -290,6 +328,7 @@ help:
 	@echo "... cdr2svg"
 	@echo "... cdrconcat"
 	@echo "... cdrunzip"
+	@echo "... folder2cdr"
 	@echo "... cdr2svg.o"
 	@echo "... cdr2svg.i"
 	@echo "... cdr2svg.s"
@@ -299,6 +338,9 @@ help:
 	@echo "... cdrunzip.o"
 	@echo "... cdrunzip.i"
 	@echo "... cdrunzip.s"
+	@echo "... folder2cdr.o"
+	@echo "... folder2cdr.i"
+	@echo "... folder2cdr.s"
 .PHONY : help
 
 

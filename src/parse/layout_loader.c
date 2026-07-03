@@ -61,59 +61,6 @@ static CDR_ObjectType cdr_map_shape_type(CDR_Layout_Shape_Type shape_type)
     }
 }
 
-// int cdr_load_document_transform(CDR_Object *object, CDR_Layout_Object *obj, float page_w, float page_h)
-// {
-
-//     CDR_Transform *t;
-
-//     if (!object || !obj)
-//         return 0;
-
-//     t = &object->transform;
-
-//     cdr_transform_identity(t);
-
-//     /* -------- TRFD matrix -------- */
-
-//     double a = obj->trfd.data.param10;
-//     double b = obj->trfd.data.param11;
-//     double c = obj->trfd.data.param13;
-//     double d = obj->trfd.data.param14;
-
-//     double posX = obj->trfd.data.param12;
-//     double posY = obj->trfd.data.param15;
-
-//     t->m[0] = a;
-//     t->m[1] = b;
-//     t->m[2] = c;
-//     t->m[3] = d;
-//     t->m[4] = posX;
-//     t->m[5] = posY;
-
-//     t->has_matrix = 1;
-
-//     /* -------- bbox origin -------- */
-
-//     double width = obj->bbox.xmax - obj->bbox.xmin;
-//     double height = obj->bbox.ymax - obj->bbox.ymin;
-
-//     t->origin_x = obj->bbox.xmin + width * 0.5;
-//     t->origin_y = obj->bbox.ymin + height * 0.5;
-
-//     t->has_origin = 1;
-
-//     /* -------- translation -------- */
-//     printf("page_w  %f  width  %f\n", page_w/100000, width/100000);
-//     t->x = posX;
-//     t->y = posY;
-
-//     /* -------- decompose matrix -------- */
-
-//     // cdr_transform_decompose(t);
-
-//     return 1;
-// }
-
 int cdr_load_document_transform(CDR_Object *object, CDR_Layout_Object *obj, float page_w, float page_h)
 {
     CDR_Transform *t;
@@ -144,8 +91,6 @@ int cdr_load_document_transform(CDR_Object *object, CDR_Layout_Object *obj, floa
     /* -------- object origin -------- */
     double width = (obj->obbx.xmax - obj->obbx.xmin);
     double height = obj->obbx.ymax - obj->obbx.ymin;
-    printf("obj->obbx.xmin %f\n", obj->obbx.xmin / 100000);
-    printf("obj->obbx.xmax %f\n", obj->obbx.xmax / 100000);
 
     t->w = width;
     t->h = height;
@@ -154,8 +99,8 @@ int cdr_load_document_transform(CDR_Object *object, CDR_Layout_Object *obj, floa
     t->origin_y = obj->obbx.ymin + height * 0.5;
     t->has_origin = 1;
 
-    t->x = (page_w * 0.5) + (t->origin_x) + 800;
-    t->y = (page_h * 0.5) + (t->origin_y) + 800;
+    t->x = (page_w * 0.5) + (t->origin_x);
+    t->y = (page_h * 0.5) + (t->origin_y);
 
     double sx = sqrt(a * a + b * b);
     double sy = sqrt(c * c + d * d);
@@ -374,9 +319,27 @@ int cdr_load_document(CDR *cdr)
                 case CDR_OBJ_TEXT:
 
                     CDR_Layout_Loda_Text *tl = &src_obj->loda.data.text;
+                    CDR_Layout_Txsm *tt = &src_obj->txsm;
                     CDR_Object *text = cdr_text(dst_layer, src_obj->txsm.text, 0, 0);
                     if (!text)
                         return -1;
+
+                    CDR_JSON *character = cdr_json_get_object(tt->styles[0], "character");
+                    CDR_JSON *latin = cdr_json_get_object(character, "latin");
+                    const char *font_size = cdr_json_get_string(latin, "size");
+                    char *font_name = cdr_json_get_string(latin, "font");
+
+                    printf("%d\n", cdr_string_to_int(font_size));
+
+                    if (font_size)
+                    {
+                        text->data.text.font_size = cdr_string_to_int(font_size) / 3527.7778 / 4;
+                    }
+
+                    if (font_name)
+                    {
+                        text->data.text.font_name = font_name;
+                    }
 
                     cdr_load_document_style(text, tl->styles);
                     cdr_load_document_transform(text, src_obj, page_w, page_h);
@@ -384,14 +347,25 @@ int cdr_load_document(CDR *cdr)
                     break;
 
                 case CDR_OBJ_BITMAP:
-                    // CDR_Object *bitmap = cdr_bitmap(dst_layer, src_obj->txsm.text, 0, 0);
-                    // cdr_load_document_transform(text, src_obj);
+                    CDR_Layout_Loda_Bitmap *bl = &src_obj->loda.data.bitmap;
+                    CDR_Codec_Bitmap *codec_bitmap;
+                    cdr_codec_bitmap_get_by_id(codec, bl->geometry.id, &codec_bitmap);
+
+                    CDR_Object *bitmap = cdr_bitmap(dst_layer, codec_bitmap->pixels, codec_bitmap->pixel_count, 0, 0, bl->geometry.width, bl->geometry.height);
+
+                    cdr_load_document_style(bitmap, bl->styles);
+                    cdr_load_document_transform(bitmap, src_obj, page_w, page_h);
 
                     break;
 
                 case CDR_OBJ_POLYGON:
                     CDR_Layout_Loda_Polygon *pl = &src_obj->loda.data.polygon;
+
                     CDR_Object *polygon = cdr_polygon(dst_layer, pl->setting.sides_count, pl->setting.sharpness);
+                    polygon->data.polygon.param1 = pl->setting.param4;
+                    polygon->data.polygon.param2 = pl->setting.param5;
+                    polygon->data.polygon.param3 = pl->setting.param6;
+                    polygon->data.polygon.param4 = pl->setting.param7;
                     if (!polygon)
                         return -1;
 
@@ -399,7 +373,6 @@ int cdr_load_document(CDR *cdr)
                     {
                         for (uint32_t i = 0; i < pl->geometry.point_count; i++)
                         {
-
                             cdr_polygon_add_node(polygon, pl->geometry.points[i].x, pl->geometry.points[i].y, pl->geometry.points[i].type);
                         }
                     }

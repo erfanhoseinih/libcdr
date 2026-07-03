@@ -98,6 +98,12 @@ static const uint8_t CDR_CMPR_HEADER[4] = {
    CONSTANTS
    ========================================================= */
 
+static const uint8_t CDR_TXSM_ENU[6] = {
+    0x45, 0x00, 0x4E, 0x00, 0x55, 0x00};
+static const uint8_t CDR_TXSM_OBJ[2] = {0x7B, 0x0A};
+  
+
+
 #define CDR_RIFF_HEADER_SIZE 12
 #define CDR_CHUNK_HEADER_SIZE 8
 

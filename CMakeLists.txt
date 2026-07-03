@@ -18,6 +18,7 @@ set(LIBCDR_SOURCES
     src/core/context.c
     src/core/read.c
     src/core/detect.c
+    src/core/font.c
     src/core/tokens.c
     src/core/utils.c
     src/core/io.c
@@ -51,6 +52,9 @@ set(LIBCDR_SOURCES
     src/export/svg.c
 
 )
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(FREETYPE REQUIRED freetype2)
+pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
 
 add_library(cdr STATIC ${LIBCDR_SOURCES})
 
@@ -68,7 +72,8 @@ target_include_directories(cdr
         ${PROJECT_SOURCE_DIR}/src/zip
         ${PROJECT_SOURCE_DIR}/src/deflate
     PRIVATE
-
+        ${FREETYPE_INCLUDE_DIRS}
+        ${FONTCONFIG_INCLUDE_DIRS}
 )
 
 

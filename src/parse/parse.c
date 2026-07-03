@@ -344,6 +344,102 @@ int cdr_extract(CDR *cdr)
     return 0;
 }
 
+int cdr_parse_bitmaps(CDR_Codec *codec)
+{
+    /* find the Bitmaps.dat file in the whole array, not just index 0 */
+    int file_index = -1;
+    for (size_t i = 0; i < codec->file_count; i++)
+    {
+        if (strcmp(codec->files[i].filename, "Bitmaps.dat") == 0)
+        {
+            file_index = (int)i;
+            break;
+        }
+    }
+
+    if (file_index < 0)
+        return -1; /* file not found */
+
+    uint8_t *data = codec->files[file_index].raw.data;
+    size_t size = codec->files[file_index].raw.size;
+
+    size_t pos = 0;
+
+    while (pos < size)
+    {
+        /* need at least 16 bytes of header (id + param1 + param2 + size) */
+        if (pos + 16 > size)
+        {
+            fprintf(stderr, "cdr_parse_bitmaps: truncated data at offset %zu\n", pos);
+            break;
+        }
+
+        CDR_Codec_Bitmap bitmap;
+
+        bitmap.id = cdr_read_int(data + pos, 4);
+        pos += 4;
+
+        bitmap.param1 = cdr_read_int(data + pos, 4);
+        pos += 4;
+
+        bitmap.param2 = cdr_read_int(data + pos, 4);
+        pos += 4;
+
+        bitmap.size = cdr_read_int(data + pos, 4);
+        pos += 4;
+
+        /* size must be at least 8 (it includes part of the header itself) */
+        if (bitmap.size < 8)
+        {
+            fprintf(stderr, "cdr_parse_bitmaps: invalid bitmap.size (%u) at offset %zu\n",
+                    bitmap.size, pos);
+            break;
+        }
+
+        size_t payload_size = (size_t)bitmap.size - 8;
+
+        /* make sure the payload doesn't run past the end of the buffer */
+        if (pos + payload_size > size)
+        {
+            fprintf(stderr, "cdr_parse_bitmaps: payload out of bounds at offset %zu\n", pos);
+            break;
+        }
+
+        bitmap.data = data + pos - 16;
+
+        bitmap.param3 = cdr_read_int(data + pos + 4, 4);
+        bitmap.param4 = cdr_read_int(data + pos + 8, 4);
+        bitmap.raw_image_size = cdr_read_int(data + pos + 26, 4);
+        bitmap.width = cdr_read_int(data + pos + 46, 4);
+
+        bitmap.height = cdr_read_int(data + pos + 50, 4);
+
+        bitmap.pixel_count = cdr_read_int(data + pos + 66, 4);
+        
+        bitmap.pixels = data + pos + 102;
+
+        pos += payload_size;
+
+        CDR_Codec_Bitmap *new_bitmaps = realloc(
+            codec->bitmaps,
+            (codec->bitmap_count + 1) * sizeof(CDR_Codec_Bitmap));
+
+        if (!new_bitmaps)
+        {
+            fprintf(stderr, "cdr_parse_bitmaps: realloc failed\n");
+            return -1; /* previous codec->bitmaps is still valid and untouched */
+        }
+
+        printf("bitmap id %d size %d width %d height %d pixel_count %d raw_image_size %d param1 %d param2 %d param3 %d param4 %d  \n",
+               bitmap.id, bitmap.size, bitmap.width, bitmap.height, bitmap.pixel_count, bitmap.raw_image_size, bitmap.param1, bitmap.param2, bitmap.param3, bitmap.param4);
+        codec->bitmaps = new_bitmaps;
+        codec->bitmaps[codec->bitmap_count] = bitmap;
+        codec->bitmap_count++;
+    }
+
+    return 0;
+}
+
 int cdr_parse(CDR *cdr)
 {
 
@@ -400,6 +496,8 @@ int cdr_parse(CDR *cdr)
         cdr_parse_riff(codec);
     else
         cdr_parse_wl(codec);
+
+    cdr_parse_bitmaps(codec);
 
     cdr_load_document(cdr);
 

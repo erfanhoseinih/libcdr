@@ -5,7 +5,7 @@
 
 CDR_Codec *cdr_init_codec()
 {
- 
+
     CDR_Codec *codec = (CDR_Codec *)calloc(1, sizeof(CDR_Codec));
     if (!codec)
     {
@@ -13,7 +13,6 @@ CDR_Codec *cdr_init_codec()
         return NULL;
     }
 
- 
     codec->layout = (CDR_Layout_Root *)calloc(1, sizeof(CDR_Layout_Root));
     if (!codec->layout)
     {
@@ -22,7 +21,6 @@ CDR_Codec *cdr_init_codec()
         return NULL;
     }
 
- 
     codec->ctx = (CDR_Codec_Context *)calloc(1, sizeof(CDR_Codec_Context));
     if (!codec->ctx)
     {
@@ -31,7 +29,7 @@ CDR_Codec *cdr_init_codec()
         free(codec);
         return NULL;
     }
- 
+
     codec->wl = (CDR_Codec_WL *)calloc(1, sizeof(CDR_Codec_WL));
     if (!codec->wl)
     {
@@ -155,4 +153,18 @@ int cdr_add_codec_object(CDR_Layout_Layer *layer, CDR_Layout_Object *obj)
 int cdr_set_codec_gen(CDR_Codec *codec, CDR_Format_Generation gen)
 {
     codec->generation = gen;
+}
+
+int cdr_codec_bitmap_get_by_id(CDR_Codec *codec, int id, CDR_Codec_Bitmap **out_bitmap)
+{
+    for (int i = 0; i < codec->bitmap_count; i++)
+    {
+        if (codec->bitmaps[i].id == id)
+        {
+            (*out_bitmap) = &codec->bitmaps[i];
+            return 0;
+        }
+    }
+
+    return -1;
 }

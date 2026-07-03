@@ -156,13 +156,13 @@ static void print_transform(const CDR_Transform *t, int indent)
     printf(C_CYAN "origin" C_RESET "=(" C_GRAY "%.3f" C_RESET ", " C_GRAY "%.3f" C_RESET ") ",
            t->origin_x, t->origin_y);
 
-    printf(C_GRAY "flags" C_RESET "=[matrix:%d decomposed:%d origin:%d identity:%d flip_x:%d flip_y:%d] ",
-           t->has_matrix,
-           t->has_decomposed,
-           t->has_origin,
-           t->is_identity,
-           t->is_flipped_x,
-           t->is_flipped_y);
+    // printf(C_GRAY "flags" C_RESET "=[matrix:%d decomposed:%d origin:%d identity:%d flip_x:%d flip_y:%d] ",
+    //        t->has_matrix,
+    //        t->has_decomposed,
+    //        t->has_origin,
+    //        t->is_identity,
+    //        t->is_flipped_x,
+    //        t->is_flipped_y);
 
     printf(C_CYAN "matrix" C_RESET "=(" C_GRAY "%.3f %.3f %.3f %.3f %.3f %.3f" C_RESET ")",
            t->m[0],
@@ -239,6 +239,31 @@ static const char *cdr_node_type_name(CDR_Node_Type type)
         return "UNKNOWN";
     }
 }
+
+void cdr_read_bitmap_pixels(CDR_Bitmap bitmap)
+{
+    uint8_t *pixel_data = bitmap.data;
+    uint32_t width = bitmap.width;
+    uint32_t height = bitmap.height;
+
+    printf("Reading %dx%d image:\n", width, height);
+    uint32_t row_size = ((width * 3 + 3) / 4) * 4;
+
+    for (uint32_t y = 0; y < height; y++)
+    {
+        uint8_t *row = pixel_data + (y * row_size);
+
+        for (uint32_t x = 0; x < width; x++)
+        {
+            uint8_t r = row[x * 3 + 2];
+            uint8_t g = row[x * 3 + 1];
+            uint8_t b = row[x * 3 + 0];
+
+            printf("  (%d,%d) = RGB(%d, %d, %d)\n", x, y, r, g, b);
+        }
+    }
+}
+
 static void print_object(CDR_Object *obj, int indent)
 {
     if (!obj)
@@ -294,7 +319,7 @@ static void print_object(CDR_Object *obj, int indent)
     case CDR_OBJ_BITMAP:
         printf(C_SHAPE "BITMAP" C_RESET
                        " size=" C_YELLOW "%zu" C_RESET
-                       " x=%.2f y=%.2f w=%.2f h=%.2f"
+                       " x=%.2f y=%.2f w=%d h=%d"
                        " mime=" C_GREEN "\"%s\"" C_RESET "\n",
                obj->data.bitmap.size,
                obj->data.bitmap.x,
@@ -302,6 +327,17 @@ static void print_object(CDR_Object *obj, int indent)
                obj->data.bitmap.width,
                obj->data.bitmap.height,
                obj->data.bitmap.mime_type ? obj->data.bitmap.mime_type : "");
+
+        // for (size_t j = 0; j < obj->data.bitmap.size; j++)
+        // {
+        //     printf("%02X ", obj->data.bitmap.data[j]);
+        //     if ((j + 1) % 16 == 0)
+        //         printf("\n");
+        // }
+
+        // cdr_read_bitmap_pixels(obj->data.bitmap);
+
+        printf("\n");
         break;
 
     case CDR_OBJ_CURVE:
@@ -367,17 +403,6 @@ static void print_object(CDR_Object *obj, int indent)
                    node->type);
         }
 
-        // for (size_t i = 0; i < obj->data.polygon.segment_count; i++)
-        // {
-        //     const CDR_Segment *segment = &obj->data.polygon.segments[i];
-
-        //     print_indent(indent + 2);
-        //     printf(C_GRAY "SEGMENT[%zu]" C_RESET
-        //                   " start=%d end=%d\n",
-        //            i,
-        //            segment->start_node,
-        //            segment->end_node);
-        // }
         break;
 
     case CDR_OBJ_TABLE:

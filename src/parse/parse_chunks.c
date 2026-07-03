@@ -333,12 +333,14 @@ int cdr_parse_chuck_trfd(CDR_Codec *codec, CDR_Layout_Trfd *trfd, uint8_t *ptr)
 
 int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
 {
+    int pos = 0;
+
     if (current_gen == CDR_FORMAT_GEN_4)
     {
         txsm->data_file_id = cdr_read_int(ptr + 0, 4);
         txsm->data_size = cdr_read_int(ptr + 4, 4);
         txsm->data_offset = cdr_read_int(ptr + 8, 4);
-
+        txsm->style_count = 0;
         ptr = codec->files[txsm->data_file_id].raw.data + txsm->data_offset;
     }
 
@@ -360,32 +362,63 @@ int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
 
             json_utf16[json_size / sizeof(uint16_t)] = 0;
 
-            cdr_string_set_utf16(&txsm->json, json_utf16, json_size);
+            // cdr_string_set_utf16(&txsm->styles, json_utf16, json_size);
 
-            uint32_t text_size = cdr_read_int(ptr + json_offset + 4 + json_size + 20, 4);
-            text_size *= 2;
+            // uint32_t text_size = cdr_read_int(ptr + json_offset + 4 + json_size + 20, 4);
+            // text_size *= 2;
 
-            uint32_t text_size2 = cdr_read_int(
-                ptr + json_offset + 4 + json_size + 20 + text_size + 4,
-                4);
+            // uint32_t text_size2 = cdr_read_int(
+            //     ptr + json_offset + 4 + json_size + 20 + text_size + 4,
+            //     4);
 
-            txsm->text = ptr + json_offset + 4 + json_size + 20 + text_size + 4 + (text_size2 * 8 + 8);
+            // txsm->text = ptr + json_offset + 4 + json_size + 20 + text_size + 4 + (text_size2 * 8 + 8);
         }
         else
         {
+            int json_pos = 0;
+
             char *json_utf8 = malloc(json_size + 1);
-            if (!json_utf8)
-                return 1;
+            txsm->styles = calloc((txsm->style_count + 1), sizeof(CDR_JSON *));
+            pos += json_offset + 4;
 
-            memcpy(json_utf8, ptr + json_offset + 4, json_size);
-
+            memcpy(json_utf8, ptr + pos, json_size);
             json_utf8[json_size] = '\0';
+            txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
+            txsm->style_count++;
 
-            cdr_string_set_utf8(&txsm->json, json_utf8, json_size);
+            free(json_utf8);
+            pos += json_size;
 
-            uint32_t text_size = cdr_read_int(ptr + json_offset + 4 + json_size + 48, 4);
+            while (pos + json_pos < txsm->data_size)
+            {
 
-            txsm->text = ptr + json_offset + 4 + json_size + 48 + (text_size * 8 + 8);
+                if (CDR_MATCH(ptr + pos + json_pos, CDR_TXSM_OBJ, 2))
+                {
+                    pos += json_pos;
+
+                    json_size = cdr_read_int(ptr + pos - 4, 4);
+
+                    json_utf8 = malloc(json_size + 1);
+
+                    memcpy(json_utf8, ptr + pos, json_size);
+                    json_utf8[json_size] = '\0';
+                    txsm->styles = realloc(txsm->styles, (txsm->style_count + 1) * sizeof(CDR_JSON *));
+                    txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
+                    txsm->style_count++;
+
+            
+            
+                    pos += json_size;
+                    json_pos = 0;
+                    free(json_utf8);
+                }
+
+                json_pos++;
+            }
+
+            uint32_t text_size = cdr_read_int(ptr + pos, 4);
+
+            txsm->text = ptr + pos + (text_size * 8 + 8);
         }
     }
 
@@ -634,6 +667,13 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
                 {
                     cdr_parse_json_style(loda, tsize, tdata);
                     continue;
+                }
+                if (loda->tables[i].size + loda->tables[i + 1].size + loda->tables[i + 2].size == 20)
+                {
+
+                    memcpy(&loda->data.text.setting,
+                           tdata,
+                           sizeof(CDR_Layout_Loda_Setting_Text));
                 }
             }
 

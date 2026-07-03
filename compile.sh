@@ -23,19 +23,28 @@ if [ "$1" == "-build" ]; then
  
 elif [ "$1" == "-run" ]; then
     
-    if [ ! -d "$BUILD_DIR" ]; then
-        build_project
-    else
-        cmake --build $BUILD_DIR -j$(nproc)
-        cmake --install $BUILD_DIR
-    fi
+    # if [ ! -d "$BUILD_DIR" ]; then
+    #     build_project
+    # else
+    #     cmake --build $BUILD_DIR -j$(nproc)
+    #     cmake --install $BUILD_DIR
+    # fi
 
-    echo "--- Running Tests ---"
-    ./$BUILD_DIR/cdr_test
+    # echo "--- Running Tests ---"
+    # ./$BUILD_DIR/cdr_test
 
  
-    echo "--- Compiling main.c ---"
-    gcc  -O3  -Os -s main.c -o main -L$INSTALL_PREFIX/lib -I$INSTALL_PREFIX/include -L$INSTALL_PREFIX/miniz  -lcdr -lminiz -lm -lrt
+    # echo "--- Compiling main.c ---"
+    
+    # gcc -O3 -Os -s main.c -o main \
+    #     -I$INSTALL_PREFIX/include \
+    #     -L$INSTALL_PREFIX/lib \
+    #     -L$INSTALL_PREFIX/miniz \
+    #     -lcdr \
+    #     -lminiz \
+    #     $(pkg-config --libs freetype2 fontconfig) \
+    #     -lm -lrt
+
     ./main ./tests/data/assets/v26/3_shapes/curve.cdr
  
     

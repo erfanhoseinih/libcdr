@@ -19,10 +19,8 @@ static char *cdr_json_strdup(const char *start, int len)
     return s;
 }
 
- 
 static CDR_JSON *cdr_json_parse_value(const char **p);
 
- 
 static CDR_JSON *cdr_json_parse_string(const char **p)
 {
     const char *start;
@@ -44,7 +42,6 @@ static CDR_JSON *cdr_json_parse_string(const char **p)
     return j;
 }
 
- 
 static CDR_JSON *cdr_json_parse_number(const char **p)
 {
     const char *start = *p;
@@ -67,7 +64,6 @@ static CDR_JSON *cdr_json_parse_number(const char **p)
     return j;
 }
 
- 
 static CDR_JSON *cdr_json_parse_object(const char **p)
 {
     CDR_JSON *obj = (CDR_JSON *)calloc(1, sizeof(CDR_JSON));
@@ -119,7 +115,6 @@ static CDR_JSON *cdr_json_parse_object(const char **p)
     return obj;
 }
 
- 
 static CDR_JSON *cdr_json_parse_array(const char **p)
 {
     CDR_JSON *arr = (CDR_JSON *)calloc(1, sizeof(CDR_JSON));
@@ -157,7 +152,6 @@ static CDR_JSON *cdr_json_parse_array(const char **p)
     return arr;
 }
 
- 
 static CDR_JSON *cdr_json_parse_value(const char **p)
 {
     *p = skip_ws(*p);
@@ -198,13 +192,11 @@ static CDR_JSON *cdr_json_parse_value(const char **p)
     return cdr_json_parse_number(p);
 }
 
- 
 CDR_JSON *cdr_json_parse(const char *text)
 {
     return cdr_json_parse_value(&text);
 }
 
- 
 void cdr_json_free(CDR_JSON *j)
 {
     if (!j)
@@ -240,7 +232,6 @@ void cdr_json_free(CDR_JSON *j)
 
 //////////// json getter utils ////////////
 
- 
 CDR_JSON *cdr_json_get_object(CDR_JSON *root, const char *key)
 {
     if (!root || root->type != JSON_OBJECT)
@@ -253,7 +244,7 @@ CDR_JSON *cdr_json_get_object(CDR_JSON *root, const char *key)
     return NULL;
 }
 
-const char *cdr_json_get_string(CDR_JSON *root, const char *key)
+char *cdr_json_get_string(CDR_JSON *root, const char *key)
 {
     CDR_JSON *v = cdr_json_get_object(root, key);
     if (v && v->type == JSON_STRING)
@@ -276,4 +267,3 @@ int cdr_json_get_bool(CDR_JSON *root, const char *key)
         return v->data.boolean;
     return 0;
 }
-

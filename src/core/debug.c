@@ -617,9 +617,9 @@ void cdr_debug_print(CDR *cdr)
         printf("\n");
     }
 
-    // riff print section
-    if (cdr->codec->riff != NULL)
-        cdr_print_riff(cdr->codec->riff, cdr->codec->generation);
+    // // riff print section
+    // if (cdr->codec->riff != NULL)
+    //     cdr_print_riff(cdr->codec->riff, cdr->codec->generation);
 
     CDR_Layout_Root *root = cdr->codec->layout;
 
@@ -646,6 +646,8 @@ void cdr_debug_print(CDR *cdr)
                 printf("        -----------------------------------\n");
                 printf("          Size        : %d\n", object->size);
                 printf("          Offset      : %d\n", object->offset);
+                printf("          Data Size   : %d\n", object->data_size);
+                printf("          Data Offset : %d\n", object->data_offset);
                 if (cdr->codec->generation == CDR_FORMAT_GEN_3)
                 {
                     printf("\n          Data\n");
@@ -806,17 +808,17 @@ void cdr_debug_print(CDR *cdr)
 
                     printf("            ---- Polygon ----\n");
                     printf("            Sides count  : %u\n", p->setting.sides_count);
-                    // printf("            Param1       : %u\n", p->setting.param1);
-                    // printf("            Param2       : %u\n", p->setting.param2);
-                    // printf("            Param3       : %u\n", p->setting.param3);
-                    // printf("            Param4       : %d\n", p->setting.param4);
-                    // printf("            Param5       : %f\n", p->setting.param5);
-                    // printf("            Param6       : %f\n", p->setting.param6);
-                    // printf("            Param7       : %f\n", p->setting.param7);
-                    // printf("            Param8       : %u\n", p->setting.param8);
-                    // printf("            Param9       : %u\n", p->setting.param9);
+                    printf("            Param1       : %u\n", p->setting.param1);
+                    printf("            Param2       : %u\n", p->setting.param2);
+                    printf("            Param3       : %u\n", p->setting.param3);
+                    printf("            Param4       : %f\n", p->setting.param4);
+                    printf("            Param5       : %f\n", p->setting.param5);
+                    printf("            Param6       : %d\n", p->setting.param6);
+                    printf("            Param7       : %d\n", p->setting.param7);
+                    // printf("            Param8       : %d\n", p->setting.param8);
+                    // printf("            Param9       : %d\n", p->setting.param9);
                     printf("            Sharpness    : %u\n", p->setting.sharpness);
-                    // printf("            Param11      : %u\n", p->setting.param11);
+                    printf("            Param11      : %u\n", p->setting.param11);
                     printf("            Point count   : %u\n", p->geometry.point_count);
                     if (p->geometry.points)
                     {
@@ -828,7 +830,7 @@ void cdr_debug_print(CDR *cdr)
                         }
                         printf("\n");
                     }
-                    
+
                     if (p->styles)
                     {
                         printf("            Styles JSON  : ");
@@ -921,18 +923,22 @@ void cdr_debug_print(CDR *cdr)
                     printf("            Offset       : %u\n", object->txsm.data_offset);
                     printf("            Size         : %u\n", object->txsm.data_size);
                     int needs_free = 0;
-                    char *utf8 = cdr_string_to_utf8(&object->txsm.json, &needs_free);
+                    for (int l = 0; l < object->txsm.style_count; l++)
+                    {
+                        cdr_json_print(object->txsm.styles[l]);
+                    }
+                    // char *utf8 = cdr_string_to_utf8(&object->txsm.styles[0], &needs_free);
 
-                    if (utf8)
-                    {
-                        printf("            Data         : %s\n", utf8);
-                        if (needs_free)
-                            free(utf8);
-                    }
-                    else
-                    {
-                        printf("            Data         : (null)\n");
-                    }
+                    // if (utf8)
+                    // {
+                    //     printf("            Data         : %s\n", utf8);
+                    //     if (needs_free)
+                    //         free(utf8);
+                    // }
+                    // else
+                    // {
+                    //     printf("            Data         : (null)\n");
+                    // }
 
                     printf("            Text         : %s\n", object->txsm.text);
                 }

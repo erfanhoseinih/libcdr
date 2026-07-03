@@ -261,8 +261,8 @@ typedef struct
     float x;
     float y;
 
-    float width;
-    float height;
+    int width;
+    int height;
 
     char *mime_type; // image/png, image/jpeg, ...
 
@@ -287,6 +287,12 @@ typedef struct
 {
     int sides_count;
     int sharpness;
+
+    double param1;
+    double param2;
+
+    int param3;
+    int param4;
 
     size_t node_count;
     CDR_Node *nodes;
