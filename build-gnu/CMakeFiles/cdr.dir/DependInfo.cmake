@@ -26,6 +26,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/e/projects/c/projects/libcdr/src/core/ustring.c" "CMakeFiles/cdr.dir/src/core/ustring.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/ustring.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/utils.c" "CMakeFiles/cdr.dir/src/core/utils.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/utils.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/deflate/deflate.c" "CMakeFiles/cdr.dir/src/deflate/deflate.c.o" "gcc" "CMakeFiles/cdr.dir/src/deflate/deflate.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/export/pdf.c" "CMakeFiles/cdr.dir/src/export/pdf.c.o" "gcc" "CMakeFiles/cdr.dir/src/export/pdf.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/export/svg.c" "CMakeFiles/cdr.dir/src/export/svg.c.o" "gcc" "CMakeFiles/cdr.dir/src/export/svg.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/json/json.c" "CMakeFiles/cdr.dir/src/json/json.c.o" "gcc" "CMakeFiles/cdr.dir/src/json/json.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/json/json_utils.c" "CMakeFiles/cdr.dir/src/json/json_utils.c.o" "gcc" "CMakeFiles/cdr.dir/src/json/json_utils.c.o.d"

@@ -50,6 +50,7 @@ set(LIBCDR_SOURCES
     src/parse/parse.c
 
     src/export/svg.c
+    src/export/pdf.c
 
 )
 find_package(PkgConfig REQUIRED)

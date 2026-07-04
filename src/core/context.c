@@ -483,3 +483,47 @@ void cdr_print(CDR *cdr)
         printf("\n");
     }
 }
+
+
+ 
+CDR_Color_Mode cdr_color_mode_from_raw(int raw)
+{
+    switch (raw)
+    {
+    case 0x00: return CDR_COLOR_MODE_CMYK;
+    case 0x01: return CDR_COLOR_MODE_CMYK255;
+    case 0x02: return CDR_COLOR_MODE_CMY;
+    case 0x03: return CDR_COLOR_MODE_RGB;
+    case 0x04: return CDR_COLOR_MODE_HSB;
+    case 0x05: return CDR_COLOR_MODE_HLS;
+    case 0x06: return CDR_COLOR_MODE_BW;
+    case 0x07: return CDR_COLOR_MODE_GRAY;
+    case 0x08: return CDR_COLOR_MODE_YIQ255;
+    case 0x09: return CDR_COLOR_MODE_LAB;
+    case 0x0A: return CDR_COLOR_MODE_LAB600;
+    case 0x0C: return CDR_COLOR_MODE_YIQ;
+    case 0x12: return CDR_COLOR_MODE_XYZ;
+    default:   return CDR_COLOR_MODE_UNKNOWN;
+    }
+}
+
+const char *cdr_color_mode_name(CDR_Color_Mode mode)
+{
+    switch (mode)
+    {
+    case CDR_COLOR_MODE_CMYK:    return "CMYK";
+    case CDR_COLOR_MODE_CMYK255: return "CMYK255";
+    case CDR_COLOR_MODE_CMY:     return "CMY";
+    case CDR_COLOR_MODE_RGB:     return "RGB";
+    case CDR_COLOR_MODE_HSB:     return "HSB";
+    case CDR_COLOR_MODE_HLS:     return "HLS";
+    case CDR_COLOR_MODE_BW:      return "BW";
+    case CDR_COLOR_MODE_GRAY:    return "Grayscale";
+    case CDR_COLOR_MODE_YIQ255:  return "YIQ255";
+    case CDR_COLOR_MODE_LAB:     return "Lab";
+    case CDR_COLOR_MODE_LAB600:  return "Lab600";
+    case CDR_COLOR_MODE_YIQ:     return "YIQ";
+    case CDR_COLOR_MODE_XYZ:     return "XYZ";
+    default:                     return "Unknown";
+    }
+}

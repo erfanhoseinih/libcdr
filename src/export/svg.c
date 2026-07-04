@@ -2,10 +2,19 @@
 #include <stdlib.h>
 #include <math.h>
 #include <float.h>
+#include <string.h>
 
 #include "font.h"
 #include "cdr.h"
 #include "measure.h"
+#include "png.h"
+
+typedef struct
+{
+    unsigned char *data;
+    size_t size;
+    size_t capacity;
+} memory_buffer;
 
 double svg_x;
 double svg_y;
@@ -226,86 +235,6 @@ static void svg_write_ellipse(FILE *f, CDR_Object *obj)
     fprintf(f, "/>\n");
 }
 
-// static void svg_write_polygon(FILE *f, CDR_Object *obj)
-// {
-//     CDR_Polygon *p = &obj->data.polygon;
-//     double w = svg_unit(obj->transform.w);
-//     double h = svg_unit(obj->transform.h);
-
-//     double xp = svg_unit(obj->transform.x);
-//     double yp = g_page_h - svg_unit(obj->transform.y);
-//     printf("transform x %f y %f\n", xp / 10, yp / 10);
-//     printf("transform w %f h %f\n", w / 10, h / 10);
-//     fprintf(f, "<polygon ");
-
-//     write_svg_style(f, obj);
-
-//     fprintf(f, "points=\"");
-
-//     double step = (2.0 * M_PI) / p->sides_count;
-
-//     CDR_Node *points = calloc(p->sides_count * p->node_count, sizeof(CDR_Node));
-//     size_t point_count = 0;
-
-//     double xmin = DBL_MAX;
-//     double xmax = -DBL_MAX;
-//     double ymin = DBL_MAX;
-//     double ymax = -DBL_MAX;
-
-//     for (int i = p->sides_count; i > 0; i--)
-//     {
-//         double angle = i * step;
-
-//         double s = sin(angle);
-//         double c = cos(angle);
-
-//         for (int j = 0; j < p->node_count; j++)
-//         {
-//             CDR_Node *n = &p->nodes[j];
-
-//             double x = (n->x) / 100000;
-//             double y = (n->y) / 100000;
-
-//             double rx = x * c - y * s;
-//             double ry = x * s + y * c;
-//             rx *= (w / 200);
-//             ry *= (h / 200);
-//             double fx = rx + xp;
-//             double fy = ry + yp;
-
-//             if (fx < xmin)
-//                 xmin = fx;
-//             if (fx > xmax)
-//                 xmax = fx;
-
-//             if (fy < ymin)
-//                 ymin = fy;
-//             if (fy > ymax)
-//                 ymax = fy;
-
-//             points[point_count].x = rx;
-//             points[point_count].y = ry;
-//             point_count++;
-//         }
-//     }
-
-//     for (int i = 0; i < point_count; i++)
-//     {
-
-//         fprintf(f, "%.4f,%.4f ",
-//                 points[i].x * fabs(w / (xmax - xmin)) + xp,
-//                 (points[i].y * fabs(h / (ymax - ymin)) + ((h - h * fabs(h / (ymax - ymin))) / 2)) + yp);
-//     }
-
-//     fprintf(f, "\" \n");
-//     printf("obj->transform.rotation %.2f\n", obj->transform.rotation);
-//     fprintf(f,
-//             " transform=\"rotate(%.2f %.4f %.4f)\" ", obj->transform.rotation,
-//             xp, yp);
-
-//     fprintf(f, " />\n");
-// }
-
 static void svg_write_polygon(FILE *f, CDR_Object *obj)
 {
     CDR_Polygon *p = &obj->data.polygon;
@@ -375,8 +304,8 @@ static void svg_write_polygon(FILE *f, CDR_Object *obj)
     if (src_h == 0)
         src_h = 1;
 
-    double sx =  p->param1;
-    double sy =  p->param2;
+    double sx = p->param1;
+    double sy = p->param2;
 
     printf("sx %f sy %f\n", sx, sy);
 
@@ -456,19 +385,6 @@ static char *base64_encode(const unsigned char *data, size_t input_length, size_
     encoded[j] = '\0';
     return encoded;
 }
-
-#include "png.h"
-
-#include <stdlib.h>
-#include <string.h>
-
-
-typedef struct
-{
-    unsigned char *data;
-    size_t size;
-    size_t capacity;
-} memory_buffer;
 
 static void buffer_write(void *context, void *data, int size)
 {

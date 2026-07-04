@@ -684,6 +684,30 @@ src/deflate/deflate.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/deflate/deflate.c.s
 .PHONY : src/deflate/deflate.c.s
 
+src/export/pdf.o: src/export/pdf.c.o
+.PHONY : src/export/pdf.o
+
+# target to build an object file
+src/export/pdf.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf.c.o
+.PHONY : src/export/pdf.c.o
+
+src/export/pdf.i: src/export/pdf.c.i
+.PHONY : src/export/pdf.i
+
+# target to preprocess a source file
+src/export/pdf.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf.c.i
+.PHONY : src/export/pdf.c.i
+
+src/export/pdf.s: src/export/pdf.c.s
+.PHONY : src/export/pdf.s
+
+# target to generate assembly for a file
+src/export/pdf.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf.c.s
+.PHONY : src/export/pdf.c.s
+
 src/export/svg.o: src/export/svg.c.o
 .PHONY : src/export/svg.o
 
@@ -1141,6 +1165,9 @@ help:
 	@echo "... src/deflate/deflate.o"
 	@echo "... src/deflate/deflate.i"
 	@echo "... src/deflate/deflate.s"
+	@echo "... src/export/pdf.o"
+	@echo "... src/export/pdf.i"
+	@echo "... src/export/pdf.s"
 	@echo "... src/export/svg.o"
 	@echo "... src/export/svg.i"
 	@echo "... src/export/svg.s"

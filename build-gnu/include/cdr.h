@@ -475,6 +475,44 @@ typedef struct
 
 } CDR_Page;
 
+
+
+/*
+ * CDR_Color_Mode
+ * --------------
+ * Document-level color mode, as stored in the CDR file header (the
+ * "color model" setting that applies to the whole document / proofing
+ * setup — not the per-object fill/stroke color, which stays plain RGB
+ * in CDR_Style).
+ *
+ * Raw values below match the layout used by the (unrelated, coincidentally
+ * same-named) open-source libcdr project from the Document Liberation
+ * Project. Treat them as a well-informed starting point, NOT a verified
+ * fact — validate against a handful of real .cdr files the same way you
+ * validated the coordinate system and matrix pipeline before trusting it.
+ */
+typedef enum
+{
+    CDR_COLOR_MODE_UNKNOWN  = -1,
+ 
+    CDR_COLOR_MODE_CMYK     = 0x00,
+    CDR_COLOR_MODE_CMYK255  = 0x01, /* CMYK with 0-255 component range instead of 0-100 */
+    CDR_COLOR_MODE_CMY      = 0x02,
+    CDR_COLOR_MODE_RGB      = 0x03,
+    CDR_COLOR_MODE_HSB      = 0x04,
+    CDR_COLOR_MODE_HLS      = 0x05,
+    CDR_COLOR_MODE_BW       = 0x06, /* 1-bit black & white */
+    CDR_COLOR_MODE_GRAY     = 0x07,
+    CDR_COLOR_MODE_YIQ255   = 0x08,
+    CDR_COLOR_MODE_LAB      = 0x09,
+    CDR_COLOR_MODE_LAB600   = 0x0A, /* Lab with an extended/scaled range */
+    CDR_COLOR_MODE_YIQ      = 0x0C,
+    CDR_COLOR_MODE_XYZ      = 0x12
+} CDR_Color_Mode;
+ 
+
+ 
+
 typedef struct
 {
     CDR_Version version;
@@ -494,6 +532,8 @@ typedef struct
     char *title;
     bool has_author;
     char *author;
+
+    CDR_Color_Mode color_mode;
 
     CDR_File *file;
 
@@ -516,6 +556,8 @@ void cdr_destroy(CDR *cdr);
 void cdr_print(CDR *cdr);
 
 int cdr_export_svg(CDR *cdr, const char *filename);
+
+int cdr_export_pdf(CDR *cdr, const char *filename);
 
 CDR *cdr_create(void);
 
@@ -570,4 +612,14 @@ void cdr_object_set_stroke_opacity(CDR_Object *obj, float opacity);
 char *cdr_path_without_ext(const char *path);
 
 int cdr_debug_unzip(const char *input, const char *outdir);
+
+/* Maps a raw value read from the file header to CDR_Color_Mode.
+ * Returns CDR_COLOR_MODE_UNKNOWN for anything unrecognized, so callers
+ * can fail gracefully instead of crashing on a malformed/unsupported file. */
+CDR_Color_Mode cdr_color_mode_from_raw(int raw);
+ 
+/* Human-readable name, mainly for debug logging / CLI tools like folder2cdr. */
+const char *cdr_color_mode_name(CDR_Color_Mode mode);
+
+
 #endif

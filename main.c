@@ -82,7 +82,8 @@ int main(int argc, char *argv[])
   cdr = cdr_create();
   cdr_load(cdr, argv[1]);
 
-  cdr_export_svg(cdr, "./test.svg");
+  // cdr_export_svg(cdr, "./test.svg");
+  cdr_export_pdf(cdr, "./test.pdf");
   // cdr_debug_print(cdr);
   cdr_debug_unzip(cdr->file->path, cdr_path_without_ext(cdr->file->path));
   cdr_print(cdr);

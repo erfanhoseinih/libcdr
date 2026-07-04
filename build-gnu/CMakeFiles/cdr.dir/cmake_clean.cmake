@@ -35,6 +35,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cdr.dir/src/core/utils.c.o.d"
   "CMakeFiles/cdr.dir/src/deflate/deflate.c.o"
   "CMakeFiles/cdr.dir/src/deflate/deflate.c.o.d"
+  "CMakeFiles/cdr.dir/src/export/pdf.c.o"
+  "CMakeFiles/cdr.dir/src/export/pdf.c.o.d"
   "CMakeFiles/cdr.dir/src/export/svg.c.o"
   "CMakeFiles/cdr.dir/src/export/svg.c.o.d"
   "CMakeFiles/cdr.dir/src/json/json.c.o"

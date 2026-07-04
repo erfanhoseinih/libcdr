@@ -489,6 +489,20 @@ CMakeFiles/cdr.dir/src/export/svg.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/export/svg.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/export/svg.c -o CMakeFiles/cdr.dir/src/export/svg.c.s
 
+CMakeFiles/cdr.dir/src/export/pdf.c.o: CMakeFiles/cdr.dir/flags.make
+CMakeFiles/cdr.dir/src/export/pdf.c.o: /mnt/e/projects/c/projects/libcdr/src/export/pdf.c
+CMakeFiles/cdr.dir/src/export/pdf.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building C object CMakeFiles/cdr.dir/src/export/pdf.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/export/pdf.c.o -MF CMakeFiles/cdr.dir/src/export/pdf.c.o.d -o CMakeFiles/cdr.dir/src/export/pdf.c.o -c /mnt/e/projects/c/projects/libcdr/src/export/pdf.c
+
+CMakeFiles/cdr.dir/src/export/pdf.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/export/pdf.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/export/pdf.c > CMakeFiles/cdr.dir/src/export/pdf.c.i
+
+CMakeFiles/cdr.dir/src/export/pdf.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/export/pdf.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/export/pdf.c -o CMakeFiles/cdr.dir/src/export/pdf.c.s
+
 # Object files for target cdr
 cdr_OBJECTS = \
 "CMakeFiles/cdr.dir/src/api/convert.c.o" \
@@ -520,7 +534,8 @@ cdr_OBJECTS = \
 "CMakeFiles/cdr.dir/src/parse/parse_chunks.c.o" \
 "CMakeFiles/cdr.dir/src/parse/parse_metadata.c.o" \
 "CMakeFiles/cdr.dir/src/parse/parse.c.o" \
-"CMakeFiles/cdr.dir/src/export/svg.c.o"
+"CMakeFiles/cdr.dir/src/export/svg.c.o" \
+"CMakeFiles/cdr.dir/src/export/pdf.c.o"
 
 # External object files for target cdr
 cdr_EXTERNAL_OBJECTS =
@@ -555,9 +570,10 @@ libcdr.a: CMakeFiles/cdr.dir/src/parse/parse_chunks.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parse/parse_metadata.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parse/parse.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/export/svg.c.o
+libcdr.a: CMakeFiles/cdr.dir/src/export/pdf.c.o
 libcdr.a: CMakeFiles/cdr.dir/build.make
 libcdr.a: CMakeFiles/cdr.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Linking C static library libcdr.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Linking C static library libcdr.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/cdr.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/cdr.dir/link.txt --verbose=$(VERBOSE)
 
