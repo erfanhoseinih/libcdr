@@ -17,8 +17,8 @@
             <dc:rights>
                 <rdf:Alt />
             </dc:rights>
-            <dc:identifier>ebea11a2-44e6-488f-a1cc-720cce81ccb9</dc:identifier>
-            <xmpMM:InstanceID>ebea11a2-44e6-488f-a1cc-720cce81ccb9</xmpMM:InstanceID>
+            <dc:identifier>247f84fd-89c0-4e00-bc35-3fb365d36ce1</dc:identifier>
+            <xmpMM:InstanceID>247f84fd-89c0-4e00-bc35-3fb365d36ce1</xmpMM:InstanceID>
             <xmpMM:DocumentID>d6e3ab30-6f10-4736-8d5f-52820ac11281</xmpMM:DocumentID>
             <xmp:Rating>0</xmp:Rating>
             <cdrinfo:FontsUsed>
@@ -45,7 +45,7 @@
             <crl:Subject>
                 <rdf:Alt />
             </crl:Subject>
-            <crl:Revision>3</crl:Revision>
+            <crl:Revision>4</crl:Revision>
             <crl:Category>
                 <rdf:Alt />
             </crl:Category>
@@ -57,11 +57,11 @@
             <crl:Language>1033</crl:Language>
             <crl:DerivedFrom>
                 <rdf:Seq>
-                    <rdf:li>47835748-06f2-4302-aa78-d3544d3e912e</rdf:li>
                     <rdf:li>23084c22-7e0a-47c4-9051-999e39a07cb2</rdf:li>
                     <rdf:li>f0c8052a-d6d3-4ec1-af7e-af5835b422a5</rdf:li>
                     <rdf:li>8a814c2e-34be-48d0-8833-da6481a4d6fd</rdf:li>
                     <rdf:li>432da053-35ab-44ac-8b4f-bb5cbacc3e50</rdf:li>
+                    <rdf:li>ebea11a2-44e6-488f-a1cc-720cce81ccb9</rdf:li>
                 </rdf:Seq>
             </crl:DerivedFrom>
             <cdrinfo:NumPages>1</cdrinfo:NumPages>
@@ -177,7 +177,7 @@
                     <rdf:Bag />
                 </inOtl:SpotColors>
             </cdrinfo:OutlineInfo>
-            <cdr:ClipRect rect:bottom="-485397" rect:left="-496654" rect:right="453243" rect:top="487534" xmlns:rect="http://namespace.corel.com/cdr/metadata/1.0/rect/" />
+            <cdr:ClipRect rect:bottom="-485397" rect:left="-496654" rect:right="453243" rect:top="507819" xmlns:rect="http://namespace.corel.com/cdr/metadata/1.0/rect/" />
             <cdrinfo:ColorInfo inClr:CmykProfileName="U.S. Web Coated (SWOP) v2" inClr:ColorMode="1" inClr:GrayscaleProfileName="Dot Gain 20%" inClr:RenderingIntent="1" inClr:RgbProfileName="sRGB IEC61966-2.1" xmlns:inClr="http://namespace.corel.com/cdr/metadata/1.0/colorInfo/" />
             <crl:OpenMetadata>
                 <rdf:Bag />

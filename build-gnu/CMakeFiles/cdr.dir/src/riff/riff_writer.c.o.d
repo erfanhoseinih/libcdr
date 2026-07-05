@@ -69,6 +69,17 @@ CMakeFiles/cdr.dir/src/riff/riff_writer.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
  /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
+ /mnt/e/projects/c/projects/libcdr/src/core/icc.h /usr/include/lcms2.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
+ /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+ /usr/include/linux/limits.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
  /mnt/e/projects/c/projects/libcdr/src/parse/parse.h \
  /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/core/codec.h \

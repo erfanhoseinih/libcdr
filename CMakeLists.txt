@@ -27,7 +27,7 @@ set(LIBCDR_SOURCES
     src/core/measure.c
     src/core/debug.c
     src/core/transform.c
-    
+        src/core/icc.c
 
 
     src/riff/riff_reader.c
@@ -56,6 +56,7 @@ set(LIBCDR_SOURCES
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(FREETYPE REQUIRED freetype2)
 pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
+pkg_check_modules(LCMS2 REQUIRED lcms2)
 
 add_library(cdr STATIC ${LIBCDR_SOURCES})
 
@@ -75,6 +76,7 @@ target_include_directories(cdr
     PRIVATE
         ${FREETYPE_INCLUDE_DIRS}
         ${FONTCONFIG_INCLUDE_DIRS}
+        ${LCMS2_INCLUDE_DIRS}
 )
 
 
@@ -84,7 +86,11 @@ add_subdirectory(tools)
 
 add_subdirectory(miniz)
 
-target_link_libraries(cdr PRIVATE miniz m)
+target_link_libraries(cdr PRIVATE
+    miniz
+    m
+    ${LCMS2_LIBRARIES}
+)
   
 
 add_executable(cdr_test

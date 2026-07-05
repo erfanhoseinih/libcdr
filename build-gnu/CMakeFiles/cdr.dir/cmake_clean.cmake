@@ -19,6 +19,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cdr.dir/src/core/detect.c.o.d"
   "CMakeFiles/cdr.dir/src/core/font.c.o"
   "CMakeFiles/cdr.dir/src/core/font.c.o.d"
+  "CMakeFiles/cdr.dir/src/core/icc.c.o"
+  "CMakeFiles/cdr.dir/src/core/icc.c.o.d"
   "CMakeFiles/cdr.dir/src/core/io.c.o"
   "CMakeFiles/cdr.dir/src/core/io.c.o.d"
   "CMakeFiles/cdr.dir/src/core/measure.c.o"

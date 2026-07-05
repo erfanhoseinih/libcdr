@@ -492,6 +492,30 @@ src/core/font.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/font.c.s
 .PHONY : src/core/font.c.s
 
+src/core/icc.o: src/core/icc.c.o
+.PHONY : src/core/icc.o
+
+# target to build an object file
+src/core/icc.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/icc.c.o
+.PHONY : src/core/icc.c.o
+
+src/core/icc.i: src/core/icc.c.i
+.PHONY : src/core/icc.i
+
+# target to preprocess a source file
+src/core/icc.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/icc.c.i
+.PHONY : src/core/icc.c.i
+
+src/core/icc.s: src/core/icc.c.s
+.PHONY : src/core/icc.s
+
+# target to generate assembly for a file
+src/core/icc.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/icc.c.s
+.PHONY : src/core/icc.c.s
+
 src/core/io.o: src/core/io.c.o
 .PHONY : src/core/io.o
 
@@ -1141,6 +1165,9 @@ help:
 	@echo "... src/core/font.o"
 	@echo "... src/core/font.i"
 	@echo "... src/core/font.s"
+	@echo "... src/core/icc.o"
+	@echo "... src/core/icc.i"
+	@echo "... src/core/icc.s"
 	@echo "... src/core/io.o"
 	@echo "... src/core/io.i"
 	@echo "... src/core/io.s"

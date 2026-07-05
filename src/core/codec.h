@@ -10,6 +10,7 @@
 #include "json.h"
 #include "riff.h"
 #include "ustring.h"
+#include "icc.h"
 /* =========================
  * FORMAT / GENERATION
  * ========================= */
@@ -629,6 +630,8 @@ typedef struct CDR_Codec
 {
     CDR_Format format;
 
+    CDR_ColorContext *color_ctx;
+
     /* version detection */
     CDR_Format_Generation generation;
 
@@ -648,6 +651,7 @@ typedef struct CDR_Codec
 
     CDR_Codec_Bitmap *bitmaps;
     size_t bitmap_count;
+
     /* parsed binary structure */
     CDR_Layout_Root *layout;
 

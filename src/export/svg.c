@@ -239,7 +239,7 @@ static void svg_write_polygon(FILE *f, CDR_Object *obj)
 {
     CDR_Polygon *p = &obj->data.polygon;
 
-    printf("p->param1 %f p->param2 %f p->param3 %d p->param4 %d\n", p->param1, p->param2, p->param3, p->param4);
+    // printf("p->param1 %f p->param2 %f p->param3 %d p->param4 %d\n", p->param1, p->param2, p->param3, p->param4);
 
     double a = obj->transform.m[0];
     double b = obj->transform.m[1];
@@ -307,7 +307,7 @@ static void svg_write_polygon(FILE *f, CDR_Object *obj)
     double sx = p->param1;
     double sy = p->param2;
 
-    printf("sx %f sy %f\n", sx, sy);
+    // printf("sx %f sy %f\n", sx, sy);
 
     double cx = (xmin + xmax) * 0.5;
     double cy = (ymin + ymax) * 0.5;

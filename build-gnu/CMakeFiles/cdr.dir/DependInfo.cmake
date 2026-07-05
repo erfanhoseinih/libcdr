@@ -18,6 +18,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/e/projects/c/projects/libcdr/src/core/debug.c" "CMakeFiles/cdr.dir/src/core/debug.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/debug.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/detect.c" "CMakeFiles/cdr.dir/src/core/detect.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/detect.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/font.c" "CMakeFiles/cdr.dir/src/core/font.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/font.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/core/icc.c" "CMakeFiles/cdr.dir/src/core/icc.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/icc.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/io.c" "CMakeFiles/cdr.dir/src/core/io.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/io.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/measure.c" "CMakeFiles/cdr.dir/src/core/measure.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/measure.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/core/read.c" "CMakeFiles/cdr.dir/src/core/read.c.o" "gcc" "CMakeFiles/cdr.dir/src/core/read.c.o.d"

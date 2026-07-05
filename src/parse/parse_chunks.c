@@ -502,7 +502,7 @@ int cdr_parse_chuck_loda(CDR_Codec *codec, CDR_Layout_Loda *loda, uint8_t *ptr)
 
         int value8 = cdr_read_int(ptr + pos, 4);
 
-        printf("\n\n");
+        // printf("\n\n");
         switch (loda->shape_type)
         {
         case CDR_LODA_ELLIPSE:

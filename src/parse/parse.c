@@ -415,7 +415,7 @@ int cdr_parse_bitmaps(CDR_Codec *codec)
         bitmap.height = cdr_read_int(data + pos + 50, 4);
 
         bitmap.pixel_count = cdr_read_int(data + pos + 66, 4);
-        
+
         bitmap.pixels = data + pos + 102;
 
         pos += payload_size;
@@ -430,12 +430,20 @@ int cdr_parse_bitmaps(CDR_Codec *codec)
             return -1; /* previous codec->bitmaps is still valid and untouched */
         }
 
-        printf("bitmap id %d size %d width %d height %d pixel_count %d raw_image_size %d param1 %d param2 %d param3 %d param4 %d  \n",
-               bitmap.id, bitmap.size, bitmap.width, bitmap.height, bitmap.pixel_count, bitmap.raw_image_size, bitmap.param1, bitmap.param2, bitmap.param3, bitmap.param4);
+        // printf("bitmap id %d size %d width %d height %d pixel_count %d raw_image_size %d param1 %d param2 %d param3 %d param4 %d  \n",
+        //        bitmap.id, bitmap.size, bitmap.width, bitmap.height, bitmap.pixel_count, bitmap.raw_image_size, bitmap.param1, bitmap.param2, bitmap.param3, bitmap.param4);
         codec->bitmaps = new_bitmaps;
         codec->bitmaps[codec->bitmap_count] = bitmap;
         codec->bitmap_count++;
     }
+
+    return 0;
+}
+
+int cdr_parse_color_profile(CDR_Codec *codec, CDR_Buffer icc_buffer)
+{
+
+    codec->color_ctx = cdr_icc_init(icc_buffer.data, icc_buffer.size);
 
     return 0;
 }
@@ -469,6 +477,7 @@ int cdr_parse(CDR *cdr)
 
     // decode riff file gen3
     CDR_Buffer riff_buffer;
+    CDR_Buffer icc_buffer;
     if (cdr->version > 1300 && cdr->version < 1600)
     {
         cdr_set_codec_gen(codec, CDR_FORMAT_GEN_3);
@@ -487,6 +496,16 @@ int cdr_parse(CDR *cdr)
         cdr_zip_read_file(&codec->archive, "content/root.dat", &riff_buffer);
         codec->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(codec->riff, riff_buffer);
+
+        if (cdr_zip_read_file(&codec->archive, "color/profiles/cmyk/uswebcoatedswop.icc", &icc_buffer) == 0)
+        {
+            cdr_parse_color_profile(codec, icc_buffer);
+        }
+        else
+        {
+            // fprintf(stderr, "cdr_parse: پروفایل ICC پیدا نشد، fallback به فرمول ساده\n");
+            codec->color_ctx = cdr_icc_init(NULL, 0); /* explicit fallback */
+        }
     }
 
     filename = cdr->file->filename;

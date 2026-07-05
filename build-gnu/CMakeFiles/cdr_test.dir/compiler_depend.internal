@@ -6,6 +6,7 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
  /mnt/e/projects/c/projects/libcdr/include/cdr.h
  /mnt/e/projects/c/projects/libcdr/src/core/codec.h
  /mnt/e/projects/c/projects/libcdr/src/core/detect.h
+ /mnt/e/projects/c/projects/libcdr/src/core/icc.h
  /mnt/e/projects/c/projects/libcdr/src/core/io.h
  /mnt/e/projects/c/projects/libcdr/src/core/tokens.h
  /mnt/e/projects/c/projects/libcdr/src/core/ustring.h
@@ -23,6 +24,9 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
  /usr/include/endian.h
  /usr/include/features-time64.h
  /usr/include/features.h
+ /usr/include/lcms2.h
+ /usr/include/limits.h
+ /usr/include/linux/limits.h
  /usr/include/stdc-predef.h
  /usr/include/stdint.h
  /usr/include/stdio.h
@@ -37,7 +41,12 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h
  /usr/include/x86_64-linux-gnu/bits/floatn.h
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h
  /usr/include/x86_64-linux-gnu/bits/long-double.h
+ /usr/include/x86_64-linux-gnu/bits/posix1_lim.h
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h
  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h
  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h
  /usr/include/x86_64-linux-gnu/bits/select-decl.h
@@ -92,10 +101,12 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
  /usr/include/x86_64-linux-gnu/sys/cdefs.h
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
 
 CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o
  /mnt/e/projects/c/projects/libcdr/tests/core/test_zip.c
@@ -156,6 +167,7 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o
  /mnt/e/projects/c/projects/libcdr/include/cdr.h
  /mnt/e/projects/c/projects/libcdr/src/core/codec.h
  /mnt/e/projects/c/projects/libcdr/src/core/context.h
+ /mnt/e/projects/c/projects/libcdr/src/core/icc.h
  /mnt/e/projects/c/projects/libcdr/src/core/read.h
  /mnt/e/projects/c/projects/libcdr/src/core/tokens.h
  /mnt/e/projects/c/projects/libcdr/src/core/ustring.h
@@ -168,6 +180,9 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o
  /mnt/e/projects/c/projects/libcdr/src/zip/zip.h
  /usr/include/features-time64.h
  /usr/include/features.h
+ /usr/include/lcms2.h
+ /usr/include/limits.h
+ /usr/include/linux/limits.h
  /usr/include/stdc-predef.h
  /usr/include/stdint.h
  /usr/include/stdio.h
@@ -179,7 +194,12 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h
  /usr/include/x86_64-linux-gnu/bits/floatn.h
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h
  /usr/include/x86_64-linux-gnu/bits/long-double.h
+ /usr/include/x86_64-linux-gnu/bits/posix1_lim.h
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h
@@ -215,10 +235,12 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  /usr/include/x86_64-linux-gnu/gnu/stubs.h
  /usr/include/x86_64-linux-gnu/sys/cdefs.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
 
 CMakeFiles/cdr_test.dir/tests/tests.c.o
  /mnt/e/projects/c/projects/libcdr/tests/tests.c

@@ -42,8 +42,8 @@ elif [ "$1" == "-run" ]; then
         -L$INSTALL_PREFIX/miniz \
         -lcdr \
         -lminiz \
-        $(pkg-config --libs freetype2 fontconfig) \
-        -lm -lrt
+        $(pkg-config --libs freetype2 fontconfig lcms2) \
+        -lm -lrt 
 
     ./main ./tests/data/assets/v26/3_shapes/curve.cdr
  

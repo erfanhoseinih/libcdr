@@ -1,11 +1,11 @@
-
-
 #include "string.h"
 #include "stdio.h"
-#include <strings.h>
 
+#include "icc.h"
 #include "color.h"
 #include <ctype.h>
+
+#include <strings.h>
 
 int cdr_hex_to_color(const char *hex, CDR_Color *out)
 {
@@ -60,54 +60,9 @@ static unsigned char cdr_clamp_u8(float v)
     return (unsigned char)(v + 0.5f);
 }
 
-static void cdr_cmyk_to_rgb(float c,
-                            float m,
-                            float y,
-                            float k,
-                            unsigned char *r,
-                            unsigned char *g,
-                            unsigned char *b)
-{
-    float cn = c / 100.0f;
-    float mn = m / 100.0f;
-    float yn = y / 100.0f;
-    float kn = k / 100.0f;
-
-    float rf;
-    float gf;
-    float bf;
-
-    if (cn < 0.0f)
-        cn = 0.0f;
-    if (cn > 1.0f)
-        cn = 1.0f;
-
-    if (mn < 0.0f)
-        mn = 0.0f;
-    if (mn > 1.0f)
-        mn = 1.0f;
-
-    if (yn < 0.0f)
-        yn = 0.0f;
-    if (yn > 1.0f)
-        yn = 1.0f;
-
-    if (kn < 0.0f)
-        kn = 0.0f;
-    if (kn > 1.0f)
-        kn = 1.0f;
-
-    rf = 255.0f * (1.0f - cn) * (1.0f - kn);
-    gf = 255.0f * (1.0f - mn) * (1.0f - kn);
-    bf = 255.0f * (1.0f - yn) * (1.0f - kn);
-
-    if (r)
-        *r = cdr_clamp_u8(rf);
-    if (g)
-        *g = cdr_clamp_u8(gf);
-    if (b)
-        *b = cdr_clamp_u8(bf);
-}
+/* توجه: تابع cdr_cmyk_to_rgb محلی حذف شد -
+   حالا از cdr_icc_cmyk_to_rgb در icc.c استفاده می‌کنیم که هم ICC واقعی
+   هم fallback به فرمول ساده رو پشتیبانی می‌کنه */
 
 static void cdr_gray_to_rgb(float gray,
                             unsigned char *r,
@@ -158,7 +113,7 @@ static CDR_ColorModel cdr_color_model_from_string(const char *s)
     return CDR_COLOR_MODEL_UNKNOWN;
 }
 
-int cdr_parse_color_string(const char *s, CDR_Color *out)
+int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_ColorContext *color_ctx)
 {
     char model[16] = {0};
     char source[16] = {0};
@@ -172,6 +127,7 @@ int cdr_parse_color_string(const char *s, CDR_Color *out)
 
     int n;
     int is_cmyk255 = 0;
+    int is_cmyk100 = 0;
     CDR_ColorModel model_type;
 
     if (!s || !out)
@@ -180,7 +136,6 @@ int cdr_parse_color_string(const char *s, CDR_Color *out)
     memset(out, 0, sizeof(*out));
 
     out->type = CDR_PAINT_NONE;
-    out->source_model = CDR_COLOR_MODEL_UNKNOWN;
     out->a = 255;
     out->tint = 100.0f;
 
@@ -198,10 +153,21 @@ int cdr_parse_color_string(const char *s, CDR_Color *out)
     if (n < 3)
         return 0;
 
+    /* تشخیص مدل رنگ */
     if (strcmp(model, "CMYK255") == 0)
     {
         model_type = CDR_COLOR_MODEL_CMYK;
-        is_cmyk255 = 1;
+        is_cmyk255 = 1; /*0-255 → نیاز به normalize */
+    }
+    else if (strcmp(model, "CMYK100") == 0  )
+    {
+        model_type = CDR_COLOR_MODEL_CMYK;
+        is_cmyk255 = 1; /* 0-100 → آماده‌ست */
+    }
+    else if (strcmp(model, "RGB255") == 0)
+    {
+        model_type = CDR_COLOR_MODEL_RGB;
+        is_cmyk255 = 0;
     }
     else
     {
@@ -209,7 +175,6 @@ int cdr_parse_color_string(const char *s, CDR_Color *out)
     }
 
     out->type = CDR_PAINT_SOLID;
-    out->source_model = model_type;
     out->a = 255;
     out->tint = tint;
 
@@ -226,17 +191,22 @@ int cdr_parse_color_string(const char *s, CDR_Color *out)
     {
     case CDR_COLOR_MODEL_CMYK:
     {
-
         if (n < 8)
             return 0;
 
         if (is_cmyk255)
         {
-
             out->c = (a / 255.0f) * 100.0f;
             out->m = (b / 255.0f) * 100.0f;
             out->y = (c / 255.0f) * 100.0f;
             out->k = (d / 255.0f) * 100.0f;
+        }
+        else if (is_cmyk100)
+        {
+            out->c = (a) * 100.0f;
+            out->m = (b) * 100.0f;
+            out->y = (c) * 100.0f;
+            out->k = (d) * 100.0f;
         }
         else
         {
@@ -246,13 +216,20 @@ int cdr_parse_color_string(const char *s, CDR_Color *out)
             out->k = d;
         }
 
-        cdr_cmyk_to_rgb(out->c,
-                        out->m,
-                        out->y,
-                        out->k,
-                        &out->r,
-                        &out->g,
-                        &out->b);
+        /* از رنگ‌مدیریت واقعی (ICC) استفاده می‌کنیم اگه color_ctx معتبر باشه؛
+           اگه color_ctx == NULL باشه، خود cdr_icc_cmyk_to_rgb بی‌خطر
+           به فرمول ساده سقوط می‌کنه */
+        // printf("c %f m %f y %f k %f \n", out->c, out->m, out->y, out->k);
+        cdr_icc_cmyk_to_rgb(color_ctx,
+                            out->c,
+                            out->m,
+                            out->y,
+                            out->k,
+                            &out->r,
+                            &out->g,
+                            &out->b);
+
+        // printf("r %d g %d b %d \n", out->r, out->g, out->b);
 
         return 1;
     }
@@ -286,7 +263,6 @@ int cdr_parse_color_string(const char *s, CDR_Color *out)
     {
         memset(out, 0, sizeof(*out));
         out->type = CDR_PAINT_NONE;
-        out->source_model = model_type;
         return 0;
     }
     }

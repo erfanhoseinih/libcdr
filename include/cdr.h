@@ -59,30 +59,6 @@ typedef enum
     CDR_PAINT_UNKNOWN
 } CDR_PaintType;
 
-typedef enum
-{
-    CDR_COLOR_MODEL_UNKNOWN = 0,
-    CDR_COLOR_MODEL_RGB,
-    CDR_COLOR_MODEL_CMYK,
-    CDR_COLOR_MODEL_GRAYSCALE,
-    CDR_COLOR_MODEL_SPOT,
-    CDR_COLOR_MODEL_LAB
-} CDR_ColorModel;
-
-typedef struct
-{
-    char rgb_profile[64];
-    char cmyk_profile[64];
-    char grayscale_profile[64];
-
-    CDR_ColorModel document_model;
-
-    char rendering_intent[32];
-
-    int has_rgb_objects;
-    int has_cmyk_objects;
-    int has_grayscale_objects;
-} CDR_ColorContext;
 
 typedef struct
 {
@@ -100,7 +76,7 @@ typedef struct
     /*
      * Original/source color model from CDR.
      */
-    CDR_ColorModel source_model;
+    // CDR_ColorModel source_model;
 
     /*
      * Original CMYK values, normally 0..100.
