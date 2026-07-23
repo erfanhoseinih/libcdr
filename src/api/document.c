@@ -69,7 +69,7 @@ void cdr_page_clear(CDR_Page *page)
 
             if (layer->objects)
             {
-                /* اگر اشیاء داخل لایه هم منابع پوینتری (مثل متن یا مسیر) دارند، اینجا باید آزاد شوند */
+
                 for (size_t j = 0; j < layer->object_count; j++)
                 {
                     /* cdr_object_clear(&layer->objects[j]); */
@@ -278,26 +278,40 @@ CDR_Object *cdr_text(
 
 CDR_Object *cdr_bitmap(
     CDR_Layer *layer,
-    const void *data,
-    size_t size,
+    const uint8_t *pixels,
+    size_t pixel_count,
+    const uint8_t *alphas,
+    size_t alpha_count,
     float x,
     float y,
-    float width,
-    float height)
+    int width,
+    int height,
+    CDR_Bitmap_Channel channel)
 {
     CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_BITMAP);
 
     if (!obj)
         return NULL;
 
-    obj->data.bitmap.data = malloc(size);
+    obj->data.bitmap.pixels = malloc(pixel_count);
 
-    if (!obj->data.bitmap.data)
+    if (!obj->data.bitmap.pixels)
         return NULL;
 
-    memcpy(obj->data.bitmap.data, data, size);
+    memcpy(obj->data.bitmap.pixels, pixels, pixel_count);
 
-    obj->data.bitmap.size = size;
+    obj->data.bitmap.pixel_count = pixel_count;
+
+
+
+    obj->data.bitmap.alphas = malloc(alpha_count);
+
+    if (!obj->data.bitmap.alphas)
+        return NULL;
+
+    memcpy(obj->data.bitmap.alphas, alphas, alpha_count);
+
+    obj->data.bitmap.alpha_count = alpha_count;
 
     obj->data.bitmap.x = x;
     obj->data.bitmap.y = y;
@@ -305,7 +319,7 @@ CDR_Object *cdr_bitmap(
     obj->data.bitmap.width = width;
     obj->data.bitmap.height = height;
 
-    obj->data.bitmap.mime_type = NULL;
+    obj->data.bitmap.channel = channel;
 
     return obj;
 }
@@ -334,7 +348,7 @@ int cdr_polygon_add_node(CDR_Object *obj, float x, float y, int type)
 
     CDR_Polygon *polygon = &obj->data.polygon;
     size_t new_count = polygon->node_count + 1;
- 
+
     CDR_Node *new_nodes = (CDR_Node *)cdr_realloc_array(
         polygon->nodes,
         new_count,

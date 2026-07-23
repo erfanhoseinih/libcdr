@@ -4,8 +4,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-
-
 static unsigned char cdr_clamp_u8(float v)
 {
     if (v < 0.0f)
@@ -72,22 +70,22 @@ CDR_ColorContext *cdr_icc_init(const unsigned char *icc_data, size_t icc_size)
 
     if (!icc_data || icc_size == 0)
     {
-        /* بدون بافر پروفایل - عمداً در حالت fallback می‌مونیم */
+        /* No profile buffer - intentionally stay in fallback mode */
         return ctx;
     }
 
-    /* توجه: cmsOpenProfileFromMem یه کپی داخلی از بافر می‌گیره،
-       پس بعد از این تابع می‌تونی icc_data رو آزاد/تغییر بدی */
+    /* Note: cmsOpenProfileFromMem makes its own internal copy of the buffer,
+       so icc_data can be freed or modified after this call. */
     ctx->cmyk_profile = cmsOpenProfileFromMem(icc_data, (cmsUInt32Number)icc_size);
     if (!ctx->cmyk_profile)
     {
-        fprintf(stderr, "cdr_icc_init: پارس پروفایل از حافظه شکست خورد، به فرمول ساده سقوط می‌کنیم\n");
+        fprintf(stderr, "cdr_icc_init: failed to parse ICC profile from memory, falling back to simple conversion\n");
         return ctx;
     }
 
     if (cmsGetColorSpace(ctx->cmyk_profile) != cmsSigCmykData)
     {
-        fprintf(stderr, "cdr_icc_init: پروفایل ورودی فضای CMYK نیست\n");
+        fprintf(stderr, "cdr_icc_init: input profile is not a CMYK color space\n");
         cmsCloseProfile(ctx->cmyk_profile);
         ctx->cmyk_profile = NULL;
         return ctx;
@@ -96,7 +94,7 @@ CDR_ColorContext *cdr_icc_init(const unsigned char *icc_data, size_t icc_size)
     ctx->rgb_profile = cmsCreate_sRGBProfile();
     if (!ctx->rgb_profile)
     {
-        fprintf(stderr, "cdr_icc_init: ساخت پروفایل sRGB شکست خورد\n");
+        fprintf(stderr, "cdr_icc_init: failed to create sRGB profile\n");
         cmsCloseProfile(ctx->cmyk_profile);
         ctx->cmyk_profile = NULL;
         return ctx;
@@ -110,7 +108,7 @@ CDR_ColorContext *cdr_icc_init(const unsigned char *icc_data, size_t icc_size)
 
     if (!ctx->transform)
     {
-        fprintf(stderr, "cdr_icc_init: ساخت ترنسفورم رنگ شکست خورد\n");
+        fprintf(stderr, "cdr_icc_init: failed to create color transform\n");
         cmsCloseProfile(ctx->cmyk_profile);
         cmsCloseProfile(ctx->rgb_profile);
         ctx->cmyk_profile = NULL;
@@ -140,7 +138,6 @@ void cdr_icc_cmyk_to_rgb(CDR_ColorContext *ctx,
     cmsFloat32Number cmyk_in[4];
     unsigned char rgb_out[3];
 
-    // TYPE_CMYK_FLT انتظار 0–100 داره، نه 0–1
     cmyk_in[0] = c;
     cmyk_in[1] = m;
     cmyk_in[2] = y;
@@ -148,15 +145,20 @@ void cdr_icc_cmyk_to_rgb(CDR_ColorContext *ctx,
 
     for (int i = 0; i < 4; i++)
     {
-        if (cmyk_in[i] < 0.0f)cmyk_in[i] = 0.0f;
-        if (cmyk_in[i] > 100.0f) cmyk_in[i] = 100.0f;  // clamp هم درست شد
+        if (cmyk_in[i] < 0.0f)
+            cmyk_in[i] = 0.0f;
+        if (cmyk_in[i] > 100.0f)
+            cmyk_in[i] = 100.0f;
     }
 
     cmsDoTransform(ctx->transform, cmyk_in, rgb_out, 1);
 
-    if (r) *r = rgb_out[0];
-    if (g) *g = rgb_out[1];
-    if (b) *b = rgb_out[2];
+    if (r)
+        *r = rgb_out[0];
+    if (g)
+        *g = rgb_out[1];
+    if (b)
+        *b = rgb_out[2];
 }
 
 void cdr_icc_destroy(CDR_ColorContext *ctx)

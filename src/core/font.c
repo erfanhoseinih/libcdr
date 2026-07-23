@@ -6,10 +6,12 @@
 
 #include "font.h"
 #include "cdr.h"
+
 static inline double svg_unit(double v)
 {
     return (v / 10000);
 }
+
 static void emit_point(GlyphCtx *ctx, double design_x, double design_y, char cmd)
 {
     double local_x = ctx->anchor_x + ctx->pen_x_raw + design_x * ctx->scale;
@@ -80,7 +82,6 @@ static int gly_cubic_to(const FT_Vector *c1, const FT_Vector *c2, const FT_Vecto
     return 0;
 }
 
-/* ---------- پیدا کردن مسیر فایل فونت با fontconfig ---------- */
 static int find_font_file(const char *family, int bold, int italic, char *out_path, size_t out_size)
 {
     FcConfig *config = FcInitLoadConfigAndFonts();

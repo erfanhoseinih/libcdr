@@ -418,6 +418,19 @@ int cdr_parse_bitmaps(CDR_Codec *codec)
 
         bitmap.pixels = data + pos + 102;
 
+        if (CDR_MATCH2(data + pos + 102 + bitmap.pixel_count, "RI"))
+        {
+
+            bitmap.alphas = data + pos + 102 + bitmap.pixel_count + 78;
+            bitmap.alpha_count = cdr_read_int(data + pos + 102 + bitmap.pixel_count + 2, 4) - 78;
+            bitmap.has_alpha = true;
+        }
+        else
+        {
+            bitmap.alpha_count = 0;
+            bitmap.has_alpha = false;
+        }
+
         pos += payload_size;
 
         CDR_Codec_Bitmap *new_bitmaps = realloc(

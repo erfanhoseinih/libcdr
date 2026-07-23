@@ -17,25 +17,24 @@ extern "C"
 {
 #endif
 
-typedef struct
-{
-    FILE *f;
+    typedef struct
+    {
+        FILE *f;
 
-    const char *text;
+        const char *text;
 
-    double scale;
-    double pen_x_raw;
+        double scale;
+        double pen_x_raw;
 
-    double anchor_x;
-    double anchor_y;
+        double anchor_x;
+        double anchor_y;
 
-    double a,b,cc,d,e,ff;
+        double a, b, cc, d, e, ff;
 
-    double ox,oy;
+        double ox, oy;
 
-} GlyphCtx;
+    } GlyphCtx;
 
- 
     int cdr_font_open(const CDR_Text *text,
                       FT_Library *library,
                       FT_Face *face);
@@ -51,9 +50,9 @@ typedef struct
                                double page_h,
                                FT_Face face);
 
-void cdr_font_write_svg_path(
-    FT_Face face,
-    GlyphCtx *ctx);
+    void cdr_font_write_svg_path(
+        FT_Face face,
+        GlyphCtx *ctx);
 #ifdef __cplusplus
 }
 #endif

@@ -618,8 +618,8 @@ void cdr_debug_print(CDR *cdr)
     }
 
     // // riff print section
-    // if (cdr->codec->riff != NULL)
-    //     cdr_print_riff(cdr->codec->riff, cdr->codec->generation);
+    if (cdr->codec->riff != NULL)
+        cdr_print_riff(cdr->codec->riff, cdr->codec->generation);
 
     CDR_Layout_Root *root = cdr->codec->layout;
 
@@ -890,7 +890,7 @@ void cdr_debug_print(CDR *cdr)
                     printf("            Param28      : %u\n", b->geometry.param28);
                     printf("            Param29      : %u\n", b->geometry.param29);
                     printf("            Param30      : %u\n", b->geometry.param30);
-
+ 
                     if (b->styles)
                     {
                         printf("            Styles JSON  : ");

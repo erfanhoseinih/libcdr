@@ -60,9 +60,7 @@ static unsigned char cdr_clamp_u8(float v)
     return (unsigned char)(v + 0.5f);
 }
 
-/* توجه: تابع cdr_cmyk_to_rgb محلی حذف شد -
-   حالا از cdr_icc_cmyk_to_rgb در icc.c استفاده می‌کنیم که هم ICC واقعی
-   هم fallback به فرمول ساده رو پشتیبانی می‌کنه */
+ 
 
 static void cdr_gray_to_rgb(float gray,
                             unsigned char *r,
@@ -153,16 +151,16 @@ int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_ColorContext *colo
     if (n < 3)
         return 0;
 
-    /* تشخیص مدل رنگ */
+ 
     if (strcmp(model, "CMYK255") == 0)
     {
         model_type = CDR_COLOR_MODEL_CMYK;
-        is_cmyk255 = 1; /*0-255 → نیاز به normalize */
+        is_cmyk255 = 1;  
     }
     else if (strcmp(model, "CMYK100") == 0  )
     {
         model_type = CDR_COLOR_MODEL_CMYK;
-        is_cmyk255 = 1; /* 0-100 → آماده‌ست */
+        is_cmyk255 = 1; 
     }
     else if (strcmp(model, "RGB255") == 0)
     {
@@ -216,10 +214,7 @@ int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_ColorContext *colo
             out->k = d;
         }
 
-        /* از رنگ‌مدیریت واقعی (ICC) استفاده می‌کنیم اگه color_ctx معتبر باشه؛
-           اگه color_ctx == NULL باشه، خود cdr_icc_cmyk_to_rgb بی‌خطر
-           به فرمول ساده سقوط می‌کنه */
-        // printf("c %f m %f y %f k %f \n", out->c, out->m, out->y, out->k);
+ 
         cdr_icc_cmyk_to_rgb(color_ctx,
                             out->c,
                             out->m,

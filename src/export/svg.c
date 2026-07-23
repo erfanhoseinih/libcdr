@@ -399,42 +399,135 @@ static void buffer_write(void *context, void *data, int size)
     memcpy(buf->data + buf->size, data, size);
     buf->size += size;
 }
-/* داده RGB24 با row-padding رو به RGB24 بدون padding تبدیل می‌کنه */
-static unsigned char *strip_row_padding(const unsigned char *src,
-                                        int width, int height)
-{
-    int src_stride = ((width * 3) + 3) & ~3; /* مضرب 4 */
-    int dst_stride = width * 3;              /* بدون padding */
 
-    unsigned char *dst = malloc(dst_stride * height);
+/* داده RGB24 با row-padding رو به RGB24 بدون padding تبدیل می‌کنه */
+static unsigned char *strip_row_padding(const unsigned char *pixels,
+                                        const unsigned char *alphas,
+                                        int width,
+                                        int height,
+                                        CDR_Bitmap_Channel channel)
+{
+    int channels;
+
+    switch (channel)
+    {
+    case CDR_BITMAP_CHANNEL_GRAY:
+        channels = 1;
+        break;
+
+    case CDR_BITMAP_CHANNEL_GRAYA:
+        channels = 2;
+        break;
+
+    case CDR_BITMAP_CHANNEL_RGB:
+        channels = 3;
+        break;
+
+    case CDR_BITMAP_CHANNEL_RGBA:
+        channels = 4;
+        break;
+
+    default:
+        return NULL;
+    }
+
+    int src_stride = ((width * (channels > 2 ? channels - (alphas ? 1 : 0) : 1)) + 3) & ~3;
+    int alpha_stride = (alphas != NULL) ? ((width + 3) & ~3) : 0;
+    int dst_stride = width * channels;
+
+    unsigned char *dst = malloc((size_t)dst_stride * height);
     if (!dst)
         return NULL;
 
     for (int y = 0; y < height; y++)
-        memcpy(dst + y * dst_stride, src + y * src_stride, dst_stride);
-
-    for (int y = 0; y < height; y++)
     {
-        const unsigned char *src_row = src + (height - 1 - y) * src_stride;
-        unsigned char *dst_row = dst + y * dst_stride;
+        const unsigned char *src_row =
+            pixels + (size_t)(height - 1 - y) * src_stride;
+
+        const unsigned char *alpha_row =
+            alphas ? alphas + (size_t)(height - 1 - y) * alpha_stride : NULL;
+
+        unsigned char *dst_row =
+            dst + (size_t)y * dst_stride;
 
         for (int x = 0; x < width; x++)
         {
-            dst_row[x * 3 + 0] = src_row[x * 3 + 2]; // B→R
-            dst_row[x * 3 + 1] = src_row[x * 3 + 1]; // G→G
-            dst_row[x * 3 + 2] = src_row[x * 3 + 0]; // R→B
+            switch (channel)
+            {
+            case CDR_BITMAP_CHANNEL_GRAY:
+            {
+                dst_row[x] = src_row[x];
+                break;
+            }
+
+            case CDR_BITMAP_CHANNEL_GRAYA:
+            {
+                dst_row[x * 2 + 0] = src_row[x];
+                dst_row[x * 2 + 1] = alpha_row ? alpha_row[x] : 255;
+                break;
+            }
+
+            case CDR_BITMAP_CHANNEL_RGB:
+            {
+                const unsigned char *s = src_row + x * 3;
+
+                dst_row[x * 3 + 0] = s[2]; // B -> R
+                dst_row[x * 3 + 1] = s[1]; // G
+                dst_row[x * 3 + 2] = s[0]; // R -> B
+                break;
+            }
+
+            case CDR_BITMAP_CHANNEL_RGBA:
+            {
+                const unsigned char *s = src_row + x * 3;
+
+                dst_row[x * 4 + 0] = s[2];                  // B -> R
+                dst_row[x * 4 + 1] = s[1];                  // G
+                dst_row[x * 4 + 2] = s[0];                  // R -> B
+                dst_row[x * 4 + 3] = alpha_row ? alpha_row[x] : 255;
+                break;
+            }
+
+            default:
+                free(dst);
+                return NULL;
+            }
         }
     }
 
     return dst;
 }
 
-// تبدیل RGB به PNG
-static unsigned char *rgb_to_png(const unsigned char *pixels, int width, int height,
-                                 int stride_bytes, size_t *out_size)
+static int cdr_bitmap_channel_count(CDR_Bitmap_Channel channel)
 {
+    switch (channel)
+    {
+    case CDR_BITMAP_CHANNEL_GRAY:    return 1;
+    case CDR_BITMAP_CHANNEL_GRAYA:   return 2;
+    case CDR_BITMAP_CHANNEL_RGB:     return 3;
+    case CDR_BITMAP_CHANNEL_RGBA:    return 4;
+
+    default:
+        return 0;
+    }
+}
+ static unsigned char *bitmap_to_png(const unsigned char *pixels,
+                                    int width,
+                                    int height,
+                                    CDR_Bitmap_Channel channel,
+                                    size_t *out_size)
+{
+    int channels = cdr_bitmap_channel_count(channel);
+
+    if (channels == 0)
+    {
+        *out_size = 0;
+        return NULL;
+    }
+
     memory_buffer buf = {0};
-    buf.capacity = width * height * 3 + 1024;
+
+    buf.capacity = (size_t)width * height * channels + 1024;
     buf.data = malloc(buf.capacity);
 
     if (!buf.data)
@@ -443,9 +536,13 @@ static unsigned char *rgb_to_png(const unsigned char *pixels, int width, int hei
         return NULL;
     }
 
-    // comp=3 یعنی RGB
-    if (!stbi_write_png_to_func(buffer_write, &buf, width, height, 3,
-                                pixels, stride_bytes))
+    if (!stbi_write_png_to_func(buffer_write,
+                                &buf,
+                                width,
+                                height,
+                                channels,
+                                pixels,
+                                width * channels))
     {
         free(buf.data);
         *out_size = 0;
@@ -460,42 +557,55 @@ static void svg_write_image(FILE *f, CDR_Object *obj)
 {
     CDR_Bitmap *bmp = &obj->data.bitmap;
 
-    if (!bmp || !bmp->data || bmp->width <= 0 || bmp->height <= 0)
+    if (!bmp || !bmp->pixels || bmp->width <= 0 || bmp->height <= 0)
         return;
 
-    unsigned char *rgb = strip_row_padding(bmp->data, bmp->width, bmp->height);
-    if (!rgb)
+    int channels = cdr_bitmap_channel_count(bmp->channel);
+
+    if (channels == 0)
+        return;
+
+    unsigned char *pixels = strip_row_padding(
+        bmp->pixels,
+        bmp->alphas,
+        bmp->width,
+        bmp->height,
+        bmp->channel);
+
+    if (!pixels)
         return;
 
     size_t png_size;
-    unsigned char *png_data = rgb_to_png(rgb,
-                                         bmp->width,
-                                         bmp->height,
-                                         bmp->width * 3, /* stride بدون padding */
-                                         &png_size);
-    free(rgb);
+
+    unsigned char *png_data = bitmap_to_png(
+        pixels,
+        bmp->width,
+        bmp->height,
+        bmp->channel,
+        &png_size);
+
+    free(pixels);
 
     if (!png_data)
         return;
 
-    // Base64 encode
     size_t b64_len;
     char *b64 = base64_encode(png_data, png_size, &b64_len);
-    free(png_data); // png_data دیگه لازم نیست
+    free(png_data);
 
     if (!b64)
         return;
 
-    // محاسبه position و size
-    double ox = g_page_w / 2.0;
-    double oy = g_page_h / 1.0;
+    double oy = g_page_h;
     double w = svg_unit(obj->transform.w);
     double h = svg_unit(obj->transform.h);
-    double x = svg_unit(obj->transform.x) - w / 2;
-    double y = oy - svg_unit(obj->transform.y) + h / 2;
+    double x = svg_unit(obj->transform.x) - w / 2.0;
+    double y = oy - svg_unit(obj->transform.y) + h / 2.0;
 
-    fprintf(f, "  <image x=\"%.4f\" y=\"%.4f\" width=\"%.4f\" height=\"%.4f\" "
-               "href=\"data:image/png;base64,%s\" />\n", // png شد نه bmp
+    fprintf(f,
+            "  <image x=\"%.4f\" y=\"%.4f\" "
+            "width=\"%.4f\" height=\"%.4f\" "
+            "href=\"data:image/png;base64,%s\" />\n",
             x, y, w, h, b64);
 
     free(b64);

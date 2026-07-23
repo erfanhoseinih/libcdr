@@ -11,6 +11,7 @@
 #include "riff.h"
 #include "ustring.h"
 #include "icc.h"
+
 /* =========================
  * FORMAT / GENERATION
  * ========================= */
@@ -618,9 +619,41 @@ typedef struct
     uint8_t *pixels;
     uint32_t pixel_count;
 
+    uint8_t *alphas;
+    uint32_t alpha_count;
+    bool has_alpha;
+
     uint8_t *data; // raw or decoded buffer
 
 } CDR_Codec_Bitmap;
+
+
+
+// typedef struct
+// {
+//     uint32 size;
+
+//     uint32 id;
+
+//     uint32 charset;
+
+//     uint8 flags[11];
+
+//     UTF16 family_name;
+
+//     UTF16 script_name;
+
+//     uint32 embed_index;
+
+//     uint32 unknown;
+
+//     UTF16 postscript_name;
+
+//     UTF16 version;
+
+//     UTF16 style;
+
+// } CDR_Codec_FontTableEntry;
 
 /* =========================
  * CODEC ENGINE (CORE)

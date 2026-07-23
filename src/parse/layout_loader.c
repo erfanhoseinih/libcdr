@@ -127,10 +127,7 @@ int cdr_load_document_transform(CDR_Object *object, CDR_Layout_Object *obj, floa
     return 1;
 }
 
-
-
-
-int cdr_load_document_style(CDR_Object *object, CDR_JSON *styles, CDR_ColorContext * color_ctx)
+int cdr_load_document_style(CDR_Object *object, CDR_JSON *styles, CDR_ColorContext *color_ctx)
 {
     // cdr_json_print(styles);
 
@@ -149,7 +146,7 @@ int cdr_load_document_style(CDR_Object *object, CDR_JSON *styles, CDR_ColorConte
 
                 CDR_Color color;
 
-                if (cdr_parse_color_string(secondaryColor, &color,color_ctx))
+                if (cdr_parse_color_string(secondaryColor, &color, color_ctx))
                 {
                     char fill_hex[16];
 
@@ -173,7 +170,7 @@ int cdr_load_document_style(CDR_Object *object, CDR_JSON *styles, CDR_ColorConte
 
                 CDR_Color color;
 
-                if (cdr_parse_color_string(primaryColor, &color,color_ctx))
+                if (cdr_parse_color_string(primaryColor, &color, color_ctx))
                 {
                     char fill_hex[16];
 
@@ -198,14 +195,13 @@ int cdr_load_document_style(CDR_Object *object, CDR_JSON *styles, CDR_ColorConte
         const char *color = cdr_json_get_string(outline, "color");
         const char *width_str = cdr_json_get_string(outline, "width");
         float width = cdr_string_to_float(width_str);
- 
 
         if (color)
         {
 
             CDR_Color stroke_color;
             // printf("outline_hex %s\n\n", color);
-            if (cdr_parse_color_string(color, &stroke_color,color_ctx))
+            if (cdr_parse_color_string(color, &stroke_color, color_ctx))
             {
                 char outline_hex[16];
 
@@ -220,6 +216,42 @@ int cdr_load_document_style(CDR_Object *object, CDR_JSON *styles, CDR_ColorConte
                 cdr_object_set_stroke(object, outline_hex, width);
             }
         }
+    }
+}
+
+CDR_Bitmap_Channel cdr_get_bitmap_channel(const CDR_Codec_Bitmap *b)
+{
+    if (!b || b->width <= 0 || b->height <= 0)
+        return CDR_BITMAP_CHANNEL_UNKNOWN;
+
+    size_t channels = b->pixel_count / ((size_t)b->width * b->height);
+
+    /* Corel stores alpha as a separate RI block */
+    if (b->has_alpha)
+        channels++;
+
+    switch (channels)
+    {
+    case 1:
+        return CDR_BITMAP_CHANNEL_GRAY;
+    case 2:
+        return CDR_BITMAP_CHANNEL_GRAYA;
+    case 3:
+        return CDR_BITMAP_CHANNEL_RGB;
+    case 4:
+        return CDR_BITMAP_CHANNEL_RGBA;
+    case 5:
+        return CDR_BITMAP_CHANNEL_CMYK;
+    case 6:
+        return CDR_BITMAP_CHANNEL_CMYKA;
+    case 7:
+        return CDR_BITMAP_CHANNEL_LAB;
+    case 8:
+        return CDR_BITMAP_CHANNEL_LABA;
+    case 9:
+        return CDR_BITMAP_CHANNEL_INDEXED;
+    default:
+        return CDR_BITMAP_CHANNEL_UNKNOWN;
     }
 }
 
@@ -281,7 +313,7 @@ int cdr_load_document(CDR *cdr)
                     if (!rect)
                         return -1;
 
-                    cdr_load_document_style(rect, rl->styles,codec->color_ctx);
+                    cdr_load_document_style(rect, rl->styles, codec->color_ctx);
                     cdr_load_document_transform(rect, src_obj, page_w, page_h);
 
                     break;
@@ -293,7 +325,7 @@ int cdr_load_document(CDR *cdr)
                     if (!ellipse)
                         return -1;
 
-                    cdr_load_document_style(ellipse, el->styles,codec->color_ctx);
+                    cdr_load_document_style(ellipse, el->styles, codec->color_ctx);
                     cdr_load_document_transform(ellipse, src_obj, page_w, page_h);
 
                     break;
@@ -306,7 +338,7 @@ int cdr_load_document(CDR *cdr)
                     if (!curve)
                         return -1;
 
-                    cdr_load_document_style(curve, cl->styles,codec->color_ctx);
+                    cdr_load_document_style(curve, cl->styles, codec->color_ctx);
                     cdr_load_document_transform(curve, src_obj, page_w, page_h);
 
                     if (cl->geometry.points)
@@ -344,7 +376,7 @@ int cdr_load_document(CDR *cdr)
                         text->data.text.font_name = font_name;
                     }
 
-                    cdr_load_document_style(text, tl->styles,codec->color_ctx);
+                    cdr_load_document_style(text, tl->styles, codec->color_ctx);
                     cdr_load_document_transform(text, src_obj, page_w, page_h);
 
                     break;
@@ -353,10 +385,19 @@ int cdr_load_document(CDR *cdr)
                     CDR_Layout_Loda_Bitmap *bl = &src_obj->loda.data.bitmap;
                     CDR_Codec_Bitmap *codec_bitmap;
                     cdr_codec_bitmap_get_by_id(codec, bl->geometry.id, &codec_bitmap);
-
-                    CDR_Object *bitmap = cdr_bitmap(dst_layer, codec_bitmap->pixels, codec_bitmap->pixel_count, 0, 0, bl->geometry.width, bl->geometry.height);
-
-                    cdr_load_document_style(bitmap, bl->styles,codec->color_ctx);
+                    CDR_Bitmap_Channel channel = cdr_get_bitmap_channel(codec_bitmap);
+                    CDR_Object *bitmap = cdr_bitmap(
+                        dst_layer,
+                        codec_bitmap->pixels,
+                        codec_bitmap->pixel_count,
+                        codec_bitmap->alphas,
+                        codec_bitmap->alpha_count,
+                        0,
+                        0,
+                        bl->geometry.width,
+                        bl->geometry.height,
+                        channel);
+                    cdr_load_document_style(bitmap, bl->styles, codec->color_ctx);
                     cdr_load_document_transform(bitmap, src_obj, page_w, page_h);
 
                     break;
@@ -380,7 +421,7 @@ int cdr_load_document(CDR *cdr)
                         }
                     }
 
-                    cdr_load_document_style(polygon, pl->styles,codec->color_ctx);
+                    cdr_load_document_style(polygon, pl->styles, codec->color_ctx);
                     cdr_load_document_transform(polygon, src_obj, page_w, page_h);
                     break;
 

@@ -240,9 +240,26 @@ static const char *cdr_node_type_name(CDR_Node_Type type)
     }
 }
 
+static const char *cdr_bitmap_channel_name(CDR_Bitmap_Channel channel)
+{
+    switch (channel)
+    {
+    case CDR_BITMAP_CHANNEL_GRAY:    return "GRAY";
+    case CDR_BITMAP_CHANNEL_GRAYA:   return "GRAYA";
+    case CDR_BITMAP_CHANNEL_RGB:     return "RGB";
+    case CDR_BITMAP_CHANNEL_RGBA:    return "RGBA";
+    case CDR_BITMAP_CHANNEL_CMYK:    return "CMYK";
+    case CDR_BITMAP_CHANNEL_CMYKA:   return "CMYKA";
+    case CDR_BITMAP_CHANNEL_LAB:     return "LAB";
+    case CDR_BITMAP_CHANNEL_LABA:    return "LABA";
+    case CDR_BITMAP_CHANNEL_INDEXED: return "INDEXED";
+    default:                         return "UNKNOWN";
+    }
+}
+
 void cdr_read_bitmap_pixels(CDR_Bitmap bitmap)
 {
-    uint8_t *pixel_data = bitmap.data;
+    uint8_t *pixel_data = bitmap.pixels;
     uint32_t width = bitmap.width;
     uint32_t height = bitmap.height;
 
@@ -320,13 +337,13 @@ static void print_object(CDR_Object *obj, int indent)
         printf(C_SHAPE "BITMAP" C_RESET
                        " size=" C_YELLOW "%zu" C_RESET
                        " x=%.2f y=%.2f w=%d h=%d"
-                       " mime=" C_GREEN "\"%s\"" C_RESET "\n",
-               obj->data.bitmap.size,
+                       " channel=" "%s" C_RESET "\n",
+               obj->data.bitmap.pixel_count + obj->data.bitmap.alpha_count,
                obj->data.bitmap.x,
                obj->data.bitmap.y,
                obj->data.bitmap.width,
                obj->data.bitmap.height,
-               obj->data.bitmap.mime_type ? obj->data.bitmap.mime_type : "");
+                 cdr_bitmap_channel_name(obj->data.bitmap.channel));
 
         // for (size_t j = 0; j < obj->data.bitmap.size; j++)
         // {
@@ -337,7 +354,7 @@ static void print_object(CDR_Object *obj, int indent)
 
         // cdr_read_bitmap_pixels(obj->data.bitmap);
 
-        printf("\n");
+    
         break;
 
     case CDR_OBJ_CURVE:

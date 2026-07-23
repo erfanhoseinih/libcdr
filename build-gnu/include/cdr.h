@@ -59,7 +59,6 @@ typedef enum
     CDR_PAINT_UNKNOWN
 } CDR_PaintType;
 
-
 typedef struct
 {
     CDR_PaintType type;
@@ -229,10 +228,35 @@ typedef struct
 
 } CDR_Text;
 
+typedef enum
+{
+    CDR_BITMAP_CHANNEL_UNKNOWN = 0,
+
+    CDR_BITMAP_CHANNEL_GRAY = 1,  // 8-bit Grayscale
+    CDR_BITMAP_CHANNEL_GRAYA = 2, // Grayscale + Alpha
+
+    CDR_BITMAP_CHANNEL_RGB = 3,  // Red, Green, Blue
+    CDR_BITMAP_CHANNEL_RGBA = 4, // Red, Green, Blue, Alpha
+
+    CDR_BITMAP_CHANNEL_CMYK = 5,  // Cyan, Magenta, Yellow, Black
+    CDR_BITMAP_CHANNEL_CMYKA = 6, // CMYK + Alpha (rare)
+
+    CDR_BITMAP_CHANNEL_LAB = 7,  // CIE Lab
+    CDR_BITMAP_CHANNEL_LABA = 8, // Lab + Alpha
+
+    CDR_BITMAP_CHANNEL_INDEXED = 9 // Indexed / Palette image
+
+} CDR_Bitmap_Channel;
+
 typedef struct
 {
-    unsigned char *data;
-    size_t size;
+    unsigned char *pixels;
+    size_t pixel_count;
+
+    unsigned char *alphas;
+    size_t alpha_count;
+
+    bool has_alpha;
 
     float x;
     float y;
@@ -240,7 +264,7 @@ typedef struct
     int width;
     int height;
 
-    char *mime_type; // image/png, image/jpeg, ...
+    CDR_Bitmap_Channel channel;
 
 } CDR_Bitmap;
 
@@ -451,8 +475,6 @@ typedef struct
 
 } CDR_Page;
 
-
-
 /*
  * CDR_Color_Mode
  * --------------
@@ -469,25 +491,22 @@ typedef struct
  */
 typedef enum
 {
-    CDR_COLOR_MODE_UNKNOWN  = -1,
- 
-    CDR_COLOR_MODE_CMYK     = 0x00,
-    CDR_COLOR_MODE_CMYK255  = 0x01, /* CMYK with 0-255 component range instead of 0-100 */
-    CDR_COLOR_MODE_CMY      = 0x02,
-    CDR_COLOR_MODE_RGB      = 0x03,
-    CDR_COLOR_MODE_HSB      = 0x04,
-    CDR_COLOR_MODE_HLS      = 0x05,
-    CDR_COLOR_MODE_BW       = 0x06, /* 1-bit black & white */
-    CDR_COLOR_MODE_GRAY     = 0x07,
-    CDR_COLOR_MODE_YIQ255   = 0x08,
-    CDR_COLOR_MODE_LAB      = 0x09,
-    CDR_COLOR_MODE_LAB600   = 0x0A, /* Lab with an extended/scaled range */
-    CDR_COLOR_MODE_YIQ      = 0x0C,
-    CDR_COLOR_MODE_XYZ      = 0x12
-} CDR_Color_Mode;
- 
+    CDR_COLOR_MODE_UNKNOWN = -1,
 
- 
+    CDR_COLOR_MODE_CMYK = 0x00,
+    CDR_COLOR_MODE_CMYK255 = 0x01, /* CMYK with 0-255 component range instead of 0-100 */
+    CDR_COLOR_MODE_CMY = 0x02,
+    CDR_COLOR_MODE_RGB = 0x03,
+    CDR_COLOR_MODE_HSB = 0x04,
+    CDR_COLOR_MODE_HLS = 0x05,
+    CDR_COLOR_MODE_BW = 0x06, /* 1-bit black & white */
+    CDR_COLOR_MODE_GRAY = 0x07,
+    CDR_COLOR_MODE_YIQ255 = 0x08,
+    CDR_COLOR_MODE_LAB = 0x09,
+    CDR_COLOR_MODE_LAB600 = 0x0A, /* Lab with an extended/scaled range */
+    CDR_COLOR_MODE_YIQ = 0x0C,
+    CDR_COLOR_MODE_XYZ = 0x12
+} CDR_Color_Mode;
 
 typedef struct
 {
@@ -551,7 +570,17 @@ CDR_Object *cdr_ellipse(CDR_Layer *layer, float cx, float cy, float rx, float ry
 
 CDR_Object *cdr_text(CDR_Layer *layer, const char *text, float x, float y);
 
-CDR_Object *cdr_bitmap(CDR_Layer *layer, const void *data, size_t size, float x, float y, float w, float h);
+CDR_Object *cdr_bitmap(
+    CDR_Layer *layer,
+    const uint8_t *pixels,
+    size_t pixel_count,
+    const uint8_t *alphas,
+    size_t alpha_count,
+    float x,
+    float y,
+    int width,
+    int height,
+    CDR_Bitmap_Channel channel);
 
 CDR_Object *cdr_polygon(CDR_Layer *layer, int sides_count, int sharpness);
 
@@ -593,9 +622,8 @@ int cdr_debug_unzip(const char *input, const char *outdir);
  * Returns CDR_COLOR_MODE_UNKNOWN for anything unrecognized, so callers
  * can fail gracefully instead of crashing on a malformed/unsupported file. */
 CDR_Color_Mode cdr_color_mode_from_raw(int raw);
- 
+
 /* Human-readable name, mainly for debug logging / CLI tools like folder2cdr. */
 const char *cdr_color_mode_name(CDR_Color_Mode mode);
-
 
 #endif

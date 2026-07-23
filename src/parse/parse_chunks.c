@@ -406,8 +406,6 @@ int cdr_parse_chuck_txsm(CDR_Codec *codec, CDR_Layout_Txsm *txsm, uint8_t *ptr)
                     txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
                     txsm->style_count++;
 
-            
-            
                     pos += json_size;
                     json_pos = 0;
                     free(json_utf8);
@@ -436,6 +434,13 @@ int cdr_parse_chuck_txtj(CDR_Codec *codec, CDR_Layout_Txtj *txtj, uint8_t *ptr)
 
         ptr = codec->files[txtj->data_file_id].raw.data + txtj->data_offset;
     }
+
+    // for (int i = 0; i < txtj->size; i += 2)
+    // {
+    //     int value = cdr_read_int(ptr + i, 2);
+    //     printf("  %d \n", value);
+    // }
+
     return 0;
 }
 

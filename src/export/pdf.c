@@ -132,8 +132,8 @@ static void buf_appendf(pdf_buf *b, const char *fmt, ...)
 typedef struct
 {
     FILE *f;
-    long *offsets;   /* offsets[id] = byte offset of "id 0 obj", -1 if reserved but unwritten */
-    int obj_count;   /* next id to allocate == obj_count */
+    long *offsets; /* offsets[id] = byte offset of "id 0 obj", -1 if reserved but unwritten */
+    int obj_count; /* next id to allocate == obj_count */
     int obj_capacity;
 } PDF_Writer;
 
@@ -192,7 +192,7 @@ static void pdf_end_obj(PDF_Writer *w)
 }
 
 static int pdf_write_stream_obj(PDF_Writer *w, const char *dict_extra,
-                                 const unsigned char *data, size_t len)
+                                const unsigned char *data, size_t len)
 {
     int id = pdf_begin_obj(w);
     fprintf(w->f, "<< %s /Length %zu >>\nstream\n", dict_extra ? dict_extra : "", len);
@@ -233,9 +233,9 @@ static void pdf_lineto(pdf_buf *b, double svg_x, double svg_y)
 }
 
 static void pdf_curveto(pdf_buf *b,
-                         double x1, double y1,
-                         double x2, double y2,
-                         double x3, double y3)
+                        double x1, double y1,
+                        double x2, double y2,
+                        double x3, double y3)
 {
     buf_appendf(b, "%.4f %.4f %.4f %.4f %.4f %.4f c\n",
                 PX(x1), PY(y1), PX(x2), PY(y2), PX(x3), PY(y3));
@@ -287,9 +287,12 @@ static PaintFlags pdf_write_style(pdf_buf *b, CDR_Object *obj)
 
 static const char *pdf_paint_op(PaintFlags pf)
 {
-    if (pf.has_fill && pf.has_stroke) return "B";
-    if (pf.has_fill) return "f";
-    if (pf.has_stroke) return "S";
+    if (pf.has_fill && pf.has_stroke)
+        return "B";
+    if (pf.has_fill)
+        return "f";
+    if (pf.has_stroke)
+        return "S";
     return "n";
 }
 
@@ -370,8 +373,10 @@ static void pdf_write_rect(pdf_buf *content, CDR_Object *obj)
 
     double rx = obj->data.rect.rx > 0 ? svg_unit(obj->data.rect.rx) : 0;
     double ry = obj->data.rect.ry > 0 ? svg_unit(obj->data.rect.ry) : 0;
-    if (rx > w / 2) rx = w / 2;
-    if (ry > h / 2) ry = h / 2;
+    if (rx > w / 2)
+        rx = w / 2;
+    if (ry > h / 2)
+        ry = h / 2;
 
     PaintFlags pf = pdf_write_style(content, obj);
 
@@ -387,7 +392,7 @@ static void pdf_write_rect(pdf_buf *content, CDR_Object *obj)
     else
     {
         /* Rounded rectangle via 4 quarter-circle beziers (kappa) */
-        const double k = 0.5522847498 ;
+        const double k = 0.5522847498;
         pdf_moveto(content, x + rx, y);
         pdf_lineto(content, x + w - rx, y);
         pdf_curveto(content, x + w - rx + k * rx, y, x + w, y + ry - k * ry, x + w, y + ry);
@@ -470,10 +475,14 @@ static void pdf_write_polygon(pdf_buf *content, CDR_Object *obj)
             double lx = n->x * c - n->y * s;
             double ly = n->x * s + n->y * c;
 
-            if (lx < xmin) xmin = lx;
-            if (lx > xmax) xmax = lx;
-            if (ly < ymin) ymin = ly;
-            if (ly > ymax) ymax = ly;
+            if (lx < xmin)
+                xmin = lx;
+            if (lx > xmax)
+                xmax = lx;
+            if (ly < ymin)
+                ymin = ly;
+            if (ly > ymax)
+                ymax = ly;
 
             points[point_count].x = lx;
             points[point_count].y = ly;
@@ -523,16 +532,16 @@ static void pdf_write_polygon(pdf_buf *content, CDR_Object *obj)
  * Text: reuse cdr_font_write_svg_path() unmodified, capture its SVG
  * path string in memory, translate to PDF operators.
  * --------------------------------------------------------------------- */
- 
+
 /* Elevate a quadratic bezier (current point cx0,cy0 -> control qx,qy ->
  * end ex,ey) to the cubic control points PDF's "c" operator needs:
  *   C1 = P0 + 2/3*(Q - P0)
  *   C2 = P1 + 2/3*(Q - P1)
  */
 static void pdf_quad_to_cubic(pdf_buf *out,
-                               double cx0, double cy0,
-                               double qx, double qy,
-                               double ex, double ey)
+                              double cx0, double cy0,
+                              double qx, double qy,
+                              double ex, double ey)
 {
     double c1x = cx0 + (2.0 / 3.0) * (qx - cx0);
     double c1y = cy0 + (2.0 / 3.0) * (qy - cy0);
@@ -540,45 +549,54 @@ static void pdf_quad_to_cubic(pdf_buf *out,
     double c2y = ey + (2.0 / 3.0) * (qy - ey);
     pdf_curveto(out, c1x, c1y, c2x, c2y, ex, ey);
 }
- 
+
 static void pdf_convert_svg_path_string(pdf_buf *out, const char *svgpath)
 {
     if (!svgpath)
         return;
- 
+
     const char *p = svgpath;
     char cmd = 0;
     double nums[6];
- 
+
     /* Track current point (needed to elevate quadratic -> cubic) and the
      * current subpath's start point (needed if a glyph ever relies on Z
      * to reset position, though M always sets an absolute point anyway). */
     double curx = 0, cury = 0;
     double startx = 0, starty = 0;
- 
+
     while (*p)
     {
         while (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
             p++;
         if (!*p)
             break;
- 
+
         if (isalpha((unsigned char)*p))
         {
             cmd = *p;
             p++;
             continue;
         }
- 
+
         int n = 0;
         switch (cmd)
         {
-        case 'M': case 'L': n = 2; break;
-        case 'Q': n = 4; break;
-        case 'C': n = 6; break;
-        default: n = 0; break;
+        case 'M':
+        case 'L':
+            n = 2;
+            break;
+        case 'Q':
+            n = 4;
+            break;
+        case 'C':
+            n = 6;
+            break;
+        default:
+            n = 0;
+            break;
         }
- 
+
         if (n == 0)
         {
             /* Unknown/close command with no operands (e.g. 'Z'); just
@@ -592,12 +610,16 @@ static void pdf_convert_svg_path_string(pdf_buf *out, const char *svgpath)
             p++;
             continue;
         }
- 
+
         for (int i = 0; i < n; i++)
         {
             char *end;
             nums[i] = strtod(p, &end);
-            if (end == p) { n = 0; break; } /* malformed, bail on this command */
+            if (end == p)
+            {
+                n = 0;
+                break;
+            } /* malformed, bail on this command */
             p = end;
             while (*p == ' ' || *p == ',')
                 p++;
@@ -607,7 +629,7 @@ static void pdf_convert_svg_path_string(pdf_buf *out, const char *svgpath)
             p++;
             continue;
         }
- 
+
         switch (cmd)
         {
         case 'M':
@@ -633,16 +655,16 @@ static void pdf_convert_svg_path_string(pdf_buf *out, const char *svgpath)
         }
     }
 }
- 
+
 static void pdf_write_text(pdf_buf *content, CDR_Object *obj)
 {
     CDR_Text *t = &obj->data.text;
- 
+
     FT_Library library;
     FT_Face face;
     if (!cdr_font_open(t, &library, &face))
         return;
- 
+
     char *path_str = NULL;
     size_t path_len = 0;
     FILE *memf = open_memstream(&path_str, &path_len);
@@ -651,16 +673,16 @@ static void pdf_write_text(pdf_buf *content, CDR_Object *obj)
         cdr_font_close(library, face);
         return;
     }
- 
+
     GlyphCtx ctx;
     cdr_font_init_context(&ctx, memf, t, &obj->transform, g_page_w, g_page_h, face);
     cdr_font_write_svg_path(face, &ctx);
     fclose(memf);
- 
+
     PaintFlags pf = pdf_write_style(content, obj);
     pdf_convert_svg_path_string(content, path_str);
     buf_appendf(content, "%s\n", pdf_paint_op(pf));
- 
+
     free(path_str);
     cdr_font_close(library, face);
 }
@@ -703,10 +725,39 @@ static void imglist_push(ImgResList *l, const char *name, int obj_id)
 }
 
 /* Same padding-strip + BGR->RGB + row-flip logic as cdr_export_svg.c */
-static unsigned char *strip_row_padding(const unsigned char *src, int width, int height)
+static unsigned char *strip_row_padding(const unsigned char *pixels,
+                                        const unsigned char *alphas,
+                                        int width,
+                                        int height,
+                                        CDR_Bitmap_Channel channel)
 {
-    int src_stride = ((width * 3) + 3) & ~3;
-    int dst_stride = width * 3;
+    int channels;
+
+    switch (channel)
+    {
+    case CDR_BITMAP_CHANNEL_GRAY:
+        channels = 1;
+        break;
+
+    case CDR_BITMAP_CHANNEL_GRAYA:
+        channels = 2;
+        break;
+
+    case CDR_BITMAP_CHANNEL_RGB:
+        channels = 3;
+        break;
+
+    case CDR_BITMAP_CHANNEL_RGBA:
+        channels = 4;
+        break;
+
+    default:
+        return NULL;
+    }
+
+    int src_stride = ((width * (channels > 2 ? channels - (alphas ? 1 : 0) : 1)) + 3) & ~3;
+    int alpha_stride = (alphas != NULL) ? ((width + 3) & ~3) : 0;
+    int dst_stride = width * channels;
 
     unsigned char *dst = malloc((size_t)dst_stride * height);
     if (!dst)
@@ -714,58 +765,341 @@ static unsigned char *strip_row_padding(const unsigned char *src, int width, int
 
     for (int y = 0; y < height; y++)
     {
-        const unsigned char *src_row = src + (size_t)(height - 1 - y) * src_stride;
-        unsigned char *dst_row = dst + (size_t)y * dst_stride;
+        const unsigned char *src_row =
+            pixels + (size_t)y * src_stride;
+
+        const unsigned char *alpha_row =
+            alphas ? alphas + (size_t)y * alpha_stride : NULL;
+        unsigned char *dst_row =
+            dst + (size_t)y * dst_stride;
 
         for (int x = 0; x < width; x++)
         {
-            dst_row[x * 3 + 0] = src_row[x * 3 + 2]; /* B -> R */
-            dst_row[x * 3 + 1] = src_row[x * 3 + 1]; /* G -> G */
-            dst_row[x * 3 + 2] = src_row[x * 3 + 0]; /* R -> B */
+            switch (channel)
+            {
+            case CDR_BITMAP_CHANNEL_GRAY:
+            {
+                dst_row[x] = src_row[x];
+                break;
+            }
+
+            case CDR_BITMAP_CHANNEL_GRAYA:
+            {
+                dst_row[x * 2 + 0] = src_row[x];
+                dst_row[x * 2 + 1] = alpha_row ? alpha_row[x] : 255;
+                break;
+            }
+
+            case CDR_BITMAP_CHANNEL_RGB:
+            {
+                const unsigned char *s = src_row + x * 3;
+
+                dst_row[x * 3 + 0] = s[2]; // B -> R
+                dst_row[x * 3 + 1] = s[1]; // G
+                dst_row[x * 3 + 2] = s[0]; // R -> B
+                break;
+            }
+
+            case CDR_BITMAP_CHANNEL_RGBA:
+            {
+                const unsigned char *s = src_row + x * 3;
+
+                dst_row[x * 4 + 0] = s[2]; // B -> R
+                dst_row[x * 4 + 1] = s[1]; // G
+                dst_row[x * 4 + 2] = s[0]; // R -> B
+                dst_row[x * 4 + 3] = alpha_row ? alpha_row[x] : 255;
+                break;
+            }
+
+            default:
+                free(dst);
+                return NULL;
+            }
         }
     }
 
     return dst;
 }
 
-static void pdf_write_image(PDF_Writer *w, pdf_buf *content, CDR_Object *obj, ImgResList *images)
+static int cdr_bitmap_channel_count(CDR_Bitmap_Channel channel)
 {
-    CDR_Bitmap *bmp = &obj->data.bitmap;
-    if (!bmp || !bmp->data || bmp->width <= 0 || bmp->height <= 0)
-        return;
+    switch (channel)
+    {
+    case CDR_BITMAP_CHANNEL_GRAY:
+        return 1;
+    case CDR_BITMAP_CHANNEL_GRAYA:
+        return 2;
+    case CDR_BITMAP_CHANNEL_RGB:
+        return 3;
+    case CDR_BITMAP_CHANNEL_RGBA:
+        return 4;
 
-    unsigned char *rgb = strip_row_padding(bmp->data, bmp->width, bmp->height);
-    if (!rgb)
-        return;
-
-    char dict[192];
-    snprintf(dict, sizeof(dict),
-             "/Type /XObject /Subtype /Image /Width %d /Height %d "
-             "/ColorSpace /DeviceRGB /BitsPerComponent 8",
-             bmp->width, bmp->height);
-
-    int img_id = pdf_write_stream_obj(w, dict, rgb, (size_t)bmp->width * bmp->height * 3);
-    free(rgb);
-
-    char name[16];
-    snprintf(name, sizeof(name), "Im%d", images->count);
-    imglist_push(images, name, img_id);
-
-    double oy = g_page_h / 1.0;
-    double iw = svg_unit(obj->transform.w);
-    double ih = svg_unit(obj->transform.h);
-    double x = svg_unit(obj->transform.x) - iw / 2;      /* SVG-space left edge */
-    double y_top = oy - svg_unit(obj->transform.y) + ih / 2; /* SVG-space top edge */
-
-    double pdf_x = PX(x);
-    double pdf_y = PY(y_top + ih); /* bottom edge, flipped */
-    double pdf_w = iw * PT_PER_MM;
-    double pdf_h = ih * PT_PER_MM;
-
-    buf_appendf(content, "q %.4f 0 0 %.4f %.4f %.4f cm /%s Do Q\n",
-                pdf_w, pdf_h, pdf_x, pdf_y, name);
+    default:
+        return 0;
+    }
 }
 
+
+static unsigned char *pdf_extract_rgb(const unsigned char *rgba,
+                                      size_t pixels)
+{
+    unsigned char *rgb = malloc(pixels * 3);
+
+    if (!rgb)
+        return NULL;
+
+    for (size_t i = 0; i < pixels; i++)
+    {
+        rgb[i * 3 + 0] = rgba[i * 4 + 0];
+        rgb[i * 3 + 1] = rgba[i * 4 + 1];
+        rgb[i * 3 + 2] = rgba[i * 4 + 2];
+    }
+
+    return rgb;
+}
+
+static unsigned char *pdf_extract_alpha(const unsigned char *rgba,
+                                        size_t pixels)
+{
+    unsigned char *alpha = malloc(pixels);
+
+    if (!alpha)
+        return NULL;
+
+    for (size_t i = 0; i < pixels; i++)
+        alpha[i] = rgba[i * 4 + 3];
+
+    return alpha;
+}
+
+static unsigned char *pdf_extract_gray(const unsigned char *graya,
+                                       size_t pixels)
+{
+    unsigned char *gray = malloc(pixels);
+
+    if (!gray)
+        return NULL;
+
+    for (size_t i = 0; i < pixels; i++)
+        gray[i] = graya[i * 2];
+
+    return gray;
+}
+
+static unsigned char *pdf_extract_gray_alpha(const unsigned char *graya,
+                                             size_t pixels)
+{
+    unsigned char *alpha = malloc(pixels);
+
+    if (!alpha)
+        return NULL;
+
+    for (size_t i = 0; i < pixels; i++)
+        alpha[i] = graya[i * 2 + 1];
+
+    return alpha;
+}
+
+static int pdf_write_smask(PDF_Writer *w,
+                           int width,
+                           int height,
+                           const unsigned char *alpha)
+{
+    char dict[256];
+
+    snprintf(dict,
+             sizeof(dict),
+             "/Type /XObject "
+             "/Subtype /Image "
+             "/Width %d "
+             "/Height %d "
+             "/ColorSpace /DeviceGray "
+             "/BitsPerComponent 8",
+             width,
+             height);
+
+    return pdf_write_stream_obj(
+        w,
+        dict,
+        alpha,
+        (size_t)width * height);
+}
+static void pdf_write_image(PDF_Writer *w,
+                            pdf_buf *content,
+                            CDR_Object *obj,
+                            ImgResList *images)
+{
+    CDR_Bitmap *bmp = &obj->data.bitmap;
+
+    if (!bmp || !bmp->pixels)
+        return;
+
+    unsigned char *src = strip_row_padding(
+        bmp->pixels,
+        bmp->alphas,
+        bmp->width,
+        bmp->height,
+        bmp->channel);
+
+    if (!src)
+        return;
+
+    size_t pixel_count = (size_t)bmp->width * bmp->height;
+
+    unsigned char *color = NULL;
+    unsigned char *alpha = NULL;
+
+    const char *colorspace = NULL;
+    size_t color_size = 0;
+
+    switch (bmp->channel)
+    {
+    case CDR_BITMAP_CHANNEL_GRAY:
+        color = src;
+        colorspace = "/DeviceGray";
+        color_size = pixel_count;
+        break;
+
+    case CDR_BITMAP_CHANNEL_GRAYA:
+        color = pdf_extract_gray(src, pixel_count);
+        alpha = pdf_extract_gray_alpha(src, pixel_count);
+        free(src);
+
+        if (!color || !alpha)
+        {
+            free(color);
+            free(alpha);
+            return;
+        }
+
+        colorspace = "/DeviceGray";
+        color_size = pixel_count;
+        break;
+
+    case CDR_BITMAP_CHANNEL_RGB:
+        color = src;
+        colorspace = "/DeviceRGB";
+        color_size = pixel_count * 3;
+        break;
+
+    case CDR_BITMAP_CHANNEL_RGBA:
+        color = pdf_extract_rgb(src, pixel_count);
+        alpha = pdf_extract_alpha(src, pixel_count);
+        free(src);
+
+        if (!color || !alpha)
+        {
+            free(color);
+            free(alpha);
+            return;
+        }
+
+        colorspace = "/DeviceRGB";
+        color_size = pixel_count * 3;
+        break;
+
+    default:
+        free(src);
+        return;
+    }
+
+    //--------------------------------------------------
+    // create SMask
+    //--------------------------------------------------
+
+    int smask_id = 0;
+
+    if (alpha)
+    {
+        smask_id = pdf_write_smask(
+            w,
+            bmp->width,
+            bmp->height,
+            alpha);
+
+        free(alpha);
+    }
+
+    //--------------------------------------------------
+    // Image dictionary
+    //--------------------------------------------------
+
+    char dict[512];
+
+    if (smask_id)
+    {
+        snprintf(dict,
+                 sizeof(dict),
+                 "/Type /XObject "
+                 "/Subtype /Image "
+                 "/Width %d "
+                 "/Height %d "
+                 "/ColorSpace %s "
+                 "/BitsPerComponent 8 "
+                 "/SMask %d 0 R",
+                 bmp->width,
+                 bmp->height,
+                 colorspace,
+                 smask_id);
+    }
+    else
+    {
+        snprintf(dict,
+                 sizeof(dict),
+                 "/Type /XObject "
+                 "/Subtype /Image "
+                 "/Width %d "
+                 "/Height %d "
+                 "/ColorSpace %s "
+                 "/BitsPerComponent 8",
+                 bmp->width,
+                 bmp->height,
+                 colorspace);
+    }
+
+    int img_id = pdf_write_stream_obj(
+        w,
+        dict,
+        color,
+        color_size);
+
+    free(color);
+
+    //--------------------------------------------------
+    // Resource
+    //--------------------------------------------------
+
+    char name[16];
+
+    snprintf(name,
+             sizeof(name),
+             "Im%d",
+             images->count);
+
+    imglist_push(images,
+                 name,
+                 img_id);
+
+    //--------------------------------------------------
+    // Position
+    //--------------------------------------------------
+
+    double oy = g_page_h;
+
+    double iw = svg_unit(obj->transform.w);
+    double ih = svg_unit(obj->transform.h);
+
+    double x = svg_unit(obj->transform.x) - iw / 2.0;
+    double y = oy - svg_unit(obj->transform.y) + ih / 2.0;
+
+    buf_appendf(content,
+                "q %.4f 0 0 %.4f %.4f %.4f cm /%s Do Q\n",
+                iw * PT_PER_MM,
+                ih * PT_PER_MM,
+                PX(x),
+                PY(y),
+                name);
+}
 /* ---------------------------------------------------------------------
  * Dispatcher
  * --------------------------------------------------------------------- */
@@ -774,14 +1108,29 @@ static void pdf_write_object(PDF_Writer *w, pdf_buf *content, CDR_Object *obj, I
 {
     switch (obj->type)
     {
-    case CDR_OBJ_RECT:          pdf_write_rect(content, obj); break;
-    case CDR_OBJ_ELLIPSE:       pdf_write_ellipse(content, obj); break;
-    case CDR_OBJ_CURVE:         pdf_write_curve(content, obj); break;
-    case CDR_OBJ_POLYGON:       pdf_write_polygon(content, obj); break;
-    case CDR_OBJ_TEXT:          pdf_write_text(content, obj); break;
-    case CDR_OBJ_BITMAP:        pdf_write_image(w, content, obj, images); break;
-    case CDR_OBJ_COMMON_SHAPE:  pdf_write_curve(content, obj); break;
-    default: break;
+    case CDR_OBJ_RECT:
+        pdf_write_rect(content, obj);
+        break;
+    case CDR_OBJ_ELLIPSE:
+        pdf_write_ellipse(content, obj);
+        break;
+    case CDR_OBJ_CURVE:
+        pdf_write_curve(content, obj);
+        break;
+    case CDR_OBJ_POLYGON:
+        pdf_write_polygon(content, obj);
+        break;
+    case CDR_OBJ_TEXT:
+        pdf_write_text(content, obj);
+        break;
+    case CDR_OBJ_BITMAP:
+        pdf_write_image(w, content, obj, images);
+        break;
+    case CDR_OBJ_COMMON_SHAPE:
+        pdf_write_curve(content, obj);
+        break;
+    default:
+        break;
     }
 }
 
