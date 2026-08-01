@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/mnt/e/projects/c/projects/libcdr/include -I/mnt/e/projects/c/projects/libcdr/src -I/mnt/e/projects/c/projects/libcdr/src/core -I/mnt/e/projects/c/projects/libcdr/miniz -I/mnt/e/projects/c/projects/libcdr/miniz/build -I/mnt/e/projects/c/projects/libcdr/src/parse -I/mnt/e/projects/c/projects/libcdr/src/riff -I/mnt/e/projects/c/projects/libcdr/src/xml -I/mnt/e/projects/c/projects/libcdr/src/json -I/mnt/e/projects/c/projects/libcdr/src/zip -I/mnt/e/projects/c/projects/libcdr/src/deflate
+C_INCLUDES = -I/mnt/e/projects/c/projects/libcdr/include -I/mnt/e/projects/c/projects/libcdr/src -I/mnt/e/projects/c/projects/libcdr/src/codec -I/mnt/e/projects/c/projects/libcdr/src/color -I/mnt/e/projects/c/projects/libcdr/src/context -I/mnt/e/projects/c/projects/libcdr/src/debug -I/mnt/e/projects/c/projects/libcdr/src/font -I/mnt/e/projects/c/projects/libcdr/src/image -I/mnt/e/projects/c/projects/libcdr/src/io -I/mnt/e/projects/c/projects/libcdr/src/math -I/mnt/e/projects/c/projects/libcdr/src/parser -I/mnt/e/projects/c/projects/libcdr/src/utils -I/mnt/e/projects/c/projects/libcdr/src/writer -I/mnt/e/projects/c/projects/libcdr/miniz -I/mnt/e/projects/c/projects/libcdr/miniz/build
 
 C_FLAGS = -O3 -DNDEBUG -std=gnu11
 

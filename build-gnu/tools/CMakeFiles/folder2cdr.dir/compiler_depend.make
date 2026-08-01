@@ -3,7 +3,7 @@
 
 tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.o: /mnt/e/projects/c/projects/libcdr/tools/folder2cdr.c \
   /mnt/e/projects/c/projects/libcdr/include/cdr.h \
-  /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /usr/include/alloca.h \
   /usr/include/dirent.h \
   /usr/include/endian.h \
@@ -136,6 +136,8 @@ tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.o: /mnt/e/projects/c/projects/libcd
 
 /usr/include/x86_64-linux-gnu/bits/string_fortified.h:
 
+/usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
+
 /usr/include/x86_64-linux-gnu/bits/local_lim.h:
 
 /usr/include/alloca.h:
@@ -178,11 +180,13 @@ tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.o: /mnt/e/projects/c/projects/libcd
 
 /mnt/e/projects/c/projects/libcdr/include/cdr.h:
 
-/usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
+/usr/include/x86_64-linux-gnu/bits/dirent_ext.h:
 
-/mnt/e/projects/c/projects/libcdr/src/zip/zip.h:
+/usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
-/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
+/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
+
+/usr/include/stdio.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
 
@@ -194,27 +198,23 @@ tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.o: /mnt/e/projects/c/projects/libcd
 
 /usr/include/features.h:
 
+/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
+
+/usr/include/stdc-predef.h:
+
 /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
 
 /usr/include/features-time64.h:
 
+/mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h:
+
 /usr/include/stdint.h:
 
 /usr/include/x86_64-linux-gnu/bits/timesize.h:
-
-/usr/include/x86_64-linux-gnu/bits/dirent_ext.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
-
-/usr/include/stdc-predef.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
-
-/usr/include/stdio.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
 

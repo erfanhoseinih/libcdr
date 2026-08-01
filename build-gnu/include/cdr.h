@@ -5,8 +5,10 @@
 #include <stdint.h>
 #include <time.h>
 #include <stdbool.h>
+ 
+ 
+typedef struct CDR_Context CDR_Context;
 
-typedef struct CDR_Codec CDR_Codec;
 typedef struct tm CDR_Time;
 
 typedef enum
@@ -48,6 +50,7 @@ typedef enum
     CDR_VER_2600 = 2600, /* CorelDRAW 2024 */
     CDR_VER_2700 = 2700  /* CorelDRAW 2025 */
 } CDR_Version;
+
 
 typedef enum
 {
@@ -113,6 +116,29 @@ typedef struct
     char name[64];   /* spot/named color if available */
 
 } CDR_Color;
+
+typedef enum
+{
+    CDR_COLOR_MODE_UNKNOWN = -1,
+
+    CDR_COLOR_MODE_CMYK = 0x00,
+    CDR_COLOR_MODE_CMYK255 = 0x01, /* CMYK with 0-255 component range instead of 0-100 */
+    CDR_COLOR_MODE_CMY = 0x02,
+    CDR_COLOR_MODE_RGB = 0x03,
+    CDR_COLOR_MODE_HSB = 0x04,
+    CDR_COLOR_MODE_HLS = 0x05,
+    CDR_COLOR_MODE_BW = 0x06, /* 1-bit black & white */
+    CDR_COLOR_MODE_GRAY = 0x07,
+    CDR_COLOR_MODE_YIQ255 = 0x08,
+    CDR_COLOR_MODE_LAB = 0x09,
+    CDR_COLOR_MODE_LAB600 = 0x0A, /* Lab with an extended/scaled range */
+    CDR_COLOR_MODE_YIQ = 0x0C,
+    CDR_COLOR_MODE_XYZ = 0x12,
+    CDR_COLOR_MODE_SPOT = 0x13
+
+ 
+} CDR_Color_Mode;
+
 
 typedef struct
 {
@@ -489,24 +515,6 @@ typedef struct
  * fact — validate against a handful of real .cdr files the same way you
  * validated the coordinate system and matrix pipeline before trusting it.
  */
-typedef enum
-{
-    CDR_COLOR_MODE_UNKNOWN = -1,
-
-    CDR_COLOR_MODE_CMYK = 0x00,
-    CDR_COLOR_MODE_CMYK255 = 0x01, /* CMYK with 0-255 component range instead of 0-100 */
-    CDR_COLOR_MODE_CMY = 0x02,
-    CDR_COLOR_MODE_RGB = 0x03,
-    CDR_COLOR_MODE_HSB = 0x04,
-    CDR_COLOR_MODE_HLS = 0x05,
-    CDR_COLOR_MODE_BW = 0x06, /* 1-bit black & white */
-    CDR_COLOR_MODE_GRAY = 0x07,
-    CDR_COLOR_MODE_YIQ255 = 0x08,
-    CDR_COLOR_MODE_LAB = 0x09,
-    CDR_COLOR_MODE_LAB600 = 0x0A, /* Lab with an extended/scaled range */
-    CDR_COLOR_MODE_YIQ = 0x0C,
-    CDR_COLOR_MODE_XYZ = 0x12
-} CDR_Color_Mode;
 
 typedef struct
 {
@@ -532,7 +540,7 @@ typedef struct
 
     CDR_File *file;
 
-    CDR_Codec *codec;
+    CDR_Context *context;
 
     size_t page_count;
     CDR_Page *pages;
@@ -543,8 +551,11 @@ typedef struct
 } CDR;
 
 void cdr_debug_print(CDR *cdr);
+void cdr_close(CDR *cdr);
 
 int cdr_load(CDR *cdr, const char *path);
+
+int cdr_open(CDR *cdr, const char *path);
 
 void cdr_destroy(CDR *cdr);
 

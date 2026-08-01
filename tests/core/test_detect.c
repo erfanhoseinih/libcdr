@@ -3,7 +3,7 @@
 #include <assert.h>
 
 #include "cdr.h"
-#include "codec.h"
+#include "context/detect.h"
 #include "zip.h"
 #include "tokens.h"
 #include "utils.h"
@@ -120,12 +120,12 @@ void test_detect_version_riff()
     raw.data = data;
     raw.size = sizeof(data);
 
-    CDR_Codec codec = {0};
-    codec.raw = raw;
+    CDR_Context context = {0};
+    context.raw = raw;
 
     CDR cdr = {0};
-    cdr.codec = &codec;
-    cdr.codec->format = CDR_FORMAT_RIFF;
+    cdr.context = &context;
+    cdr.context->format = CDR_FORMAT_RIFF;
 
     cdr_detect_version(&cdr);
 

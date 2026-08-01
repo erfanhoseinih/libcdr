@@ -45,20 +45,21 @@ CMakeFiles/cdr.dir/src/api/save.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/src/core/context.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/src/json/json.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
+ /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+ /usr/include/uchar.h \
+ /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+ /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
  /usr/include/string.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
- /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
- /mnt/e/projects/c/projects/libcdr/src/core/icc.h /usr/include/lcms2.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+ /mnt/e/projects/c/projects/libcdr/src/color/icc.h /usr/include/lcms2.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
  /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
@@ -69,4 +70,5 @@ CMakeFiles/cdr.dir/src/api/save.c.o: \
  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
- /mnt/e/projects/c/projects/libcdr/src/core/write.h
+ /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+ /mnt/e/projects/c/projects/libcdr/src/writer/writer.h

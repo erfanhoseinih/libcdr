@@ -27,7 +27,7 @@ CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \

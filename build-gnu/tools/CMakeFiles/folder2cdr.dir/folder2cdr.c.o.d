@@ -71,7 +71,7 @@ tools/CMakeFiles/folder2cdr.dir/folder2cdr.c.o: \
  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
  /usr/include/x86_64-linux-gnu/bits/dirent_ext.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \

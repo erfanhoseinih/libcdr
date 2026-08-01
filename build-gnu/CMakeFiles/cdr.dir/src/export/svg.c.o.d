@@ -54,7 +54,7 @@ CMakeFiles/cdr.dir/src/export/svg.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /mnt/e/projects/c/projects/libcdr/src/core/font.h \
+ /mnt/e/projects/c/projects/libcdr/src/font/font.h \
  /usr/include/freetype2/ft2build.h \
  /usr/include/freetype2/freetype/config/ftheader.h \
  /usr/include/freetype2/freetype/freetype.h \
@@ -101,7 +101,5 @@ CMakeFiles/cdr.dir/src/export/svg.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/src/core/measure.h \
- /mnt/e/projects/c/projects/libcdr/src/core/png.h \
- /mnt/e/projects/c/projects/libcdr/src/core/stb_image_write.h \
- /usr/include/assert.h
+ /mnt/e/projects/c/projects/libcdr/src/math/measure.h \
+ /mnt/e/projects/c/projects/libcdr/src/image/png_write.h

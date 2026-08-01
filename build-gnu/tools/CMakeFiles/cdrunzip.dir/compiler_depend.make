@@ -3,7 +3,7 @@
 
 tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o: /mnt/e/projects/c/projects/libcdr/tools/cdrunzip.c \
   /mnt/e/projects/c/projects/libcdr/include/cdr.h \
-  /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
@@ -136,12 +136,6 @@ tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o: /mnt/e/projects/c/projects/libcdr/to
 
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
-/usr/include/x86_64-linux-gnu/bits/endianness.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
-
-/usr/include/endian.h:
-
 /usr/include/time.h:
 
 /usr/include/x86_64-linux-gnu/asm/errno.h:
@@ -170,9 +164,15 @@ tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o: /mnt/e/projects/c/projects/libcdr/to
 
 /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
 
-/mnt/e/projects/c/projects/libcdr/src/zip/zip.h:
+/usr/include/x86_64-linux-gnu/bits/endianness.h:
 
-/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
+/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
+
+/usr/include/endian.h:
+
+/usr/include/linux/errno.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
 
 /usr/include/alloca.h:
 
@@ -204,11 +204,11 @@ tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o: /mnt/e/projects/c/projects/libcdr/to
 
 /usr/include/features.h:
 
-/usr/include/linux/errno.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
+/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
 /usr/include/features-time64.h:
+
+/mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h:
 
 /usr/include/stdint.h:
 

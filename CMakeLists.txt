@@ -10,73 +10,85 @@ set(LIBCDR_SOURCES
 
     src/api/convert.c
     src/api/document.c
+    src/api/layer.c
     src/api/load.c
+    src/api/object.c
+    src/api/page.c
     src/api/save.c
+    src/api/style.c
 
+    src/codec/deflate/deflate.c
+    src/codec/json/json.c
+    src/codec/json/json_utils.c
+    src/codec/riff/riff_reader.c
+    src/codec/riff/riff_utils.c
+    src/codec/riff/riff_writer.c
+    src/codec/xml/xml.c
+    src/codec/zip/zip.c
+ 
+    src/color/color.c
+    src/color/icc.c
 
-    src/core/codec.c
-    src/core/context.c
-    src/core/read.c
-    src/core/detect.c
-    src/core/font.c
-    src/core/tokens.c
-    src/core/utils.c
-    src/core/io.c
-    src/core/ustring.c
-    src/core/color.c
-    src/core/measure.c
-    src/core/debug.c
-    src/core/transform.c
-        src/core/icc.c
+    src/context/context.c
+    src/context/detect.c
 
+    src/debug/debug.c
 
-    src/riff/riff_reader.c
-    src/riff/riff_utils.c
-    src/riff/riff_writer.c
-
-    src/xml/xml.c
-
-    src/json/json.c
-    src/json/json_utils.c
-
-    
-    src/deflate/deflate.c
-    
-    src/zip/zip.c
-
-    src/parse/layout_loader.c
-    src/parse/parse_chunks.c
-    src/parse/parse_metadata.c
-    src/parse/parse.c
-
-    src/export/svg.c
     src/export/pdf.c
+    src/export/svg.c
 
+    src/font/font.c
+
+    src/image/png_write.c
+
+    src/io/io.c
+
+    src/math/measure.c
+    src/math/transform.c
+
+    src/parser/layout_loader.c
+    src/parser/parse_chunks.c
+    src/parser/parse_metadata.c
+    src/parser/parse.c
+
+    src/utils/tokens.c
+    src/utils/ustring.c
+    src/utils/utils.c
+
+    src/writer/writer.c
+  
 )
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(FREETYPE REQUIRED freetype2)
 pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
 pkg_check_modules(LCMS2 REQUIRED lcms2)
+pkg_check_modules(PNG REQUIRED libpng)
+ 
 
 add_library(cdr STATIC ${LIBCDR_SOURCES})
 
 target_include_directories(cdr
     PUBLIC
         ${PROJECT_SOURCE_DIR}/include
-        ${PROJECT_SOURCE_DIR}/src/core
+        ${PROJECT_SOURCE_DIR}/src
+        ${PROJECT_SOURCE_DIR}/src/codec
+        ${PROJECT_SOURCE_DIR}/src/color
+        ${PROJECT_SOURCE_DIR}/src/context
+        ${PROJECT_SOURCE_DIR}/src/debug
+        ${PROJECT_SOURCE_DIR}/src/font
+        ${PROJECT_SOURCE_DIR}/src/image
+        ${PROJECT_SOURCE_DIR}/src/io
+        ${PROJECT_SOURCE_DIR}/src/math
+        ${PROJECT_SOURCE_DIR}/src/parser
+        ${PROJECT_SOURCE_DIR}/src/utils
+        ${PROJECT_SOURCE_DIR}/src/writer
         ${PROJECT_SOURCE_DIR}/miniz
         ${PROJECT_SOURCE_DIR}/miniz/build
-        ${PROJECT_SOURCE_DIR}/src
-        ${PROJECT_SOURCE_DIR}/src/parse
-        ${PROJECT_SOURCE_DIR}/src/riff
-        ${PROJECT_SOURCE_DIR}/src/xml
-        ${PROJECT_SOURCE_DIR}/src/json
-        ${PROJECT_SOURCE_DIR}/src/zip
-        ${PROJECT_SOURCE_DIR}/src/deflate
     PRIVATE
         ${FREETYPE_INCLUDE_DIRS}
         ${FONTCONFIG_INCLUDE_DIRS}
         ${LCMS2_INCLUDE_DIRS}
+        ${PNG_INCLUDE_DIRS}
 )
 
 

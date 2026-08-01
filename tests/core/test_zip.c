@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "zip.h"
+#include "zip/zip.h"
 
 int test_zip_open(void)
 {

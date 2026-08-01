@@ -64,7 +64,7 @@ tools/CMakeFiles/cdrunzip.dir/cdrunzip.c.o: \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/stat.h \
  /usr/include/x86_64-linux-gnu/bits/struct_stat.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \

@@ -300,6 +300,30 @@ src/api/document.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/document.c.s
 .PHONY : src/api/document.c.s
 
+src/api/layer.o: src/api/layer.c.o
+.PHONY : src/api/layer.o
+
+# target to build an object file
+src/api/layer.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/layer.c.o
+.PHONY : src/api/layer.c.o
+
+src/api/layer.i: src/api/layer.c.i
+.PHONY : src/api/layer.i
+
+# target to preprocess a source file
+src/api/layer.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/layer.c.i
+.PHONY : src/api/layer.c.i
+
+src/api/layer.s: src/api/layer.c.s
+.PHONY : src/api/layer.s
+
+# target to generate assembly for a file
+src/api/layer.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/layer.c.s
+.PHONY : src/api/layer.c.s
+
 src/api/load.o: src/api/load.c.o
 .PHONY : src/api/load.o
 
@@ -323,6 +347,54 @@ src/api/load.s: src/api/load.c.s
 src/api/load.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/load.c.s
 .PHONY : src/api/load.c.s
+
+src/api/object.o: src/api/object.c.o
+.PHONY : src/api/object.o
+
+# target to build an object file
+src/api/object.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/object.c.o
+.PHONY : src/api/object.c.o
+
+src/api/object.i: src/api/object.c.i
+.PHONY : src/api/object.i
+
+# target to preprocess a source file
+src/api/object.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/object.c.i
+.PHONY : src/api/object.c.i
+
+src/api/object.s: src/api/object.c.s
+.PHONY : src/api/object.s
+
+# target to generate assembly for a file
+src/api/object.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/object.c.s
+.PHONY : src/api/object.c.s
+
+src/api/page.o: src/api/page.c.o
+.PHONY : src/api/page.o
+
+# target to build an object file
+src/api/page.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/page.c.o
+.PHONY : src/api/page.c.o
+
+src/api/page.i: src/api/page.c.i
+.PHONY : src/api/page.i
+
+# target to preprocess a source file
+src/api/page.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/page.c.i
+.PHONY : src/api/page.c.i
+
+src/api/page.s: src/api/page.c.s
+.PHONY : src/api/page.s
+
+# target to generate assembly for a file
+src/api/page.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/page.c.s
+.PHONY : src/api/page.c.s
 
 src/api/save.o: src/api/save.c.o
 .PHONY : src/api/save.o
@@ -348,365 +420,341 @@ src/api/save.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/save.c.s
 .PHONY : src/api/save.c.s
 
-src/core/codec.o: src/core/codec.c.o
-.PHONY : src/core/codec.o
+src/api/style.o: src/api/style.c.o
+.PHONY : src/api/style.o
 
 # target to build an object file
-src/core/codec.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/codec.c.o
-.PHONY : src/core/codec.c.o
+src/api/style.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/style.c.o
+.PHONY : src/api/style.c.o
 
-src/core/codec.i: src/core/codec.c.i
-.PHONY : src/core/codec.i
+src/api/style.i: src/api/style.c.i
+.PHONY : src/api/style.i
 
 # target to preprocess a source file
-src/core/codec.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/codec.c.i
-.PHONY : src/core/codec.c.i
+src/api/style.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/style.c.i
+.PHONY : src/api/style.c.i
 
-src/core/codec.s: src/core/codec.c.s
-.PHONY : src/core/codec.s
+src/api/style.s: src/api/style.c.s
+.PHONY : src/api/style.s
 
 # target to generate assembly for a file
-src/core/codec.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/codec.c.s
-.PHONY : src/core/codec.c.s
+src/api/style.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/style.c.s
+.PHONY : src/api/style.c.s
 
-src/core/color.o: src/core/color.c.o
-.PHONY : src/core/color.o
+src/codec/deflate/deflate.o: src/codec/deflate/deflate.c.o
+.PHONY : src/codec/deflate/deflate.o
 
 # target to build an object file
-src/core/color.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/color.c.o
-.PHONY : src/core/color.c.o
+src/codec/deflate/deflate.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/deflate/deflate.c.o
+.PHONY : src/codec/deflate/deflate.c.o
 
-src/core/color.i: src/core/color.c.i
-.PHONY : src/core/color.i
+src/codec/deflate/deflate.i: src/codec/deflate/deflate.c.i
+.PHONY : src/codec/deflate/deflate.i
 
 # target to preprocess a source file
-src/core/color.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/color.c.i
-.PHONY : src/core/color.c.i
+src/codec/deflate/deflate.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/deflate/deflate.c.i
+.PHONY : src/codec/deflate/deflate.c.i
 
-src/core/color.s: src/core/color.c.s
-.PHONY : src/core/color.s
+src/codec/deflate/deflate.s: src/codec/deflate/deflate.c.s
+.PHONY : src/codec/deflate/deflate.s
 
 # target to generate assembly for a file
-src/core/color.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/color.c.s
-.PHONY : src/core/color.c.s
+src/codec/deflate/deflate.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/deflate/deflate.c.s
+.PHONY : src/codec/deflate/deflate.c.s
 
-src/core/context.o: src/core/context.c.o
-.PHONY : src/core/context.o
+src/codec/json/json.o: src/codec/json/json.c.o
+.PHONY : src/codec/json/json.o
 
 # target to build an object file
-src/core/context.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/context.c.o
-.PHONY : src/core/context.c.o
+src/codec/json/json.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/json/json.c.o
+.PHONY : src/codec/json/json.c.o
 
-src/core/context.i: src/core/context.c.i
-.PHONY : src/core/context.i
+src/codec/json/json.i: src/codec/json/json.c.i
+.PHONY : src/codec/json/json.i
 
 # target to preprocess a source file
-src/core/context.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/context.c.i
-.PHONY : src/core/context.c.i
+src/codec/json/json.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/json/json.c.i
+.PHONY : src/codec/json/json.c.i
 
-src/core/context.s: src/core/context.c.s
-.PHONY : src/core/context.s
+src/codec/json/json.s: src/codec/json/json.c.s
+.PHONY : src/codec/json/json.s
 
 # target to generate assembly for a file
-src/core/context.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/context.c.s
-.PHONY : src/core/context.c.s
+src/codec/json/json.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/json/json.c.s
+.PHONY : src/codec/json/json.c.s
 
-src/core/debug.o: src/core/debug.c.o
-.PHONY : src/core/debug.o
+src/codec/json/json_utils.o: src/codec/json/json_utils.c.o
+.PHONY : src/codec/json/json_utils.o
 
 # target to build an object file
-src/core/debug.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/debug.c.o
-.PHONY : src/core/debug.c.o
+src/codec/json/json_utils.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/json/json_utils.c.o
+.PHONY : src/codec/json/json_utils.c.o
 
-src/core/debug.i: src/core/debug.c.i
-.PHONY : src/core/debug.i
+src/codec/json/json_utils.i: src/codec/json/json_utils.c.i
+.PHONY : src/codec/json/json_utils.i
 
 # target to preprocess a source file
-src/core/debug.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/debug.c.i
-.PHONY : src/core/debug.c.i
+src/codec/json/json_utils.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/json/json_utils.c.i
+.PHONY : src/codec/json/json_utils.c.i
 
-src/core/debug.s: src/core/debug.c.s
-.PHONY : src/core/debug.s
+src/codec/json/json_utils.s: src/codec/json/json_utils.c.s
+.PHONY : src/codec/json/json_utils.s
 
 # target to generate assembly for a file
-src/core/debug.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/debug.c.s
-.PHONY : src/core/debug.c.s
+src/codec/json/json_utils.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/json/json_utils.c.s
+.PHONY : src/codec/json/json_utils.c.s
 
-src/core/detect.o: src/core/detect.c.o
-.PHONY : src/core/detect.o
+src/codec/riff/riff_reader.o: src/codec/riff/riff_reader.c.o
+.PHONY : src/codec/riff/riff_reader.o
 
 # target to build an object file
-src/core/detect.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/detect.c.o
-.PHONY : src/core/detect.c.o
+src/codec/riff/riff_reader.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_reader.c.o
+.PHONY : src/codec/riff/riff_reader.c.o
 
-src/core/detect.i: src/core/detect.c.i
-.PHONY : src/core/detect.i
+src/codec/riff/riff_reader.i: src/codec/riff/riff_reader.c.i
+.PHONY : src/codec/riff/riff_reader.i
 
 # target to preprocess a source file
-src/core/detect.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/detect.c.i
-.PHONY : src/core/detect.c.i
+src/codec/riff/riff_reader.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_reader.c.i
+.PHONY : src/codec/riff/riff_reader.c.i
 
-src/core/detect.s: src/core/detect.c.s
-.PHONY : src/core/detect.s
+src/codec/riff/riff_reader.s: src/codec/riff/riff_reader.c.s
+.PHONY : src/codec/riff/riff_reader.s
 
 # target to generate assembly for a file
-src/core/detect.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/detect.c.s
-.PHONY : src/core/detect.c.s
+src/codec/riff/riff_reader.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_reader.c.s
+.PHONY : src/codec/riff/riff_reader.c.s
 
-src/core/font.o: src/core/font.c.o
-.PHONY : src/core/font.o
+src/codec/riff/riff_utils.o: src/codec/riff/riff_utils.c.o
+.PHONY : src/codec/riff/riff_utils.o
 
 # target to build an object file
-src/core/font.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/font.c.o
-.PHONY : src/core/font.c.o
+src/codec/riff/riff_utils.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_utils.c.o
+.PHONY : src/codec/riff/riff_utils.c.o
 
-src/core/font.i: src/core/font.c.i
-.PHONY : src/core/font.i
+src/codec/riff/riff_utils.i: src/codec/riff/riff_utils.c.i
+.PHONY : src/codec/riff/riff_utils.i
 
 # target to preprocess a source file
-src/core/font.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/font.c.i
-.PHONY : src/core/font.c.i
+src/codec/riff/riff_utils.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_utils.c.i
+.PHONY : src/codec/riff/riff_utils.c.i
 
-src/core/font.s: src/core/font.c.s
-.PHONY : src/core/font.s
+src/codec/riff/riff_utils.s: src/codec/riff/riff_utils.c.s
+.PHONY : src/codec/riff/riff_utils.s
 
 # target to generate assembly for a file
-src/core/font.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/font.c.s
-.PHONY : src/core/font.c.s
+src/codec/riff/riff_utils.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_utils.c.s
+.PHONY : src/codec/riff/riff_utils.c.s
 
-src/core/icc.o: src/core/icc.c.o
-.PHONY : src/core/icc.o
+src/codec/riff/riff_writer.o: src/codec/riff/riff_writer.c.o
+.PHONY : src/codec/riff/riff_writer.o
 
 # target to build an object file
-src/core/icc.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/icc.c.o
-.PHONY : src/core/icc.c.o
+src/codec/riff/riff_writer.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_writer.c.o
+.PHONY : src/codec/riff/riff_writer.c.o
 
-src/core/icc.i: src/core/icc.c.i
-.PHONY : src/core/icc.i
+src/codec/riff/riff_writer.i: src/codec/riff/riff_writer.c.i
+.PHONY : src/codec/riff/riff_writer.i
 
 # target to preprocess a source file
-src/core/icc.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/icc.c.i
-.PHONY : src/core/icc.c.i
+src/codec/riff/riff_writer.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_writer.c.i
+.PHONY : src/codec/riff/riff_writer.c.i
 
-src/core/icc.s: src/core/icc.c.s
-.PHONY : src/core/icc.s
+src/codec/riff/riff_writer.s: src/codec/riff/riff_writer.c.s
+.PHONY : src/codec/riff/riff_writer.s
 
 # target to generate assembly for a file
-src/core/icc.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/icc.c.s
-.PHONY : src/core/icc.c.s
+src/codec/riff/riff_writer.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/riff/riff_writer.c.s
+.PHONY : src/codec/riff/riff_writer.c.s
 
-src/core/io.o: src/core/io.c.o
-.PHONY : src/core/io.o
+src/codec/xml/xml.o: src/codec/xml/xml.c.o
+.PHONY : src/codec/xml/xml.o
 
 # target to build an object file
-src/core/io.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/io.c.o
-.PHONY : src/core/io.c.o
+src/codec/xml/xml.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/xml/xml.c.o
+.PHONY : src/codec/xml/xml.c.o
 
-src/core/io.i: src/core/io.c.i
-.PHONY : src/core/io.i
+src/codec/xml/xml.i: src/codec/xml/xml.c.i
+.PHONY : src/codec/xml/xml.i
 
 # target to preprocess a source file
-src/core/io.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/io.c.i
-.PHONY : src/core/io.c.i
+src/codec/xml/xml.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/xml/xml.c.i
+.PHONY : src/codec/xml/xml.c.i
 
-src/core/io.s: src/core/io.c.s
-.PHONY : src/core/io.s
+src/codec/xml/xml.s: src/codec/xml/xml.c.s
+.PHONY : src/codec/xml/xml.s
 
 # target to generate assembly for a file
-src/core/io.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/io.c.s
-.PHONY : src/core/io.c.s
+src/codec/xml/xml.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/xml/xml.c.s
+.PHONY : src/codec/xml/xml.c.s
 
-src/core/measure.o: src/core/measure.c.o
-.PHONY : src/core/measure.o
+src/codec/zip/zip.o: src/codec/zip/zip.c.o
+.PHONY : src/codec/zip/zip.o
 
 # target to build an object file
-src/core/measure.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/measure.c.o
-.PHONY : src/core/measure.c.o
+src/codec/zip/zip.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/zip/zip.c.o
+.PHONY : src/codec/zip/zip.c.o
 
-src/core/measure.i: src/core/measure.c.i
-.PHONY : src/core/measure.i
+src/codec/zip/zip.i: src/codec/zip/zip.c.i
+.PHONY : src/codec/zip/zip.i
 
 # target to preprocess a source file
-src/core/measure.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/measure.c.i
-.PHONY : src/core/measure.c.i
+src/codec/zip/zip.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/zip/zip.c.i
+.PHONY : src/codec/zip/zip.c.i
 
-src/core/measure.s: src/core/measure.c.s
-.PHONY : src/core/measure.s
+src/codec/zip/zip.s: src/codec/zip/zip.c.s
+.PHONY : src/codec/zip/zip.s
 
 # target to generate assembly for a file
-src/core/measure.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/measure.c.s
-.PHONY : src/core/measure.c.s
+src/codec/zip/zip.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/zip/zip.c.s
+.PHONY : src/codec/zip/zip.c.s
 
-src/core/read.o: src/core/read.c.o
-.PHONY : src/core/read.o
+src/color/color.o: src/color/color.c.o
+.PHONY : src/color/color.o
 
 # target to build an object file
-src/core/read.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/read.c.o
-.PHONY : src/core/read.c.o
+src/color/color.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/color.c.o
+.PHONY : src/color/color.c.o
 
-src/core/read.i: src/core/read.c.i
-.PHONY : src/core/read.i
+src/color/color.i: src/color/color.c.i
+.PHONY : src/color/color.i
 
 # target to preprocess a source file
-src/core/read.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/read.c.i
-.PHONY : src/core/read.c.i
+src/color/color.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/color.c.i
+.PHONY : src/color/color.c.i
 
-src/core/read.s: src/core/read.c.s
-.PHONY : src/core/read.s
+src/color/color.s: src/color/color.c.s
+.PHONY : src/color/color.s
 
 # target to generate assembly for a file
-src/core/read.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/read.c.s
-.PHONY : src/core/read.c.s
+src/color/color.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/color.c.s
+.PHONY : src/color/color.c.s
 
-src/core/tokens.o: src/core/tokens.c.o
-.PHONY : src/core/tokens.o
+src/color/icc.o: src/color/icc.c.o
+.PHONY : src/color/icc.o
 
 # target to build an object file
-src/core/tokens.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/tokens.c.o
-.PHONY : src/core/tokens.c.o
+src/color/icc.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/icc.c.o
+.PHONY : src/color/icc.c.o
 
-src/core/tokens.i: src/core/tokens.c.i
-.PHONY : src/core/tokens.i
+src/color/icc.i: src/color/icc.c.i
+.PHONY : src/color/icc.i
 
 # target to preprocess a source file
-src/core/tokens.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/tokens.c.i
-.PHONY : src/core/tokens.c.i
+src/color/icc.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/icc.c.i
+.PHONY : src/color/icc.c.i
 
-src/core/tokens.s: src/core/tokens.c.s
-.PHONY : src/core/tokens.s
+src/color/icc.s: src/color/icc.c.s
+.PHONY : src/color/icc.s
 
 # target to generate assembly for a file
-src/core/tokens.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/tokens.c.s
-.PHONY : src/core/tokens.c.s
+src/color/icc.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/icc.c.s
+.PHONY : src/color/icc.c.s
 
-src/core/transform.o: src/core/transform.c.o
-.PHONY : src/core/transform.o
+src/context/context.o: src/context/context.c.o
+.PHONY : src/context/context.o
 
 # target to build an object file
-src/core/transform.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/transform.c.o
-.PHONY : src/core/transform.c.o
+src/context/context.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/context/context.c.o
+.PHONY : src/context/context.c.o
 
-src/core/transform.i: src/core/transform.c.i
-.PHONY : src/core/transform.i
+src/context/context.i: src/context/context.c.i
+.PHONY : src/context/context.i
 
 # target to preprocess a source file
-src/core/transform.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/transform.c.i
-.PHONY : src/core/transform.c.i
+src/context/context.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/context/context.c.i
+.PHONY : src/context/context.c.i
 
-src/core/transform.s: src/core/transform.c.s
-.PHONY : src/core/transform.s
+src/context/context.s: src/context/context.c.s
+.PHONY : src/context/context.s
 
 # target to generate assembly for a file
-src/core/transform.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/transform.c.s
-.PHONY : src/core/transform.c.s
+src/context/context.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/context/context.c.s
+.PHONY : src/context/context.c.s
 
-src/core/ustring.o: src/core/ustring.c.o
-.PHONY : src/core/ustring.o
+src/context/detect.o: src/context/detect.c.o
+.PHONY : src/context/detect.o
 
 # target to build an object file
-src/core/ustring.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/ustring.c.o
-.PHONY : src/core/ustring.c.o
+src/context/detect.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/context/detect.c.o
+.PHONY : src/context/detect.c.o
 
-src/core/ustring.i: src/core/ustring.c.i
-.PHONY : src/core/ustring.i
+src/context/detect.i: src/context/detect.c.i
+.PHONY : src/context/detect.i
 
 # target to preprocess a source file
-src/core/ustring.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/ustring.c.i
-.PHONY : src/core/ustring.c.i
+src/context/detect.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/context/detect.c.i
+.PHONY : src/context/detect.c.i
 
-src/core/ustring.s: src/core/ustring.c.s
-.PHONY : src/core/ustring.s
+src/context/detect.s: src/context/detect.c.s
+.PHONY : src/context/detect.s
 
 # target to generate assembly for a file
-src/core/ustring.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/ustring.c.s
-.PHONY : src/core/ustring.c.s
+src/context/detect.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/context/detect.c.s
+.PHONY : src/context/detect.c.s
 
-src/core/utils.o: src/core/utils.c.o
-.PHONY : src/core/utils.o
+src/debug/debug.o: src/debug/debug.c.o
+.PHONY : src/debug/debug.o
 
 # target to build an object file
-src/core/utils.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/utils.c.o
-.PHONY : src/core/utils.c.o
+src/debug/debug.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/debug/debug.c.o
+.PHONY : src/debug/debug.c.o
 
-src/core/utils.i: src/core/utils.c.i
-.PHONY : src/core/utils.i
-
-# target to preprocess a source file
-src/core/utils.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/utils.c.i
-.PHONY : src/core/utils.c.i
-
-src/core/utils.s: src/core/utils.c.s
-.PHONY : src/core/utils.s
-
-# target to generate assembly for a file
-src/core/utils.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/core/utils.c.s
-.PHONY : src/core/utils.c.s
-
-src/deflate/deflate.o: src/deflate/deflate.c.o
-.PHONY : src/deflate/deflate.o
-
-# target to build an object file
-src/deflate/deflate.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/deflate/deflate.c.o
-.PHONY : src/deflate/deflate.c.o
-
-src/deflate/deflate.i: src/deflate/deflate.c.i
-.PHONY : src/deflate/deflate.i
+src/debug/debug.i: src/debug/debug.c.i
+.PHONY : src/debug/debug.i
 
 # target to preprocess a source file
-src/deflate/deflate.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/deflate/deflate.c.i
-.PHONY : src/deflate/deflate.c.i
+src/debug/debug.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/debug/debug.c.i
+.PHONY : src/debug/debug.c.i
 
-src/deflate/deflate.s: src/deflate/deflate.c.s
-.PHONY : src/deflate/deflate.s
+src/debug/debug.s: src/debug/debug.c.s
+.PHONY : src/debug/debug.s
 
 # target to generate assembly for a file
-src/deflate/deflate.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/deflate/deflate.c.s
-.PHONY : src/deflate/deflate.c.s
+src/debug/debug.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/debug/debug.c.s
+.PHONY : src/debug/debug.c.s
 
 src/export/pdf.o: src/export/pdf.c.o
 .PHONY : src/export/pdf.o
@@ -756,269 +804,317 @@ src/export/svg.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg.c.s
 .PHONY : src/export/svg.c.s
 
-src/json/json.o: src/json/json.c.o
-.PHONY : src/json/json.o
+src/font/font.o: src/font/font.c.o
+.PHONY : src/font/font.o
 
 # target to build an object file
-src/json/json.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/json/json.c.o
-.PHONY : src/json/json.c.o
+src/font/font.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font.c.o
+.PHONY : src/font/font.c.o
 
-src/json/json.i: src/json/json.c.i
-.PHONY : src/json/json.i
+src/font/font.i: src/font/font.c.i
+.PHONY : src/font/font.i
 
 # target to preprocess a source file
-src/json/json.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/json/json.c.i
-.PHONY : src/json/json.c.i
+src/font/font.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font.c.i
+.PHONY : src/font/font.c.i
 
-src/json/json.s: src/json/json.c.s
-.PHONY : src/json/json.s
+src/font/font.s: src/font/font.c.s
+.PHONY : src/font/font.s
 
 # target to generate assembly for a file
-src/json/json.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/json/json.c.s
-.PHONY : src/json/json.c.s
+src/font/font.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font.c.s
+.PHONY : src/font/font.c.s
 
-src/json/json_utils.o: src/json/json_utils.c.o
-.PHONY : src/json/json_utils.o
+src/image/png_write.o: src/image/png_write.c.o
+.PHONY : src/image/png_write.o
 
 # target to build an object file
-src/json/json_utils.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/json/json_utils.c.o
-.PHONY : src/json/json_utils.c.o
+src/image/png_write.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/image/png_write.c.o
+.PHONY : src/image/png_write.c.o
 
-src/json/json_utils.i: src/json/json_utils.c.i
-.PHONY : src/json/json_utils.i
+src/image/png_write.i: src/image/png_write.c.i
+.PHONY : src/image/png_write.i
 
 # target to preprocess a source file
-src/json/json_utils.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/json/json_utils.c.i
-.PHONY : src/json/json_utils.c.i
+src/image/png_write.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/image/png_write.c.i
+.PHONY : src/image/png_write.c.i
 
-src/json/json_utils.s: src/json/json_utils.c.s
-.PHONY : src/json/json_utils.s
+src/image/png_write.s: src/image/png_write.c.s
+.PHONY : src/image/png_write.s
 
 # target to generate assembly for a file
-src/json/json_utils.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/json/json_utils.c.s
-.PHONY : src/json/json_utils.c.s
+src/image/png_write.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/image/png_write.c.s
+.PHONY : src/image/png_write.c.s
 
-src/parse/layout_loader.o: src/parse/layout_loader.c.o
-.PHONY : src/parse/layout_loader.o
+src/io/io.o: src/io/io.c.o
+.PHONY : src/io/io.o
 
 # target to build an object file
-src/parse/layout_loader.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/layout_loader.c.o
-.PHONY : src/parse/layout_loader.c.o
+src/io/io.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/io/io.c.o
+.PHONY : src/io/io.c.o
 
-src/parse/layout_loader.i: src/parse/layout_loader.c.i
-.PHONY : src/parse/layout_loader.i
+src/io/io.i: src/io/io.c.i
+.PHONY : src/io/io.i
 
 # target to preprocess a source file
-src/parse/layout_loader.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/layout_loader.c.i
-.PHONY : src/parse/layout_loader.c.i
+src/io/io.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/io/io.c.i
+.PHONY : src/io/io.c.i
 
-src/parse/layout_loader.s: src/parse/layout_loader.c.s
-.PHONY : src/parse/layout_loader.s
+src/io/io.s: src/io/io.c.s
+.PHONY : src/io/io.s
 
 # target to generate assembly for a file
-src/parse/layout_loader.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/layout_loader.c.s
-.PHONY : src/parse/layout_loader.c.s
+src/io/io.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/io/io.c.s
+.PHONY : src/io/io.c.s
 
-src/parse/parse.o: src/parse/parse.c.o
-.PHONY : src/parse/parse.o
+src/math/measure.o: src/math/measure.c.o
+.PHONY : src/math/measure.o
 
 # target to build an object file
-src/parse/parse.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse.c.o
-.PHONY : src/parse/parse.c.o
+src/math/measure.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/measure.c.o
+.PHONY : src/math/measure.c.o
 
-src/parse/parse.i: src/parse/parse.c.i
-.PHONY : src/parse/parse.i
+src/math/measure.i: src/math/measure.c.i
+.PHONY : src/math/measure.i
 
 # target to preprocess a source file
-src/parse/parse.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse.c.i
-.PHONY : src/parse/parse.c.i
+src/math/measure.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/measure.c.i
+.PHONY : src/math/measure.c.i
 
-src/parse/parse.s: src/parse/parse.c.s
-.PHONY : src/parse/parse.s
+src/math/measure.s: src/math/measure.c.s
+.PHONY : src/math/measure.s
 
 # target to generate assembly for a file
-src/parse/parse.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse.c.s
-.PHONY : src/parse/parse.c.s
+src/math/measure.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/measure.c.s
+.PHONY : src/math/measure.c.s
 
-src/parse/parse_chunks.o: src/parse/parse_chunks.c.o
-.PHONY : src/parse/parse_chunks.o
+src/math/transform.o: src/math/transform.c.o
+.PHONY : src/math/transform.o
 
 # target to build an object file
-src/parse/parse_chunks.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_chunks.c.o
-.PHONY : src/parse/parse_chunks.c.o
+src/math/transform.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/transform.c.o
+.PHONY : src/math/transform.c.o
 
-src/parse/parse_chunks.i: src/parse/parse_chunks.c.i
-.PHONY : src/parse/parse_chunks.i
+src/math/transform.i: src/math/transform.c.i
+.PHONY : src/math/transform.i
 
 # target to preprocess a source file
-src/parse/parse_chunks.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_chunks.c.i
-.PHONY : src/parse/parse_chunks.c.i
+src/math/transform.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/transform.c.i
+.PHONY : src/math/transform.c.i
 
-src/parse/parse_chunks.s: src/parse/parse_chunks.c.s
-.PHONY : src/parse/parse_chunks.s
+src/math/transform.s: src/math/transform.c.s
+.PHONY : src/math/transform.s
 
 # target to generate assembly for a file
-src/parse/parse_chunks.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_chunks.c.s
-.PHONY : src/parse/parse_chunks.c.s
+src/math/transform.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/transform.c.s
+.PHONY : src/math/transform.c.s
 
-src/parse/parse_metadata.o: src/parse/parse_metadata.c.o
-.PHONY : src/parse/parse_metadata.o
+src/parser/layout_loader.o: src/parser/layout_loader.c.o
+.PHONY : src/parser/layout_loader.o
 
 # target to build an object file
-src/parse/parse_metadata.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_metadata.c.o
-.PHONY : src/parse/parse_metadata.c.o
+src/parser/layout_loader.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/layout_loader.c.o
+.PHONY : src/parser/layout_loader.c.o
 
-src/parse/parse_metadata.i: src/parse/parse_metadata.c.i
-.PHONY : src/parse/parse_metadata.i
+src/parser/layout_loader.i: src/parser/layout_loader.c.i
+.PHONY : src/parser/layout_loader.i
 
 # target to preprocess a source file
-src/parse/parse_metadata.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_metadata.c.i
-.PHONY : src/parse/parse_metadata.c.i
+src/parser/layout_loader.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/layout_loader.c.i
+.PHONY : src/parser/layout_loader.c.i
 
-src/parse/parse_metadata.s: src/parse/parse_metadata.c.s
-.PHONY : src/parse/parse_metadata.s
+src/parser/layout_loader.s: src/parser/layout_loader.c.s
+.PHONY : src/parser/layout_loader.s
 
 # target to generate assembly for a file
-src/parse/parse_metadata.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parse/parse_metadata.c.s
-.PHONY : src/parse/parse_metadata.c.s
+src/parser/layout_loader.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/layout_loader.c.s
+.PHONY : src/parser/layout_loader.c.s
 
-src/riff/riff_reader.o: src/riff/riff_reader.c.o
-.PHONY : src/riff/riff_reader.o
+src/parser/parse.o: src/parser/parse.c.o
+.PHONY : src/parser/parse.o
 
 # target to build an object file
-src/riff/riff_reader.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_reader.c.o
-.PHONY : src/riff/riff_reader.c.o
+src/parser/parse.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse.c.o
+.PHONY : src/parser/parse.c.o
 
-src/riff/riff_reader.i: src/riff/riff_reader.c.i
-.PHONY : src/riff/riff_reader.i
+src/parser/parse.i: src/parser/parse.c.i
+.PHONY : src/parser/parse.i
 
 # target to preprocess a source file
-src/riff/riff_reader.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_reader.c.i
-.PHONY : src/riff/riff_reader.c.i
+src/parser/parse.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse.c.i
+.PHONY : src/parser/parse.c.i
 
-src/riff/riff_reader.s: src/riff/riff_reader.c.s
-.PHONY : src/riff/riff_reader.s
+src/parser/parse.s: src/parser/parse.c.s
+.PHONY : src/parser/parse.s
 
 # target to generate assembly for a file
-src/riff/riff_reader.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_reader.c.s
-.PHONY : src/riff/riff_reader.c.s
+src/parser/parse.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse.c.s
+.PHONY : src/parser/parse.c.s
 
-src/riff/riff_utils.o: src/riff/riff_utils.c.o
-.PHONY : src/riff/riff_utils.o
+src/parser/parse_chunks.o: src/parser/parse_chunks.c.o
+.PHONY : src/parser/parse_chunks.o
 
 # target to build an object file
-src/riff/riff_utils.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_utils.c.o
-.PHONY : src/riff/riff_utils.c.o
+src/parser/parse_chunks.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse_chunks.c.o
+.PHONY : src/parser/parse_chunks.c.o
 
-src/riff/riff_utils.i: src/riff/riff_utils.c.i
-.PHONY : src/riff/riff_utils.i
+src/parser/parse_chunks.i: src/parser/parse_chunks.c.i
+.PHONY : src/parser/parse_chunks.i
 
 # target to preprocess a source file
-src/riff/riff_utils.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_utils.c.i
-.PHONY : src/riff/riff_utils.c.i
+src/parser/parse_chunks.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse_chunks.c.i
+.PHONY : src/parser/parse_chunks.c.i
 
-src/riff/riff_utils.s: src/riff/riff_utils.c.s
-.PHONY : src/riff/riff_utils.s
+src/parser/parse_chunks.s: src/parser/parse_chunks.c.s
+.PHONY : src/parser/parse_chunks.s
 
 # target to generate assembly for a file
-src/riff/riff_utils.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_utils.c.s
-.PHONY : src/riff/riff_utils.c.s
+src/parser/parse_chunks.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse_chunks.c.s
+.PHONY : src/parser/parse_chunks.c.s
 
-src/riff/riff_writer.o: src/riff/riff_writer.c.o
-.PHONY : src/riff/riff_writer.o
+src/parser/parse_metadata.o: src/parser/parse_metadata.c.o
+.PHONY : src/parser/parse_metadata.o
 
 # target to build an object file
-src/riff/riff_writer.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_writer.c.o
-.PHONY : src/riff/riff_writer.c.o
+src/parser/parse_metadata.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse_metadata.c.o
+.PHONY : src/parser/parse_metadata.c.o
 
-src/riff/riff_writer.i: src/riff/riff_writer.c.i
-.PHONY : src/riff/riff_writer.i
+src/parser/parse_metadata.i: src/parser/parse_metadata.c.i
+.PHONY : src/parser/parse_metadata.i
 
 # target to preprocess a source file
-src/riff/riff_writer.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_writer.c.i
-.PHONY : src/riff/riff_writer.c.i
+src/parser/parse_metadata.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse_metadata.c.i
+.PHONY : src/parser/parse_metadata.c.i
 
-src/riff/riff_writer.s: src/riff/riff_writer.c.s
-.PHONY : src/riff/riff_writer.s
+src/parser/parse_metadata.s: src/parser/parse_metadata.c.s
+.PHONY : src/parser/parse_metadata.s
 
 # target to generate assembly for a file
-src/riff/riff_writer.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/riff/riff_writer.c.s
-.PHONY : src/riff/riff_writer.c.s
+src/parser/parse_metadata.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parse_metadata.c.s
+.PHONY : src/parser/parse_metadata.c.s
 
-src/xml/xml.o: src/xml/xml.c.o
-.PHONY : src/xml/xml.o
+src/utils/tokens.o: src/utils/tokens.c.o
+.PHONY : src/utils/tokens.o
 
 # target to build an object file
-src/xml/xml.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/xml/xml.c.o
-.PHONY : src/xml/xml.c.o
+src/utils/tokens.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/tokens.c.o
+.PHONY : src/utils/tokens.c.o
 
-src/xml/xml.i: src/xml/xml.c.i
-.PHONY : src/xml/xml.i
+src/utils/tokens.i: src/utils/tokens.c.i
+.PHONY : src/utils/tokens.i
 
 # target to preprocess a source file
-src/xml/xml.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/xml/xml.c.i
-.PHONY : src/xml/xml.c.i
+src/utils/tokens.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/tokens.c.i
+.PHONY : src/utils/tokens.c.i
 
-src/xml/xml.s: src/xml/xml.c.s
-.PHONY : src/xml/xml.s
+src/utils/tokens.s: src/utils/tokens.c.s
+.PHONY : src/utils/tokens.s
 
 # target to generate assembly for a file
-src/xml/xml.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/xml/xml.c.s
-.PHONY : src/xml/xml.c.s
+src/utils/tokens.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/tokens.c.s
+.PHONY : src/utils/tokens.c.s
 
-src/zip/zip.o: src/zip/zip.c.o
-.PHONY : src/zip/zip.o
+src/utils/ustring.o: src/utils/ustring.c.o
+.PHONY : src/utils/ustring.o
 
 # target to build an object file
-src/zip/zip.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/zip/zip.c.o
-.PHONY : src/zip/zip.c.o
+src/utils/ustring.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/ustring.c.o
+.PHONY : src/utils/ustring.c.o
 
-src/zip/zip.i: src/zip/zip.c.i
-.PHONY : src/zip/zip.i
+src/utils/ustring.i: src/utils/ustring.c.i
+.PHONY : src/utils/ustring.i
 
 # target to preprocess a source file
-src/zip/zip.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/zip/zip.c.i
-.PHONY : src/zip/zip.c.i
+src/utils/ustring.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/ustring.c.i
+.PHONY : src/utils/ustring.c.i
 
-src/zip/zip.s: src/zip/zip.c.s
-.PHONY : src/zip/zip.s
+src/utils/ustring.s: src/utils/ustring.c.s
+.PHONY : src/utils/ustring.s
 
 # target to generate assembly for a file
-src/zip/zip.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/zip/zip.c.s
-.PHONY : src/zip/zip.c.s
+src/utils/ustring.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/ustring.c.s
+.PHONY : src/utils/ustring.c.s
+
+src/utils/utils.o: src/utils/utils.c.o
+.PHONY : src/utils/utils.o
+
+# target to build an object file
+src/utils/utils.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/utils.c.o
+.PHONY : src/utils/utils.c.o
+
+src/utils/utils.i: src/utils/utils.c.i
+.PHONY : src/utils/utils.i
+
+# target to preprocess a source file
+src/utils/utils.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/utils.c.i
+.PHONY : src/utils/utils.c.i
+
+src/utils/utils.s: src/utils/utils.c.s
+.PHONY : src/utils/utils.s
+
+# target to generate assembly for a file
+src/utils/utils.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/utils/utils.c.s
+.PHONY : src/utils/utils.c.s
+
+src/writer/writer.o: src/writer/writer.c.o
+.PHONY : src/writer/writer.o
+
+# target to build an object file
+src/writer/writer.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/writer/writer.c.o
+.PHONY : src/writer/writer.c.o
+
+src/writer/writer.i: src/writer/writer.c.i
+.PHONY : src/writer/writer.i
+
+# target to preprocess a source file
+src/writer/writer.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/writer/writer.c.i
+.PHONY : src/writer/writer.c.i
+
+src/writer/writer.s: src/writer/writer.c.s
+.PHONY : src/writer/writer.s
+
+# target to generate assembly for a file
+src/writer/writer.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/writer/writer.c.s
+.PHONY : src/writer/writer.c.s
 
 tests/core/test_detect.o: tests/core/test_detect.c.o
 .PHONY : tests/core/test_detect.o
@@ -1141,96 +1237,108 @@ help:
 	@echo "... src/api/document.o"
 	@echo "... src/api/document.i"
 	@echo "... src/api/document.s"
+	@echo "... src/api/layer.o"
+	@echo "... src/api/layer.i"
+	@echo "... src/api/layer.s"
 	@echo "... src/api/load.o"
 	@echo "... src/api/load.i"
 	@echo "... src/api/load.s"
+	@echo "... src/api/object.o"
+	@echo "... src/api/object.i"
+	@echo "... src/api/object.s"
+	@echo "... src/api/page.o"
+	@echo "... src/api/page.i"
+	@echo "... src/api/page.s"
 	@echo "... src/api/save.o"
 	@echo "... src/api/save.i"
 	@echo "... src/api/save.s"
-	@echo "... src/core/codec.o"
-	@echo "... src/core/codec.i"
-	@echo "... src/core/codec.s"
-	@echo "... src/core/color.o"
-	@echo "... src/core/color.i"
-	@echo "... src/core/color.s"
-	@echo "... src/core/context.o"
-	@echo "... src/core/context.i"
-	@echo "... src/core/context.s"
-	@echo "... src/core/debug.o"
-	@echo "... src/core/debug.i"
-	@echo "... src/core/debug.s"
-	@echo "... src/core/detect.o"
-	@echo "... src/core/detect.i"
-	@echo "... src/core/detect.s"
-	@echo "... src/core/font.o"
-	@echo "... src/core/font.i"
-	@echo "... src/core/font.s"
-	@echo "... src/core/icc.o"
-	@echo "... src/core/icc.i"
-	@echo "... src/core/icc.s"
-	@echo "... src/core/io.o"
-	@echo "... src/core/io.i"
-	@echo "... src/core/io.s"
-	@echo "... src/core/measure.o"
-	@echo "... src/core/measure.i"
-	@echo "... src/core/measure.s"
-	@echo "... src/core/read.o"
-	@echo "... src/core/read.i"
-	@echo "... src/core/read.s"
-	@echo "... src/core/tokens.o"
-	@echo "... src/core/tokens.i"
-	@echo "... src/core/tokens.s"
-	@echo "... src/core/transform.o"
-	@echo "... src/core/transform.i"
-	@echo "... src/core/transform.s"
-	@echo "... src/core/ustring.o"
-	@echo "... src/core/ustring.i"
-	@echo "... src/core/ustring.s"
-	@echo "... src/core/utils.o"
-	@echo "... src/core/utils.i"
-	@echo "... src/core/utils.s"
-	@echo "... src/deflate/deflate.o"
-	@echo "... src/deflate/deflate.i"
-	@echo "... src/deflate/deflate.s"
+	@echo "... src/api/style.o"
+	@echo "... src/api/style.i"
+	@echo "... src/api/style.s"
+	@echo "... src/codec/deflate/deflate.o"
+	@echo "... src/codec/deflate/deflate.i"
+	@echo "... src/codec/deflate/deflate.s"
+	@echo "... src/codec/json/json.o"
+	@echo "... src/codec/json/json.i"
+	@echo "... src/codec/json/json.s"
+	@echo "... src/codec/json/json_utils.o"
+	@echo "... src/codec/json/json_utils.i"
+	@echo "... src/codec/json/json_utils.s"
+	@echo "... src/codec/riff/riff_reader.o"
+	@echo "... src/codec/riff/riff_reader.i"
+	@echo "... src/codec/riff/riff_reader.s"
+	@echo "... src/codec/riff/riff_utils.o"
+	@echo "... src/codec/riff/riff_utils.i"
+	@echo "... src/codec/riff/riff_utils.s"
+	@echo "... src/codec/riff/riff_writer.o"
+	@echo "... src/codec/riff/riff_writer.i"
+	@echo "... src/codec/riff/riff_writer.s"
+	@echo "... src/codec/xml/xml.o"
+	@echo "... src/codec/xml/xml.i"
+	@echo "... src/codec/xml/xml.s"
+	@echo "... src/codec/zip/zip.o"
+	@echo "... src/codec/zip/zip.i"
+	@echo "... src/codec/zip/zip.s"
+	@echo "... src/color/color.o"
+	@echo "... src/color/color.i"
+	@echo "... src/color/color.s"
+	@echo "... src/color/icc.o"
+	@echo "... src/color/icc.i"
+	@echo "... src/color/icc.s"
+	@echo "... src/context/context.o"
+	@echo "... src/context/context.i"
+	@echo "... src/context/context.s"
+	@echo "... src/context/detect.o"
+	@echo "... src/context/detect.i"
+	@echo "... src/context/detect.s"
+	@echo "... src/debug/debug.o"
+	@echo "... src/debug/debug.i"
+	@echo "... src/debug/debug.s"
 	@echo "... src/export/pdf.o"
 	@echo "... src/export/pdf.i"
 	@echo "... src/export/pdf.s"
 	@echo "... src/export/svg.o"
 	@echo "... src/export/svg.i"
 	@echo "... src/export/svg.s"
-	@echo "... src/json/json.o"
-	@echo "... src/json/json.i"
-	@echo "... src/json/json.s"
-	@echo "... src/json/json_utils.o"
-	@echo "... src/json/json_utils.i"
-	@echo "... src/json/json_utils.s"
-	@echo "... src/parse/layout_loader.o"
-	@echo "... src/parse/layout_loader.i"
-	@echo "... src/parse/layout_loader.s"
-	@echo "... src/parse/parse.o"
-	@echo "... src/parse/parse.i"
-	@echo "... src/parse/parse.s"
-	@echo "... src/parse/parse_chunks.o"
-	@echo "... src/parse/parse_chunks.i"
-	@echo "... src/parse/parse_chunks.s"
-	@echo "... src/parse/parse_metadata.o"
-	@echo "... src/parse/parse_metadata.i"
-	@echo "... src/parse/parse_metadata.s"
-	@echo "... src/riff/riff_reader.o"
-	@echo "... src/riff/riff_reader.i"
-	@echo "... src/riff/riff_reader.s"
-	@echo "... src/riff/riff_utils.o"
-	@echo "... src/riff/riff_utils.i"
-	@echo "... src/riff/riff_utils.s"
-	@echo "... src/riff/riff_writer.o"
-	@echo "... src/riff/riff_writer.i"
-	@echo "... src/riff/riff_writer.s"
-	@echo "... src/xml/xml.o"
-	@echo "... src/xml/xml.i"
-	@echo "... src/xml/xml.s"
-	@echo "... src/zip/zip.o"
-	@echo "... src/zip/zip.i"
-	@echo "... src/zip/zip.s"
+	@echo "... src/font/font.o"
+	@echo "... src/font/font.i"
+	@echo "... src/font/font.s"
+	@echo "... src/image/png_write.o"
+	@echo "... src/image/png_write.i"
+	@echo "... src/image/png_write.s"
+	@echo "... src/io/io.o"
+	@echo "... src/io/io.i"
+	@echo "... src/io/io.s"
+	@echo "... src/math/measure.o"
+	@echo "... src/math/measure.i"
+	@echo "... src/math/measure.s"
+	@echo "... src/math/transform.o"
+	@echo "... src/math/transform.i"
+	@echo "... src/math/transform.s"
+	@echo "... src/parser/layout_loader.o"
+	@echo "... src/parser/layout_loader.i"
+	@echo "... src/parser/layout_loader.s"
+	@echo "... src/parser/parse.o"
+	@echo "... src/parser/parse.i"
+	@echo "... src/parser/parse.s"
+	@echo "... src/parser/parse_chunks.o"
+	@echo "... src/parser/parse_chunks.i"
+	@echo "... src/parser/parse_chunks.s"
+	@echo "... src/parser/parse_metadata.o"
+	@echo "... src/parser/parse_metadata.i"
+	@echo "... src/parser/parse_metadata.s"
+	@echo "... src/utils/tokens.o"
+	@echo "... src/utils/tokens.i"
+	@echo "... src/utils/tokens.s"
+	@echo "... src/utils/ustring.o"
+	@echo "... src/utils/ustring.i"
+	@echo "... src/utils/ustring.s"
+	@echo "... src/utils/utils.o"
+	@echo "... src/utils/utils.i"
+	@echo "... src/utils/utils.s"
+	@echo "... src/writer/writer.o"
+	@echo "... src/writer/writer.i"
+	@echo "... src/writer/writer.s"
 	@echo "... tests/core/test_detect.o"
 	@echo "... tests/core/test_detect.i"
 	@echo "... tests/core/test_detect.s"

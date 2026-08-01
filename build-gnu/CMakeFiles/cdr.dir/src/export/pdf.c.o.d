@@ -56,7 +56,7 @@ CMakeFiles/cdr.dir/src/export/pdf.c.o: \
  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/float.h \
- /mnt/e/projects/c/projects/libcdr/src/core/font.h \
+ /mnt/e/projects/c/projects/libcdr/src/font/font.h \
  /usr/include/freetype2/ft2build.h \
  /usr/include/freetype2/freetype/config/ftheader.h \
  /usr/include/freetype2/freetype/freetype.h \
@@ -101,4 +101,4 @@ CMakeFiles/cdr.dir/src/export/pdf.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/src/core/measure.h
+ /mnt/e/projects/c/projects/libcdr/src/math/measure.h

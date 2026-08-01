@@ -49,28 +49,8 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/src/json/json.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_reader.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_types.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_utils.h \
- /mnt/e/projects/c/projects/libcdr/src/riff/riff_writer.h \
- /mnt/e/projects/c/projects/libcdr/src/core/ustring.h \
- /mnt/e/projects/c/projects/libcdr/src/core/icc.h /usr/include/lcms2.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
- /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
- /usr/include/x86_64-linux-gnu/bits/local_lim.h \
- /usr/include/linux/limits.h \
- /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
- /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
- /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
- /mnt/e/projects/c/projects/libcdr/src/core/utils.h /usr/include/stdlib.h \
- /usr/include/x86_64-linux-gnu/bits/waitflags.h \
- /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+ /mnt/e/projects/c/projects/libcdr/src/context/detect.h \
+ /usr/include/zip.h /usr/include/zipconf.h /usr/include/inttypes.h \
  /usr/include/x86_64-linux-gnu/sys/types.h /usr/include/endian.h \
  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
@@ -86,13 +66,37 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o: \
  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
- /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h /usr/include/alloca.h \
+ /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+ /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+ /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+ /usr/include/stdlib.h /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+ /usr/include/x86_64-linux-gnu/bits/waitstatus.h /usr/include/alloca.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
- /mnt/e/projects/c/projects/libcdr/src/parse/parse.h \
- /mnt/e/projects/c/projects/libcdr/src/core/codec.h \
- /mnt/e/projects/c/projects/libcdr/src/core/utils.h \
- /mnt/e/projects/c/projects/libcdr/src/core/tokens.h \
- /mnt/e/projects/c/projects/libcdr/src/core/io.h \
- /mnt/e/projects/c/projects/libcdr/src/core/detect.h
+ /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+ /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+ /usr/include/uchar.h \
+ /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+ /mnt/e/projects/c/projects/libcdr/src/color/icc.h /usr/include/lcms2.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
+ /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+ /usr/include/linux/limits.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+ /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+ /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+ /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+ /mnt/e/projects/c/projects/libcdr/src/io/io.h \
+ /mnt/e/projects/c/projects/libcdr/src/context/detect.h

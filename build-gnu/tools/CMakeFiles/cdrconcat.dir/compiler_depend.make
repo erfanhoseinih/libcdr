@@ -3,7 +3,7 @@
 
 tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.o: /mnt/e/projects/c/projects/libcdr/tools/cdrconcat.c \
   /mnt/e/projects/c/projects/libcdr/include/cdr.h \
-  /mnt/e/projects/c/projects/libcdr/src/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /usr/include/alloca.h \
   /usr/include/endian.h \
   /usr/include/features-time64.h \
@@ -129,6 +129,12 @@ tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.o: /mnt/e/projects/c/projects/libcdr/
 
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
+/mnt/e/projects/c/projects/libcdr/include/cdr.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
+
 /usr/include/x86_64-linux-gnu/bits/select.h:
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
@@ -141,29 +147,21 @@ tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.o: /mnt/e/projects/c/projects/libcdr/
 
 /usr/include/features-time64.h:
 
-/mnt/e/projects/c/projects/libcdr/include/cdr.h:
+/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
+/usr/include/strings.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
+/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
 
-/mnt/e/projects/c/projects/libcdr/src/zip/zip.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
+/usr/include/stdio.h:
 
 /usr/include/x86_64-linux-gnu/bits/select2.h:
 
 /usr/include/alloca.h:
 
-/mnt/e/projects/c/projects/libcdr/tools/cdrconcat.c:
-
-/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/time64.h:
-
 /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
+
+/mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h:
 
 /usr/include/stdint.h:
 
@@ -175,13 +173,15 @@ tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.o: /mnt/e/projects/c/projects/libcdr/
 
 /usr/include/features.h:
 
-/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
+/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
-/usr/include/strings.h:
+/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
+/mnt/e/projects/c/projects/libcdr/tools/cdrconcat.c:
 
-/usr/include/stdio.h:
+/usr/include/x86_64-linux-gnu/bits/time64.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/endian.h:
 

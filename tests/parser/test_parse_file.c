@@ -2,7 +2,7 @@
 #include <string.h>
 #include "cdr.h"
 #include "context.h"
-#include "read.h"
+// #include "read.h"
 
 /* --- اعلان توابع (جایگزین tests.h) --- */
 #define DECLARE_TEST_EMPTY(ver) int test_parse_empty_v##ver(void);
@@ -18,12 +18,8 @@ static int run_empty_cdr_test(const char *path, int expected_version)
 {
     // ... (همان کد قبلی)
     CDR *cdr = cdr_create();
-    if (cdr_open(cdr, path) != 0) {
-        printf("failed to open file: %s\n", path);
-        cdr_destroy(cdr);
-        return 1;
-    }
-    cdr_read(cdr);
+ 
+    cdr_load(cdr,path);
     // printf("cdr->version %d\n", cdr->version);
     // if (cdr->version != expected_version) {
     //     printf("wrong version: %d (expected: %d)\n", cdr->version, expected_version);

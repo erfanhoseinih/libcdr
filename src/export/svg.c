@@ -7,7 +7,7 @@
 #include "font.h"
 #include "cdr.h"
 #include "measure.h"
-#include "png.h"
+#include "image/png_write.h"
 
 typedef struct
 {
@@ -338,6 +338,8 @@ static void svg_write_polygon(FILE *f, CDR_Object *obj)
     free(points);
 }
 
+/*   svg image   */
+
 static char *base64_encode(const unsigned char *data, size_t input_length, size_t *output_length)
 {
     static const char table[] =
@@ -386,7 +388,7 @@ static char *base64_encode(const unsigned char *data, size_t input_length, size_
     return encoded;
 }
 
-static void buffer_write(void *context, void *data, int size)
+static void buffer_write(void *context, const void *data, size_t size)
 {
     memory_buffer *buf = (memory_buffer *)context;
 
@@ -431,7 +433,10 @@ static unsigned char *strip_row_padding(const unsigned char *pixels,
         return NULL;
     }
 
-    int src_stride = ((width * (channels > 2 ? channels - (alphas ? 1 : 0) : 1)) + 3) & ~3;
+    int color_channels = (channel == CDR_BITMAP_CHANNEL_GRAY || channel == CDR_BITMAP_CHANNEL_GRAYA) ? 1 : 3;
+    int src_stride = (width * color_channels + 3) & ~3;
+
+    // int src_stride = ((width * (channels > 2 ? channels - (alphas ? 1 : 0) : 1)) + 3) & ~3;
     int alpha_stride = (alphas != NULL) ? ((width + 3) & ~3) : 0;
     int dst_stride = width * channels;
 
@@ -479,12 +484,22 @@ static unsigned char *strip_row_padding(const unsigned char *pixels,
 
             case CDR_BITMAP_CHANNEL_RGBA:
             {
-                const unsigned char *s = src_row + x * 3;
-
-                dst_row[x * 4 + 0] = s[2];                  // B -> R
-                dst_row[x * 4 + 1] = s[1];                  // G
-                dst_row[x * 4 + 2] = s[0];                  // R -> B
-                dst_row[x * 4 + 3] = alpha_row ? alpha_row[x] : 255;
+                const unsigned char *s;
+                unsigned char a;
+                if (alphas)
+                {
+                    s = src_row + x * 3;
+                    a = alpha_row[x];
+                }
+                else
+                {
+                    s = src_row + x * 4;
+                    a = s[3];
+                }
+                dst_row[x * 4 + 0] = s[2];
+                dst_row[x * 4 + 1] = s[1];
+                dst_row[x * 4 + 2] = s[0];
+                dst_row[x * 4 + 3] = a;
                 break;
             }
 
@@ -502,16 +517,19 @@ static int cdr_bitmap_channel_count(CDR_Bitmap_Channel channel)
 {
     switch (channel)
     {
-    case CDR_BITMAP_CHANNEL_GRAY:    return 1;
-    case CDR_BITMAP_CHANNEL_GRAYA:   return 2;
-    case CDR_BITMAP_CHANNEL_RGB:     return 3;
-    case CDR_BITMAP_CHANNEL_RGBA:    return 4;
-
+    case CDR_BITMAP_CHANNEL_GRAY:
+        return 1;
+    case CDR_BITMAP_CHANNEL_GRAYA:
+        return 2;
+    case CDR_BITMAP_CHANNEL_RGB:
+        return 3;
+    case CDR_BITMAP_CHANNEL_RGBA:
+        return 4;
     default:
         return 0;
     }
 }
- static unsigned char *bitmap_to_png(const unsigned char *pixels,
+static unsigned char *bitmap_to_png(const unsigned char *pixels,
                                     int width,
                                     int height,
                                     CDR_Bitmap_Channel channel,
@@ -536,13 +554,13 @@ static int cdr_bitmap_channel_count(CDR_Bitmap_Channel channel)
         return NULL;
     }
 
-    if (!stbi_write_png_to_func(buffer_write,
-                                &buf,
-                                width,
-                                height,
-                                channels,
-                                pixels,
-                                width * channels))
+    if (!cdr_png_write_to_func(buffer_write,
+                               &buf,
+                               width,
+                               height,
+                               channels,
+                               pixels,
+                               width * channels))
     {
         free(buf.data);
         *out_size = 0;

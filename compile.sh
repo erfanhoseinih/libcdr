@@ -43,9 +43,9 @@ elif [ "$1" == "-run" ]; then
         -lcdr \
         -lminiz \
         $(pkg-config --libs freetype2 fontconfig lcms2) \
-        -lm -lrt 
+        -lm -lrt -lpng
 
-    ./main ./tests/data/assets/v26/3_shapes/curve.cdr
+    ./main ./tests/assets/v26/3_shapes/polygon2.cdr
  
     
 elif [ "$1" == "-tools" ]; then
