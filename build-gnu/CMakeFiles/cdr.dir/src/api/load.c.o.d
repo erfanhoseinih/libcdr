@@ -70,6 +70,7 @@ CMakeFiles/cdr.dir/src/api/load.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
  /mnt/e/projects/c/projects/libcdr/src/color/icc.h /usr/include/lcms2.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
@@ -88,5 +89,5 @@ CMakeFiles/cdr.dir/src/api/load.c.o: \
  /usr/include/x86_64-linux-gnu/bits/struct_stat.h /usr/include/zip.h \
  /usr/include/zipconf.h /usr/include/inttypes.h \
  /mnt/e/projects/c/projects/libcdr/src/context/detect.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
  /mnt/e/projects/c/projects/libcdr/src/io/io.h

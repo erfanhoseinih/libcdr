@@ -6,10 +6,11 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <uchar.h>
- 
+
 #include "zip/zip.h"
 #include "json/json.h"
 #include "riff/riff.h"
+#include "xml/xml.h"
 #include "utils/ustring.h"
 #include "color/icc.h"
 
@@ -643,11 +644,27 @@ typedef struct
     float width;
 } CDR_Context_ParsedOutline;
 
+typedef struct CDR_Context_Color_Setting
+{
+
+    CDR_ColorEngine *icc;
+
+} CDR_Context_Color_Setting;
+
 typedef struct
 {
-    uint32_t size;
+    CDR_Context_Page *current_page;
+    CDR_Context_Layer *current_layer;
+    CDR_Context_Object *current_object;
+    CDR_Context_Shape_Type current_shape_type;
+    CDR_TokenType node_parent;
+} CDR_Context_State;
 
+typedef struct
+{
     uint32_t id;
+
+    uint32_t size;
 
     uint32_t charset;
 
@@ -667,60 +684,164 @@ typedef struct
 
     char16_t style;
 
-} CDR_Context_FontTableEntry;
+} CDR_Context_FontTable;
 
-
-
-typedef struct CDR_Context_Color_Setting 
+typedef struct CDR_Embed_Segment
 {
+    uint32_t size;
+    uint32_t offset;
+    uint8_t *data;
+} CDR_Embed_Segment;
 
-    CDR_ColorEngine *icc;
- 
-} CDR_Context_Color_Setting;
-
-typedef struct
+typedef enum
 {
-    CDR_Context_Page *current_page;
-    CDR_Context_Layer *current_layer;
-    CDR_Context_Object *current_object;
-    CDR_Context_Shape_Type current_shape_type;
-    CDR_TokenType node_parent;
-} CDR_Context_State;
+    CDR_FONT_TYPE_UNKNOWN = 0,
+    CDR_FONT_TYPE_TRUETYPE,   // 00 01 00 00
+    CDR_FONT_TYPE_OPENTYPE,   // 'OTTO'
+    CDR_FONT_TYPE_TRUE,       // 'true' (نسخه‌ی قدیمی مک)
+    CDR_FONT_TYPE_COLLECTION, // 'ttcf'
+} CDR_Font_Type;
+
+typedef struct CDR_Context_Embed
+{
+    char *filename;
+
+    uint8_t *data;
+    size_t size;
+
+    CDR_Embed_Segment *segments;
+    size_t segment_count;
+    size_t segment_capacity;
+
+    uint32_t font_binary_size;
+
+    uint8_t *font_data;
+    size_t font_size;
+    CDR_Font_Type font_type;
+
+} CDR_Context_Embed;
+
+typedef struct CDR_Context_Styles
+{
+    char *filename;
+
+    uint8_t *data;
+    size_t size;
+
+    CDR_JSON *json;
+} CDR_Context_Styles;
+
+typedef struct CDR_Context_Meta
+{
+    char *filename;
+
+    uint8_t *data;
+    size_t size;
+
+    CDR_XML *xml;
+} CDR_Context_Meta;
 
 /* =========================
  * CONTEXT ENGINE (CORE)
  * ========================= */
 
+//  typedef struct
+// {
+//
+
+//     CDR_Buffer raw;
+//     CDR_Zip_Archive archive;
+//     CDR_Riff *riff;
+//     CDR_Context_WL *wl;
+
+// } CDR_Context_Source;
+
+// typedef struct
+// {
+//     CDR_File *content_files;
+//     size_t content_file_count;
+
+//     CDR_FontTable *font_table;
+
+//     CDR_Embed *embeds;
+//     size_t embed_count;
+//     size_t embed_capacity;
+
+//     CDR_ColorSettings *color;
+//     CDR_Styles *styles;
+
+//     CDR_Metadata *metadatas;
+//     size_t metadata_count;
+
+//     CDR_Bitmap *bitmaps;
+//     size_t bitmap_count;
+
+// } CDR_Context_Resources;
+
+// typedef struct CDR_Context
+// {
+//     CDR_Context_Format format;
+//     CDR_Context_Generation generation;
+
+//     CDR_Context_Source source;
+//     CDR_Context_Resources resources;
+
+//     CDR_Context_Root *root;
+//     CDR_Context_State *state;
+
+// } CDR_Context;
+
 typedef struct CDR_Context
 {
+    /* format detection */ // ZIP, RIFF, WL
     CDR_Context_Format format;
 
     /* version detection */
     CDR_Context_Generation generation;
 
-    /* raw input */
+    /* raw input */ // when format is raw file data RIFF or WL
     CDR_Buffer raw;
 
-    /* optional archive layer */
+    /* archive layer */ // when format is ZIP, this is the zip archive handle
     CDR_Zip_Archive archive;
+
+    // this storage content dir content/data/data1.dat content/data/page1.dat  content/data/masterpage.dat
+    CDR_File *content_files;
+    size_t content_file_count;
+
+    // font dir font/fontTable.dat
+    CDR_Context_FontTable *font_table;
+
+    // embed dir embed/embedding0 embed/embedding1 ...
+    CDR_Context_Embed *embeds;
+    size_t embed_count;
+    size_t embed_capacity;
+
+    // color dir color/profiles/cmyk/uswebcoatedswop.icc
+    CDR_Context_Color_Setting *color;
+
+    // styles dir styles/document.cdss
+    CDR_Context_Styles *styles;
+
+    // META-INF dir  META-INF/metadata.xml META-INF/container.xml META-INF/links.xml META-INF/xtinfo.xml
+    CDR_Context_Meta *metadatas;
+    size_t metadata_count;
 
     /* RIFF parser state */
     CDR_Riff *riff;
 
-    CDR_Context_WL *wl;
-
+    /* storage bitmaps and images */
     CDR_Context_Bitmap *bitmaps;
     size_t bitmap_count;
 
-    CDR_File *files;
-    size_t file_count;
+    /* for old version */
+    CDR_Context_WL *wl;
 
     /* parsed binary structure */
     CDR_Context_Root *root;
 
+    /* state structure */
     CDR_Context_State *state;
-
-    CDR_Context_Color_Setting *color;
 
 } CDR_Context;
 
@@ -744,5 +865,7 @@ int cdr_add_context_object(CDR_Context_Layer *layer, CDR_Context_Object *obj);
 int cdr_set_context_gen(CDR_Context *context, CDR_Context_Generation gen);
 
 int cdr_context_bitmap_get_by_id(CDR_Context *context, int id, CDR_Context_Bitmap **out_bitmap);
+
+int cdr_context_add_file(CDR_Context *context, CDR_File file);
 
 #endif /* CDR_CONTEXT_H */

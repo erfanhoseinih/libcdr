@@ -38,7 +38,7 @@ static int run_empty_cdr_test(const char *path, int expected_version)
 #define DEFINE_TEST_EMPTY(ver) \
 int test_parse_empty_v##ver(void) \
 { \
-    return run_empty_cdr_test("./tests/data/assets/v" #ver "/1_base/empty_document/empty_v" #ver ".cdr", ver * 100); \
+    return run_empty_cdr_test("./tests/assets/v" #ver "/1_base/empty_document/empty_v" #ver ".cdr", ver * 100); \
 }
 
 // تولید توابع

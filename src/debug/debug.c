@@ -6,7 +6,7 @@
 #include <math.h>
 #include <wchar.h>
 
-#include "parse.h"
+#include "parser.h"
 #include "utils.h"
 #include "tokens.h"
 #include "context.h"
@@ -599,19 +599,19 @@ void cdr_debug_print(CDR *cdr)
     printf("Pages: %ld\n", cdr->context->root->page_count);
     printf("\n");
 
-    if (cdr->context->file_count > 0)
+    if (cdr->context->content_file_count > 0)
     {
-        printf("Embedded Files (%zu):\n", cdr->context->file_count);
+        printf("Embedded Files (%zu):\n", cdr->context->content_file_count);
         printf("-----------------------------------------------\n");
         printf("%-4s %-40s %10s\n", "#", "Filename", "Size");
         printf("-----------------------------------------------\n");
 
-        for (size_t i = 0; i < cdr->context->file_count; i++)
+        for (size_t i = 0; i < cdr->context->content_file_count; i++)
         {
             printf("%-4zu %-40s %10ld\n",
                    i,
-                   cdr->context->files[i].filename,
-                   cdr->context->files[i].raw.size);
+                   cdr->context->content_files[i].filename,
+                   cdr->context->content_files[i].raw.size);
         }
 
         printf("\n");
@@ -651,7 +651,7 @@ void cdr_debug_print(CDR *cdr)
                 if (cdr->context->generation == CDR_FORMAT_GEN_3)
                 {
                     printf("\n          Data\n");
-                    printf("            File       : %s\n", cdr->context->files[object->data_file_id].filename);
+                    printf("            File       : %s\n", cdr->context->content_files[object->data_file_id].filename);
                     printf("            Offset     : %u\n", object->data_offset);
                     printf("            Size       : %u\n", object->data_size);
                 }

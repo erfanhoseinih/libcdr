@@ -2,7 +2,7 @@
 #include "cdr.h"
 #include "utils.h"
  
-#include "parse.h"
+#include "parser.h"
 #include "riff/riff.h"
 #include "zip.h"
 #include "tokens.h"
@@ -21,7 +21,7 @@
 #include "context/context.h"
 #include "xml/xml.h"
 #include "json/json.h"
-#include "parse_chunks.h"
+#include "parser_chunks.h"
 
 #define ISJSON(p) (*p == '{' || *p == '[')
 
@@ -138,7 +138,7 @@ int cdr_parse_chuck_mcfg(CDR_Context *codec, CDR_Context_Mcfg *mcfg, uint8_t *pt
         uint32_t file_id = cdr_read_int(ptr + 0, 4);
         uint32_t size = cdr_read_int(ptr + 4, 4);
         uint32_t offset = cdr_read_int(ptr + 8, 4);
-        ptr = codec->files[file_id].raw.data + offset;
+        ptr = codec->content_files[file_id].raw.data + offset;
         mcfg->width = cdr_read_int(ptr + 12, 4);
         mcfg->height = cdr_read_int(ptr + 16, 4);
     }
@@ -159,7 +159,7 @@ int cdr_parse_chuck_bbox(CDR_Context *codec, CDR_Context_Bbox *bbox, uint8_t *pt
         bbox->data_file_id = cdr_read_int(ptr + 0, 4);
         bbox->data_size = cdr_read_int(ptr + 4, 4);
         bbox->data_offset = cdr_read_int(ptr + 8, 4);
-        ptr = codec->files[bbox->data_file_id].raw.data + bbox->data_offset;
+        ptr = codec->content_files[bbox->data_file_id].raw.data + bbox->data_offset;
     }
 
     int32_t raw_x1 = (int32_t)cdr_read_int(ptr + 0, 4);
@@ -190,7 +190,7 @@ int cdr_parse_chuck_obbx(CDR_Context *codec, CDR_Context_OBBX *obbx, uint8_t *pt
         obbx->data_file_id = cdr_read_int(ptr + 0, 4);
         obbx->data_size = cdr_read_int(ptr + 4, 4);
         obbx->data_offset = cdr_read_int(ptr + 8, 4);
-        ptr = codec->files[obbx->data_file_id].raw.data + obbx->data_offset;
+        ptr = codec->content_files[obbx->data_file_id].raw.data + obbx->data_offset;
     }
 
     int32_t raw_x = cdr_read_int(ptr + 0, 4);
@@ -225,7 +225,7 @@ int cdr_parse_chuck_spid(CDR_Context *codec, CDR_Context_Spid *spid, uint8_t *pt
         spid->data_file_id = cdr_read_int(ptr + 0, 4);
         spid->data_size = cdr_read_int(ptr + 4, 4);
         spid->data_offset = cdr_read_int(ptr + 8, 4);
-        ptr = codec->files[spid->data_file_id].raw.data + spid->data_offset;
+        ptr = codec->content_files[spid->data_file_id].raw.data + spid->data_offset;
     }
 
     memcpy(spid->guid, ptr, 16);
@@ -288,7 +288,7 @@ int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, uint8_t *
         ftil->data_file_id = cdr_read_int(ptr + 0, 4);
         ftil->data_size = cdr_read_int(ptr + 4, 4);
         ftil->data_offset = cdr_read_int(ptr + 8, 4);
-        ptr = context->files[ftil->data_file_id].raw.data + ftil->data_offset;
+        ptr = context->content_files[ftil->data_file_id].raw.data + ftil->data_offset;
     }
 
     memcpy(&ftil->data, ptr, sizeof(CDR_Context_Ftil_Data));
@@ -323,7 +323,7 @@ int cdr_parse_chuck_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, uint8_t *
         trfd->data_size = cdr_read_int(ptr + 4, 4);
         trfd->data_offset = cdr_read_int(ptr + 8, 4);
 
-        ptr = context->files[trfd->data_file_id].raw.data + trfd->data_offset;
+        ptr = context->content_files[trfd->data_file_id].raw.data + trfd->data_offset;
     }
 
     memcpy(&trfd->data, ptr, sizeof(CDR_Context_Trfd_Data));
@@ -341,7 +341,7 @@ int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, uint8_t *
         txsm->data_size = cdr_read_int(ptr + 4, 4);
         txsm->data_offset = cdr_read_int(ptr + 8, 4);
         txsm->style_count = 0;
-        ptr = context->files[txsm->data_file_id].raw.data + txsm->data_offset;
+        ptr = context->content_files[txsm->data_file_id].raw.data + txsm->data_offset;
     }
 
     if (context->state->current_shape_type == CDR_LODA_TEXT)
@@ -432,7 +432,7 @@ int cdr_parse_chuck_txtj(CDR_Context *context, CDR_Context_Txtj *txtj, uint8_t *
         txtj->data_size = cdr_read_int(ptr + 4, 4);
         txtj->data_offset = cdr_read_int(ptr + 8, 4);
 
-        ptr = context->files[txtj->data_file_id].raw.data + txtj->data_offset;
+        ptr = context->content_files[txtj->data_file_id].raw.data + txtj->data_offset;
     }
 
     // for (int i = 0; i < txtj->size; i += 2)
@@ -456,7 +456,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
             loda->data_file_id = cdr_read_int(ptr + 0, 4);
             loda->data_size = cdr_read_int(ptr + 4, 4);
             loda->data_offset = cdr_read_int(ptr + 8, 4);
-            ptr = context->files[loda->data_file_id].raw.data + loda->data_offset;
+            ptr = context->content_files[loda->data_file_id].raw.data + loda->data_offset;
         }
 
         int size = cdr_read_int(ptr + pos, 4);

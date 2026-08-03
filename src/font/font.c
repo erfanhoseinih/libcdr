@@ -268,3 +268,136 @@ void cdr_font_write_svg_path(
         ctx->pen_x_raw += face->glyph->advance.x * ctx->scale;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// static int cdr_font_try_embedded(CDR_Context *context, const char *font_name,
+//                                  int bold, int italic, FT_Face *out_face)
+// {
+//     for (size_t i = 0; i < context->embed_count; i++)
+//     {
+//         CDR_Context_Embed *embed = &context->embeds[i];
+
+//         if (!embed->font_data || embed->font_size == 0)
+//             continue;
+
+//         FT_Face face;
+//         // نکته‌ی مهم: FreeType داده رو کپی نمی‌کنه، فقط pointer نگه می‌داره؛
+//         // پس embed->font_data باید تا وقتی face بسته نشده زنده بمونه.
+//         if (FT_New_Memory_Face(context->ft_library,
+//                                embed->font_data, (FT_Long)embed->font_size,
+//                                0, &face) != 0)
+//             continue;
+
+//         int name_match = face->family_name &&
+//                          strcasecmp(face->family_name, font_name) == 0;
+
+//         if (!name_match)
+//         {
+//             FT_Done_Face(face);
+//             continue;
+//         }
+
+//         *out_face = face;
+//         return 1;
+//     }
+
+//     return 0;
+// }
+
+// static int cdr_font_try_system(CDR_Context *context, const char *font_name,
+//                                int bold, int italic, FT_Face *out_face)
+// {
+//     char font_path[1024];
+
+//     if (!find_font_by_name(font_name, font_path, sizeof(font_path)))
+//     {
+//         if (!find_font_file(font_name, bold, italic, font_path, sizeof(font_path)))
+//             return 0;
+//     }
+
+//     if (FT_New_Face(context->ft_library, font_path, 0, out_face) != 0)
+//         return 0;
+
+//     return 1;
+// }
+
+// /* تابع اصلی با cache: اول توی context->fonts دنبال میگرده،
+//  * اگه پیدا نشد، اول embedded امتحان می‌کنه، بعد سیستم، و نتیجه رو cache می‌کنه */
+// CDR_Font *cdr_font_get(CDR_Context *context, const char *font_name,
+//                        int bold, int italic)
+// {
+//     // ۱. جستجو در cache
+//     for (size_t i = 0; i < context->font_count; i++)
+//     {
+//         CDR_Font *f = &context->fonts[i];
+//         if (strcasecmp(f->family_name, font_name) == 0 &&
+//             f->bold == bold && f->italic == italic)
+//             return f;
+//     }
+
+//     // ۲. اول تلاش برای فونت embedded
+//     FT_Face face = NULL;
+//     int is_embedded = cdr_font_try_embedded(context, font_name, bold, italic, &face);
+
+//     // ۳. اگه نبود، fallback به فونت سیستمی
+//     if (!is_embedded)
+//     {
+//         if (!cdr_font_try_system(context, font_name, bold, italic, &face))
+//             return NULL; // هیچ‌جا پیدا نشد
+//     }
+
+//     // ۴. grow آرایه‌ی cache
+//     if (context->font_count == context->font_capacity)
+//     {
+//         size_t new_capacity = context->font_capacity ? context->font_capacity * 2 : 4;
+//         CDR_Font *tmp = realloc(context->fonts, new_capacity * sizeof(CDR_Font));
+//         if (!tmp)
+//         {
+//             FT_Done_Face(face);
+//             return NULL;
+//         }
+//         context->fonts = tmp;
+//         context->font_capacity = new_capacity;
+//     }
+
+//     CDR_Font *entry = &context->fonts[context->font_count++];
+//     entry->family_name = strdup(font_name);
+//     entry->face = face;
+//     entry->is_embedded = is_embedded;
+//     entry->bold = bold;
+//     entry->italic = italic;
+
+//     return entry;
+// }

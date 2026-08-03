@@ -17,6 +17,17 @@ extern "C"
 {
 #endif
 
+    // font.h
+
+    typedef struct CDR_Font
+    {
+        char *family_name; // اسم فونت (از text->font_name یا از خودِ face)
+        FT_Face face;
+        int is_embedded; // 1 اگه از embed اومده، 0 اگه سیستمیه
+        int bold;
+        int italic;
+    } CDR_Font;
+
     typedef struct
     {
         FILE *f;

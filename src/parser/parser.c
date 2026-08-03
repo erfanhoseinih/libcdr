@@ -7,19 +7,22 @@
 
 #include "riff/riff.h"
 #include "deflate/deflate.h"
-#include "zip.h"
+#include "zip/zip.h"
 
 #include "io.h"
 #include "color.h"
 #include "utils.h"
 #include "tokens.h"
 
+#include "parser.h"
 
-#include "parse.h"
-
-#include "layout_loader.h"
-#include "parse_chunks.h"
-#include "parse_metadata.h"
+#include "root_loader.h"
+#include "parser_chunks.h"
+#include "parser_metadata.h"
+#include "parser_embed.h"
+#include "parser_bitmaps.h"
+#include "parser_font_table.h"
+#include "parser_color.h"
 
 // this is temrary for debuging
 static const char *filename;
@@ -27,26 +30,37 @@ static const char *filename;
 
 CDR_Context_Generation current_gen;
 
-int cdr_add_context_file(CDR_Context *context, CDR_File file)
+int cdr_parser_init_files(CDR_Context *context)
 {
+    CDR_Zip_Archive *archive = &context->archive;
 
-    CDR_File *tmp = realloc(
-        context->files,
-        (context->file_count + 1) * sizeof(CDR_File));
+    for (size_t i = 0; i < archive->num_entries; i++)
+    {
+        const char *name = cdr_zip_get_name(archive, i);
 
-    if (!tmp)
-        return -1;
+        if (!name)
+            continue;
 
-    context->files = tmp;
+        if (!strstr(name, ".xml"))
+            continue;
 
-    context->files[context->file_count] = file;
+        if (!strstr(name, "metadata.xml"))
+            continue;
 
-    context->file_count++;
+        CDR_Buffer xml_file;
+        if (cdr_zip_read_file(archive, name, &xml_file) != 0)
+            return -1;
+
+        cdr_read_xml(context, xml_file, name);
+
+        free(xml_file.data);
+        break;
+    }
 
     return 0;
 }
 
-int cdr_init_context_files(CDR_Context *context)
+int cdr_parser_init_content_files(CDR_Context *context)
 {
 
     CDR_Buffer filelist_buffer;
@@ -94,7 +108,7 @@ int cdr_init_context_files(CDR_Context *context)
                     continue;
                 }
 
-                cdr_add_context_file(context, file);
+                cdr_context_add_file(context, file);
             }
 
             start = i + 1;
@@ -319,155 +333,6 @@ int cdr_parse_wl(CDR_Context *context)
     return 0;
 }
 
-int cdr_extract(CDR *cdr)
-{
-    CDR_Zip_Archive *archive = &cdr->context->archive;
-
-    for (size_t i = 0; i < archive->num_entries; i++)
-    {
-        const char *name = cdr_zip_get_name(archive, i);
-
-        if (!name)
-            continue;
-
-        if (!strstr(name, ".xml"))
-            continue;
-
-        if (!strstr(name, "metadata.xml"))
-            continue;
-
-        CDR_Buffer xml_file;
-        if (cdr_zip_read_file(archive, name, &xml_file) != 0)
-            return -1;
-
-        cdr_read_xml(cdr, xml_file, name);
-
-        free(xml_file.data);
-        break;
-    }
-
-    return 0;
-}
-
-int cdr_parse_bitmaps(CDR_Context *context)
-{
-    /* find the Bitmaps.dat file in the whole array, not just index 0 */
-    int file_index = -1;
-    for (size_t i = 0; i < context->file_count; i++)
-    {
-        if (strcmp(context->files[i].filename, "Bitmaps.dat") == 0)
-        {
-            file_index = (int)i;
-            break;
-        }
-    }
-
-    if (file_index < 0)
-        return -1; /* file not found */
-
-    uint8_t *data = context->files[file_index].raw.data;
-    size_t size = context->files[file_index].raw.size;
-
-    size_t pos = 0;
-
-    while (pos < size)
-    {
-        /* need at least 16 bytes of header (id + param1 + param2 + size) */
-        if (pos + 16 > size)
-        {
-            fprintf(stderr, "cdr_parse_bitmaps: truncated data at offset %zu\n", pos);
-            break;
-        }
-
-        CDR_Context_Bitmap bitmap;
-
-        bitmap.id = cdr_read_int(data + pos, 4);
-        pos += 4;
-
-        bitmap.param1 = cdr_read_int(data + pos, 4);
-        pos += 4;
-
-        bitmap.param2 = cdr_read_int(data + pos, 4);
-        pos += 4;
-
-        bitmap.size = cdr_read_int(data + pos, 4);
-        pos += 4;
-
-        /* size must be at least 8 (it includes part of the header itself) */
-        if (bitmap.size < 8)
-        {
-            fprintf(stderr, "cdr_parse_bitmaps: invalid bitmap.size (%u) at offset %zu\n",
-                    bitmap.size, pos);
-            break;
-        }
-
-        size_t payload_size = (size_t)bitmap.size - 8;
-
-        /* make sure the payload doesn't run past the end of the buffer */
-        if (pos + payload_size > size)
-        {
-            fprintf(stderr, "cdr_parse_bitmaps: payload out of bounds at offset %zu\n", pos);
-            break;
-        }
-
-        bitmap.data = data + pos - 16;
-
-        bitmap.param3 = cdr_read_int(data + pos + 4, 4);
-        bitmap.param4 = cdr_read_int(data + pos + 8, 4);
-        bitmap.raw_image_size = cdr_read_int(data + pos + 26, 4);
-        bitmap.width = cdr_read_int(data + pos + 46, 4);
-
-        bitmap.height = cdr_read_int(data + pos + 50, 4);
-
-        bitmap.pixel_count = cdr_read_int(data + pos + 66, 4);
-
-        bitmap.pixels = data + pos + 102;
-
-        if (CDR_MATCH2(data + pos + 102 + bitmap.pixel_count, "RI"))
-        {
-
-            bitmap.alphas = data + pos + 102 + bitmap.pixel_count + 78;
-            bitmap.alpha_count = cdr_read_int(data + pos + 102 + bitmap.pixel_count + 2, 4) - 78;
-            bitmap.has_alpha = true;
-        }
-        else
-        {
-            bitmap.alpha_count = 0;
-            bitmap.has_alpha = false;
-        }
-
-        pos += payload_size;
-
-        CDR_Context_Bitmap *new_bitmaps = realloc(
-            context->bitmaps,
-            (context->bitmap_count + 1) * sizeof(CDR_Context_Bitmap));
-
-        if (!new_bitmaps)
-        {
-            fprintf(stderr, "cdr_parse_bitmaps: realloc failed\n");
-            return -1; /* previous context->bitmaps is still valid and untouched */
-        }
-
-        // printf("bitmap id %d size %d width %d height %d pixel_count %d raw_image_size %d param1 %d param2 %d param3 %d param4 %d  \n",
-        //        bitmap.id, bitmap.size, bitmap.width, bitmap.height, bitmap.pixel_count, bitmap.raw_image_size, bitmap.param1, bitmap.param2, bitmap.param3, bitmap.param4);
-        context->bitmaps = new_bitmaps;
-        context->bitmaps[context->bitmap_count] = bitmap;
-        context->bitmap_count++;
-    }
-
-    return 0;
-}
-
-int cdr_parse_embed(CDR_Context *context)
-{
-}
-
-int cdr_parse_color_profile(CDR_Context *context, CDR_Buffer icc_buffer)
-{
-    context->color->icc = cdr_icc_init(icc_buffer.data, icc_buffer.size);
-    return 0;
-}
-
 int cdr_parse(CDR *cdr)
 {
 
@@ -475,7 +340,7 @@ int cdr_parse(CDR *cdr)
     // parse all xml files
     if (cdr->version > 1300 && cdr->context->format == CDR_FORMAT_ZIP)
     {
-        cdr_extract(cdr);
+        cdr_parser_init_files(context);
     }
 
     // decode riff file gen1
@@ -512,7 +377,7 @@ int cdr_parse(CDR *cdr)
     {
         cdr_set_context_gen(context, CDR_FORMAT_GEN_4);
         current_gen = CDR_FORMAT_GEN_4;
-        cdr_init_context_files(context);
+        cdr_parser_init_content_files(context);
         cdr_zip_read_file(&context->archive, "content/root.dat", &riff_buffer);
         context->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(context->riff, riff_buffer);
@@ -537,6 +402,10 @@ int cdr_parse(CDR *cdr)
         cdr_parse_wl(context);
 
     cdr_parse_bitmaps(context);
+
+    cdr_parser_fontTable(context);
+
+    cdr_parse_embed(context);
 
     cdr_load_document(cdr);
 

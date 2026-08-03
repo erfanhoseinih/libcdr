@@ -3,33 +3,6 @@
 
 #include <stddef.h>
 
-typedef struct CDR_XML_Attribute
-{
-    char *name;
-    char *value;
-    struct CDR_XML_Attribute *next;
-} CDR_XML_Attribute;
-
-typedef struct CDR_XML_Node
-{
-    char *name;
-
-    char *content;             // Inner text
-    CDR_XML_Attribute *attributes; // Linked list
-    struct CDR_XML_Node *children; // First child
-    struct CDR_XML_Node *next;     // Next sibling
-
-    int is_pi;
-} CDR_XML_Node;
-
-typedef struct
-{
-    const char *data;
-    size_t length;
-    size_t pos;
-    CDR_XML_Node *root;
-} CDR_XML_Parser;
-
 // its be 4 or 5 situation but idk how to name it
 typedef enum
 {
@@ -60,6 +33,33 @@ static const char XML_FF = '\f';
     ((c) == ' ' || (c) == '\t' || (c) == '\n' || \
      (c) == '\r' || (c) == '\v' || (c) == '\f')
 
-CDR_XML_Parser *cdr_xml_parse(const char *buffer);
+typedef struct CDR_XML_Attribute
+{
+    char *name;
+    char *value;
+    struct CDR_XML_Attribute *next;
+} CDR_XML_Attribute;
+
+typedef struct CDR_XML_Node
+{
+    char *name;
+
+    char *content;                 // Inner text
+    CDR_XML_Attribute *attributes; // Linked list
+    struct CDR_XML_Node *children; // First child
+    struct CDR_XML_Node *next;     // Next sibling
+
+    int is_pi;
+} CDR_XML_Node;
+
+typedef struct
+{
+    const char *data;
+    size_t length;
+    size_t pos;
+    CDR_XML_Node *root;
+} CDR_XML ;
+
+CDR_XML *cdr_xml_parse(const char *buffer);
 const char *cdr_xml_node_text(CDR_XML_Node *n);
 #endif

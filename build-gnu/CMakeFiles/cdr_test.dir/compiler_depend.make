@@ -9,13 +9,14 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o: /mnt/e/projects/c/projects/l
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/context/detect.h \
   /mnt/e/projects/c/projects/libcdr/src/io/io.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -174,6 +175,7 @@ CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o: /mnt/e/projects/c/proj
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
@@ -360,8 +362,6 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /usr/include/features.h:
 
-/usr/include/alloca.h:
-
 /usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
 
 /usr/include/endian.h:
@@ -388,8 +388,6 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /usr/include/assert.h:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/parse.h:
-
 /usr/include/zip.h:
 
 /mnt/e/projects/c/projects/libcdr/src/io/io.h:
@@ -400,6 +398,8 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /usr/include/x86_64-linux-gnu/bits/stdio.h:
 
+/mnt/e/projects/c/projects/libcdr/src/context/detect.h:
+
 /mnt/e/projects/c/projects/libcdr/tests/core/test_detect.c:
 
 /usr/include/lcms2.h:
@@ -407,6 +407,10 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
 /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h:
+
+/usr/include/alloca.h:
+
+/mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h:
 
@@ -431,8 +435,6 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 /usr/include/x86_64-linux-gnu/bits/select.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
-
-/mnt/e/projects/c/projects/libcdr/src/context/detect.h:
 
 /usr/include/stdint.h:
 
@@ -492,9 +494,17 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 
 /usr/include/x86_64-linux-gnu/bits/types/time_t.h:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/parser.h:
+
 /mnt/e/projects/c/projects/libcdr/src/context/context.h:
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+
+/usr/include/limits.h:
+
+/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
 
 /usr/include/x86_64-linux-gnu/bits/select-decl.h:
 
@@ -505,9 +515,3 @@ CMakeFiles/cdr_test.dir/tests/tests.c.o: /mnt/e/projects/c/projects/libcdr/tests
 /usr/include/x86_64-linux-gnu/bits/stdint-least.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
-
-/usr/include/limits.h:
-
-/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio2.h:

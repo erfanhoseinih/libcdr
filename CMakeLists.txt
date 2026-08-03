@@ -46,10 +46,16 @@ set(LIBCDR_SOURCES
     src/math/measure.c
     src/math/transform.c
 
-    src/parser/layout_loader.c
-    src/parser/parse_chunks.c
-    src/parser/parse_metadata.c
-    src/parser/parse.c
+
+    src/parser/parser_bitmaps.c
+    src/parser/parser_chunks.c
+    src/parser/parser_color.c
+    src/parser/parser_embed.c
+    src/parser/parser_font_table.c
+    src/parser/parser_metadata.c
+    src/parser/parser.c
+    src/parser/root_loader.c
+
 
     src/utils/tokens.c
     src/utils/ustring.c

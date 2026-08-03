@@ -73,13 +73,14 @@ CMakeFiles/cdr.dir/src/api/document.c.o: /mnt/e/projects/c/projects/libcdr/src/a
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/io/io.h \
   /mnt/e/projects/c/projects/libcdr/src/math/measure.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -177,11 +178,12 @@ CMakeFiles/cdr.dir/src/api/layer.c.o: /mnt/e/projects/c/projects/libcdr/src/api/
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -271,13 +273,14 @@ CMakeFiles/cdr.dir/src/api/load.c.o: /mnt/e/projects/c/projects/libcdr/src/api/l
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/context/detect.h \
   /mnt/e/projects/c/projects/libcdr/src/io/io.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /usr/include/features-time64.h \
@@ -372,11 +375,12 @@ CMakeFiles/cdr.dir/src/api/object.c.o: /mnt/e/projects/c/projects/libcdr/src/api
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -466,11 +470,12 @@ CMakeFiles/cdr.dir/src/api/page.c.o: /mnt/e/projects/c/projects/libcdr/src/api/p
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -560,6 +565,7 @@ CMakeFiles/cdr.dir/src/api/save.c.o: /mnt/e/projects/c/projects/libcdr/src/api/s
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
@@ -640,6 +646,7 @@ CMakeFiles/cdr.dir/src/api/style.c.o: /mnt/e/projects/c/projects/libcdr/src/api/
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
@@ -916,11 +923,12 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_reader.c.o: /mnt/e/projects/c/projects/li
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -1010,11 +1018,12 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_utils.c.o: /mnt/e/projects/c/projects/lib
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -1105,11 +1114,12 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_writer.c.o: /mnt/e/projects/c/projects/li
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -1330,6 +1340,7 @@ CMakeFiles/cdr.dir/src/color/color.c.o: /mnt/e/projects/c/projects/libcdr/src/co
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
@@ -1489,6 +1500,7 @@ CMakeFiles/cdr.dir/src/context/context.c.o: /mnt/e/projects/c/projects/libcdr/sr
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
@@ -1581,12 +1593,13 @@ CMakeFiles/cdr.dir/src/context/detect.c.o: /mnt/e/projects/c/projects/libcdr/src
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/io/io.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -1679,12 +1692,13 @@ CMakeFiles/cdr.dir/src/debug/debug.c.o: /mnt/e/projects/c/projects/libcdr/src/de
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/debug/debug.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -2380,7 +2394,7 @@ CMakeFiles/cdr.dir/src/math/transform.c.o: /mnt/e/projects/c/projects/libcdr/src
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
-CMakeFiles/cdr.dir/src/parser/layout_loader.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/layout_loader.c \
+CMakeFiles/cdr.dir/src/parser/parser.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser.c \
   /mnt/e/projects/c/projects/libcdr/include/cdr.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
@@ -2389,330 +2403,746 @@ CMakeFiles/cdr.dir/src/parser/layout_loader.c.o: /mnt/e/projects/c/projects/libc
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_bitmaps.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_color.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_embed.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_font_table.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/root_loader.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/lcms2.h \
+  /usr/include/limits.h \
+  /usr/include/linux/limits.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/time.h \
+  /usr/include/uchar.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_bitmaps.c \
+  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_embed.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/root_loader.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/inttypes.h \
+  /usr/include/lcms2.h \
+  /usr/include/limits.h \
+  /usr/include/linux/limits.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/time.h \
+  /usr/include/uchar.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/zip.h \
+  /usr/include/zipconf.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.c \
+  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/inttypes.h \
+  /usr/include/lcms2.h \
+  /usr/include/limits.h \
+  /usr/include/linux/limits.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/time.h \
+  /usr/include/uchar.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/zip.h \
+  /usr/include/zipconf.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/parser/parser_color.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_color.c \
+  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/root_loader.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/inttypes.h \
+  /usr/include/lcms2.h \
+  /usr/include/limits.h \
+  /usr/include/linux/limits.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/time.h \
+  /usr/include/uchar.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/zip.h \
+  /usr/include/zipconf.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/parser/parser_embed.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_embed.c \
+  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/root_loader.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/inttypes.h \
+  /usr/include/lcms2.h \
+  /usr/include/limits.h \
+  /usr/include/linux/limits.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/time.h \
+  /usr/include/uchar.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/zip.h \
+  /usr/include/zipconf.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/parser/parser_font_table.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_font_table.c \
+  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/root_loader.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/inttypes.h \
+  /usr/include/lcms2.h \
+  /usr/include/limits.h \
+  /usr/include/linux/limits.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/time.h \
+  /usr/include/uchar.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/zip.h \
+  /usr/include/zipconf.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/parser/parser_metadata.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.c \
+  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
+  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/inttypes.h \
+  /usr/include/lcms2.h \
+  /usr/include/limits.h \
+  /usr/include/linux/limits.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/time.h \
+  /usr/include/uchar.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/zip.h \
+  /usr/include/zipconf.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/parser/root_loader.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/root_loader.c \
+  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/io/io.h \
   /mnt/e/projects/c/projects/libcdr/src/math/transform.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/inttypes.h \
-  /usr/include/lcms2.h \
-  /usr/include/limits.h \
-  /usr/include/linux/limits.h \
-  /usr/include/math.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/stdio.h \
-  /usr/include/stdlib.h \
-  /usr/include/string.h \
-  /usr/include/time.h \
-  /usr/include/uchar.h \
-  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
-  /usr/include/x86_64-linux-gnu/bits/endian.h \
-  /usr/include/x86_64-linux-gnu/bits/endianness.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn.h \
-  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
-  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
-  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
-  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
-  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
-  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
-  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
-  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
-  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
-  /usr/include/x86_64-linux-gnu/bits/time.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
-  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
-  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/include/x86_64-linux-gnu/sys/types.h \
-  /usr/include/zip.h \
-  /usr/include/zipconf.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
-
-CMakeFiles/cdr.dir/src/parser/parse.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parse.c \
-  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
-  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
-  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
-  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/layout_loader.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse_chunks.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse_metadata.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/inttypes.h \
-  /usr/include/lcms2.h \
-  /usr/include/limits.h \
-  /usr/include/linux/limits.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/stdio.h \
-  /usr/include/stdlib.h \
-  /usr/include/string.h \
-  /usr/include/time.h \
-  /usr/include/uchar.h \
-  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
-  /usr/include/x86_64-linux-gnu/bits/endian.h \
-  /usr/include/x86_64-linux-gnu/bits/endianness.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
-  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
-  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
-  /usr/include/x86_64-linux-gnu/bits/time.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
-  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
-  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/include/x86_64-linux-gnu/sys/types.h \
-  /usr/include/zip.h \
-  /usr/include/zipconf.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
-
-CMakeFiles/cdr.dir/src/parser/parse_chunks.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parse_chunks.c \
-  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
-  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
-  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
-  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse_chunks.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
-  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/inttypes.h \
-  /usr/include/lcms2.h \
-  /usr/include/limits.h \
-  /usr/include/linux/limits.h \
-  /usr/include/math.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/stdio.h \
-  /usr/include/stdlib.h \
-  /usr/include/string.h \
-  /usr/include/time.h \
-  /usr/include/uchar.h \
-  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
-  /usr/include/x86_64-linux-gnu/bits/endian.h \
-  /usr/include/x86_64-linux-gnu/bits/endianness.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn.h \
-  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
-  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
-  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
-  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
-  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
-  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
-  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
-  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
-  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
-  /usr/include/x86_64-linux-gnu/bits/time.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
-  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
-  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/include/x86_64-linux-gnu/sys/types.h \
-  /usr/include/zip.h \
-  /usr/include/zipconf.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
-
-CMakeFiles/cdr.dir/src/parser/parse_metadata.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parse_metadata.c \
-  /mnt/e/projects/c/projects/libcdr/include/cdr.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
-  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
-  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
-  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
-  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -2894,11 +3324,12 @@ CMakeFiles/cdr.dir/src/utils/utils.c.o: /mnt/e/projects/c/projects/libcdr/src/ut
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
-  /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
   /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -3007,6 +3438,7 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+  /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
@@ -3104,9 +3536,17 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/utils/ustring.c:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/parse.c:
+/mnt/e/projects/c/projects/libcdr/src/parser/root_loader.c:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/layout_loader.c:
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_font_table.c:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_embed.c:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/root_loader.h:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_color.h:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/parser.c:
 
 /mnt/e/projects/c/projects/libcdr/src/io/io.c:
 
@@ -3119,6 +3559,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /mnt/e/projects/c/projects/libcdr/src/export/svg.c:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.c:
 
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
@@ -3142,6 +3584,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/font/font.h:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_embed.h:
+
 /usr/include/x86_64-linux-gnu/bits/wchar2.h:
 
 /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
@@ -3150,6 +3594,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/x86_64-linux-gnu/bits/unistd.h:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h:
+
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
 
 /mnt/e/projects/c/projects/libcdr/src/writer/writer.c:
@@ -3157,6 +3603,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.c:
 
 /usr/include/x86_64-linux-gnu/bits/errno.h:
 
@@ -3184,8 +3632,6 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.c:
 
-/mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h:
-
 /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.c:
 
 /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.c:
@@ -3194,13 +3640,15 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.c:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_color.c:
+
 /usr/include/ctype.h:
 
 /mnt/e/projects/c/projects/libcdr/src/codec/json/json.c:
 
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+/usr/include/assert.h:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/layout_loader.h:
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
 
@@ -3210,11 +3658,11 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/x86_64-linux-gnu/bits/types/time_t.h:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/parse_chunks.h:
-
 /usr/include/freetype2/freetype/fttypes.h:
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/parser.h:
 
 /usr/include/freetype2/freetype/ftsystem.h:
 
@@ -3242,7 +3690,7 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/parse_metadata.h:
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_font_table.h:
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
 
@@ -3251,6 +3699,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /usr/include/x86_64-linux-gnu/bits/stdlib.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h:
 
 /usr/include/setjmp.h:
 
@@ -3284,6 +3734,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
+/usr/include/uchar.h:
+
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
 /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h:
@@ -3296,8 +3748,6 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/parse_metadata.c:
-
 /usr/include/features.h:
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
@@ -3309,8 +3759,6 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /mnt/e/projects/c/projects/libcdr/src/api/page.c:
 
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
-
-/mnt/e/projects/c/projects/libcdr/src/parser/parse_chunks.c:
 
 /usr/include/features-time64.h:
 
@@ -3392,6 +3840,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/color/icc.h:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_bitmaps.c:
+
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
@@ -3410,6 +3860,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h:
 
+/mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h:
+
 /mnt/e/projects/c/projects/libcdr/src/color/color.h:
 
 /usr/include/freetype2/freetype/fterrors.h:
@@ -3422,11 +3874,9 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/zip.h:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/parser_bitmaps.h:
+
 /mnt/e/projects/c/projects/libcdr/src/math/measure.h:
-
-/usr/include/uchar.h:
-
-/mnt/e/projects/c/projects/libcdr/src/parser/parse.h:
 
 /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h:
 
@@ -3523,5 +3973,3 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /mnt/e/projects/c/projects/libcdr/miniz/miniz_common.h:
 
 /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.h:
-
-/usr/include/assert.h:

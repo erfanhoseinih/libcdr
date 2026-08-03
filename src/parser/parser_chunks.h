@@ -1,6 +1,6 @@
 
-#ifndef CDR_PARSE_CHUNKS_H
-#define CDR_PARSE_CHUNKS_H
+#ifndef CDR_PARSER_CHUNKS_H
+#define CDR_PARSER_CHUNKS_H
 
 #include <stdio.h>
 #include <stdint.h>

@@ -5,6 +5,9 @@
             <TextStream>
                 <TextRun break="para" lang="1033">sdfsfsf</TextRun>
             </TextStream>
+            <TextStream>
+                <TextRun break="para" lang="1033">sdfsfsf</TextRun>
+            </TextStream>
             <ObjectNames>
                 <rdf:Bag />
             </ObjectNames>

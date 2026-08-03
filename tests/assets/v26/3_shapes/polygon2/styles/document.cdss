@@ -806,6 +806,12 @@
       }
     }
   },
+  "export": {
+    "~export~": {
+      "exportSettingsCount": "0",
+      "exportSettingsList": "<ExportRoot />"
+    }
+  },
   "symmetry": {
     "~symmetry~": {
       "joinThreshold": "20000",
@@ -820,17 +826,11 @@
       "type": "0"
     }
   },
-  "export": {
-    "~export~": {
-      "exportSettingsCount": "0",
-      "exportSettingsList": "<ExportRoot />"
-    }
-  },
   "color styles": {
     "palette_xml": {
       "tag": "palette",
       "attributes": {
-        "guid": "2fc724fe-f929-4f91-bd4a-8f5dc1fd310a",
+        "guid": "ffff86fe-c4e5-4fa1-9c15-57019e470b79",
         "name": "Color Styles Palette"
       }
     },

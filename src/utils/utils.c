@@ -6,7 +6,7 @@
 #include <math.h>
 #include <wchar.h>
 
-#include "parse.h"
+#include "parser.h"
 #include "utils.h"
 #include "tokens.h"
 #include "context.h"
@@ -71,4 +71,10 @@ double cdr_read_double(const unsigned char *buf)
 
     memcpy(d, s, len);
     return d;
+}
+
+const char *cdr_path_basename(const char *path)
+{
+    const char *slash = strrchr(path, '/');
+    return slash ? slash + 1 : path;
 }

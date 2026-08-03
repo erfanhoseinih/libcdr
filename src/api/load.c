@@ -12,7 +12,7 @@
  
 #include "zip.h"
 #include "detect.h"
-#include "parse.h"
+#include "parser.h"
 #include "io.h"
 
 

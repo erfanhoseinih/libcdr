@@ -46,8 +46,15 @@ CDR_Context *cdr_init_context()
         return NULL;
     }
 
-    context->files = NULL;
-    context->file_count = 0;
+    context->font_table = calloc(1, sizeof(CDR_Context_FontTable));
+    if (!context->font_table)
+    {
+        free(context);
+        return NULL;
+    }
+
+    context->content_files = NULL;
+    context->content_file_count = 0;
 
     context->raw.data = NULL;
     context->raw.size = 0;
@@ -175,3 +182,29 @@ int cdr_context_bitmap_get_by_id(CDR_Context *context, int id, CDR_Context_Bitma
 
     return -1;
 }
+
+
+int cdr_context_add_file(CDR_Context *context, CDR_File file)
+{
+
+    CDR_File *tmp = realloc(
+        context->content_files,
+        (context->content_file_count + 1) * sizeof(CDR_File));
+
+    if (!tmp)
+        return -1;
+
+    context->content_files = tmp;
+
+    context->content_files[context->content_file_count] = file;
+
+    context->content_file_count++;
+
+    return 0;
+}
+
+
+
+
+
+

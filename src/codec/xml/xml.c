@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include "xml.h"
 
-static char cdr_xml_next(CDR_XML_Parser *p)
+static char cdr_xml_next(CDR_XML *p)
 {
     if (p->pos < p->length)
         return p->data[p->pos++];
@@ -31,14 +31,14 @@ const char *cdr_xml_node_text(CDR_XML_Node *n)
     return NULL;
 }
 
-static char cdr_xml_peek_char(CDR_XML_Parser *p)
+static char cdr_xml_peek_char(CDR_XML *p)
 {
     if (p->pos < p->length)
         return p->data[p->pos];
     return 0;
 }
 
-static int cdr_xml_peek_string(CDR_XML_Parser *p, const char **out, size_t max_len)
+static int cdr_xml_peek_string(CDR_XML *p, const char **out, size_t max_len)
 {
     if (p->pos >= p->length)
         return 0;
@@ -56,20 +56,20 @@ static int cdr_xml_chrcmp(char a, char b)
     return a == b;
 }
 
-static int cdr_xml_strncmp(CDR_XML_Parser *p, const char *s, size_t len)
+static int cdr_xml_strncmp(CDR_XML *p, const char *s, size_t len)
 {
     if (p->pos + len > p->length)
         return -1;
     return strncmp(p->data + p->pos, s, len);
 }
 
-static void cdr_xml_skip_space(CDR_XML_Parser *p)
+static void cdr_xml_skip_space(CDR_XML *p)
 {
     while (p->pos < p->length && XML_IS_SPACE(p->data[p->pos]))
         p->pos++;
 }
 
-static int cdr_xml_starts_with(CDR_XML_Parser *p, const char *s)
+static int cdr_xml_starts_with(CDR_XML *p, const char *s)
 {
     size_t len = strlen(s);
     return (p->pos + len <= p->length &&
@@ -90,7 +90,7 @@ static int cdr_xml_is_name_char(char c)
            c == '-' || c == '.';
 }
 
-static char *cdr_xml_read_name(CDR_XML_Parser *p)
+static char *cdr_xml_read_name(CDR_XML *p)
 {
     if (p->pos >= p->length)
         return NULL;
@@ -121,7 +121,7 @@ static char *cdr_xml_read_name(CDR_XML_Parser *p)
     return name;
 }
 
-static char *cdr_xml_read_quoted_value(CDR_XML_Parser *p)
+static char *cdr_xml_read_quoted_value(CDR_XML *p)
 {
     cdr_xml_skip_space(p);
     if (p->pos >= p->length)
@@ -152,7 +152,7 @@ static char *cdr_xml_read_quoted_value(CDR_XML_Parser *p)
     return value;
 }
 
-static CDR_XML_Attribute *cdr_xml_read_attribute(CDR_XML_Parser *p)
+static CDR_XML_Attribute *cdr_xml_read_attribute(CDR_XML *p)
 {
     cdr_xml_skip_space(p);
     if (p->pos >= p->length)
@@ -214,7 +214,7 @@ static void cdr_xml_add_child_node(CDR_XML_Node *parent, CDR_XML_Node *child)
     cur->next = child;
 }
 
-static int cdr_xml_parse_node(CDR_XML_Parser *p, CDR_XML_Node *parent)
+static int cdr_xml_parse_node(CDR_XML *p, CDR_XML_Node *parent)
 {
 
     cdr_xml_skip_space(p);
@@ -383,13 +383,13 @@ static int cdr_xml_parse_node(CDR_XML_Parser *p, CDR_XML_Node *parent)
     // return 0;
 }
 
-CDR_XML_Parser *cdr_xml_parse(const char *buffer)
+CDR_XML *cdr_xml_parse(const char *buffer)
 {
     // XML_Parser p = {
     //     .data = buffer,
     //     .length = strlen(buffer),
     //     .pos = 0};
-    CDR_XML_Parser *p = calloc(1, sizeof(CDR_XML_Parser));
+    CDR_XML *p = calloc(1, sizeof(CDR_XML));
     p->data = buffer;
     p->length = strlen(buffer);
     p->pos = 0;

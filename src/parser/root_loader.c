@@ -5,7 +5,7 @@
 #include "cdr.h"
 #include "utils.h"
 #include "context/context.h"
-#include "parse.h"
+#include "parser.h"
 #include "riff/riff.h"
 #include "zip.h"
 #include "tokens.h"
@@ -226,12 +226,11 @@ CDR_Bitmap_Channel cdr_get_bitmap_channel(const CDR_Context_Bitmap *b)
 
     size_t channels = b->pixel_count / ((size_t)b->width * b->height);
 
-    printf("channels %d\n",channels);
+    // printf("channels %d\n",channels);
     /* Corel stores alpha as a separate RI block */
     if (b->has_alpha)
         channels++;
-    
-   
+
     switch (channels)
     {
     case 1:

@@ -44,7 +44,7 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_reader.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
@@ -72,6 +72,7 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_reader.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
  /mnt/e/projects/c/projects/libcdr/src/color/icc.h /usr/include/lcms2.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \

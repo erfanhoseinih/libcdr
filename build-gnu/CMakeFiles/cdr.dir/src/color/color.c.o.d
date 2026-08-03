@@ -70,4 +70,5 @@ CMakeFiles/cdr.dir/src/color/color.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h

@@ -7,7 +7,7 @@
 #include <inttypes.h>
 
 #include "context.h"
-#include "parse.h"
+#include "parser.h"
 #include "utils.h"
 #include "tokens.h"
 #include "riff.h"

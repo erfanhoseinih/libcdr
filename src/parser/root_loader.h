@@ -1,6 +1,6 @@
 
-#ifndef CDR_LAYOUT_LOADER_H
-#define CDR_LAYOUT_LOADER_H
+#ifndef CDR_ROOT_LOADER_H
+#define CDR_ROOT_LOADER_H
 
 #include <stdio.h>
 #include <stdint.h>

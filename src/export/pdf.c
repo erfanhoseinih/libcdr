@@ -755,7 +755,10 @@ static unsigned char *strip_row_padding(const unsigned char *pixels,
         return NULL;
     }
 
-    int src_stride = ((width * (channels > 2 ? channels - (alphas ? 1 : 0) : 1)) + 3) & ~3;
+    int color_channels = (channel == CDR_BITMAP_CHANNEL_GRAY || channel == CDR_BITMAP_CHANNEL_GRAYA) ? 1 : 3;
+    int src_stride = (width * color_channels + 3) & ~3;
+
+    // int src_stride = ((width * (channels > 2 ? channels - (alphas ? 1 : 0) : 1)) + 3) & ~3;
     int alpha_stride = (alphas != NULL) ? ((width + 3) & ~3) : 0;
     int dst_stride = width * channels;
 

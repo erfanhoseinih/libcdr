@@ -57,6 +57,7 @@ CMakeFiles/cdr.dir/src/context/detect.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_types.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_utils.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.h \
+ /mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h \
  /mnt/e/projects/c/projects/libcdr/src/color/icc.h /usr/include/lcms2.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
@@ -84,7 +85,7 @@ CMakeFiles/cdr.dir/src/context/detect.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parse.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
