@@ -83,13 +83,22 @@ CMakeFiles/cdr.dir/src/font/font.c.o: \
  /usr/include/x86_64-linux-gnu/bits/endianness.h \
  /usr/include/x86_64-linux-gnu/bits/stat.h \
  /usr/include/x86_64-linux-gnu/bits/struct_stat.h \
- /mnt/e/projects/c/projects/libcdr/src/font/font.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-least.h /usr/include/time.h \
+ /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h /usr/include/time.h \
  /usr/include/x86_64-linux-gnu/bits/time.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h

@@ -3,7 +3,15 @@
 
 tools/CMakeFiles/cdrconcat.dir/cdrconcat.c.o
  /mnt/e/projects/c/projects/libcdr/tools/cdrconcat.c
- /mnt/e/projects/c/projects/libcdr/include/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h
  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h
  /usr/include/alloca.h
  /usr/include/endian.h

@@ -330,21 +330,42 @@ static void print_object(CDR_Object *obj, int indent)
         break;
 
     case CDR_OBJ_TEXT:
+    {
         printf(C_SHAPE "TEXT" C_RESET " " C_WHITE "\"%s\"" C_RESET
                        " x=" C_YELLOW "%.2f" C_RESET
                        " y=" C_YELLOW "%.2f" C_RESET
-                       " font=" C_GREEN "\"%s\"" C_RESET
-                       " size=" C_YELLOW "%.2f" C_RESET
-                       " bold=%d italic=%d underline=%d\n",
+                       " runs=" C_YELLOW "%zu" C_RESET "\n",
                obj->data.text.text ? obj->data.text.text : "",
                obj->data.text.x,
                obj->data.text.y,
-               obj->data.text.font_name ? obj->data.text.font_name : "",
-               obj->data.text.font_size,
-               obj->data.text.bold,
-               obj->data.text.italic,
-               obj->data.text.underline);
+               obj->data.text.run_count);
+
+        for (size_t i = 0; i < obj->data.text.run_count; i++)
+        {
+            CDR_Text_Run *r = &obj->data.text.runs[i];
+
+            printf("    run[%zu] " C_WHITE "\"%.*s\"" C_RESET
+                   " start=" C_YELLOW "%zu" C_RESET
+                   " len=" C_YELLOW "%zu" C_RESET
+                   " font=" C_GREEN "\"%s\"" C_RESET
+                   " size=" C_YELLOW "%.2f" C_RESET
+                   " bold=%d italic=%d underline=%d strikeout=%d overline=%d weight=%d\n",
+                   i,
+                   (int)r->length, r->text ? r->text : "",
+                   r->start_index,
+                   r->length,
+                   r->font_name ? r->font_name : "",
+                   r->font_size,
+                   r->bold,
+                   r->italic,
+                   r->underline,
+                   r->strikeout,
+                   r->overline,
+                   r->weight);
+        }
+
         break;
+    }
 
     case CDR_OBJ_BITMAP:
         printf(C_SHAPE "BITMAP" C_RESET

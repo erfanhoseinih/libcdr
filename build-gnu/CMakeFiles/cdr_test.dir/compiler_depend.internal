@@ -3,7 +3,15 @@
 
 CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
  /mnt/e/projects/c/projects/libcdr/tests/core/test_detect.c
- /mnt/e/projects/c/projects/libcdr/include/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h
  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h
@@ -117,7 +125,15 @@ CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
 
 CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o
  /mnt/e/projects/c/projects/libcdr/tests/core/test_zip.c
- /mnt/e/projects/c/projects/libcdr/include/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h
  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h
  /usr/include/features-time64.h
  /usr/include/features.h
@@ -171,7 +187,15 @@ CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o
 
 CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o
  /mnt/e/projects/c/projects/libcdr/tests/parser/test_parse_file.c
- /mnt/e/projects/c/projects/libcdr/include/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h
  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_reader.h

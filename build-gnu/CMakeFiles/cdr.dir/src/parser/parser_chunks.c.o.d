@@ -32,7 +32,7 @@ CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h /usr/include/stdio.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h /usr/include/stdio.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
@@ -57,6 +57,15 @@ CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
  /mnt/e/projects/c/projects/libcdr/src/context/context.h \

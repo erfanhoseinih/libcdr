@@ -32,7 +32,7 @@ CMakeFiles/cdr.dir/src/color/color.c.o: \
  /usr/include/ctype.h /usr/include/x86_64-linux-gnu/bits/endian.h \
  /usr/include/x86_64-linux-gnu/bits/endianness.h \
  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
@@ -47,6 +47,15 @@ CMakeFiles/cdr.dir/src/color/color.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /mnt/e/projects/c/projects/libcdr/src/color/icc.h /usr/include/lcms2.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \

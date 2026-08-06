@@ -28,7 +28,7 @@ CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
@@ -46,4 +46,13 @@ CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h

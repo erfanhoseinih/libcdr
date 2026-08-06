@@ -9,13 +9,12 @@
 #include <stdint.h>
 
 #include "cdr.h"
- 
+
 #include "zip.h"
 #include "detect.h"
 #include "parser.h"
 #include "io.h"
-
-
+#include "builder.h"
 
 static int cdr_read(CDR *cdr)
 {
@@ -43,6 +42,8 @@ static int cdr_read(CDR *cdr)
     cdr_detect_version(cdr);
 
     cdr_parse(cdr);
+
+    cdr_builder(cdr);
 
     return 0;
 }

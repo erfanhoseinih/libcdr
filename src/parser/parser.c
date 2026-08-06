@@ -16,7 +16,7 @@
 
 #include "parser.h"
 
-#include "root_loader.h"
+// #include "root_loader.h"
 #include "parser_chunks.h"
 #include "parser_metadata.h"
 #include "parser_embed.h"
@@ -25,7 +25,7 @@
 #include "parser_color.h"
 
 // this is temrary for debuging
-static const char *filename;
+ 
 ///////////////////////////////
 
 CDR_Context_Generation current_gen;
@@ -333,6 +333,14 @@ int cdr_parse_wl(CDR_Context *context)
     return 0;
 }
 
+
+
+
+
+
+
+
+
 int cdr_parse(CDR *cdr)
 {
 
@@ -393,7 +401,7 @@ int cdr_parse(CDR *cdr)
         }
     }
 
-    filename = cdr->file->filename;
+ 
 
     // WL and RIFF format parse section
     if (cdr->version > 200)
@@ -407,7 +415,7 @@ int cdr_parse(CDR *cdr)
 
     cdr_parse_embed(context);
 
-    cdr_load_document(cdr);
+    // cdr_load_document(cdr);
 
     return 0;
 }

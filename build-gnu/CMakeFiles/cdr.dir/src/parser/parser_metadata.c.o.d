@@ -65,8 +65,17 @@ CMakeFiles/cdr.dir/src/parser/parser_metadata.c.o: \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
  /usr/include/uchar.h \
  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \

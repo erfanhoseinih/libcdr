@@ -252,30 +252,6 @@ miniz/fast:
 	$(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/build
 .PHONY : miniz/fast
 
-src/api/convert.o: src/api/convert.c.o
-.PHONY : src/api/convert.o
-
-# target to build an object file
-src/api/convert.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/convert.c.o
-.PHONY : src/api/convert.c.o
-
-src/api/convert.i: src/api/convert.c.i
-.PHONY : src/api/convert.i
-
-# target to preprocess a source file
-src/api/convert.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/convert.c.i
-.PHONY : src/api/convert.c.i
-
-src/api/convert.s: src/api/convert.c.s
-.PHONY : src/api/convert.s
-
-# target to generate assembly for a file
-src/api/convert.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/convert.c.s
-.PHONY : src/api/convert.c.s
-
 src/api/document.o: src/api/document.c.o
 .PHONY : src/api/document.o
 
@@ -443,6 +419,222 @@ src/api/style.s: src/api/style.c.s
 src/api/style.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/style.c.s
 .PHONY : src/api/style.c.s
+
+src/builder/builder.o: src/builder/builder.c.o
+.PHONY : src/builder/builder.o
+
+# target to build an object file
+src/builder/builder.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder.c.o
+.PHONY : src/builder/builder.c.o
+
+src/builder/builder.i: src/builder/builder.c.i
+.PHONY : src/builder/builder.i
+
+# target to preprocess a source file
+src/builder/builder.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder.c.i
+.PHONY : src/builder/builder.c.i
+
+src/builder/builder.s: src/builder/builder.c.s
+.PHONY : src/builder/builder.s
+
+# target to generate assembly for a file
+src/builder/builder.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder.c.s
+.PHONY : src/builder/builder.c.s
+
+src/builder/builder_bitmap.o: src/builder/builder_bitmap.c.o
+.PHONY : src/builder/builder_bitmap.o
+
+# target to build an object file
+src/builder/builder_bitmap.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_bitmap.c.o
+.PHONY : src/builder/builder_bitmap.c.o
+
+src/builder/builder_bitmap.i: src/builder/builder_bitmap.c.i
+.PHONY : src/builder/builder_bitmap.i
+
+# target to preprocess a source file
+src/builder/builder_bitmap.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_bitmap.c.i
+.PHONY : src/builder/builder_bitmap.c.i
+
+src/builder/builder_bitmap.s: src/builder/builder_bitmap.c.s
+.PHONY : src/builder/builder_bitmap.s
+
+# target to generate assembly for a file
+src/builder/builder_bitmap.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_bitmap.c.s
+.PHONY : src/builder/builder_bitmap.c.s
+
+src/builder/builder_common.o: src/builder/builder_common.c.o
+.PHONY : src/builder/builder_common.o
+
+# target to build an object file
+src/builder/builder_common.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_common.c.o
+.PHONY : src/builder/builder_common.c.o
+
+src/builder/builder_common.i: src/builder/builder_common.c.i
+.PHONY : src/builder/builder_common.i
+
+# target to preprocess a source file
+src/builder/builder_common.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_common.c.i
+.PHONY : src/builder/builder_common.c.i
+
+src/builder/builder_common.s: src/builder/builder_common.c.s
+.PHONY : src/builder/builder_common.s
+
+# target to generate assembly for a file
+src/builder/builder_common.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_common.c.s
+.PHONY : src/builder/builder_common.c.s
+
+src/builder/builder_curve.o: src/builder/builder_curve.c.o
+.PHONY : src/builder/builder_curve.o
+
+# target to build an object file
+src/builder/builder_curve.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_curve.c.o
+.PHONY : src/builder/builder_curve.c.o
+
+src/builder/builder_curve.i: src/builder/builder_curve.c.i
+.PHONY : src/builder/builder_curve.i
+
+# target to preprocess a source file
+src/builder/builder_curve.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_curve.c.i
+.PHONY : src/builder/builder_curve.c.i
+
+src/builder/builder_curve.s: src/builder/builder_curve.c.s
+.PHONY : src/builder/builder_curve.s
+
+# target to generate assembly for a file
+src/builder/builder_curve.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_curve.c.s
+.PHONY : src/builder/builder_curve.c.s
+
+src/builder/builder_ellipse.o: src/builder/builder_ellipse.c.o
+.PHONY : src/builder/builder_ellipse.o
+
+# target to build an object file
+src/builder/builder_ellipse.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_ellipse.c.o
+.PHONY : src/builder/builder_ellipse.c.o
+
+src/builder/builder_ellipse.i: src/builder/builder_ellipse.c.i
+.PHONY : src/builder/builder_ellipse.i
+
+# target to preprocess a source file
+src/builder/builder_ellipse.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_ellipse.c.i
+.PHONY : src/builder/builder_ellipse.c.i
+
+src/builder/builder_ellipse.s: src/builder/builder_ellipse.c.s
+.PHONY : src/builder/builder_ellipse.s
+
+# target to generate assembly for a file
+src/builder/builder_ellipse.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_ellipse.c.s
+.PHONY : src/builder/builder_ellipse.c.s
+
+src/builder/builder_polygon.o: src/builder/builder_polygon.c.o
+.PHONY : src/builder/builder_polygon.o
+
+# target to build an object file
+src/builder/builder_polygon.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_polygon.c.o
+.PHONY : src/builder/builder_polygon.c.o
+
+src/builder/builder_polygon.i: src/builder/builder_polygon.c.i
+.PHONY : src/builder/builder_polygon.i
+
+# target to preprocess a source file
+src/builder/builder_polygon.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_polygon.c.i
+.PHONY : src/builder/builder_polygon.c.i
+
+src/builder/builder_polygon.s: src/builder/builder_polygon.c.s
+.PHONY : src/builder/builder_polygon.s
+
+# target to generate assembly for a file
+src/builder/builder_polygon.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_polygon.c.s
+.PHONY : src/builder/builder_polygon.c.s
+
+src/builder/builder_rect.o: src/builder/builder_rect.c.o
+.PHONY : src/builder/builder_rect.o
+
+# target to build an object file
+src/builder/builder_rect.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_rect.c.o
+.PHONY : src/builder/builder_rect.c.o
+
+src/builder/builder_rect.i: src/builder/builder_rect.c.i
+.PHONY : src/builder/builder_rect.i
+
+# target to preprocess a source file
+src/builder/builder_rect.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_rect.c.i
+.PHONY : src/builder/builder_rect.c.i
+
+src/builder/builder_rect.s: src/builder/builder_rect.c.s
+.PHONY : src/builder/builder_rect.s
+
+# target to generate assembly for a file
+src/builder/builder_rect.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_rect.c.s
+.PHONY : src/builder/builder_rect.c.s
+
+src/builder/builder_style.o: src/builder/builder_style.c.o
+.PHONY : src/builder/builder_style.o
+
+# target to build an object file
+src/builder/builder_style.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_style.c.o
+.PHONY : src/builder/builder_style.c.o
+
+src/builder/builder_style.i: src/builder/builder_style.c.i
+.PHONY : src/builder/builder_style.i
+
+# target to preprocess a source file
+src/builder/builder_style.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_style.c.i
+.PHONY : src/builder/builder_style.c.i
+
+src/builder/builder_style.s: src/builder/builder_style.c.s
+.PHONY : src/builder/builder_style.s
+
+# target to generate assembly for a file
+src/builder/builder_style.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_style.c.s
+.PHONY : src/builder/builder_style.c.s
+
+src/builder/builder_text.o: src/builder/builder_text.c.o
+.PHONY : src/builder/builder_text.o
+
+# target to build an object file
+src/builder/builder_text.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_text.c.o
+.PHONY : src/builder/builder_text.c.o
+
+src/builder/builder_text.i: src/builder/builder_text.c.i
+.PHONY : src/builder/builder_text.i
+
+# target to preprocess a source file
+src/builder/builder_text.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_text.c.i
+.PHONY : src/builder/builder_text.c.i
+
+src/builder/builder_text.s: src/builder/builder_text.c.s
+.PHONY : src/builder/builder_text.s
+
+# target to generate assembly for a file
+src/builder/builder_text.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_text.c.s
+.PHONY : src/builder/builder_text.c.s
 
 src/codec/deflate/deflate.o: src/codec/deflate/deflate.c.o
 .PHONY : src/codec/deflate/deflate.o
@@ -756,30 +948,6 @@ src/debug/debug.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/debug/debug.c.s
 .PHONY : src/debug/debug.c.s
 
-src/export/pdf.o: src/export/pdf.c.o
-.PHONY : src/export/pdf.o
-
-# target to build an object file
-src/export/pdf.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf.c.o
-.PHONY : src/export/pdf.c.o
-
-src/export/pdf.i: src/export/pdf.c.i
-.PHONY : src/export/pdf.i
-
-# target to preprocess a source file
-src/export/pdf.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf.c.i
-.PHONY : src/export/pdf.c.i
-
-src/export/pdf.s: src/export/pdf.c.s
-.PHONY : src/export/pdf.s
-
-# target to generate assembly for a file
-src/export/pdf.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf.c.s
-.PHONY : src/export/pdf.c.s
-
 src/export/svg.o: src/export/svg.c.o
 .PHONY : src/export/svg.o
 
@@ -1092,30 +1260,6 @@ src/parser/parser_metadata.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_metadata.c.s
 .PHONY : src/parser/parser_metadata.c.s
 
-src/parser/root_loader.o: src/parser/root_loader.c.o
-.PHONY : src/parser/root_loader.o
-
-# target to build an object file
-src/parser/root_loader.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/root_loader.c.o
-.PHONY : src/parser/root_loader.c.o
-
-src/parser/root_loader.i: src/parser/root_loader.c.i
-.PHONY : src/parser/root_loader.i
-
-# target to preprocess a source file
-src/parser/root_loader.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/root_loader.c.i
-.PHONY : src/parser/root_loader.c.i
-
-src/parser/root_loader.s: src/parser/root_loader.c.s
-.PHONY : src/parser/root_loader.s
-
-# target to generate assembly for a file
-src/parser/root_loader.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/root_loader.c.s
-.PHONY : src/parser/root_loader.c.s
-
 src/utils/tokens.o: src/utils/tokens.c.o
 .PHONY : src/utils/tokens.o
 
@@ -1327,9 +1471,6 @@ help:
 	@echo "... cdrunzip"
 	@echo "... folder2cdr"
 	@echo "... miniz"
-	@echo "... src/api/convert.o"
-	@echo "... src/api/convert.i"
-	@echo "... src/api/convert.s"
 	@echo "... src/api/document.o"
 	@echo "... src/api/document.i"
 	@echo "... src/api/document.s"
@@ -1351,6 +1492,33 @@ help:
 	@echo "... src/api/style.o"
 	@echo "... src/api/style.i"
 	@echo "... src/api/style.s"
+	@echo "... src/builder/builder.o"
+	@echo "... src/builder/builder.i"
+	@echo "... src/builder/builder.s"
+	@echo "... src/builder/builder_bitmap.o"
+	@echo "... src/builder/builder_bitmap.i"
+	@echo "... src/builder/builder_bitmap.s"
+	@echo "... src/builder/builder_common.o"
+	@echo "... src/builder/builder_common.i"
+	@echo "... src/builder/builder_common.s"
+	@echo "... src/builder/builder_curve.o"
+	@echo "... src/builder/builder_curve.i"
+	@echo "... src/builder/builder_curve.s"
+	@echo "... src/builder/builder_ellipse.o"
+	@echo "... src/builder/builder_ellipse.i"
+	@echo "... src/builder/builder_ellipse.s"
+	@echo "... src/builder/builder_polygon.o"
+	@echo "... src/builder/builder_polygon.i"
+	@echo "... src/builder/builder_polygon.s"
+	@echo "... src/builder/builder_rect.o"
+	@echo "... src/builder/builder_rect.i"
+	@echo "... src/builder/builder_rect.s"
+	@echo "... src/builder/builder_style.o"
+	@echo "... src/builder/builder_style.i"
+	@echo "... src/builder/builder_style.s"
+	@echo "... src/builder/builder_text.o"
+	@echo "... src/builder/builder_text.i"
+	@echo "... src/builder/builder_text.s"
 	@echo "... src/codec/deflate/deflate.o"
 	@echo "... src/codec/deflate/deflate.i"
 	@echo "... src/codec/deflate/deflate.s"
@@ -1390,9 +1558,6 @@ help:
 	@echo "... src/debug/debug.o"
 	@echo "... src/debug/debug.i"
 	@echo "... src/debug/debug.s"
-	@echo "... src/export/pdf.o"
-	@echo "... src/export/pdf.i"
-	@echo "... src/export/pdf.s"
 	@echo "... src/export/svg.o"
 	@echo "... src/export/svg.i"
 	@echo "... src/export/svg.s"
@@ -1432,9 +1597,6 @@ help:
 	@echo "... src/parser/parser_metadata.o"
 	@echo "... src/parser/parser_metadata.i"
 	@echo "... src/parser/parser_metadata.s"
-	@echo "... src/parser/root_loader.o"
-	@echo "... src/parser/root_loader.i"
-	@echo "... src/parser/root_loader.s"
 	@echo "... src/utils/tokens.o"
 	@echo "... src/utils/tokens.i"
 	@echo "... src/utils/tokens.s"

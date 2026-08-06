@@ -1,2 +1,10 @@
 /mnt/e/projects/c/projects/libcdr/build-gnu/lib/libcdr.a
-/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/cdr.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/document.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/font.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/layer.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/load.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/object.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/page.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/save.h
+/mnt/e/projects/c/projects/libcdr/build-gnu/include/cdr/style.h

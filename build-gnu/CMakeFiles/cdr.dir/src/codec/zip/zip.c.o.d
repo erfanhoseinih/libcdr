@@ -63,5 +63,14 @@ CMakeFiles/cdr.dir/src/codec/zip/zip.c.o: \
  /mnt/e/projects/c/projects/libcdr/miniz/miniz_tinfl.h \
  /mnt/e/projects/c/projects/libcdr/miniz/miniz_zip.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h

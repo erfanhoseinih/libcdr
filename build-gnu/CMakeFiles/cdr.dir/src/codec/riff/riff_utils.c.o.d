@@ -55,7 +55,7 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_utils.c.o: \
  /usr/include/uchar.h \
  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr.h /usr/include/time.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h /usr/include/time.h \
  /usr/include/x86_64-linux-gnu/bits/time.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
@@ -63,6 +63,15 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_utils.c.o: \
  /usr/include/x86_64-linux-gnu/bits/endianness.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \

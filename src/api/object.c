@@ -1,10 +1,12 @@
 
- #include <stdlib.h>
+#include <stdlib.h>
 #include <string.h>
 #include "cdr.h"
 #include "context.h"
 #include "color.h"
 #include "utils/utils.h"
+#include "object.h"
+
 /* ----------------------------- object ------------------------------- */
 
 CDR_Object *cdr_object_add(CDR_Layer *layer, CDR_ObjectType type)
@@ -84,6 +86,189 @@ CDR_Object *cdr_ellipse(
 
 /* ----------------------------- text -------------------------------- */
 
+
+ 
+
+/* ---------- کپی عمیق یک run (برای split لازمه) ---------- */
+
+static CDR_Text_Run cdr_text_run_clone(const CDR_Text_Run *src)
+{
+    CDR_Text_Run r = *src;
+
+    r.font_name = src->font_name ? cdr_strdup(src->font_name) : NULL;
+
+    // if (src->font_axis_count > 0 && src->font_axes)
+    // {
+    //     r.font_axes = (CDR_Font_Axis *)malloc(sizeof(CDR_Font_Axis) * src->font_axis_count);
+    //     if (r.font_axes)
+    //         memcpy(r.font_axes, src->font_axes, sizeof(CDR_Font_Axis) * src->font_axis_count);
+    //     else
+    //         r.font_axis_count = 0;
+    // }
+    // else
+    // {
+    //     r.font_axes = NULL;
+    //     r.font_axis_count = 0;
+    // }
+
+    return r;
+}
+
+/* ---------- درج یک run در ایندکس مشخص از آرایه ---------- */
+
+static int cdr_text_insert_run(CDR_Text *t, size_t idx, CDR_Text_Run run)
+{
+    CDR_Text_Run *new_runs =
+        (CDR_Text_Run *)realloc(t->runs, sizeof(CDR_Text_Run) * (t->run_count + 1));
+
+    if (!new_runs)
+        return 0;
+
+    t->runs = new_runs;
+
+    memmove(&t->runs[idx + 1], &t->runs[idx],
+            sizeof(CDR_Text_Run) * (t->run_count - idx));
+
+    t->runs[idx] = run;
+    t->run_count++;
+    return 1;
+}
+
+/* ---------- اطمینان از وجود مرز run دقیقاً در index ---------- */
+
+static int cdr_text_split_run_at(CDR_Text *t, size_t index)
+{
+    size_t total_len = strlen(t->text);
+
+    if (index == 0 || index >= total_len)
+        return 1;   // مرز طبیعی ابتدا/انتهای متن، نیازی به split نیست
+
+    for (size_t i = 0; i < t->run_count; i++)
+    {
+        CDR_Text_Run *r = &t->runs[i];
+        size_t r_start = r->start_index;
+        size_t r_end   = r->start_index + r->length;
+
+        if (index == r_start || index == r_end)
+            return 1;   // مرز از قبل وجود داره
+
+        if (index > r_start && index < r_end)
+        {
+            size_t left_len  = index - r_start;
+            size_t right_len = r_end - index;
+
+            CDR_Text_Run right = cdr_text_run_clone(r);
+            right.start_index = index;
+            right.length      = right_len;
+            right.text        = t->text + index;
+
+            r->length = left_len;   // run اصلی کوتاه می‌شه، تکستش دست‌نخورده می‌مونه
+
+            return cdr_text_insert_run(t, i + 1, right);
+        }
+    }
+
+    return 0;   // index خارج از محدوده‌ی همه‌ی run هاست (نباید پیش بیاد)
+}
+
+
+static void cdr_text_run_init_default(
+    CDR_Text_Run *run,
+    char *text,
+    size_t length)
+{
+    memset(run, 0, sizeof(CDR_Text_Run));
+
+    run->text = text;
+    run->start_index = 0;
+    run->length = length;
+
+    run->font = NULL;
+
+    run->font_size = 12.0f;
+
+    run->weight = 400;
+
+    run->fill_color = (CDR_Color){0,0,0,255};
+}
+
+
+/* ---------- اعمال استایل روی یک بازه‌ی دلخواه از متن ---------- */
+
+int cdr_text_set_style_range(CDR_Text *t, size_t start, size_t length,
+                              const CDR_Text_Style *style)
+{
+    if (!t || !style || length == 0)
+        return 0;
+
+    size_t total_len = strlen(t->text);
+    if (start >= total_len)
+        return 0;
+
+    size_t end = start + length;
+    if (end > total_len)
+        end = total_len;
+
+    if (!cdr_text_split_run_at(t, start))
+        return 0;
+    if (!cdr_text_split_run_at(t, end))
+        return 0;
+
+    for (size_t i = 0; i < t->run_count; i++)
+    {
+        CDR_Text_Run *r = &t->runs[i];
+
+        if (r->start_index >= start && (r->start_index + r->length) <= end)
+        {
+            if (style->mask & CDR_STYLE_BOLD)      r->bold      = style->bold;
+            if (style->mask & CDR_STYLE_ITALIC)    r->italic    = style->italic;
+            if (style->mask & CDR_STYLE_UNDERLINE) r->underline = style->underline;
+            if (style->mask & CDR_STYLE_STRIKEOUT) r->strikeout = style->strikeout;
+            if (style->mask & CDR_STYLE_OVERLINE)  r->overline  = style->overline;
+            if (style->mask & CDR_STYLE_WEIGHT)    r->weight    = style->weight;
+            if (style->mask & CDR_STYLE_FONT_SIZE) r->font_size = style->font_size;
+
+            if (style->mask & CDR_STYLE_FONT_NAME)
+            {
+                free(r->font_name);
+                r->font_name = style->font_name ? cdr_strdup(style->font_name) : NULL;
+            }
+
+            if (style->mask & CDR_STYLE_FILL_COLOR) r->fill_color = style->fill_color;
+            if (style->mask & CDR_STYLE_H_SHIFT)    r->h_shift    = style->h_shift;
+            if (style->mask & CDR_STYLE_V_SHIFT)    r->v_shift    = style->v_shift;
+        }
+    }
+
+    return 1;
+}
+
+
+
+
+void cdr_text_free(CDR_Text *t)
+{
+    if (!t)
+        return;
+
+    if (t->runs)
+    {
+        for (size_t i = 0; i < t->run_count; i++)
+        {
+            free(t->runs[i].font_name);
+            free(t->runs[i].text_axes);
+            // توجه: run->text چیزی جدا از t->text نیست (اشاره‌گر داخل همون بافره)
+            // پس اینجا free نکنید، وگرنه double-free می‌شه
+        }
+        free(t->runs);
+        t->runs = NULL;
+    }
+
+    free(t->text);
+    t->text = NULL;
+    t->run_count = 0;
+}
+
 CDR_Object *cdr_text(
     CDR_Layer *layer,
     const char *text,
@@ -91,24 +276,40 @@ CDR_Object *cdr_text(
     float y)
 {
     CDR_Object *obj = cdr_object_add(layer, CDR_OBJ_TEXT);
-
     if (!obj)
         return NULL;
 
-    obj->data.text.text = cdr_strdup(text);
-    obj->data.text.x = x;
-    obj->data.text.y = y;
+    CDR_Text *t = &obj->data.text;
 
-    obj->data.text.font_name = NULL;
-    obj->data.text.font_size = 12.0f;
+    t->text = cdr_strdup(text);
+    if (!t->text)
+    {
+        // اینجا فرض بر اینه که cdr_object_add خودش obj رو مدیریت می‌کنه
+        // اگر لازم بود آزادسازی obj رو هم اضافه کن
+        return NULL;
+    }
 
-    obj->data.text.bold = 0;
-    obj->data.text.italic = 0;
-    obj->data.text.underline = 0;
+    t->x = x;
+    t->y = y;
+    // t->transform = cdr_transform_identity(); // اگر همچین تابعی دارید
+
+    size_t len = strlen(t->text);
+
+    t->runs = (CDR_Text_Run *)malloc(sizeof(CDR_Text_Run));
+    if (!t->runs)
+    {
+        free(t->text);
+        t->text = NULL;
+        return NULL;
+    }
+    t->run_count = 1;
+
+    // run متنش رو مستقل نگه می‌داره یا به t->text اشاره می‌کنه؟
+    // پیشنهاد: run->text = t->text (بدون strdup جدا) چون کل متن یکیه
+    cdr_text_run_init_default(&t->runs[0], t->text, len);
 
     return obj;
 }
-
 /* ----------------------------- bitmap ------------------------------- */
 
 CDR_Object *cdr_bitmap(

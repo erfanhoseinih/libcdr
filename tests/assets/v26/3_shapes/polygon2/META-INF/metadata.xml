@@ -17,8 +17,8 @@
             <dc:rights>
                 <rdf:Alt />
             </dc:rights>
-            <dc:identifier>63b2a6cf-68fb-416e-9cb9-803b6a686372</dc:identifier>
-            <xmpMM:InstanceID>63b2a6cf-68fb-416e-9cb9-803b6a686372</xmpMM:InstanceID>
+            <dc:identifier>45ed190f-bb77-4743-be5d-4e32f3ff197a</dc:identifier>
+            <xmpMM:InstanceID>45ed190f-bb77-4743-be5d-4e32f3ff197a</xmpMM:InstanceID>
             <xmpMM:DocumentID>d6e3ab30-6f10-4736-8d5f-52820ac11281</xmpMM:DocumentID>
             <xmp:Rating>0</xmp:Rating>
             <cdrinfo:FontsUsed>
@@ -88,7 +88,7 @@
                 <inEff:Distortion>0</inEff:Distortion>
             </cdrinfo:Effects>
             <cdrinfo:Objects rdf:parseType="Resource" xmlns:inObj="http://namespace.corel.com/cdr/metadata/1.0/objectInfo/">
-                <inObj:Total>2</inObj:Total>
+                <inObj:Total>1</inObj:Total>
                 <inObj:Group>0</inObj:Group>
                 <inObj:Curve>0</inObj:Curve>
                 <inObj:Rect>0</inObj:Rect>
@@ -101,7 +101,7 @@
                 <inObj:Guideline>0</inObj:Guideline>
                 <inObj:SymbolDefinitions>0</inObj:SymbolDefinitions>
                 <inObj:SymbolInstances>0</inObj:SymbolInstances>
-                <inObj:Text>2</inObj:Text>
+                <inObj:Text>1</inObj:Text>
             </cdrinfo:Objects>
             <cdrinfo:CurveInfo inCrv:MaxNodes="0" inCrv:Nodes="0" inCrv:Subpaths="0" xmlns:inCrv="http://namespace.corel.com/cdr/metadata/1.0/curveInfo/" />
             <cdrinfo:BitmapInfo rdf:parseType="Resource">
@@ -114,13 +114,13 @@
             </cdrinfo:BitmapInfo>
             <cdrinfo:TextInfo rdf:parseType="Resource" xmlns:inTxt="http://namespace.corel.com/cdr/metadata/1.0/textInfo/">
                 <inTxt:ParagraphText>0</inTxt:ParagraphText>
-                <inTxt:ArtisticText>2</inTxt:ArtisticText>
+                <inTxt:ArtisticText>1</inTxt:ArtisticText>
                 <inTxt:Frames>0</inTxt:Frames>
                 <inTxt:EmptyFrames>0</inTxt:EmptyFrames>
                 <inTxt:Paragraphs>0</inTxt:Paragraphs>
-                <inTxt:Lines>2</inTxt:Lines>
-                <inTxt:Words>2</inTxt:Words>
-                <inTxt:Characters>14</inTxt:Characters>
+                <inTxt:Lines>1</inTxt:Lines>
+                <inTxt:Words>1</inTxt:Words>
+                <inTxt:Characters>7</inTxt:Characters>
                 <inTxt:DocFormatterId>1800</inTxt:DocFormatterId>
                 <inTxt:Languages>
                     <rdf:Bag>
@@ -133,7 +133,7 @@
             </cdrinfo:Styles>
             <cdrinfo:FillInfo rdf:parseType="Resource" xmlns:inFill="http://namespace.corel.com/cdr/metadata/1.0/fillInfo/">
                 <inFill:None>0</inFill:None>
-                <inFill:Uniform>2</inFill:Uniform>
+                <inFill:Uniform>1</inFill:Uniform>
                 <inFill:Fountain>0</inFill:Fountain>
                 <inFill:Texture>0</inFill:Texture>
                 <inFill:Postscript>0</inFill:Postscript>
@@ -152,7 +152,7 @@
                 </inFill:SpotColors>
             </cdrinfo:FillInfo>
             <cdrinfo:OutlineInfo rdf:parseType="Resource" xmlns:inOtl="http://namespace.corel.com/cdr/metadata/1.0/outlineInfo/">
-                <inOtl:None>2</inOtl:None>
+                <inOtl:None>1</inOtl:None>
                 <inOtl:Solid>0</inOtl:Solid>
                 <inOtl:Dashed>0</inOtl:Dashed>
                 <inOtl:Enhanced>0</inOtl:Enhanced>
@@ -169,7 +169,7 @@
                     <rdf:Bag />
                 </inOtl:SpotColors>
             </cdrinfo:OutlineInfo>
-            <cdr:ClipRect rect:bottom="57200" rect:left="-495441" rect:right="462169" rect:top="771334" xmlns:rect="http://namespace.corel.com/cdr/metadata/1.0/rect/" />
+            <cdr:ClipRect rect:bottom="57200" rect:left="-495441" rect:right="331029" rect:top="293264" xmlns:rect="http://namespace.corel.com/cdr/metadata/1.0/rect/" />
             <cdrinfo:ColorInfo inClr:CmykProfileName="U.S. Web Coated (SWOP) v2" inClr:ColorMode="1" inClr:GrayscaleProfileName="Dot Gain 20%" inClr:RenderingIntent="1" inClr:RgbProfileName="sRGB IEC61966-2.1" xmlns:inClr="http://namespace.corel.com/cdr/metadata/1.0/colorInfo/" />
             <crl:OpenMetadata>
                 <rdf:Bag />

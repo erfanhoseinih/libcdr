@@ -1,18 +1,36 @@
-
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include FT_OUTLINE_H
+
 #include <fontconfig/fontconfig.h>
+#include <string.h>
+#include <stdlib.h>
+#include <sys/stat.h>
 
 #include "font.h"
-#include "cdr.h"
+#include "object.h"
+
+static const char *font_dirs[] =
+    {
+#ifdef _WIN32
+        "C:/Windows/Fonts",
+#else
+        "/usr/share/fonts",
+        "/usr/local/share/fonts",
+        "/usr/share/fonts/truetype",
+        "/usr/share/fonts/truetype/msttcorefonts",
+        "/mnt/c/Windows/Fonts", // WSL
+#endif
+        NULL};
+
+#include <sys/stat.h>
 
 static inline double svg_unit(double v)
 {
     return (v / 10000);
 }
 
-static void emit_point(GlyphCtx *ctx, double design_x, double design_y, char cmd)
+static void emit_point(CDR_Font_GlyphCtx *ctx, double design_x, double design_y, char cmd)
 {
     double local_x = ctx->anchor_x + ctx->pen_x_raw + design_x * ctx->scale;
     double local_y = ctx->anchor_y + design_y * ctx->scale;
@@ -28,21 +46,21 @@ static void emit_point(GlyphCtx *ctx, double design_x, double design_y, char cmd
 
 static int gly_move_to(const FT_Vector *to, void *user)
 {
-    GlyphCtx *ctx = (GlyphCtx *)user;
+    CDR_Font_GlyphCtx *ctx = (CDR_Font_GlyphCtx *)user;
     emit_point(ctx, to->x, to->y, 'M');
     return 0;
 }
 
 static int gly_line_to(const FT_Vector *to, void *user)
 {
-    GlyphCtx *ctx = (GlyphCtx *)user;
+    CDR_Font_GlyphCtx *ctx = (CDR_Font_GlyphCtx *)user;
     emit_point(ctx, to->x, to->y, 'L');
     return 0;
 }
 
 static int gly_conic_to(const FT_Vector *control, const FT_Vector *to, void *user)
 {
-    GlyphCtx *ctx = (GlyphCtx *)user;
+    CDR_Font_GlyphCtx *ctx = (CDR_Font_GlyphCtx *)user;
 
     double local_cx = ctx->anchor_x + ctx->pen_x_raw + control->x * ctx->scale;
     double local_cy = ctx->anchor_y + control->y * ctx->scale;
@@ -62,7 +80,7 @@ static int gly_conic_to(const FT_Vector *control, const FT_Vector *to, void *use
 
 static int gly_cubic_to(const FT_Vector *c1, const FT_Vector *c2, const FT_Vector *to, void *user)
 {
-    GlyphCtx *ctx = (GlyphCtx *)user;
+    CDR_Font_GlyphCtx *ctx = (CDR_Font_GlyphCtx *)user;
 
     double lx1 = ctx->anchor_x + ctx->pen_x_raw + c1->x * ctx->scale;
     double ly1 = ctx->anchor_y + c1->y * ctx->scale;
@@ -113,20 +131,6 @@ static int find_font_file(const char *family, int bold, int italic, char *out_pa
     FcConfigDestroy(config);
     return ok;
 }
-static const char *font_dirs[] =
-    {
-#ifdef _WIN32
-        "C:/Windows/Fonts",
-#else
-        "/usr/share/fonts",
-        "/usr/local/share/fonts",
-        "/usr/share/fonts/truetype",
-        "/usr/share/fonts/truetype/msttcorefonts",
-        "/mnt/c/Windows/Fonts", // WSL
-#endif
-        NULL};
-
-#include <sys/stat.h>
 
 static int file_exists(const char *path)
 {
@@ -170,56 +174,122 @@ static int find_font_by_name(const char *family,
     return 0;
 }
 
-int cdr_font_open(const CDR_Text *text,
-                  FT_Library *library,
-                  FT_Face *face)
+int cdr_font_open(
+    const CDR_Text_Run *run,
+    FT_Library *library,
+    FT_Face *face)
 {
-    char font_path[1024];
+    printf("\n========== cdr_font_open ==========\n");
 
-    if (!find_font_by_name(text->font_name, font_path, sizeof(font_path)))
+    printf("font_name=%s\n",
+           run->font_name);
+
+
+    if (!run || !run->font_name)
     {
-        if (!find_font_file(text->font_name,
-                            text->bold,
-                            text->italic,
-                            font_path,
-                            sizeof(font_path)))
-            return 0;
+        printf("NO FONT NAME\n");
+        return 0;
     }
 
-    if (FT_Init_FreeType(library))
-        return 0;
 
-    if (FT_New_Face(*library, font_path, 0, face))
+    char font_path[1024];
+
+
+    if (!find_font_by_name(
+            run->font_name,
+            font_path,
+            sizeof(font_path)))
     {
+
+        printf("fontconfig failed, fallback\n");
+
+
+        if (!find_font_file(
+                run->font_name,
+                run->weight >= 700,
+                run->italic,
+                font_path,
+                sizeof(font_path)))
+        {
+            printf("FONT NOT FOUND\n");
+            return 0;
+        }
+    }
+
+
+    printf("FONT PATH:\n%s\n", font_path);
+
+
+
+    if (FT_Init_FreeType(library))
+    {
+        printf("FT INIT FAILED\n");
+        return 0;
+    }
+
+
+
+    if (FT_New_Face(
+            *library,
+            font_path,
+            0,
+            face))
+    {
+        printf("FT NEW FACE FAILED\n");
+
         FT_Done_FreeType(*library);
         return 0;
     }
 
+
+    printf("FACE OK\n");
+
+    printf("family=%s\n",
+           (*face)->family_name);
+
+    printf("style=%s\n",
+           (*face)->style_name);
+
+    // printf("units=%ld\n",
+    //        (*face)->units_per_EM);
+
+
     return 1;
 }
+
+ 
+
 void cdr_font_close(FT_Library library,
                     FT_Face face)
 {
     FT_Done_Face(face);
     FT_Done_FreeType(library);
 }
-void cdr_font_init_context(GlyphCtx *ctx,
-                           FILE *f,
-                           const CDR_Text *text,
-                           const CDR_Transform *tr,
-                           double page_w,
-                           double page_h,
-                           FT_Face face)
+
+void cdr_font_init_context(
+    CDR_Font_GlyphCtx *ctx,
+    FILE *f,
+    const CDR_Text_Run *run,
+    const CDR_Text *text,
+    const CDR_Transform *tr,
+    double page_w,
+    double page_h,
+    FT_Face face,
+    double pen_x)
 {
     double units = face->units_per_EM;
+
     if (units <= 0)
         units = 1000.0;
 
-    double font_size_raw = text->font_size * 254.0;
-    double scale = font_size_raw / units * 55;
+    double font_size_raw =
+        run->font_size * 254.0;
 
     ctx->f = f;
-    ctx->scale = scale;
+
+    ctx->scale =
+        font_size_raw / units * 55;
+
     ctx->pen_x_raw = 0.0;
 
     ctx->anchor_x = text->x;
@@ -235,12 +305,13 @@ void cdr_font_init_context(GlyphCtx *ctx,
     ctx->ox = page_w / 2.0;
     ctx->oy = page_h / 2.0;
 
-    ctx->text = text->text;
+    ctx->text = run->text;
+    ctx->text_length = run->length;
 }
 
-void cdr_font_write_svg_path(
+double cdr_font_write_svg_path(
     FT_Face face,
-    GlyphCtx *ctx)
+    CDR_Font_GlyphCtx *ctx)
 {
     FT_Outline_Funcs funcs =
         {
@@ -251,153 +322,59 @@ void cdr_font_write_svg_path(
             .shift = 0,
             .delta = 0};
 
-    for (const unsigned char *p = (const unsigned char *)ctx->text; *p; ++p)
+    double start_x = ctx->pen_x_raw;
+
+    size_t len = ctx->text_length;
+
+    for (size_t i = 0; i < len; i++)
     {
-        FT_UInt glyph = FT_Get_Char_Index(face, *p);
+        unsigned char c = ctx->text[i];
+
+        FT_UInt glyph =
+            FT_Get_Char_Index(face, c);
 
         if (!glyph)
             continue;
 
-        if (FT_Load_Glyph(face, glyph, FT_LOAD_NO_SCALE))
+        if (FT_Load_Glyph(
+                face,
+                glyph,
+                FT_LOAD_NO_SCALE))
             continue;
 
-        FT_Outline_Decompose(&face->glyph->outline,
-                             &funcs,
-                             ctx);
+        FT_Outline_Decompose(
+            &face->glyph->outline,
+            &funcs,
+            ctx);
 
-        ctx->pen_x_raw += face->glyph->advance.x * ctx->scale;
+        ctx->pen_x_raw +=
+            face->glyph->advance.x * ctx->scale;
     }
+
+    return ctx->pen_x_raw - start_x;
+}
+
+int cdr_font_init(FT_Library *library)
+{
+    if (!library)
+        return 0;
+
+    *library = NULL;
+
+    FT_Error err = FT_Init_FreeType(library);
+
+    return err == 0;
 }
 
 
+int cdr_font_done(FT_Library *library)
+{
+    if (!library || !*library)
+        return 0;
 
+    FT_Error err = FT_Done_FreeType(*library);
 
+    *library = NULL;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// static int cdr_font_try_embedded(CDR_Context *context, const char *font_name,
-//                                  int bold, int italic, FT_Face *out_face)
-// {
-//     for (size_t i = 0; i < context->embed_count; i++)
-//     {
-//         CDR_Context_Embed *embed = &context->embeds[i];
-
-//         if (!embed->font_data || embed->font_size == 0)
-//             continue;
-
-//         FT_Face face;
-//         // نکته‌ی مهم: FreeType داده رو کپی نمی‌کنه، فقط pointer نگه می‌داره؛
-//         // پس embed->font_data باید تا وقتی face بسته نشده زنده بمونه.
-//         if (FT_New_Memory_Face(context->ft_library,
-//                                embed->font_data, (FT_Long)embed->font_size,
-//                                0, &face) != 0)
-//             continue;
-
-//         int name_match = face->family_name &&
-//                          strcasecmp(face->family_name, font_name) == 0;
-
-//         if (!name_match)
-//         {
-//             FT_Done_Face(face);
-//             continue;
-//         }
-
-//         *out_face = face;
-//         return 1;
-//     }
-
-//     return 0;
-// }
-
-// static int cdr_font_try_system(CDR_Context *context, const char *font_name,
-//                                int bold, int italic, FT_Face *out_face)
-// {
-//     char font_path[1024];
-
-//     if (!find_font_by_name(font_name, font_path, sizeof(font_path)))
-//     {
-//         if (!find_font_file(font_name, bold, italic, font_path, sizeof(font_path)))
-//             return 0;
-//     }
-
-//     if (FT_New_Face(context->ft_library, font_path, 0, out_face) != 0)
-//         return 0;
-
-//     return 1;
-// }
-
-// /* تابع اصلی با cache: اول توی context->fonts دنبال میگرده،
-//  * اگه پیدا نشد، اول embedded امتحان می‌کنه، بعد سیستم، و نتیجه رو cache می‌کنه */
-// CDR_Font *cdr_font_get(CDR_Context *context, const char *font_name,
-//                        int bold, int italic)
-// {
-//     // ۱. جستجو در cache
-//     for (size_t i = 0; i < context->font_count; i++)
-//     {
-//         CDR_Font *f = &context->fonts[i];
-//         if (strcasecmp(f->family_name, font_name) == 0 &&
-//             f->bold == bold && f->italic == italic)
-//             return f;
-//     }
-
-//     // ۲. اول تلاش برای فونت embedded
-//     FT_Face face = NULL;
-//     int is_embedded = cdr_font_try_embedded(context, font_name, bold, italic, &face);
-
-//     // ۳. اگه نبود، fallback به فونت سیستمی
-//     if (!is_embedded)
-//     {
-//         if (!cdr_font_try_system(context, font_name, bold, italic, &face))
-//             return NULL; // هیچ‌جا پیدا نشد
-//     }
-
-//     // ۴. grow آرایه‌ی cache
-//     if (context->font_count == context->font_capacity)
-//     {
-//         size_t new_capacity = context->font_capacity ? context->font_capacity * 2 : 4;
-//         CDR_Font *tmp = realloc(context->fonts, new_capacity * sizeof(CDR_Font));
-//         if (!tmp)
-//         {
-//             FT_Done_Face(face);
-//             return NULL;
-//         }
-//         context->fonts = tmp;
-//         context->font_capacity = new_capacity;
-//     }
-
-//     CDR_Font *entry = &context->fonts[context->font_count++];
-//     entry->family_name = strdup(font_name);
-//     entry->face = face;
-//     entry->is_embedded = is_embedded;
-//     entry->bold = bold;
-//     entry->italic = italic;
-
-//     return entry;
-// }
+    return err == 0;
+}

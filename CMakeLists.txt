@@ -8,7 +8,6 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 
 set(LIBCDR_SOURCES
 
-    src/api/convert.c
     src/api/document.c
     src/api/layer.c
     src/api/load.c
@@ -16,6 +15,17 @@ set(LIBCDR_SOURCES
     src/api/page.c
     src/api/save.c
     src/api/style.c
+
+    
+    src/builder/builder_bitmap.c
+    src/builder/builder_common.c
+    src/builder/builder_curve.c
+    src/builder/builder_ellipse.c
+    src/builder/builder_polygon.c
+    src/builder/builder_rect.c
+    src/builder/builder_style.c
+    src/builder/builder_text.c
+    src/builder/builder.c
 
     src/codec/deflate/deflate.c
     src/codec/json/json.c
@@ -34,7 +44,7 @@ set(LIBCDR_SOURCES
 
     src/debug/debug.c
 
-    src/export/pdf.c
+    # src/export/pdf.c
     src/export/svg.c
 
     src/font/font.c
@@ -54,7 +64,7 @@ set(LIBCDR_SOURCES
     src/parser/parser_font_table.c
     src/parser/parser_metadata.c
     src/parser/parser.c
-    src/parser/root_loader.c
+  
 
 
     src/utils/tokens.c
@@ -64,6 +74,7 @@ set(LIBCDR_SOURCES
     src/writer/writer.c
   
 )
+
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(FREETYPE REQUIRED freetype2)
 pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
@@ -76,7 +87,9 @@ add_library(cdr STATIC ${LIBCDR_SOURCES})
 target_include_directories(cdr
     PUBLIC
         ${PROJECT_SOURCE_DIR}/include
+        ${PROJECT_SOURCE_DIR}/include/cdr
         ${PROJECT_SOURCE_DIR}/src
+        ${PROJECT_SOURCE_DIR}/src/builder
         ${PROJECT_SOURCE_DIR}/src/codec
         ${PROJECT_SOURCE_DIR}/src/color
         ${PROJECT_SOURCE_DIR}/src/context

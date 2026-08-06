@@ -15,8 +15,7 @@
 #include "tokens.h"
 
 #include "parser.h"
-
-#include "root_loader.h"
+ 
 #include "parser_chunks.h"
 #include "parser_metadata.h"
 #include "parser_embed.h"
