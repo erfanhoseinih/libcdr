@@ -1,6 +1,7 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include FT_OUTLINE_H
+#include FT_MULTIPLE_MASTERS_H   
 
 #include <fontconfig/fontconfig.h>
 #include <string.h>
@@ -173,17 +174,11 @@ static int find_font_by_name(const char *family,
 
     return 0;
 }
-
 int cdr_font_open(
     const CDR_Text_Run *run,
     FT_Library *library,
     FT_Face *face)
 {
-    printf("\n========== cdr_font_open ==========\n");
-
-    printf("font_name=%s\n",
-           run->font_name);
-
 
     if (!run || !run->font_name)
     {
@@ -191,9 +186,7 @@ int cdr_font_open(
         return 0;
     }
 
-
     char font_path[1024];
-
 
     if (!find_font_by_name(
             run->font_name,
@@ -202,7 +195,6 @@ int cdr_font_open(
     {
 
         printf("fontconfig failed, fallback\n");
-
 
         if (!find_font_file(
                 run->font_name,
@@ -216,18 +208,11 @@ int cdr_font_open(
         }
     }
 
-
-    printf("FONT PATH:\n%s\n", font_path);
-
-
-
     if (FT_Init_FreeType(library))
     {
         printf("FT INIT FAILED\n");
         return 0;
     }
-
-
 
     if (FT_New_Face(
             *library,
@@ -240,24 +225,39 @@ int cdr_font_open(
         FT_Done_FreeType(*library);
         return 0;
     }
+   /* اعمال axes روی instance فونت (variable fonts) */
+    if (run->text_axes && run->text_axis_count > 0 &&
+        FT_HAS_MULTIPLE_MASTERS(*face))
+    {
+        FT_MM_Var *mm_var = NULL;
 
+        if (FT_Get_MM_Var(*face, &mm_var) == 0)
+        {
+            FT_Fixed *coords = malloc(sizeof(FT_Fixed) * mm_var->num_axis);
 
-    printf("FACE OK\n");
+            for (FT_UInt i = 0; i < mm_var->num_axis; i++)
+            {
+                coords[i] = mm_var->axis[i].def;
 
-    printf("family=%s\n",
-           (*face)->family_name);
+                for (size_t j = 0; j < run->text_axis_count; j++)
+                {
+                    if (run->text_axes[j].tag == (uint32_t)mm_var->axis[i].tag)
+                    {
+                        coords[i] = (FT_Fixed)(run->text_axes[j].current_value * 65536.0);
+                        break;
+                    }
+                }
+            }
 
-    printf("style=%s\n",
-           (*face)->style_name);
+            FT_Set_Var_Design_Coordinates(*face, mm_var->num_axis, coords);
 
-    // printf("units=%ld\n",
-    //        (*face)->units_per_EM);
-
+            free(coords);
+            FT_Done_MM_Var(*library, mm_var);
+        }
+    }
 
     return 1;
 }
-
- 
 
 void cdr_font_close(FT_Library library,
                     FT_Face face)
@@ -265,6 +265,7 @@ void cdr_font_close(FT_Library library,
     FT_Done_Face(face);
     FT_Done_FreeType(library);
 }
+
 
 void cdr_font_init_context(
     CDR_Font_GlyphCtx *ctx,
@@ -365,7 +366,6 @@ int cdr_font_init(FT_Library *library)
 
     return err == 0;
 }
-
 
 int cdr_font_done(FT_Library *library)
 {

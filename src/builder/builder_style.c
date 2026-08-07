@@ -112,27 +112,27 @@ void cdr_builder_style(
     switch (obj_type)
     {
     case CDR_OBJ_RECT:
-        styles = &src_obj->loda.data.rect.styles;
+        styles = src_obj->loda.data.rect.styles;
         break;
 
     case CDR_OBJ_ELLIPSE:
-        styles = &src_obj->loda.data.ellipse.styles;
+        styles = src_obj->loda.data.ellipse.styles;
         break;
 
     case CDR_OBJ_CURVE:
-        styles = &src_obj->loda.data.curve.styles;
+        styles = src_obj->loda.data.curve.styles;
         break;
 
     case CDR_OBJ_TEXT:
-        styles = &src_obj->loda.data.text.styles;
+        styles = src_obj->loda.data.text.styles;
         break;
 
     case CDR_OBJ_BITMAP:
-        styles = &src_obj->loda.data.bitmap.styles;
+        styles = src_obj->loda.data.bitmap.styles;
         break;
 
     case CDR_OBJ_POLYGON:
-        styles = &src_obj->loda.data.polygon.styles;
+        styles = src_obj->loda.data.polygon.styles;
         break;
 
     case CDR_OBJ_UNKNOWN:
@@ -141,7 +141,7 @@ void cdr_builder_style(
     }
 
     if (!styles)
-        return;   /* آبجکت ناشناخته یا فاقد styles → کاری نکن */
+        return; /* آبجکت ناشناخته یا فاقد styles → کاری نکن */
 
     CDR_Fill_Style fill = cdr_get_fill_style(styles, color_ctx);
 
@@ -179,6 +179,7 @@ int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *obj, float pag
     t->m[1] = b;
     t->m[2] = c;
     t->m[3] = d;
+
     t->m[4] = posX;
     t->m[5] = posY;
     t->has_matrix = 1;
@@ -218,6 +219,12 @@ int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *obj, float pag
     double angle_rad = atan2(norm_b, norm_a);
     double angle_deg = angle_rad * 180.0 / M_PI;
     t->rotation = angle_deg;
+
+    ////////////////////
+
+ 
+    // t->m[4] = (page_w * 0.5) + (obj->obbx.xmin) ; 
+    // t->m[5] = (page_h * 0.5) - (obj->obbx.ymin)  ;
 
     return 1;
 }

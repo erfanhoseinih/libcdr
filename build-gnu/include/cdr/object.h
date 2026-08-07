@@ -136,7 +136,8 @@ typedef struct
     int underline;
     int strikeout;
     int overline;
-    int weight;
+    int weight;      // از axis wght مشتق می‌شه (یا mask استاتیک)
+    int stretch;    // از axis wdth مشتق می‌شه، به‌صورت درصد (مثلاً 100.0 = normal)
 
     float h_shift;
     float v_shift;
@@ -159,8 +160,6 @@ typedef struct CDR_Text
 
     float x;
     float y;
-
- 
 
 } CDR_Text;
 
@@ -280,9 +279,6 @@ int cdr_text_set_style_range(CDR_Text *t, size_t start, size_t length,
                              const CDR_Text_Style *style);
 
 void cdr_text_free(CDR_Text *t);
-
-
-
 
 CDR_Object *cdr_bitmap(
     CDR_Layer *layer,

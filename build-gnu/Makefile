@@ -948,29 +948,221 @@ src/debug/debug.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/debug/debug.c.s
 .PHONY : src/debug/debug.c.s
 
-src/export/svg.o: src/export/svg.c.o
-.PHONY : src/export/svg.o
+src/export/pdf/pdf.o: src/export/pdf/pdf.c.o
+.PHONY : src/export/pdf/pdf.o
 
 # target to build an object file
-src/export/svg.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg.c.o
-.PHONY : src/export/svg.c.o
+src/export/pdf/pdf.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.o
+.PHONY : src/export/pdf/pdf.c.o
 
-src/export/svg.i: src/export/svg.c.i
-.PHONY : src/export/svg.i
+src/export/pdf/pdf.i: src/export/pdf/pdf.c.i
+.PHONY : src/export/pdf/pdf.i
 
 # target to preprocess a source file
-src/export/svg.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg.c.i
-.PHONY : src/export/svg.c.i
+src/export/pdf/pdf.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.i
+.PHONY : src/export/pdf/pdf.c.i
 
-src/export/svg.s: src/export/svg.c.s
-.PHONY : src/export/svg.s
+src/export/pdf/pdf.s: src/export/pdf/pdf.c.s
+.PHONY : src/export/pdf/pdf.s
 
 # target to generate assembly for a file
-src/export/svg.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg.c.s
-.PHONY : src/export/svg.c.s
+src/export/pdf/pdf.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.s
+.PHONY : src/export/pdf/pdf.c.s
+
+src/export/svg/svg.o: src/export/svg/svg.c.o
+.PHONY : src/export/svg/svg.o
+
+# target to build an object file
+src/export/svg/svg.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg.c.o
+.PHONY : src/export/svg/svg.c.o
+
+src/export/svg/svg.i: src/export/svg/svg.c.i
+.PHONY : src/export/svg/svg.i
+
+# target to preprocess a source file
+src/export/svg/svg.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg.c.i
+.PHONY : src/export/svg/svg.c.i
+
+src/export/svg/svg.s: src/export/svg/svg.c.s
+.PHONY : src/export/svg/svg.s
+
+# target to generate assembly for a file
+src/export/svg/svg.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg.c.s
+.PHONY : src/export/svg/svg.c.s
+
+src/export/svg/svg_common.o: src/export/svg/svg_common.c.o
+.PHONY : src/export/svg/svg_common.o
+
+# target to build an object file
+src/export/svg/svg_common.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_common.c.o
+.PHONY : src/export/svg/svg_common.c.o
+
+src/export/svg/svg_common.i: src/export/svg/svg_common.c.i
+.PHONY : src/export/svg/svg_common.i
+
+# target to preprocess a source file
+src/export/svg/svg_common.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_common.c.i
+.PHONY : src/export/svg/svg_common.c.i
+
+src/export/svg/svg_common.s: src/export/svg/svg_common.c.s
+.PHONY : src/export/svg/svg_common.s
+
+# target to generate assembly for a file
+src/export/svg/svg_common.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_common.c.s
+.PHONY : src/export/svg/svg_common.c.s
+
+src/export/svg/svg_ellipse.o: src/export/svg/svg_ellipse.c.o
+.PHONY : src/export/svg/svg_ellipse.o
+
+# target to build an object file
+src/export/svg/svg_ellipse.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_ellipse.c.o
+.PHONY : src/export/svg/svg_ellipse.c.o
+
+src/export/svg/svg_ellipse.i: src/export/svg/svg_ellipse.c.i
+.PHONY : src/export/svg/svg_ellipse.i
+
+# target to preprocess a source file
+src/export/svg/svg_ellipse.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_ellipse.c.i
+.PHONY : src/export/svg/svg_ellipse.c.i
+
+src/export/svg/svg_ellipse.s: src/export/svg/svg_ellipse.c.s
+.PHONY : src/export/svg/svg_ellipse.s
+
+# target to generate assembly for a file
+src/export/svg/svg_ellipse.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_ellipse.c.s
+.PHONY : src/export/svg/svg_ellipse.c.s
+
+src/export/svg/svg_image.o: src/export/svg/svg_image.c.o
+.PHONY : src/export/svg/svg_image.o
+
+# target to build an object file
+src/export/svg/svg_image.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_image.c.o
+.PHONY : src/export/svg/svg_image.c.o
+
+src/export/svg/svg_image.i: src/export/svg/svg_image.c.i
+.PHONY : src/export/svg/svg_image.i
+
+# target to preprocess a source file
+src/export/svg/svg_image.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_image.c.i
+.PHONY : src/export/svg/svg_image.c.i
+
+src/export/svg/svg_image.s: src/export/svg/svg_image.c.s
+.PHONY : src/export/svg/svg_image.s
+
+# target to generate assembly for a file
+src/export/svg/svg_image.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_image.c.s
+.PHONY : src/export/svg/svg_image.c.s
+
+src/export/svg/svg_path.o: src/export/svg/svg_path.c.o
+.PHONY : src/export/svg/svg_path.o
+
+# target to build an object file
+src/export/svg/svg_path.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_path.c.o
+.PHONY : src/export/svg/svg_path.c.o
+
+src/export/svg/svg_path.i: src/export/svg/svg_path.c.i
+.PHONY : src/export/svg/svg_path.i
+
+# target to preprocess a source file
+src/export/svg/svg_path.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_path.c.i
+.PHONY : src/export/svg/svg_path.c.i
+
+src/export/svg/svg_path.s: src/export/svg/svg_path.c.s
+.PHONY : src/export/svg/svg_path.s
+
+# target to generate assembly for a file
+src/export/svg/svg_path.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_path.c.s
+.PHONY : src/export/svg/svg_path.c.s
+
+src/export/svg/svg_polygon.o: src/export/svg/svg_polygon.c.o
+.PHONY : src/export/svg/svg_polygon.o
+
+# target to build an object file
+src/export/svg/svg_polygon.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_polygon.c.o
+.PHONY : src/export/svg/svg_polygon.c.o
+
+src/export/svg/svg_polygon.i: src/export/svg/svg_polygon.c.i
+.PHONY : src/export/svg/svg_polygon.i
+
+# target to preprocess a source file
+src/export/svg/svg_polygon.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_polygon.c.i
+.PHONY : src/export/svg/svg_polygon.c.i
+
+src/export/svg/svg_polygon.s: src/export/svg/svg_polygon.c.s
+.PHONY : src/export/svg/svg_polygon.s
+
+# target to generate assembly for a file
+src/export/svg/svg_polygon.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_polygon.c.s
+.PHONY : src/export/svg/svg_polygon.c.s
+
+src/export/svg/svg_rect.o: src/export/svg/svg_rect.c.o
+.PHONY : src/export/svg/svg_rect.o
+
+# target to build an object file
+src/export/svg/svg_rect.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_rect.c.o
+.PHONY : src/export/svg/svg_rect.c.o
+
+src/export/svg/svg_rect.i: src/export/svg/svg_rect.c.i
+.PHONY : src/export/svg/svg_rect.i
+
+# target to preprocess a source file
+src/export/svg/svg_rect.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_rect.c.i
+.PHONY : src/export/svg/svg_rect.c.i
+
+src/export/svg/svg_rect.s: src/export/svg/svg_rect.c.s
+.PHONY : src/export/svg/svg_rect.s
+
+# target to generate assembly for a file
+src/export/svg/svg_rect.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_rect.c.s
+.PHONY : src/export/svg/svg_rect.c.s
+
+src/export/svg/svg_text.o: src/export/svg/svg_text.c.o
+.PHONY : src/export/svg/svg_text.o
+
+# target to build an object file
+src/export/svg/svg_text.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_text.c.o
+.PHONY : src/export/svg/svg_text.c.o
+
+src/export/svg/svg_text.i: src/export/svg/svg_text.c.i
+.PHONY : src/export/svg/svg_text.i
+
+# target to preprocess a source file
+src/export/svg/svg_text.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_text.c.i
+.PHONY : src/export/svg/svg_text.c.i
+
+src/export/svg/svg_text.s: src/export/svg/svg_text.c.s
+.PHONY : src/export/svg/svg_text.s
+
+# target to generate assembly for a file
+src/export/svg/svg_text.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/svg/svg_text.c.s
+.PHONY : src/export/svg/svg_text.c.s
 
 src/font/font.o: src/font/font.c.o
 .PHONY : src/font/font.o
@@ -995,6 +1187,30 @@ src/font/font.s: src/font/font.c.s
 src/font/font.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font.c.s
 .PHONY : src/font/font.c.s
+
+src/font/font_axes.o: src/font/font_axes.c.o
+.PHONY : src/font/font_axes.o
+
+# target to build an object file
+src/font/font_axes.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_axes.c.o
+.PHONY : src/font/font_axes.c.o
+
+src/font/font_axes.i: src/font/font_axes.c.i
+.PHONY : src/font/font_axes.i
+
+# target to preprocess a source file
+src/font/font_axes.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_axes.c.i
+.PHONY : src/font/font_axes.c.i
+
+src/font/font_axes.s: src/font/font_axes.c.s
+.PHONY : src/font/font_axes.s
+
+# target to generate assembly for a file
+src/font/font_axes.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_axes.c.s
+.PHONY : src/font/font_axes.c.s
 
 src/image/png_write.o: src/image/png_write.c.o
 .PHONY : src/image/png_write.o
@@ -1558,12 +1774,39 @@ help:
 	@echo "... src/debug/debug.o"
 	@echo "... src/debug/debug.i"
 	@echo "... src/debug/debug.s"
-	@echo "... src/export/svg.o"
-	@echo "... src/export/svg.i"
-	@echo "... src/export/svg.s"
+	@echo "... src/export/pdf/pdf.o"
+	@echo "... src/export/pdf/pdf.i"
+	@echo "... src/export/pdf/pdf.s"
+	@echo "... src/export/svg/svg.o"
+	@echo "... src/export/svg/svg.i"
+	@echo "... src/export/svg/svg.s"
+	@echo "... src/export/svg/svg_common.o"
+	@echo "... src/export/svg/svg_common.i"
+	@echo "... src/export/svg/svg_common.s"
+	@echo "... src/export/svg/svg_ellipse.o"
+	@echo "... src/export/svg/svg_ellipse.i"
+	@echo "... src/export/svg/svg_ellipse.s"
+	@echo "... src/export/svg/svg_image.o"
+	@echo "... src/export/svg/svg_image.i"
+	@echo "... src/export/svg/svg_image.s"
+	@echo "... src/export/svg/svg_path.o"
+	@echo "... src/export/svg/svg_path.i"
+	@echo "... src/export/svg/svg_path.s"
+	@echo "... src/export/svg/svg_polygon.o"
+	@echo "... src/export/svg/svg_polygon.i"
+	@echo "... src/export/svg/svg_polygon.s"
+	@echo "... src/export/svg/svg_rect.o"
+	@echo "... src/export/svg/svg_rect.i"
+	@echo "... src/export/svg/svg_rect.s"
+	@echo "... src/export/svg/svg_text.o"
+	@echo "... src/export/svg/svg_text.i"
+	@echo "... src/export/svg/svg_text.s"
 	@echo "... src/font/font.o"
 	@echo "... src/font/font.i"
 	@echo "... src/font/font.s"
+	@echo "... src/font/font_axes.o"
+	@echo "... src/font/font_axes.i"
+	@echo "... src/font/font_axes.s"
 	@echo "... src/image/png_write.o"
 	@echo "... src/image/png_write.i"
 	@echo "... src/image/png_write.s"

@@ -76,6 +76,8 @@ CMakeFiles/cdr.dir/src/font/font.c.o: \
  /usr/include/freetype2/freetype/ftmoderr.h \
  /usr/include/freetype2/freetype/fterrdef.h \
  /usr/include/freetype2/freetype/ftoutln.h \
+ /usr/include/freetype2/freetype/ftmm.h \
+ /usr/include/freetype2/freetype/t1tables.h \
  /usr/include/fontconfig/fontconfig.h \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \

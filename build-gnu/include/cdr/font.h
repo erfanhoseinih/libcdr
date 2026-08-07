@@ -13,6 +13,8 @@ struct FT_FaceRec_;
 typedef struct FT_FaceRec_ *FT_Face;
 typedef struct FT_LibraryRec_ *FT_Library;
 
+#define CDR_FONT_AXIS_MAX_HINT 8
+
 typedef struct CDR_Font
 {
     char *family_name;
@@ -75,5 +77,7 @@ double cdr_font_write_svg_path(
 int cdr_font_init(FT_Library *library);
 
 int cdr_font_done(FT_Library *library);
+
+int cdr_font_axes_parse(const char *raw, CDR_Text_Axis **out_axes);
 
 #endif

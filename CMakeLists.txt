@@ -44,9 +44,20 @@ set(LIBCDR_SOURCES
 
     src/debug/debug.c
 
-    # src/export/pdf.c
-    src/export/svg.c
+    
+    src/export/svg/svg_common.c
+    src/export/svg/svg_ellipse.c
+    src/export/svg/svg_image.c
+    src/export/svg/svg_path.c
+    src/export/svg/svg_polygon.c
+    src/export/svg/svg_rect.c
+    src/export/svg/svg_text.c
+    src/export/svg/svg.c
 
+    src/export/pdf/pdf.c
+
+
+    src/font/font_axes.c
     src/font/font.c
 
     src/image/png_write.c

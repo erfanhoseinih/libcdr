@@ -349,7 +349,7 @@ static void print_object(CDR_Object *obj, int indent)
                    " len=" C_YELLOW "%zu" C_RESET
                    " font=" C_GREEN "\"%s\"" C_RESET
                    " size=" C_YELLOW "%.2f" C_RESET
-                   " bold=%d italic=%d underline=%d strikeout=%d overline=%d weight=%d\n",
+                   " bold=%d italic=%d underline=%d strikeout=%d overline=%d weight=%d stretch=%d\n",
                    i,
                    (int)r->length, r->text ? r->text : "",
                    r->start_index,
@@ -361,9 +361,35 @@ static void print_object(CDR_Object *obj, int indent)
                    r->underline,
                    r->strikeout,
                    r->overline,
-                   r->weight);
-        }
+                   r->weight,
+                   r->stretch);
 
+            if (r->text_axis_count > 0 && r->text_axes)
+            {
+                printf("        axes=" C_YELLOW "%zu" C_RESET "\n", r->text_axis_count);
+
+                for (size_t a = 0; a < r->text_axis_count; a++)
+                {
+                    CDR_Text_Axis *ax = &r->text_axes[a];
+
+                    printf("          [%zu] tag=" C_GREEN "\"%s\"" C_RESET
+                           " (0x%08X)"
+                           " flag=%d"
+                           " min=" C_YELLOW "%.2f" C_RESET
+                           " default=" C_YELLOW "%.2f" C_RESET
+                           " max=" C_YELLOW "%.2f" C_RESET
+                           " current=" C_YELLOW "%.2f" C_RESET "\n",
+                           a,
+                           ax->tag_str,
+                           ax->tag,
+                           ax->flag,
+                           ax->min_value,
+                           ax->default_value,
+                           ax->max_value,
+                           ax->current_value);
+                }
+            }
+        }
         break;
     }
 
