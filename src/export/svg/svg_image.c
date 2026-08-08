@@ -1,4 +1,4 @@
- 
+
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,7 +9,6 @@
 #include "cdr.h"
 #include "svg_common.h"
 #include "png_write.h"
-
 
 static char *base64_encode(const unsigned char *data, size_t input_length, size_t *output_length)
 {
@@ -243,6 +242,47 @@ static unsigned char *bitmap_to_png(const unsigned char *pixels,
     return buf.data;
 }
 
+
+
+static void cdr_bitmap_local_size(CDR_Object *obj, double *w_local, double *h_local)
+{
+ CDR_Bitmap *bmp = &obj->data.bitmap;
+
+    *w_local = fabs(svg_unit(bmp->display_height));
+    *h_local = fabs(svg_unit(bmp->display_width));
+}
+
+void write_svg_image_transform(FILE *f, CDR_Object *obj)
+{
+    CDR_Transform *t = &obj->transform;
+
+    double w_local, h_local;
+    cdr_bitmap_local_size(obj, &w_local, &h_local);
+
+    double a = t->m[0];
+    double b = t->m[1];
+    double c = t->m[2];
+    double d = t->m[3];
+
+    double cx = svg_unit(t->x);
+    double cy = g_page_h - svg_unit(t->y);
+
+    double half_w = w_local / 2.0;
+    double half_h = h_local / 2.0;
+
+    double e = cx - (a * half_w + c * half_h);
+    double ff = cy - (b * half_w + d * half_h);
+
+    if (fabs(a - 1.0) < 1e-9 && fabs(b) < 1e-9 &&
+        fabs(c) < 1e-9 && fabs(d - 1.0) < 1e-9 &&
+        fabs(e) < 1e-9 && fabs(ff) < 1e-9)
+        return;
+
+    fprintf(f,
+        "transform=\"matrix(%0.10f %0.10f %0.10f %0.10f %0.10f %0.10f)\" ",
+        a, b, c, d, e, ff);
+}
+
 void svg_write_image(FILE *f, CDR_Object *obj)
 {
     CDR_Bitmap *bmp = &obj->data.bitmap;
@@ -251,54 +291,37 @@ void svg_write_image(FILE *f, CDR_Object *obj)
         return;
 
     int channels = cdr_bitmap_channel_count(bmp->channel);
-
     if (channels == 0)
         return;
 
     unsigned char *pixels = strip_row_padding(
-        bmp->pixels,
-        bmp->alphas,
-        bmp->width,
-        bmp->height,
-        bmp->channel);
-
+        bmp->pixels, bmp->alphas, bmp->width, bmp->height, bmp->channel);
     if (!pixels)
         return;
 
     size_t png_size;
-
     unsigned char *png_data = bitmap_to_png(
-        pixels,
-        bmp->width,
-        bmp->height,
-        bmp->channel,
-        &png_size);
-
+        pixels, bmp->width, bmp->height, bmp->channel, &png_size);
     free(pixels);
-
     if (!png_data)
         return;
 
     size_t b64_len;
     char *b64 = base64_encode(png_data, png_size, &b64_len);
     free(png_data);
-
     if (!b64)
         return;
 
-    double oy = g_page_h;
-    double w = svg_unit(obj->transform.w);
-    double h = svg_unit(obj->transform.h);
-    double x = svg_unit(obj->transform.x) - w / 2.0;
-    double y = oy - svg_unit(obj->transform.y) + h / 2.0;
+    double w_local, h_local;
+    cdr_bitmap_local_size(obj, &w_local, &h_local);
 
     fprintf(f,
-            "  <image x=\"%.4f\" y=\"%.4f\" "
-            "width=\"%.4f\" height=\"%.4f\" "
+            "  <image   "
+            "width=\"%.4f\" height=\"%.4f\" ",
+            w_local, h_local);
+    write_svg_image_transform(f, obj);
+    fprintf(f,
             "href=\"data:image/png;base64,%s\" />\n",
-            x, y, w, h, b64);
-
+            b64);
     free(b64);
 }
-
- 

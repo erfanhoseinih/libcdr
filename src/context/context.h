@@ -256,16 +256,16 @@ typedef struct
 typedef struct
 {
     uint32_t param1;
-    uint32_t param2;
-    uint32_t param3;
+    uint32_t display_width;
+    uint32_t display_height;
     uint32_t param4;
     uint32_t param5;
     uint32_t param6;
     uint32_t param7;
     uint32_t param8;
     uint32_t param9;
-    uint32_t width;
-    uint32_t height;
+    uint32_t pixel_width;
+    uint32_t pixel_height;
     uint32_t param12;
     uint32_t id;
     uint32_t param14;
@@ -273,18 +273,16 @@ typedef struct
     uint32_t param16;
     uint32_t param17;
     uint32_t param18;
-    uint32_t param19;
-    uint32_t param20;
-    uint32_t param21;
-    uint32_t param22;
-    uint32_t param23;
-    uint32_t param24;
-    uint32_t param25;
-    uint32_t param26;
-    uint32_t param27;
-    uint32_t param28;
-    uint32_t param29;
-    uint32_t param30;
+ 
+
+} CDR_Context_Loda_Setting_Bitmap;
+
+
+typedef struct
+{
+ 
+    uint32_t point_count;
+    CDR_Context_Point *points;
 
 } CDR_Context_Loda_Geometry_Bitmap;
 
@@ -293,6 +291,7 @@ typedef struct
 
     CDR_JSON *styles;
 
+    CDR_Context_Loda_Setting_Bitmap setting;
     CDR_Context_Loda_Geometry_Bitmap geometry;
 
 } CDR_Context_Loda_Bitmap;

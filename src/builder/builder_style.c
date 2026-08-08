@@ -156,25 +156,25 @@ void cdr_builder_style(
         cdr_set_stroke(object, &outline.color, outline.width);
 }
 
-int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *obj, float page_w, float page_h)
+int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *context_obj, float page_w, float page_h)
 {
     CDR_Transform *t;
 
-    if (!object || !obj)
+    if (!object || !context_obj)
         return 0;
 
     t = &object->transform;
     cdr_transform_identity(t);
 
     /* -------- TRFD matrix -------- */
-    double a = obj->trfd.data.param10;
-    double b = obj->trfd.data.param11;
-    double c = obj->trfd.data.param13;
-    double d = obj->trfd.data.param14;
+    double a = context_obj->trfd.data.param10;
+    double b = -context_obj->trfd.data.param13;
+    double c = -context_obj->trfd.data.param11;
+    double d = context_obj->trfd.data.param14;
 
-    double posX = obj->trfd.data.param12;
-    double posY = obj->trfd.data.param15;
-
+    double posX = context_obj->trfd.data.param12;
+    double posY = context_obj->trfd.data.param15;
+ 
     t->m[0] = a;
     t->m[1] = b;
     t->m[2] = c;
@@ -185,14 +185,20 @@ int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *obj, float pag
     t->has_matrix = 1;
 
     /* -------- object origin -------- */
-    double width = (obj->obbx.xmax - obj->obbx.xmin);
-    double height = obj->obbx.ymax - obj->obbx.ymin;
+    double width = (context_obj->obbx.xmax - context_obj->obbx.xmin);
+    double height = context_obj->obbx.ymax - context_obj->obbx.ymin;
 
+    // printf(" %f  %f  %f  %f  \n ", context_obj->obbx.xmin, context_obj->obbx.xmax,
+    //        context_obj->obbx.ymin, context_obj->obbx.ymax);
+
+    // printf(" %f  %f   \n ", context_obj->obbx.xmax - context_obj->obbx.xmin,
+    //        context_obj->obbx.ymin - context_obj->obbx.ymax);
+    
     t->w = width;
     t->h = height;
 
-    t->origin_x = obj->obbx.xmin + width * 0.5;
-    t->origin_y = obj->obbx.ymin + height * 0.5;
+    t->origin_x = context_obj->obbx.xmin + width * 0.5;
+    t->origin_y = context_obj->obbx.ymin + height * 0.5;
     t->has_origin = 1;
 
     t->x = (page_w * 0.5) + (t->origin_x);
@@ -222,9 +228,8 @@ int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *obj, float pag
 
     ////////////////////
 
- 
-    // t->m[4] = (page_w * 0.5) + (obj->obbx.xmin) ; 
-    // t->m[5] = (page_h * 0.5) - (obj->obbx.ymin)  ;
+    // t->m[4] = (page_w * 0.5) + (context_obj->obbx.xmin) ;
+    // t->m[5] = (page_h * 0.5) - (context_obj->obbx.ymin)  ;
 
     return 1;
 }

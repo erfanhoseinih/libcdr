@@ -54,7 +54,7 @@ bool cdr_png_write_to_func(CDR_PNG_Write_Func func, void *context,
         return false;
 
 
-    printf("width %d height %d channels %d stride_bytes %d\n",width,   height,   channels,stride_bytes);
+    // printf("width %d height %d channels %d stride_bytes %d\n",width,   height,   channels,stride_bytes);
 
     int color_type = cdr_png_color_type_from_channels(channels);
     if (color_type < 0)

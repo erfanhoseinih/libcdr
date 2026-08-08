@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "cdr.h"
 #include "utils.h"
- 
+
 #include "parser.h"
 #include "riff/riff.h"
 #include "zip.h"
@@ -711,9 +711,31 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 const uint8_t *p = tdata + 8;
                 if (tsize == 125)
                 {
-                    memcpy(&loda->data.bitmap.geometry,
+                    memcpy(&loda->data.bitmap.setting,
                            tdata,
-                           sizeof(CDR_Context_Loda_Geometry_Bitmap));
+                           sizeof(CDR_Context_Loda_Setting_Bitmap));
+
+                    uint32_t node_count = cdr_read_int(tdata + 18 * 4, 4);
+                    
+                    loda->data.bitmap.geometry.point_count = node_count;
+
+                    const uint8_t *coord_ptr = tdata + 4 + 18 * 4;
+                    const uint8_t *flag_ptr = coord_ptr + node_count * 8;
+
+                    loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+
+                    for (uint32_t n = 0; n < node_count; n++)
+                    {
+                        int32_t x = cdr_read_int(coord_ptr, 4);
+                        int32_t y = cdr_read_int(coord_ptr + 4, 4);
+
+                        coord_ptr += 8;
+
+                        loda->data.bitmap.geometry.points[n].x = x;
+                        loda->data.bitmap.geometry.points[n].y = y;
+                        loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
+                    }
+
                     continue;
                 }
                 // check JSON

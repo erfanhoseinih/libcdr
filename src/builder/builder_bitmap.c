@@ -54,7 +54,7 @@ CDR_Bitmap_Channel cdr_get_bitmap_channel(const CDR_Context_Bitmap *b)
     }
 }
 
-CDR_Object *cdr_builder_bitmap(CDR_Context_Object *src_obj, CDR_Layer *dst_layer ,CDR_Context *context)
+CDR_Object *cdr_builder_bitmap(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, CDR_Context *context)
 {
 
     float x = 0.0f, y = 0.0f, w = 0.0f, h = 0.0f;
@@ -62,7 +62,7 @@ CDR_Object *cdr_builder_bitmap(CDR_Context_Object *src_obj, CDR_Layer *dst_layer
 
     CDR_Context_Loda_Bitmap *bl = &src_obj->loda.data.bitmap;
     CDR_Context_Bitmap *codec_bitmap;
-    cdr_context_bitmap_get_by_id(context, bl->geometry.id, &codec_bitmap);
+    cdr_context_bitmap_get_by_id(context, bl->setting.id, &codec_bitmap);
     CDR_Bitmap_Channel channel = cdr_get_bitmap_channel(codec_bitmap);
     CDR_Object *bitmap = cdr_bitmap(
         dst_layer,
@@ -72,9 +72,13 @@ CDR_Object *cdr_builder_bitmap(CDR_Context_Object *src_obj, CDR_Layer *dst_layer
         codec_bitmap->alpha_count,
         0,
         0,
-        bl->geometry.width,
-        bl->geometry.height,
+
+        bl->setting.pixel_width,
+        bl->setting.pixel_height,
         channel);
+
+    bitmap->data.bitmap.display_width = bl->setting.display_width;
+    bitmap->data.bitmap.display_height = bl->setting.display_height;
 
     if (!bitmap)
         return NULL;

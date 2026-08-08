@@ -117,7 +117,6 @@ void svg_write_text(
         CDR_Text_Run *run =
             &t->runs[i];
 
-        // printf("run %d %d %d\n",run->fill_color.r,run->fill_color.g,run->fill_color.b);
         pen_x =
             svg_write_text_run(
                 f,

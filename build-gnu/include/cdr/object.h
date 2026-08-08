@@ -136,8 +136,8 @@ typedef struct
     int underline;
     int strikeout;
     int overline;
-    int weight;      // از axis wght مشتق می‌شه (یا mask استاتیک)
-    int stretch;    // از axis wdth مشتق می‌شه، به‌صورت درصد (مثلاً 100.0 = normal)
+    int weight;  // از axis wght مشتق می‌شه (یا mask استاتیک)
+    int stretch; // از axis wdth مشتق می‌شه، به‌صورت درصد (مثلاً 100.0 = normal)
 
     float h_shift;
     float v_shift;
@@ -195,6 +195,9 @@ typedef struct
 
     float x;
     float y;
+
+    int display_width;
+    int display_height;
 
     int width;
     int height;

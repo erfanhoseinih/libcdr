@@ -860,37 +860,36 @@ void cdr_debug_print(CDR *cdr)
                     CDR_Context_Loda_Bitmap *b = &object->loda.data.bitmap;
 
                     printf("            ---- Bitmap ----\n");
-                    printf("            Param1       : %u\n", b->geometry.param1);
-                    printf("            Param2       : %u\n", b->geometry.param2);
-                    printf("            Param3       : %u\n", b->geometry.param3);
-                    printf("            Param4       : %d\n", b->geometry.param4);
-                    printf("            Param5       : %d\n", b->geometry.param5);
-                    printf("            Param6       : %d\n", b->geometry.param6);
-                    printf("            Param7       : %d\n", b->geometry.param7);
-                    printf("            Param8       : %u\n", b->geometry.param8);
-                    printf("            Param9       : %u\n", b->geometry.param9);
-                    printf("            width        : %u\n", b->geometry.width);
-                    printf("            height       : %u\n", b->geometry.height);
-                    printf("            Param12      : %u\n", b->geometry.param12);
-                    printf("            id           : %u\n", b->geometry.id);
-                    printf("            Param14      : %u\n", b->geometry.param14);
-                    printf("            Param15      : %u\n", b->geometry.param15);
-                    printf("            Param16      : %u\n", b->geometry.param16);
-                    printf("            Param17      : %u\n", b->geometry.param17);
-                    printf("            Param18      : %u\n", b->geometry.param18);
-                    printf("            Param19      : %u\n", b->geometry.param19);
-                    printf("            Param20      : %u\n", b->geometry.param20);
-                    printf("            Param21      : %u\n", b->geometry.param21);
-                    printf("            Param22      : %u\n", b->geometry.param22);
-                    printf("            Param23      : %u\n", b->geometry.param23);
-                    printf("            Param24      : %u\n", b->geometry.param24);
-                    printf("            Param25      : %u\n", b->geometry.param25);
-                    printf("            Param26      : %u\n", b->geometry.param26);
-                    printf("            Param27      : %u\n", b->geometry.param27);
-                    printf("            Param28      : %u\n", b->geometry.param28);
-                    printf("            Param29      : %u\n", b->geometry.param29);
-                    printf("            Param30      : %u\n", b->geometry.param30);
- 
+                    printf("            Param1         : %u\n", b->setting.param1);
+                    printf("            display_width  : %u\n", b->setting.display_width);
+                    printf("            display_height : %u\n", b->setting.display_height);
+                    printf("            Param4         : %u\n", b->setting.param4);
+                    printf("            Param5         : %u\n", b->setting.param5);
+                    printf("            Param6         : %u\n", b->setting.param6);
+                    printf("            Param7         : %u\n", b->setting.param7);
+                    printf("            Param8         : %u\n", b->setting.param8);
+                    printf("            Param9         : %u\n", b->setting.param9);
+                    printf("            pixel_width    : %u\n", b->setting.pixel_width);
+                    printf("            pixel_height   : %u\n", b->setting.pixel_height);
+                    printf("            Param12        : %u\n", b->setting.param12);
+                    printf("            id             : %u\n", b->setting.id);
+                    printf("            Param14        : %u\n", b->setting.param14);
+                    printf("            Param15        : %u\n", b->setting.param15);
+                    printf("            Param16        : %u\n", b->setting.param16);
+                    printf("            Param17        : %u\n", b->setting.param17);
+                    printf("            Param18        : %u\n", b->setting.param18);
+
+                    printf("            Point count   : %u\n", b->geometry.point_count);
+                    if (b->geometry.points)
+                    {
+                        for (uint32_t i = 0; i < b->geometry.point_count; i++)
+                        {
+                            printf("              Point %u: (%d, %d)  type=",
+                                   i, b->geometry.points[i].x, b->geometry.points[i].y);
+                            cdr_print_node_type(b->geometry.points[i].type);
+                        }
+                        printf("\n");
+                    }
                     if (b->styles)
                     {
                         printf("            Styles JSON  : ");

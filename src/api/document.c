@@ -396,7 +396,7 @@ static void print_object(CDR_Object *obj, int indent)
     case CDR_OBJ_BITMAP:
         printf(C_SHAPE "BITMAP" C_RESET
                        " size=" C_YELLOW "%zu" C_RESET
-                       " x=%.2f y=%.2f w=%d h=%d"
+                       " x=%.2f y=%.2f pixel_width=%d pixel_height=%d display_width=%d display_height=%d"
                        " channel="
                        "%s" C_RESET "\n",
                obj->data.bitmap.pixel_count + obj->data.bitmap.alpha_count,
@@ -404,6 +404,8 @@ static void print_object(CDR_Object *obj, int indent)
                obj->data.bitmap.y,
                obj->data.bitmap.width,
                obj->data.bitmap.height,
+               obj->data.bitmap.display_width,
+               obj->data.bitmap.display_height,
                cdr_bitmap_channel_name(obj->data.bitmap.channel));
 
         // for (size_t j = 0; j < obj->data.bitmap.size; j++)

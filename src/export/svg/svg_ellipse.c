@@ -1,5 +1,5 @@
 
- 
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -10,21 +10,46 @@
 
 #include "svg_common.h"
 
+void write_svg_ellipse_transform(FILE *f, CDR_Object *obj)
+{
+    CDR_Transform *t = &obj->transform;
+
+    double a = t->m[0];
+    double b = t->m[1];
+    double c = t->m[2];
+    double d = t->m[3];
+
+    double e = svg_unit(t->x);
+    double ff = g_page_h - svg_unit(t->y);
+
+    if (fabs(a - 1.0) < 1e-9 &&
+        fabs(b) < 1e-9 &&
+        fabs(c) < 1e-9 &&
+        fabs(d - 1.0) < 1e-9 &&
+        fabs(e) < 1e-9 &&
+        fabs(ff) < 1e-9)
+    {
+        return;
+    }
+
+    fprintf(f, "transform=\"matrix(%0.10f %0.10f %0.10f %0.10f %0.10f %0.10f)\" ",
+            a, b, c, d, e, ff);
+}
+
 void svg_write_ellipse(FILE *f, CDR_Object *obj)
 {
-    double w = svg_unit(obj->data.ellipse.width) / 2;
-    double h = svg_unit(obj->data.ellipse.height) / 2;
-    w = w * obj->transform.scale_x;
-    h = h * obj->transform.scale_y;
+    double w = fabs(svg_unit(obj->data.ellipse.width)) / 2;
+    double h = fabs(svg_unit(obj->data.ellipse.height)) / 2;
 
     double x = svg_unit(obj->transform.x);
     double y = g_page_h - svg_unit(obj->transform.y);
 
     fprintf(f,
-            "<ellipse cx=\"%f\" cy=\"%f\" rx=\"%f\" ry=\"%f\" ",
-            x, y, fabs(w), fabs(h));
+            "<ellipse rx=\"%f\" ry=\"%f\" ",
+            fabs(w), fabs(h));
 
-    write_svg_transform(f, obj);
+    // write_svg_transform(f, obj);
+    write_svg_ellipse_transform(f, obj);
     write_svg_style(f, obj);
     fprintf(f, "/>\n");
 }

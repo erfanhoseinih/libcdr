@@ -1,4 +1,3 @@
- 
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -8,10 +7,14 @@
 #include "cdr.h"
 #include "svg_common.h"
 
-void svg_write_path(FILE *f, CDR_Object *obj)
+/* اعمال object transform روی یک نقطه‌ی محلی curve و نوشتن مختصات نهایی svg */
+static void svg_curve_transform_point(
+    CDR_Object *obj,
+    double lx,
+    double ly,
+    double *out_x,
+    double *out_y)
 {
-    CDR_Curve *c = &obj->data.curve;
-
     double a = obj->transform.m[0];
     double b = obj->transform.m[1];
     double cc = obj->transform.m[2];
@@ -19,8 +22,19 @@ void svg_write_path(FILE *f, CDR_Object *obj)
     double e = obj->transform.m[4];
     double ff = obj->transform.m[5];
 
-    double ox = g_page_w / 2.0; /* نصف عرض صفحه */
-    double oy = g_page_h / 2.0; /* نصف ارتفاع صفحه */
+    double ox = g_page_w / 2.0;
+    double oy = g_page_h / 2.0;
+
+    double rx = a * lx - cc * ly + e;
+    double ry = -b * lx + d * ly + ff;
+
+    *out_x = svg_unit(rx) + ox;
+    *out_y = oy - svg_unit(ry);
+}
+
+void svg_write_path(FILE *f, CDR_Object *obj)
+{
+    CDR_Curve *c = &obj->data.curve;
 
     fprintf(f, "<path d=\"");
 
@@ -28,11 +42,8 @@ void svg_write_path(FILE *f, CDR_Object *obj)
     {
         if (i == 0)
         {
-            double rx = a * c->nodes[0].x + cc * c->nodes[0].y + e;
-            double ry = b * c->nodes[0].x + d * c->nodes[0].y + ff;
-
-            double x = svg_unit(rx) + ox;
-            double y = oy - svg_unit(ry);
+            double x, y;
+            svg_curve_transform_point(obj, c->nodes[0].x, c->nodes[0].y, &x, &y);
 
             fprintf(f, "M %.4f %.4f ", x, y);
             i++;
@@ -47,24 +58,23 @@ void svg_write_path(FILE *f, CDR_Object *obj)
             CDR_Node *h2 = &c->nodes[i + 1];
             CDR_Node *e2 = &c->nodes[i + 2];
 
-            double rx1 = a * h1->x + cc * h1->y + e, ry1 = b * h1->x + d * h1->y + ff;
-            double rx2 = a * h2->x + cc * h2->y + e, ry2 = b * h2->x + d * h2->y + ff;
-            double rx3 = a * e2->x + cc * e2->y + e, ry3 = b * e2->x + d * e2->y + ff;
+            double x1, y1, x2, y2, x3, y3;
+            svg_curve_transform_point(obj, h1->x, h1->y, &x1, &y1);
+            svg_curve_transform_point(obj, h2->x, h2->y, &x2, &y2);
+            svg_curve_transform_point(obj, e2->x, e2->y, &x3, &y3);
 
             fprintf(f,
                     "C %.4f %.4f %.4f %.4f %.4f %.4f ",
-                    svg_unit(rx1) + ox, oy - svg_unit(ry1),
-                    svg_unit(rx2) + ox, oy - svg_unit(ry2),
-                    svg_unit(rx3) + ox, oy - svg_unit(ry3));
+                    x1, y1, x2, y2, x3, y3);
 
             i += 3;
         }
         else
         {
-            double rx = a * c->nodes[i].x + cc * c->nodes[i].y + e;
-            double ry = b * c->nodes[i].x + d * c->nodes[i].y + ff;
+            double x, y;
+            svg_curve_transform_point(obj, c->nodes[i].x, c->nodes[i].y, &x, &y);
 
-            fprintf(f, "L %.4f %.4f ", svg_unit(rx) + ox, oy - svg_unit(ry));
+            fprintf(f, "L %.4f %.4f ", x, y);
             i++;
         }
     }
@@ -78,5 +88,3 @@ void svg_write_path(FILE *f, CDR_Object *obj)
 
     fprintf(f, "/>\n");
 }
-
- 

@@ -7,9 +7,19 @@
 #include "cdr.h"
 #include "svg_common.h"
 
-void write_svg_rect_transform(FILE *f, CDR_Object *obj, double w, double h)
+void write_svg_rect_transform(FILE *f, CDR_Object *obj)
 {
     CDR_Transform *t = &obj->transform;
+
+    double w = fabs(svg_unit(obj->data.rect.width));
+    double h = fabs(svg_unit(obj->data.rect.height));
+
+    // double w = fabs(svg_unit(t->w));
+    // double h = fabs(svg_unit(t->h));
+
+    printf("write_svg_rect_transform: w=%f h=%f  w=%f h=%f  w=%f h=%f\n", w, h,
+           svg_unit(t->w), svg_unit(t->h),
+           svg_unit(t->bbox_width), svg_unit(t->bbox_height));
 
     double a = t->m[0];
     double b = t->m[1];
@@ -25,7 +35,6 @@ void write_svg_rect_transform(FILE *f, CDR_Object *obj, double w, double h)
     double e = cx - (a * half_w + c * half_h);
     double ff = cy - (b * half_w + d * half_h);
 
-    /* اگر تبدیل برابر Identity باشد چیزی ننویس */
     if (fabs(a - 1.0) < 1e-9 &&
         fabs(b) < 1e-9 &&
         fabs(c) < 1e-9 &&
@@ -54,7 +63,7 @@ void svg_write_rect(FILE *f, CDR_Object *obj)
                 svg_unit(obj->data.rect.rx),
                 svg_unit(obj->data.rect.ry));
 
-    write_svg_rect_transform(f, obj, w, h);
+    write_svg_rect_transform(f, obj);
     write_svg_style(f, obj);
 
     fprintf(f, "/>\n");
