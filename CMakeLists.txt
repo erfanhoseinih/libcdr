@@ -54,10 +54,21 @@ set(LIBCDR_SOURCES
     src/export/svg/svg_text.c
     src/export/svg/svg.c
 
-    src/export/pdf/pdf.c
+    # src/export/pdf/pdf.c
+    
 
+    src/export/pdf/pdf_content.c
+    src/export/pdf/pdf_export.c
+    src/export/pdf/pdf_image.c
+    src/export/pdf/pdf_shapes.c
+    src/export/pdf/pdf_text.c
+    src/export/pdf/pdf_writer.c
 
     src/font/font_axes.c
+    src/font/font_face.c
+    src/font/font_glyph.c
+    src/font/font_locate.c
+    src/font/font_outline.c
     src/font/font.c
 
     src/image/png_write.c

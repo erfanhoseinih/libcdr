@@ -75,4 +75,5 @@ CMakeFiles/cdr.dir/src/export/svg/svg_text.c.o: \
  /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
- /mnt/e/projects/c/projects/libcdr/src/export/svg/svg_common.h
+ /mnt/e/projects/c/projects/libcdr/src/export/svg/svg_common.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/font.h

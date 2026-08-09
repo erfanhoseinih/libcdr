@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -7,12 +6,12 @@
 
 #include "cdr.h"
 #include "svg_common.h"
+#include "font.h"
 
 static void write_svg_run_style(
     FILE *f,
     const CDR_Text_Run *run)
 {
-
     fprintf(
         f,
         "fill=\"rgb(%d,%d,%d)\" ",
@@ -22,16 +21,12 @@ static void write_svg_run_style(
 
     if (run->bold)
     {
-        fprintf(
-            f,
-            "font-weight=\"bold\" ");
+        fprintf(f, "font-weight=\"bold\" ");
     }
 
     if (run->italic)
     {
-        fprintf(
-            f,
-            "font-style=\"italic\" ");
+        fprintf(f, "font-style=\"italic\" ");
     }
 }
 
@@ -40,57 +35,32 @@ static double svg_write_text_run(
     CDR_Object *obj,
     CDR_Text *t,
     CDR_Text_Run *run,
-    FT_Library library,
     double pen_x)
 {
+    fprintf(f, "<path d=\"");
 
-    FT_Face face;
-
-    if (!cdr_font_open(
-            run,
-            &library,
-            &face))
-        return pen_x;
-
-    CDR_Font_GlyphCtx ctx;
-
-    cdr_font_init_context(
-        &ctx,
+    double new_pen_x = cdr_font_render_run(
         f,
         run,
         t,
         &obj->transform,
         g_page_w,
         g_page_h,
-        face,
         pen_x);
 
-    fprintf(
-        f,
-        "<path d=\"");
+    if (new_pen_x < 0.0)
+    {
+        fprintf(f, "\" />\n");
+        return pen_x;
+    }
 
-    double advance =
-        cdr_font_write_svg_path(
-            face,
-            &ctx);
+    fprintf(f, "\" ");
 
-    fprintf(
-        f,
-        "\" ");
+    write_svg_run_style(f, run);
 
-    write_svg_run_style(
-        f,
-        run);
+    fprintf(f, "/>\n");
 
-    fprintf(
-        f,
-        "/>\n");
-
-    cdr_font_close(
-        library,
-        face);
-
-    return pen_x + advance;
+    return new_pen_x;
 }
 
 void svg_write_text(
@@ -99,34 +69,15 @@ void svg_write_text(
 {
     CDR_Text *t = &obj->data.text;
 
-    if (!t ||
-        !t->runs ||
-        t->run_count == 0)
-        return;
-
-    FT_Library library;
-
-    if (!cdr_font_init(&library))
+    if (!t || !t->runs || t->run_count == 0)
         return;
 
     double pen_x = 0.0;
 
     for (size_t i = 0; i < t->run_count; i++)
     {
+        CDR_Text_Run *run = &t->runs[i];
 
-        CDR_Text_Run *run =
-            &t->runs[i];
-
-        pen_x =
-            svg_write_text_run(
-                f,
-                obj,
-                t,
-                run,
-                library,
-                pen_x);
+        pen_x = svg_write_text_run(f, obj, t, run, pen_x);
     }
-
-    cdr_font_done(
-        &library);
 }

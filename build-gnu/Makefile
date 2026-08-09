@@ -948,29 +948,149 @@ src/debug/debug.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/debug/debug.c.s
 .PHONY : src/debug/debug.c.s
 
-src/export/pdf/pdf.o: src/export/pdf/pdf.c.o
-.PHONY : src/export/pdf/pdf.o
+src/export/pdf/pdf_content.o: src/export/pdf/pdf_content.c.o
+.PHONY : src/export/pdf/pdf_content.o
 
 # target to build an object file
-src/export/pdf/pdf.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.o
-.PHONY : src/export/pdf/pdf.c.o
+src/export/pdf/pdf_content.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_content.c.o
+.PHONY : src/export/pdf/pdf_content.c.o
 
-src/export/pdf/pdf.i: src/export/pdf/pdf.c.i
-.PHONY : src/export/pdf/pdf.i
+src/export/pdf/pdf_content.i: src/export/pdf/pdf_content.c.i
+.PHONY : src/export/pdf/pdf_content.i
 
 # target to preprocess a source file
-src/export/pdf/pdf.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.i
-.PHONY : src/export/pdf/pdf.c.i
+src/export/pdf/pdf_content.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_content.c.i
+.PHONY : src/export/pdf/pdf_content.c.i
 
-src/export/pdf/pdf.s: src/export/pdf/pdf.c.s
-.PHONY : src/export/pdf/pdf.s
+src/export/pdf/pdf_content.s: src/export/pdf/pdf_content.c.s
+.PHONY : src/export/pdf/pdf_content.s
 
 # target to generate assembly for a file
-src/export/pdf/pdf.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.s
-.PHONY : src/export/pdf/pdf.c.s
+src/export/pdf/pdf_content.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_content.c.s
+.PHONY : src/export/pdf/pdf_content.c.s
+
+src/export/pdf/pdf_export.o: src/export/pdf/pdf_export.c.o
+.PHONY : src/export/pdf/pdf_export.o
+
+# target to build an object file
+src/export/pdf/pdf_export.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_export.c.o
+.PHONY : src/export/pdf/pdf_export.c.o
+
+src/export/pdf/pdf_export.i: src/export/pdf/pdf_export.c.i
+.PHONY : src/export/pdf/pdf_export.i
+
+# target to preprocess a source file
+src/export/pdf/pdf_export.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_export.c.i
+.PHONY : src/export/pdf/pdf_export.c.i
+
+src/export/pdf/pdf_export.s: src/export/pdf/pdf_export.c.s
+.PHONY : src/export/pdf/pdf_export.s
+
+# target to generate assembly for a file
+src/export/pdf/pdf_export.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_export.c.s
+.PHONY : src/export/pdf/pdf_export.c.s
+
+src/export/pdf/pdf_image.o: src/export/pdf/pdf_image.c.o
+.PHONY : src/export/pdf/pdf_image.o
+
+# target to build an object file
+src/export/pdf/pdf_image.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_image.c.o
+.PHONY : src/export/pdf/pdf_image.c.o
+
+src/export/pdf/pdf_image.i: src/export/pdf/pdf_image.c.i
+.PHONY : src/export/pdf/pdf_image.i
+
+# target to preprocess a source file
+src/export/pdf/pdf_image.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_image.c.i
+.PHONY : src/export/pdf/pdf_image.c.i
+
+src/export/pdf/pdf_image.s: src/export/pdf/pdf_image.c.s
+.PHONY : src/export/pdf/pdf_image.s
+
+# target to generate assembly for a file
+src/export/pdf/pdf_image.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_image.c.s
+.PHONY : src/export/pdf/pdf_image.c.s
+
+src/export/pdf/pdf_shapes.o: src/export/pdf/pdf_shapes.c.o
+.PHONY : src/export/pdf/pdf_shapes.o
+
+# target to build an object file
+src/export/pdf/pdf_shapes.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_shapes.c.o
+.PHONY : src/export/pdf/pdf_shapes.c.o
+
+src/export/pdf/pdf_shapes.i: src/export/pdf/pdf_shapes.c.i
+.PHONY : src/export/pdf/pdf_shapes.i
+
+# target to preprocess a source file
+src/export/pdf/pdf_shapes.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_shapes.c.i
+.PHONY : src/export/pdf/pdf_shapes.c.i
+
+src/export/pdf/pdf_shapes.s: src/export/pdf/pdf_shapes.c.s
+.PHONY : src/export/pdf/pdf_shapes.s
+
+# target to generate assembly for a file
+src/export/pdf/pdf_shapes.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_shapes.c.s
+.PHONY : src/export/pdf/pdf_shapes.c.s
+
+src/export/pdf/pdf_text.o: src/export/pdf/pdf_text.c.o
+.PHONY : src/export/pdf/pdf_text.o
+
+# target to build an object file
+src/export/pdf/pdf_text.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_text.c.o
+.PHONY : src/export/pdf/pdf_text.c.o
+
+src/export/pdf/pdf_text.i: src/export/pdf/pdf_text.c.i
+.PHONY : src/export/pdf/pdf_text.i
+
+# target to preprocess a source file
+src/export/pdf/pdf_text.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_text.c.i
+.PHONY : src/export/pdf/pdf_text.c.i
+
+src/export/pdf/pdf_text.s: src/export/pdf/pdf_text.c.s
+.PHONY : src/export/pdf/pdf_text.s
+
+# target to generate assembly for a file
+src/export/pdf/pdf_text.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_text.c.s
+.PHONY : src/export/pdf/pdf_text.c.s
+
+src/export/pdf/pdf_writer.o: src/export/pdf/pdf_writer.c.o
+.PHONY : src/export/pdf/pdf_writer.o
+
+# target to build an object file
+src/export/pdf/pdf_writer.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_writer.c.o
+.PHONY : src/export/pdf/pdf_writer.c.o
+
+src/export/pdf/pdf_writer.i: src/export/pdf/pdf_writer.c.i
+.PHONY : src/export/pdf/pdf_writer.i
+
+# target to preprocess a source file
+src/export/pdf/pdf_writer.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_writer.c.i
+.PHONY : src/export/pdf/pdf_writer.c.i
+
+src/export/pdf/pdf_writer.s: src/export/pdf/pdf_writer.c.s
+.PHONY : src/export/pdf/pdf_writer.s
+
+# target to generate assembly for a file
+src/export/pdf/pdf_writer.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_writer.c.s
+.PHONY : src/export/pdf/pdf_writer.c.s
 
 src/export/svg/svg.o: src/export/svg/svg.c.o
 .PHONY : src/export/svg/svg.o
@@ -1211,6 +1331,102 @@ src/font/font_axes.s: src/font/font_axes.c.s
 src/font/font_axes.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_axes.c.s
 .PHONY : src/font/font_axes.c.s
+
+src/font/font_face.o: src/font/font_face.c.o
+.PHONY : src/font/font_face.o
+
+# target to build an object file
+src/font/font_face.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_face.c.o
+.PHONY : src/font/font_face.c.o
+
+src/font/font_face.i: src/font/font_face.c.i
+.PHONY : src/font/font_face.i
+
+# target to preprocess a source file
+src/font/font_face.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_face.c.i
+.PHONY : src/font/font_face.c.i
+
+src/font/font_face.s: src/font/font_face.c.s
+.PHONY : src/font/font_face.s
+
+# target to generate assembly for a file
+src/font/font_face.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_face.c.s
+.PHONY : src/font/font_face.c.s
+
+src/font/font_glyph.o: src/font/font_glyph.c.o
+.PHONY : src/font/font_glyph.o
+
+# target to build an object file
+src/font/font_glyph.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_glyph.c.o
+.PHONY : src/font/font_glyph.c.o
+
+src/font/font_glyph.i: src/font/font_glyph.c.i
+.PHONY : src/font/font_glyph.i
+
+# target to preprocess a source file
+src/font/font_glyph.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_glyph.c.i
+.PHONY : src/font/font_glyph.c.i
+
+src/font/font_glyph.s: src/font/font_glyph.c.s
+.PHONY : src/font/font_glyph.s
+
+# target to generate assembly for a file
+src/font/font_glyph.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_glyph.c.s
+.PHONY : src/font/font_glyph.c.s
+
+src/font/font_locate.o: src/font/font_locate.c.o
+.PHONY : src/font/font_locate.o
+
+# target to build an object file
+src/font/font_locate.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_locate.c.o
+.PHONY : src/font/font_locate.c.o
+
+src/font/font_locate.i: src/font/font_locate.c.i
+.PHONY : src/font/font_locate.i
+
+# target to preprocess a source file
+src/font/font_locate.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_locate.c.i
+.PHONY : src/font/font_locate.c.i
+
+src/font/font_locate.s: src/font/font_locate.c.s
+.PHONY : src/font/font_locate.s
+
+# target to generate assembly for a file
+src/font/font_locate.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_locate.c.s
+.PHONY : src/font/font_locate.c.s
+
+src/font/font_outline.o: src/font/font_outline.c.o
+.PHONY : src/font/font_outline.o
+
+# target to build an object file
+src/font/font_outline.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_outline.c.o
+.PHONY : src/font/font_outline.c.o
+
+src/font/font_outline.i: src/font/font_outline.c.i
+.PHONY : src/font/font_outline.i
+
+# target to preprocess a source file
+src/font/font_outline.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_outline.c.i
+.PHONY : src/font/font_outline.c.i
+
+src/font/font_outline.s: src/font/font_outline.c.s
+.PHONY : src/font/font_outline.s
+
+# target to generate assembly for a file
+src/font/font_outline.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/font/font_outline.c.s
+.PHONY : src/font/font_outline.c.s
 
 src/image/png_write.o: src/image/png_write.c.o
 .PHONY : src/image/png_write.o
@@ -1774,9 +1990,24 @@ help:
 	@echo "... src/debug/debug.o"
 	@echo "... src/debug/debug.i"
 	@echo "... src/debug/debug.s"
-	@echo "... src/export/pdf/pdf.o"
-	@echo "... src/export/pdf/pdf.i"
-	@echo "... src/export/pdf/pdf.s"
+	@echo "... src/export/pdf/pdf_content.o"
+	@echo "... src/export/pdf/pdf_content.i"
+	@echo "... src/export/pdf/pdf_content.s"
+	@echo "... src/export/pdf/pdf_export.o"
+	@echo "... src/export/pdf/pdf_export.i"
+	@echo "... src/export/pdf/pdf_export.s"
+	@echo "... src/export/pdf/pdf_image.o"
+	@echo "... src/export/pdf/pdf_image.i"
+	@echo "... src/export/pdf/pdf_image.s"
+	@echo "... src/export/pdf/pdf_shapes.o"
+	@echo "... src/export/pdf/pdf_shapes.i"
+	@echo "... src/export/pdf/pdf_shapes.s"
+	@echo "... src/export/pdf/pdf_text.o"
+	@echo "... src/export/pdf/pdf_text.i"
+	@echo "... src/export/pdf/pdf_text.s"
+	@echo "... src/export/pdf/pdf_writer.o"
+	@echo "... src/export/pdf/pdf_writer.i"
+	@echo "... src/export/pdf/pdf_writer.s"
 	@echo "... src/export/svg/svg.o"
 	@echo "... src/export/svg/svg.i"
 	@echo "... src/export/svg/svg.s"
@@ -1807,6 +2038,18 @@ help:
 	@echo "... src/font/font_axes.o"
 	@echo "... src/font/font_axes.i"
 	@echo "... src/font/font_axes.s"
+	@echo "... src/font/font_face.o"
+	@echo "... src/font/font_face.i"
+	@echo "... src/font/font_face.s"
+	@echo "... src/font/font_glyph.o"
+	@echo "... src/font/font_glyph.i"
+	@echo "... src/font/font_glyph.s"
+	@echo "... src/font/font_locate.o"
+	@echo "... src/font/font_locate.i"
+	@echo "... src/font/font_locate.s"
+	@echo "... src/font/font_outline.o"
+	@echo "... src/font/font_outline.i"
+	@echo "... src/font/font_outline.s"
 	@echo "... src/image/png_write.o"
 	@echo "... src/image/png_write.i"
 	@echo "... src/image/png_write.s"

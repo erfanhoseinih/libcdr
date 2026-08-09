@@ -663,8 +663,8 @@ static double pdf_write_text_run(
     CDR_Text_Run *run,
     double pen_x)
 {
-    FT_Library library;
-    FT_Face face;
+   CDR_Font_Library library;
+    CDR_Font_Face face;
 
     if (!cdr_font_open(run, &library, &face))
         return pen_x;
