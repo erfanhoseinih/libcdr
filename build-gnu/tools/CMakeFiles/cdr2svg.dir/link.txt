@@ -1,1 +1,0 @@
-/usr/bin/cc -O3 -DNDEBUG CMakeFiles/cdr2svg.dir/cdr2svg.c.o -o cdr2svg  ../libcdr.a ../miniz/libminiz.a -lm -llcms2 
