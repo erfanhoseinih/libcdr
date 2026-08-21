@@ -141,7 +141,7 @@ void cdr_builder_style(
     }
 
     if (!styles)
-        return; /* آبجکت ناشناخته یا فاقد styles → کاری نکن */
+        return; 
 
     CDR_Fill_Style fill = cdr_get_fill_style(styles, color_ctx);
 

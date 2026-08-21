@@ -80,16 +80,7 @@ static int cdr_font_locate_by_fontconfig(const char *family, int bold, int itali
     return ok;
 }
 
-/*
- * cdr_font_locate
- *
- * مسیر فایل فونت روی دیسک را پیدا می‌کند. اول جستجوی مستقیم در پوشه‌های
- * شناخته‌شده بر اساس اسم دقیق خانواده‌ی فونت (سریع‌تر)، و در صورت شکست،
- * fallback به fontconfig (که می‌تواند بر اساس weight/slant بهترین match
- * را با یک اسم نزدیک هم پیدا کند).
- *
- * برمی‌گرداند: 1 در موفقیت، 0 اگر هیچ فونتی پیدا نشد.
- */
+ 
 int cdr_font_locate(const char *family, int bold, int italic, char *out_path, size_t out_size)
 {
     if (!family || !out_path || out_size == 0)

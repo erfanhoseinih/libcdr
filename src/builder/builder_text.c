@@ -98,7 +98,7 @@ int cdr_font_axes_decode(const char *raw, CDR_Text_Axis **out_axes)
                 cursor = end;
             }
 
-            /* بعد — swap شد بین min و current بر اساس مشاهده‌ی تجربی */
+ 
             if (vcount >= 5)
             {
                 axis->flag = (int)values[0];
@@ -166,7 +166,7 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
 
         if (font_axis_count < 0)
         {
-            /* پارس شکست خورد، ادامه بده بدون axes */
+ 
             font_axes = NULL;
             font_axis_count = 0;
         }
@@ -186,7 +186,7 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
             break;
 
         case 0x77647468u: /* 0x77647468 */
-            text->runs[0].stretch = ax->current_value; /* یا width_percent بسته به تعریف struct */
+            text->runs[0].stretch = ax->current_value;  
             break;
 
         default:

@@ -15,7 +15,6 @@
 
 #include "parser.h"
 
- 
 #include "parser_chunks.h"
 #include "parser_metadata.h"
 
@@ -85,7 +84,7 @@ static int cdr_embed_parse_segments(CDR_Context_Embed *embed)
     memcpy(&inner_size, embed->data + (header3->offset),
            sizeof(uint32_t));
 
-    embed->font_binary_size = inner_size; // <-- سایز واقعی فونت رو نگه می‌داریم
+    embed->font_binary_size = inner_size;
 
     size_t remaining_size = header3->size - inner_size;
 
@@ -94,8 +93,6 @@ static int cdr_embed_parse_segments(CDR_Context_Embed *embed)
 
     // printf("inner_size %u  offset %zu  remaining_size %zu\n",
     //        inner_size, offset, remaining_size);
-
-    // --- section 3: شروع داده‌ی باینری فونت ---
 
     if (cdr_embed_read_section(embed, &offset, 3) != 0)
         return -1;
@@ -160,7 +157,7 @@ static int cdr_embed_extract_font(CDR_Context_Embed *embed)
         return -1;
     }
 
-    embed->font_data = malloc(embed->font_size); 
+    embed->font_data = malloc(embed->font_size);
     if (!embed->font_data)
         return -1;
 
@@ -196,9 +193,9 @@ static int cdr_embed_extract_font(CDR_Context_Embed *embed)
 
 static void cdr_embed_free(CDR_Context_Embed *embed)
 {
-    free(embed->data);       // این هنوز جا افتاده (یادآوری قبلی)
+    free(embed->data);
     free(embed->segments);
-    free(embed->font_data);  // فقط یک‌بار
+    free(embed->font_data);
     free(embed->filename);
 }
 
@@ -214,7 +211,6 @@ int cdr_parse_embed(CDR_Context *context)
 
         const char *base = cdr_path_basename(filename);
 
-        // فقط فایل‌هایی که basename‌شون با "embedding" شروع میشه
         if (strncmp(base, "embedding", 9) != 0)
             continue;
 
@@ -225,7 +221,6 @@ int cdr_parse_embed(CDR_Context *context)
             continue;
         }
 
-        // grow آرایه‌ی embeds
         if (context->embed_count == context->embed_capacity)
         {
             size_t new_capacity = context->embed_capacity ? context->embed_capacity * 2 : 4;
@@ -241,7 +236,7 @@ int cdr_parse_embed(CDR_Context *context)
         CDR_Context_Embed *embed = &context->embeds[context->embed_count];
         memset(embed, 0, sizeof(CDR_Context_Embed));
 
-        embed->filename = strdup(base); // بهتره basename رو ذخیره کنی، نه کل مسیر
+        embed->filename = strdup(base);
         embed->data = buffer.data;
         embed->size = buffer.size;
 

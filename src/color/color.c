@@ -3,12 +3,9 @@
 #include <strings.h>
 #include <ctype.h>
 
- 
 #include "color/color.h"
 #include "color/icc.h"
 #include "context/context.h"
-
-
 
 int cdr_hex_to_color(const char *hex, CDR_Color *out)
 {
@@ -63,8 +60,6 @@ static unsigned char cdr_clamp_u8(float v)
     return (unsigned char)(v + 0.5f);
 }
 
- 
-
 static void cdr_gray_to_rgb(float gray,
                             unsigned char *r,
                             unsigned char *g,
@@ -114,12 +109,10 @@ static CDR_Color_Mode cdr_color_mode_from_string(const char *s)
     return CDR_COLOR_MODE_UNKNOWN;
 }
 
-
-
 // this in parser/layout_loader.c
 int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_Context_Color_Setting *color_ctx)
 {
-    
+
     char mode[16] = {0};
     char source[16] = {0};
     char id[64] = {0};
@@ -158,16 +151,15 @@ int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_Context_Color_Sett
     if (n < 3)
         return 0;
 
- 
     if (strcmp(mode, "CMYK255") == 0)
     {
         color_mode = CDR_COLOR_MODE_CMYK;
-        is_cmyk255 = 1;  
+        is_cmyk255 = 1;
     }
-    else if (strcmp(mode, "CMYK100") == 0  )
+    else if (strcmp(mode, "CMYK100") == 0)
     {
         color_mode = CDR_COLOR_MODE_CMYK;
-        is_cmyk255 = 1; 
+        is_cmyk255 = 1;
     }
     else if (strcmp(mode, "RGB255") == 0)
     {
@@ -221,7 +213,6 @@ int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_Context_Color_Sett
             out->k = d;
         }
 
- 
         cdr_icc_cmyk_to_rgb(color_ctx->icc,
                             out->c,
                             out->m,
@@ -252,7 +243,7 @@ int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_Context_Color_Sett
         return 1;
     }
 
-    case CDR_COLOR_MODE_GRAY :
+    case CDR_COLOR_MODE_GRAY:
     {
         out->gray = a;
 

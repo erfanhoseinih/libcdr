@@ -183,7 +183,6 @@ int cdr_context_bitmap_get_by_id(CDR_Context *context, int id, CDR_Context_Bitma
     return -1;
 }
 
-
 int cdr_context_add_file(CDR_Context *context, CDR_File file)
 {
 
@@ -202,9 +201,3 @@ int cdr_context_add_file(CDR_Context *context, CDR_File file)
 
     return 0;
 }
-
-
-
-
-
-

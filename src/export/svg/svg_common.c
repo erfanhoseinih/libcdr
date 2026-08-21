@@ -48,7 +48,7 @@ void write_svg_transform(FILE *f, CDR_Object *obj)
     double e = svg_unit(obj->transform.m[4]);
     double ff = svg_unit(obj->transform.m[5]);
 
-    /* اگر ماتریس برابر Identity باشد چیزی ننویس */
+ 
     if (fabs(a - 1.0) < 1e-9 &&
         fabs(b) < 1e-9 &&
         fabs(c) < 1e-9 &&

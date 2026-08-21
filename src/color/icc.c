@@ -5,7 +5,6 @@
 
 #include "icc.h"
 
-
 static unsigned char cdr_clamp_u8(float v)
 {
     if (v < 0.0f)

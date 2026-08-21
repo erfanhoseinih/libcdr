@@ -86,11 +86,6 @@ CDR_Object *cdr_ellipse(
 
 /* ----------------------------- text -------------------------------- */
 
-
- 
-
-/* ---------- کپی عمیق یک run (برای split لازمه) ---------- */
-
 static CDR_Text_Run cdr_text_run_clone(const CDR_Text_Run *src)
 {
     CDR_Text_Run r = *src;
@@ -114,8 +109,6 @@ static CDR_Text_Run cdr_text_run_clone(const CDR_Text_Run *src)
     return r;
 }
 
-/* ---------- درج یک run در ایندکس مشخص از آرایه ---------- */
-
 static int cdr_text_insert_run(CDR_Text *t, size_t idx, CDR_Text_Run run)
 {
     CDR_Text_Run *new_runs =
@@ -134,43 +127,40 @@ static int cdr_text_insert_run(CDR_Text *t, size_t idx, CDR_Text_Run run)
     return 1;
 }
 
-/* ---------- اطمینان از وجود مرز run دقیقاً در index ---------- */
-
 static int cdr_text_split_run_at(CDR_Text *t, size_t index)
 {
     size_t total_len = strlen(t->text);
 
     if (index == 0 || index >= total_len)
-        return 1;   // مرز طبیعی ابتدا/انتهای متن، نیازی به split نیست
+        return 1;
 
     for (size_t i = 0; i < t->run_count; i++)
     {
         CDR_Text_Run *r = &t->runs[i];
         size_t r_start = r->start_index;
-        size_t r_end   = r->start_index + r->length;
+        size_t r_end = r->start_index + r->length;
 
         if (index == r_start || index == r_end)
-            return 1;   // مرز از قبل وجود داره
+            return 1;
 
         if (index > r_start && index < r_end)
         {
-            size_t left_len  = index - r_start;
+            size_t left_len = index - r_start;
             size_t right_len = r_end - index;
 
             CDR_Text_Run right = cdr_text_run_clone(r);
             right.start_index = index;
-            right.length      = right_len;
-            right.text        = t->text + index;
+            right.length = right_len;
+            right.text = t->text + index;
 
-            r->length = left_len;   // run اصلی کوتاه می‌شه، تکستش دست‌نخورده می‌مونه
+            r->length = left_len;
 
             return cdr_text_insert_run(t, i + 1, right);
         }
     }
 
-    return 0;   // index خارج از محدوده‌ی همه‌ی run هاست (نباید پیش بیاد)
+    return 0;
 }
-
 
 static void cdr_text_run_init_default(
     CDR_Text_Run *run,
@@ -189,14 +179,11 @@ static void cdr_text_run_init_default(
 
     run->weight = 400;
 
-    run->fill_color = (CDR_Color){0,0,0,255};
+    run->fill_color = (CDR_Color){0, 0, 0, 255};
 }
 
-
-/* ---------- اعمال استایل روی یک بازه‌ی دلخواه از متن ---------- */
-
 int cdr_text_set_style_range(CDR_Text *t, size_t start, size_t length,
-                              const CDR_Text_Style *style)
+                             const CDR_Text_Style *style)
 {
     if (!t || !style || length == 0)
         return 0;
@@ -220,13 +207,20 @@ int cdr_text_set_style_range(CDR_Text *t, size_t start, size_t length,
 
         if (r->start_index >= start && (r->start_index + r->length) <= end)
         {
-            if (style->mask & CDR_STYLE_BOLD)      r->bold      = style->bold;
-            if (style->mask & CDR_STYLE_ITALIC)    r->italic    = style->italic;
-            if (style->mask & CDR_STYLE_UNDERLINE) r->underline = style->underline;
-            if (style->mask & CDR_STYLE_STRIKEOUT) r->strikeout = style->strikeout;
-            if (style->mask & CDR_STYLE_OVERLINE)  r->overline  = style->overline;
-            if (style->mask & CDR_STYLE_WEIGHT)    r->weight    = style->weight;
-            if (style->mask & CDR_STYLE_FONT_SIZE) r->font_size = style->font_size;
+            if (style->mask & CDR_STYLE_BOLD)
+                r->bold = style->bold;
+            if (style->mask & CDR_STYLE_ITALIC)
+                r->italic = style->italic;
+            if (style->mask & CDR_STYLE_UNDERLINE)
+                r->underline = style->underline;
+            if (style->mask & CDR_STYLE_STRIKEOUT)
+                r->strikeout = style->strikeout;
+            if (style->mask & CDR_STYLE_OVERLINE)
+                r->overline = style->overline;
+            if (style->mask & CDR_STYLE_WEIGHT)
+                r->weight = style->weight;
+            if (style->mask & CDR_STYLE_FONT_SIZE)
+                r->font_size = style->font_size;
 
             if (style->mask & CDR_STYLE_FONT_NAME)
             {
@@ -234,17 +228,17 @@ int cdr_text_set_style_range(CDR_Text *t, size_t start, size_t length,
                 r->font_name = style->font_name ? cdr_strdup(style->font_name) : NULL;
             }
 
-            if (style->mask & CDR_STYLE_FILL_COLOR) r->fill_color = style->fill_color;
-            if (style->mask & CDR_STYLE_H_SHIFT)    r->h_shift    = style->h_shift;
-            if (style->mask & CDR_STYLE_V_SHIFT)    r->v_shift    = style->v_shift;
+            if (style->mask & CDR_STYLE_FILL_COLOR)
+                r->fill_color = style->fill_color;
+            if (style->mask & CDR_STYLE_H_SHIFT)
+                r->h_shift = style->h_shift;
+            if (style->mask & CDR_STYLE_V_SHIFT)
+                r->v_shift = style->v_shift;
         }
     }
 
     return 1;
 }
-
-
-
 
 void cdr_text_free(CDR_Text *t)
 {
@@ -257,8 +251,6 @@ void cdr_text_free(CDR_Text *t)
         {
             free(t->runs[i].font_name);
             free(t->runs[i].text_axes);
-            // توجه: run->text چیزی جدا از t->text نیست (اشاره‌گر داخل همون بافره)
-            // پس اینجا free نکنید، وگرنه double-free می‌شه
         }
         free(t->runs);
         t->runs = NULL;
@@ -284,14 +276,12 @@ CDR_Object *cdr_text(
     t->text = cdr_strdup(text);
     if (!t->text)
     {
-        // اینجا فرض بر اینه که cdr_object_add خودش obj رو مدیریت می‌کنه
-        // اگر لازم بود آزادسازی obj رو هم اضافه کن
+
         return NULL;
     }
 
     t->x = x;
     t->y = y;
-    // t->transform = cdr_transform_identity(); // اگر همچین تابعی دارید
 
     size_t len = strlen(t->text);
 
@@ -304,8 +294,6 @@ CDR_Object *cdr_text(
     }
     t->run_count = 1;
 
-    // run متنش رو مستقل نگه می‌داره یا به t->text اشاره می‌کنه؟
-    // پیشنهاد: run->text = t->text (بدون strdup جدا) چون کل متن یکیه
     cdr_text_run_init_default(&t->runs[0], t->text, len);
 
     return obj;
@@ -337,8 +325,6 @@ CDR_Object *cdr_bitmap(
     memcpy(obj->data.bitmap.pixels, pixels, pixel_count);
 
     obj->data.bitmap.pixel_count = pixel_count;
-
-
 
     obj->data.bitmap.alphas = malloc(alpha_count);
 

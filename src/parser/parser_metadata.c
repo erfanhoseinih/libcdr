@@ -11,8 +11,6 @@
 #include "xml/xml.h"
 #include "json/json.h"
 
-
-
 // static void parse_iso8601(const char *src, CDR_Time *out)
 // {
 //     memset(out, 0, sizeof(CDR_Time));
@@ -115,4 +113,3 @@ int cdr_read_xml(CDR_Context *context, CDR_Buffer xml_file, const char *name)
     // xml_free(xml);
     return 0;
 }
-

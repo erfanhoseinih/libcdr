@@ -11,9 +11,9 @@ void pdf_lineto(pdf_buf *b, double svg_x, double svg_y)
 }
 
 void pdf_curveto(pdf_buf *b,
-                  double x1, double y1,
-                  double x2, double y2,
-                  double x3, double y3)
+                 double x1, double y1,
+                 double x2, double y2,
+                 double x3, double y3)
 {
     buf_appendf(b, "%.4f %.4f %.4f %.4f %.4f %.4f c\n",
                 PX(x1), PY(y1), PX(x2), PY(y2), PX(x3), PY(y3));
@@ -24,9 +24,6 @@ void pdf_close(pdf_buf *b)
     buf_appendf(b, "h\n");
 }
 
-/* TODO: fill_opacity/stroke_opacity ایگنور می‌شن. برای پشتیبانی، به ازای
- * هر جفت (ca,CA) متفاوت یک /ExtGState بساز، کش کن، و قبل از paint
- * operator یک "/GSx gs" اضافه کن. */
 PaintFlags pdf_write_style(pdf_buf *b, CDR_Object *obj)
 {
     PaintFlags pf = {0, 0};

@@ -24,8 +24,6 @@ typedef struct
     int using_icc;
 } CDR_ColorEngine;
 
-
-
 CDR_ColorEngine *cdr_icc_init(const unsigned char *icc_data, size_t icc_size);
 
 int cdr_icc_is_using_icc(const CDR_ColorEngine *engine);

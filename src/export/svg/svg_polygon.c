@@ -7,7 +7,7 @@
 #include "cdr.h"
 #include "svg_common.h"
 
-/* تولید نقاط محلی polygon/star، بدون اعمال object transform */
+ 
 static CDR_Node *compute_polygon_local_points(
     CDR_Object *obj,
     size_t *out_count)
@@ -60,7 +60,7 @@ static CDR_Node *compute_polygon_local_points(
         }
     }
 
-    /* centering + scale داخل همین تابع اعمال می‌شه چون بخشی از هندسه‌ی محلیه */
+   
     double cx = (xmin + xmax) * 0.5;
     double cy = (ymin + ymax) * 0.5;
     double sx = p->param1;

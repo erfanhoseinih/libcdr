@@ -7,7 +7,7 @@
 #include "cdr.h"
 #include "svg_common.h"
 
-/* اعمال object transform روی یک نقطه‌ی محلی curve و نوشتن مختصات نهایی svg */
+ 
 static void svg_curve_transform_point(
     CDR_Object *obj,
     double lx,

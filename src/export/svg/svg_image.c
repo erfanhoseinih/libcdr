@@ -72,7 +72,7 @@ static void buffer_write(void *context, const void *data, size_t size)
     buf->size += size;
 }
 
-/* داده RGB24 با row-padding رو به RGB24 بدون padding تبدیل می‌کنه */
+ 
 static unsigned char *strip_row_padding(const unsigned char *pixels,
                                         const unsigned char *alphas,
                                         int width,

@@ -5,14 +5,7 @@
 
 #include "pdf_internal.h"
 
-/*
- * از cdr_font_write_svg_path() بدون تغییر استفاده می‌کنیم. خروجی
- * SVG-path اون ("M x y", "L x y", "C x1 y1 x2 y2 x3 y3", "Z") از طریق
- * open_memstream() تو یه رشته گرفته می‌شه، بعد به عملگرهای PDF ترجمه
- * می‌شه. این فرض می‌کنه دستورات M/L/C/Z مطلق و با حروف بزرگن؛ اگه
- * font.c بخواد دستورات نسبی (m/l/c) یا کمان (A) بده، پارسر پایین باید
- * گسترش پیدا کنه.
- */
+ 
 
 static void pdf_quad_to_cubic(pdf_buf *out,
                               double cx0, double cy0,

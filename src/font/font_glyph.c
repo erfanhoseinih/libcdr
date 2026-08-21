@@ -3,15 +3,7 @@
 
 #include "font.h"
 
-/*
- * cdr_font_init_context
- *
- * یک CDR_Font_GlyphCtx را برای رسم یک run از متن آماده می‌کند: مقیاس
- * (design units فونت → واحد داخلی سند)، انکر (نقطه‌ی مرجع متن)، ماتریس
- * transform (با علامت b/c معکوس‌شده برای هماهنگی با Y-down هنگام
- * نوشتن به فرمت خروجی)، و موقعیت شروع قلم (pen_x) که بین run های
- * پی‌درپی منتقل می‌شود.
- */
+ 
 void cdr_font_init_context(
     CDR_Font_GlyphCtx *ctx,
     FILE *f,

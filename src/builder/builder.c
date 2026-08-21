@@ -95,7 +95,7 @@ int cdr_builder(CDR *cdr)
                 }
 
                 if (!dst_obj)
-                    continue; /* یا هر مدیریت خطای دیگه؛ برای UNKNOWN هم طبیعیه که رد بشه */
+                    continue; 
 
                 cdr_builder_style(dst_obj, src_obj, context->color, obj_type);
                 cdr_builder_transform(dst_obj, src_obj, page_w, page_h);

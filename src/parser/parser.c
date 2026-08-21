@@ -25,7 +25,7 @@
 #include "parser_color.h"
 
 // this is temrary for debuging
- 
+
 ///////////////////////////////
 
 CDR_Context_Generation current_gen;
@@ -333,14 +333,6 @@ int cdr_parse_wl(CDR_Context *context)
     return 0;
 }
 
-
-
-
-
-
-
-
-
 int cdr_parse(CDR *cdr)
 {
 
@@ -400,8 +392,6 @@ int cdr_parse(CDR *cdr)
             context->color->icc = cdr_icc_init(NULL, 0); /* explicit fallback */
         }
     }
-
- 
 
     // WL and RIFF format parse section
     if (cdr->version > 200)
