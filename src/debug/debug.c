@@ -196,7 +196,7 @@ void print_guid(uint8_t *guid)
            guid[10], guid[11], guid[12], guid[13], guid[14], guid[15]);
 }
 
-void cdr_print_riff_list(CDR_Riff_Node *list, CDR_Context_Generation gen, int depth)
+void cdr_debug_print_riff_list(CDR_Riff_Node *list, CDR_Context_Generation gen, int depth)
 {
     const char *color = cdr_token_color(list->token);
     switch (list->token)
@@ -228,7 +228,7 @@ void cdr_print_riff_list(CDR_Riff_Node *list, CDR_Context_Generation gen, int de
     }
 }
 
-void cdr_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Context_Generation gen)
+void cdr_debug_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Context_Generation gen)
 {
 
     int values_len = chunk->size < 4 ? 1 : chunk->size / 4;
@@ -262,7 +262,7 @@ void cdr_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Context_Generation gen)
     free(values);
 }
 
-void cdr_print_riff_chunk(CDR_Riff_Node *chunk, CDR_Context_Generation gen)
+void cdr_debug_print_riff_chunk(CDR_Riff_Node *chunk, CDR_Context_Generation gen)
 {
     CDR_TokenType token = chunk->token;
 
@@ -276,137 +276,137 @@ void cdr_print_riff_chunk(CDR_Riff_Node *chunk, CDR_Context_Generation gen)
     {
     case CDR_TOKEN_LODA:
         printf("%sCHUNK: loda (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
     case CDR_TOKEN_VRSN:
         printf("%sCHUNK: vrsn (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_DISP:
         printf("%sCHUNK: DISP (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_SPID:
         printf("%sCHUNK: spid (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_SUMI:
         printf("%sCHUNK: sumi (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_FLGS:
         printf("%sCHUNK: flgs (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_BBOX:
         printf("%sCHUNK: bbox (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_OBBX:
         printf("%sCHUNK: obbx (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_USDN:
         printf("%sCHUNK: usdn (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_TRFD:
         printf("%sCHUNK: trfd (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_FTIL:
         printf("%sCHUNK: ftil (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_MCFG:
         printf("%sCHUNK: mcfg (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_PREF:
         printf("%sCHUNK: pref (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_PTRT:
         printf("%sCHUNK: ptrt (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_FILD:
         printf("%sCHUNK: fild (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_OUTL:
         printf("%sCHUNK: outl (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     case CDR_TOKEN_STLT:
         printf("%sCHUNK: stlt (size=%u offset=%d) ", color, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
 
     default:
         printf("%sCHUNK: %.4s (size=%u offset=%d) ", color, id, size, offset);
-        cdr_print_riff_chunk_data(chunk, gen);
+        cdr_debug_print_riff_chunk_data(chunk, gen);
         printf("%s\n", CDR_CLR_RESET);
         break;
     }
 }
 
-void cdr_riff_print_tree(CDR_Riff_Node *node, CDR_Context_Generation gen, int depth)
+void cdr_debug_riff_print_tree(CDR_Riff_Node *node, CDR_Context_Generation gen, int depth)
 {
     while (node)
     {
         print_indent(depth);
 
         if (node->type == CDR_RIFF_NODE_LIST)
-            cdr_print_riff_list(node, gen, depth);
+            cdr_debug_print_riff_list(node, gen, depth);
         else
-            cdr_print_riff_chunk(node, gen);
+            cdr_debug_print_riff_chunk(node, gen);
 
         if (node->children)
-            cdr_riff_print_tree(node->children, gen, depth + 1);
+            cdr_debug_riff_print_tree(node->children, gen, depth + 1);
 
         node = node->next;
     }
 }
 
-void cdr_print_riff(CDR_Riff *riff, CDR_Context_Generation gen)
+void cdr_debug_print_riff(CDR_Riff *riff, CDR_Context_Generation gen)
 {
     printf("RIFF Structure\n");
     printf("Buffer Size: %lu\n", riff->raw.size);
 
-    cdr_riff_print_tree(riff->root, gen, 0);
+    cdr_debug_riff_print_tree(riff->root, gen, 0);
 }
 
 void cdr_print_trfd(CDR_Context_Trfd *trfd)
@@ -457,9 +457,6 @@ void cdr_print_trfd(CDR_Context_Trfd *trfd)
     // -----------------------------------------
     // PRINT
     // -----------------------------------------
-
-    printf("            Offset       : %u\n", trfd->data_offset);
-    printf("            Size         : %u\n", trfd->data_size);
 
     printf("            Scale X      : %.6f (%.2f%%)\n", sx, sx * 100);
     printf("            Scale Y      : %.6f (%.2f%%)\n", sy, sy * 100);
@@ -561,65 +558,8 @@ char *cdr_path_without_ext(const char *path)
     return out;
 }
 
-void cdr_debug_print(CDR *cdr)
+void cdr_debug_context_print(CDR *cdr)
 {
-    printf("\n");
-    printf("filename: %s\n", cdr->file->filename);
-    printf("Path: %s\n", cdr->file->path);
-    printf("Format: %s\n", cdr->context->format == CDR_FORMAT_RIFF ? "RIFF" : "ZIP (xml , riff)");
-    printf("Version: %d\n", cdr->version);
-    if (cdr->has_create_date)
-    {
-        struct tm cd = cdr->create_date;
-        printf("CreateDate: %d-%d-%dT%d:%d:%d\n", cd.tm_year, cd.tm_mon, cd.tm_mday, cd.tm_hour, cd.tm_min, cd.tm_sec);
-    }
-    if (cdr->has_modify_date)
-    {
-        struct tm md = cdr->modify_date;
-        printf("ModifyDate: %d-%d-%dT%d:%d:%d\n", md.tm_year, md.tm_mon, md.tm_mday, md.tm_hour, md.tm_min, md.tm_sec);
-    }
-    if (cdr->has_author)
-    {
-        printf("Author: %s\n", cdr->author);
-    }
-
-    if (cdr->context->generation == CDR_FORMAT_GEN_3)
-    {
-        printf("Width: %d (%.2f cm)\n", cdr->context->root->doc.mcfg.width, ((double)(cdr->context->root->doc.mcfg.width) / 100000));
-        printf("Height: %d (%.2f cm)\n", cdr->context->root->doc.mcfg.height, ((double)(cdr->context->root->doc.mcfg.height) / 100000));
-    }
-
-    else if (cdr->context->generation == CDR_FORMAT_GEN_1)
-    {
-        printf("Width: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.width, ((double)(cdr->context->root->doc.mcfg.width) / 1000));
-        printf("Height: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.height, ((double)(cdr->context->root->doc.mcfg.height) / 1000));
-    }
-    printf("NumPages: %ld\n", cdr->page_count);
-
-    printf("Pages: %ld\n", cdr->context->root->page_count);
-    printf("\n");
-
-    if (cdr->context->content_file_count > 0)
-    {
-        printf("Embedded Files (%zu):\n", cdr->context->content_file_count);
-        printf("-----------------------------------------------\n");
-        printf("%-4s %-40s %10s\n", "#", "Filename", "Size");
-        printf("-----------------------------------------------\n");
-
-        for (size_t i = 0; i < cdr->context->content_file_count; i++)
-        {
-            printf("%-4zu %-40s %10ld\n",
-                   i,
-                   cdr->context->content_files[i].filename,
-                   cdr->context->content_files[i].raw.size);
-        }
-
-        printf("\n");
-    }
-
-    // // riff print section
-    if (cdr->context->riff != NULL)
-        cdr_print_riff(cdr->context->riff, cdr->context->generation);
 
     CDR_Context_Root *root = cdr->context->root;
 
@@ -648,7 +588,7 @@ void cdr_debug_print(CDR *cdr)
                 printf("          Offset      : %d\n", object->offset);
                 printf("          Data Size   : %d\n", object->data_size);
                 printf("          Data Offset : %d\n", object->data_offset);
-                if (cdr->context->generation == CDR_FORMAT_GEN_3)
+                if (cdr->context->generation == CDR_FORMAT_GEN_4)
                 {
                     printf("\n          Data\n");
                     printf("            File       : %s\n", cdr->context->content_files[object->data_file_id].filename);
@@ -657,22 +597,47 @@ void cdr_debug_print(CDR *cdr)
                 }
 
                 printf("\n          SPID\n");
-                printf("            Size       : %d\n", object->spid.data_size);
-                printf("            Offset     : %d\n", object->spid.data_offset);
+                if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                {
+                    printf("            Size       : %d\n", object->spid.data_size);
+                    printf("            Offset     : %d\n", object->spid.data_offset);
+                }
+                else
+                {
+                    printf("            Size       : %d\n", object->spid.size);
+                    printf("            Offset     : %d\n", object->spid.offset);
+                }
+
                 printf("            GUID       : ");
                 print_guid(object->spid.guid);
 
                 printf("\n          BBOX\n");
-                printf("            Size       : %d\n", object->bbox.data_size);
-                printf("            Offset     : %d\n", object->bbox.data_offset);
+                if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                {
+                    printf("            Size       : %d\n", object->bbox.data_size);
+                    printf("            Offset     : %d\n", object->bbox.data_offset);
+                }
+                else
+                {
+                    printf("            Size       : %d\n", object->bbox.size);
+                    printf("            Offset     : %d\n", object->bbox.offset);
+                }
                 printf("            xmin       : %f\n", object->bbox.xmin);
                 printf("            xmax       : %f\n", object->bbox.xmax);
                 printf("            ymin       : %f\n", object->bbox.ymin);
                 printf("            ymax       : %f\n", object->bbox.ymax);
 
                 printf("\n          OBBX\n");
-                printf("            Size       : %d\n", object->obbx.data_size);
-                printf("            Offset     : %d\n", object->obbx.data_offset);
+                if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                {
+                    printf("            Size       : %d\n", object->obbx.data_size);
+                    printf("            Offset     : %d\n", object->obbx.data_offset);
+                }
+                else
+                {
+                    printf("            Size       : %d\n", object->obbx.size);
+                    printf("            Offset     : %d\n", object->obbx.offset);
+                }
                 printf("            xmin       : %f\n", object->obbx.xmin);
                 printf("            xmax       : %f\n", object->obbx.xmax);
                 printf("            ymin       : %f\n", object->obbx.ymin);
@@ -683,8 +648,16 @@ void cdr_debug_print(CDR *cdr)
                 printf("            Param4     : %f\n", object->obbx.param4);
 
                 printf("\n          LODA\n");
-                printf("            Offset     : %u\n", object->loda.data_offset);
-                printf("            Size       : %u\n", object->loda.data_size);
+                if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                {
+                    printf("            Size       : %d\n", object->loda.data_size);
+                    printf("            Offset     : %d\n", object->loda.data_offset);
+                }
+                else
+                {
+                    printf("            Size       : %d\n", object->loda.size);
+                    printf("            Offset     : %d\n", object->loda.offset);
+                }
                 printf("            Type       : %u\n", object->loda.shape_type);
 
                 switch (object->loda.shape_type)
@@ -904,8 +877,16 @@ void cdr_debug_print(CDR *cdr)
                 }
 
                 printf("\n          FTIL\n");
-                printf("            Offset       : %u\n", object->ftil.data_offset);
-                printf("            Size         : %u\n", object->ftil.data_size);
+                if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                {
+                    printf("            Size       : %d\n", object->ftil.data_size);
+                    printf("            Offset     : %d\n", object->ftil.data_offset);
+                }
+                else
+                {
+                    printf("            Size       : %d\n", object->ftil.size);
+                    printf("            Offset     : %d\n", object->ftil.offset);
+                }
                 printf("            Param1       : %f\n", object->ftil.data.param1);
                 printf("            Param2       : %f\n", object->ftil.data.param2);
                 printf("            Param3       : %f\n", object->ftil.data.param3);
@@ -914,13 +895,31 @@ void cdr_debug_print(CDR *cdr)
                 printf("            Param6       : %f\n", object->ftil.data.param6);
 
                 printf("\n          TRFD\n");
+                if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                {
+                    printf("            Size       : %d\n", object->trfd.data_size);
+                    printf("            Offset     : %d\n", object->trfd.data_offset);
+                }
+                else
+                {
+                    printf("            Size       : %d\n", object->trfd.size);
+                    printf("            Offset     : %d\n", object->trfd.offset);
+                }
                 cdr_print_trfd(&object->trfd);
 
                 if (object->has_txsm)
                 {
                     printf("\n          TXSM\n");
-                    printf("            Offset       : %u\n", object->txsm.data_offset);
-                    printf("            Size         : %u\n", object->txsm.data_size);
+                    if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                    {
+                        printf("            Size       : %d\n", object->txsm.data_size);
+                        printf("            Offset     : %d\n", object->txsm.data_offset);
+                    }
+                    else
+                    {
+                        printf("            Size       : %d\n", object->txsm.size);
+                        printf("            Offset     : %d\n", object->txsm.offset);
+                    }
                     int needs_free = 0;
                     for (int l = 0; l < object->txsm.style_count; l++)
                     {
@@ -945,8 +944,16 @@ void cdr_debug_print(CDR *cdr)
                 if (object->has_txtj)
                 {
                     printf("\n          TXTJ\n");
-                    printf("            Offset       : %u\n", object->txtj.data_offset);
-                    printf("            Size         : %u\n", object->txtj.data_size);
+                    if (cdr->context->generation == CDR_FORMAT_GEN_4)
+                    {
+                        printf("            Size       : %d\n", object->txtj.data_size);
+                        printf("            Offset     : %d\n", object->txtj.data_offset);
+                    }
+                    else
+                    {
+                        printf("            Size       : %d\n", object->txtj.size);
+                        printf("            Offset     : %d\n", object->txtj.offset);
+                    }
                 }
 
                 printf("\n");
@@ -954,5 +961,68 @@ void cdr_debug_print(CDR *cdr)
         }
     }
 
-    // cdr_debug_unzip(cdr->file->path, cdr_path_without_ext(cdr->file->path));
+    cdr_debug_unzip(cdr->file->path, cdr_path_without_ext(cdr->file->path));
+}
+
+void cdr_debug_print(CDR *cdr)
+{
+    printf("\n");
+    printf("filename: %s\n", cdr->file->filename);
+    printf("Path: %s\n", cdr->file->path);
+    printf("Format: %s\n", cdr->context->format == CDR_FORMAT_RIFF ? "RIFF" : "ZIP (xml , riff)");
+    printf("Version: %d\n", cdr->version);
+    if (cdr->has_create_date)
+    {
+        struct tm cd = cdr->create_date;
+        printf("CreateDate: %d-%d-%dT%d:%d:%d\n", cd.tm_year, cd.tm_mon, cd.tm_mday, cd.tm_hour, cd.tm_min, cd.tm_sec);
+    }
+    if (cdr->has_modify_date)
+    {
+        struct tm md = cdr->modify_date;
+        printf("ModifyDate: %d-%d-%dT%d:%d:%d\n", md.tm_year, md.tm_mon, md.tm_mday, md.tm_hour, md.tm_min, md.tm_sec);
+    }
+    if (cdr->has_author)
+    {
+        printf("Author: %s\n", cdr->author);
+    }
+
+    if (cdr->context->generation == CDR_FORMAT_GEN_3)
+    {
+        printf("Width: %d (%.2f cm)\n", cdr->context->root->doc.mcfg.width, ((double)(cdr->context->root->doc.mcfg.width) / 100000));
+        printf("Height: %d (%.2f cm)\n", cdr->context->root->doc.mcfg.height, ((double)(cdr->context->root->doc.mcfg.height) / 100000));
+    }
+
+    else if (cdr->context->generation == CDR_FORMAT_GEN_1)
+    {
+        printf("Width: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.width, ((double)(cdr->context->root->doc.mcfg.width) / 1000));
+        printf("Height: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.height, ((double)(cdr->context->root->doc.mcfg.height) / 1000));
+    }
+    printf("NumPages: %ld\n", cdr->page_count);
+
+    printf("Pages: %ld\n", cdr->context->root->page_count);
+    printf("\n");
+
+    if (cdr->context->content_file_count > 0)
+    {
+        printf("Embedded Files (%zu):\n", cdr->context->content_file_count);
+        printf("-----------------------------------------------\n");
+        printf("%-4s %-40s %10s\n", "#", "Filename", "Size");
+        printf("-----------------------------------------------\n");
+
+        for (size_t i = 0; i < cdr->context->content_file_count; i++)
+        {
+            printf("%-4zu %-40s %10ld\n",
+                   i,
+                   cdr->context->content_files[i].filename,
+                   cdr->context->content_files[i].raw.size);
+        }
+
+        printf("\n");
+    }
+
+    // // riff print section
+    if (cdr->context->riff != NULL)
+        cdr_debug_print_riff(cdr->context->riff, cdr->context->generation);
+
+    cdr_debug_context_print(cdr);
 }

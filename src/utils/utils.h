@@ -39,9 +39,7 @@
  char *cdr_strdup(const char *s);
 
 const char *cdr_get_filename_from_path(const char *path);
-
-void cdr_print_riff(CDR_Riff *riff, CDR_Context_Generation gen);
-
+ 
 void cdr_print_info(CDR *cdr);
 
 uint32_t cdr_read_int(const unsigned char *buf, int size);

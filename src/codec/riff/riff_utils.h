@@ -3,7 +3,7 @@
 
 #include "riff_types.h"
 
-void cdr_print_riff_node(CDR_Riff_Node *node);
+void cdr_riff_print_node(CDR_Riff_Node *node);
 
 CDR_Riff_Node *cdr_riff_node_create(CDR_Riff_Node_Type type);
 
@@ -18,5 +18,11 @@ void cdr_riff_free_tree(CDR_Riff_Node *node);
 void cdr_riff_close(CDR_Riff *riff);
 
 CDR_Riff_Node *cdr_riff_find(CDR_Riff_Node *node, CDR_TokenType token);
+
+void cdr_riff_dump_raw_data(const CDR_Riff *riff, const char *filename);
+
+
+void cdr_riff_print(CDR_Riff *riff);
+
 
 #endif

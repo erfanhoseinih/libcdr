@@ -45,7 +45,7 @@ elif [ "$1" == "-run" ]; then
         $(pkg-config --libs freetype2 fontconfig lcms2) \
         -lm -lrt -lpng
 
-    ./main ./tests/assets/v26/3_shapes/rect.cdr
+    ./main ./tests/assets/v26/3_shapes/rect_5.cdr
  
     
 elif [ "$1" == "-tools" ]; then

@@ -50,7 +50,10 @@ CMakeFiles/cdr.dir/src/codec/riff/riff_utils.c.o: \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /usr/include/inttypes.h \
+ /usr/include/inttypes.h /usr/include/errno.h \
+ /usr/include/x86_64-linux-gnu/bits/errno.h /usr/include/linux/errno.h \
+ /usr/include/x86_64-linux-gnu/asm/errno.h \
+ /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
  /usr/include/uchar.h \
  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \

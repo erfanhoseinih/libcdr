@@ -23,6 +23,7 @@ typedef enum
     CDR_FORMAT_UNKNOWN = 0,
     CDR_FORMAT_ZIP,
     CDR_FORMAT_RIFF,
+    CDR_FORMAT_RIFF_COMPRESSED,
     CDR_FORMAT_WL
 } CDR_Context_Format;
 
@@ -273,14 +274,12 @@ typedef struct
     uint32_t param16;
     uint32_t param17;
     uint32_t param18;
- 
 
 } CDR_Context_Loda_Setting_Bitmap;
 
-
 typedef struct
 {
- 
+
     uint32_t point_count;
     CDR_Context_Point *points;
 
@@ -575,17 +574,70 @@ typedef struct CDR_Context_Mcfg
     uint32_t height;
 } CDR_Context_Mcfg;
 
+typedef struct CDR_Context_Filt
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+} CDR_Context_Filt;
+
+typedef struct CDR_Context_Stlt
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+} CDR_Context_Stlt;
+
+typedef struct CDR_Context_Outl
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+} CDR_Context_Outl;
+
+typedef struct CDR_Context_Otlt
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t data_file_id;
+    uint32_t data_offset;
+    uint32_t data_size;
+
+    CDR_Context_Outl outl;
+
+} CDR_Context_Otlt;
+
+ 
 typedef struct CDR_Context_Doc
 {
     CDR_Context_Mcfg mcfg;
     CDR_Context_Pref pref;
     CDR_Context_Ptrt ptrt;
+
+    CDR_Context_Otlt otlt;
+
+    CDR_Context_Filt filt;
+
+    CDR_Context_Stlt stlt;
+
 } CDR_Context_Doc;
 
 typedef struct CDR_Context_Root
 {
     char format[4];
-    int version;
 
     CDR_Context_Doc doc;
 
@@ -796,6 +848,8 @@ typedef struct CDR_Context
     CDR_Context_Format format;
 
     /* version detection */
+    int version;
+
     CDR_Context_Generation generation;
 
     /* raw input */ // when format is raw file data RIFF or WL

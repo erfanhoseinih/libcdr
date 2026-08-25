@@ -29,6 +29,9 @@ static const uint8_t CDR_CHUNK_FVER[4] = {'f', 'v', 'e', 'r'};
 static const uint8_t CDR_CHUNK_VRSN[4] = {'v', 'r', 's', 'n'};
 static const uint8_t CDR_CHUNK_DISP[4] = {'D', 'I', 'S', 'P'};
 static const uint8_t CDR_CHUNK_SUMI[4] = {'s', 'u', 'm', 'i'};
+static const uint8_t CDR_CHUNK_CCMM[4] = {'c', 'c', 'm', 'm'};
+
+ 
 
 /* =========================================================
    DOCUMENT STRUCTURE (LIST TYPES)
@@ -168,6 +171,7 @@ typedef enum
    CDR_TOKEN_VRSN,
    CDR_TOKEN_DISP,
    CDR_TOKEN_SUMI,
+   CDR_TOKEN_CCMM,
 
    /* document structure */
    CDR_TOKEN_DOC,
@@ -215,5 +219,9 @@ CDR_TokenType cdr_get_chunk_token(const uint8_t id[4]);
 CDR_TokenType cdr_get_list_token(const uint8_t name[4]);
 
 const char *cdr_token_color(CDR_TokenType t);
+
+
+/* در cdr_tokens.h، کنار cdr_token_color اعلانش کن */
+const char *cdr_token_name(CDR_TokenType t);
 
 #endif /* CDR_TOKENS_H */

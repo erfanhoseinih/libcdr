@@ -21,6 +21,7 @@ static void cdr_riff_parse_block(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *e
         }
 
         CDR_TokenType token_id = cdr_get_chunk_token(id);
+ 
 
         /* ================= LIST ================= */
 
@@ -84,6 +85,8 @@ static void cdr_riff_parse_block(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *e
         if (size % 2)
             ptr++;
     }
+
+   
 }
 
 static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *end, uint8_t *base, uint32_t *riff_sizes)
@@ -95,6 +98,9 @@ static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr,
         ptr += 4;
 
         uint32_t size = riff_sizes[cdr_read_int(ptr, 4)];
+
+        memcpy(ptr, &size, sizeof(size));
+
         ptr += 4;
 
         if (ptr + size > end)
@@ -103,7 +109,7 @@ static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr,
         }
 
         CDR_TokenType token_id = cdr_get_chunk_token(id);
-
+        // printf("size %d\n", size);
         /* ================= LIST ================= */
 
         if (token_id == CDR_TOKEN_LIST)
@@ -113,7 +119,10 @@ static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr,
             // set list id
             memcpy(node->id, id, 4);
             // set list size
+
             node->size = size;
+
+            // memcpy(ptr, &size, sizeof(size));
             // set list offset
             node->offset = ptr - base - 8;
             // set list name
@@ -135,7 +144,6 @@ static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr,
             }
             else
             {
-
                 cdr_riff_add_sibling(parent, node);
             }
 
@@ -206,6 +214,7 @@ int cdr_riff_decode(CDR_Riff *riff, CDR_Buffer buffer)
         ptr,
         end,
         base);
+ 
 
     return 0;
 }
@@ -225,9 +234,11 @@ int cdr_riff_decode_with_sizes(CDR_Riff *riff, CDR_Buffer buffer, uint32_t *riff
     ptr += 4;
 
     riff->header.size = riff_sizes[cdr_read_int(ptr, 4)];
+    memcpy(ptr, &riff->header.size, sizeof(riff->header.size));
     ptr += 4;
 
     memcpy(riff->header.name, ptr, 4);
+
     ptr += 4;
 
     riff->root = cdr_riff_node_create(CDR_RIFF_NODE_LIST);
@@ -237,6 +248,10 @@ int cdr_riff_decode_with_sizes(CDR_Riff *riff, CDR_Buffer buffer, uint32_t *riff
 
     memcpy(riff->root->id, riff->header.magic, 4);
     memcpy(riff->root->name, riff->header.name, 4);
+    if (!CDR_MATCH4(riff->root->id, CDR_LIST_DOC))
+    {
+        riff->root->token = CDR_TOKEN_DOC;
+    }
 
     CDR_Riff_Node *node = riff->root;
 

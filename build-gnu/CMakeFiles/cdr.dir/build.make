@@ -825,19 +825,19 @@ CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/parser/parser_bitmaps.c -o CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.s
 
-CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o: CMakeFiles/cdr.dir/flags.make
-CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.c
-CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_55) "Building C object CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o -MF CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o.d -o CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o -c /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.c
+CMakeFiles/cdr.dir/src/parser/parser_content.c.o: CMakeFiles/cdr.dir/flags.make
+CMakeFiles/cdr.dir/src/parser/parser_content.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.c
+CMakeFiles/cdr.dir/src/parser/parser_content.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_55) "Building C object CMakeFiles/cdr.dir/src/parser/parser_content.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/parser/parser_content.c.o -MF CMakeFiles/cdr.dir/src/parser/parser_content.c.o.d -o CMakeFiles/cdr.dir/src/parser/parser_content.c.o -c /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.c
 
-CMakeFiles/cdr.dir/src/parser/parser_chunks.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/parser/parser_chunks.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.c > CMakeFiles/cdr.dir/src/parser/parser_chunks.c.i
+CMakeFiles/cdr.dir/src/parser/parser_content.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/parser/parser_content.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.c > CMakeFiles/cdr.dir/src/parser/parser_content.c.i
 
-CMakeFiles/cdr.dir/src/parser/parser_chunks.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/parser/parser_chunks.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.c -o CMakeFiles/cdr.dir/src/parser/parser_chunks.c.s
+CMakeFiles/cdr.dir/src/parser/parser_content.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/parser/parser_content.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.c -o CMakeFiles/cdr.dir/src/parser/parser_content.c.s
 
 CMakeFiles/cdr.dir/src/parser/parser_color.c.o: CMakeFiles/cdr.dir/flags.make
 CMakeFiles/cdr.dir/src/parser/parser_color.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_color.c
@@ -895,10 +895,24 @@ CMakeFiles/cdr.dir/src/parser/parser_metadata.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/parser/parser_metadata.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.c -o CMakeFiles/cdr.dir/src/parser/parser_metadata.c.s
 
+CMakeFiles/cdr.dir/src/parser/parser_wl.c.o: CMakeFiles/cdr.dir/flags.make
+CMakeFiles/cdr.dir/src/parser/parser_wl.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser_wl.c
+CMakeFiles/cdr.dir/src/parser/parser_wl.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_60) "Building C object CMakeFiles/cdr.dir/src/parser/parser_wl.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/parser/parser_wl.c.o -MF CMakeFiles/cdr.dir/src/parser/parser_wl.c.o.d -o CMakeFiles/cdr.dir/src/parser/parser_wl.c.o -c /mnt/e/projects/c/projects/libcdr/src/parser/parser_wl.c
+
+CMakeFiles/cdr.dir/src/parser/parser_wl.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cdr.dir/src/parser/parser_wl.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/e/projects/c/projects/libcdr/src/parser/parser_wl.c > CMakeFiles/cdr.dir/src/parser/parser_wl.c.i
+
+CMakeFiles/cdr.dir/src/parser/parser_wl.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cdr.dir/src/parser/parser_wl.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/e/projects/c/projects/libcdr/src/parser/parser_wl.c -o CMakeFiles/cdr.dir/src/parser/parser_wl.c.s
+
 CMakeFiles/cdr.dir/src/parser/parser.c.o: CMakeFiles/cdr.dir/flags.make
 CMakeFiles/cdr.dir/src/parser/parser.c.o: /mnt/e/projects/c/projects/libcdr/src/parser/parser.c
 CMakeFiles/cdr.dir/src/parser/parser.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_60) "Building C object CMakeFiles/cdr.dir/src/parser/parser.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_61) "Building C object CMakeFiles/cdr.dir/src/parser/parser.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/parser/parser.c.o -MF CMakeFiles/cdr.dir/src/parser/parser.c.o.d -o CMakeFiles/cdr.dir/src/parser/parser.c.o -c /mnt/e/projects/c/projects/libcdr/src/parser/parser.c
 
 CMakeFiles/cdr.dir/src/parser/parser.c.i: cmake_force
@@ -912,7 +926,7 @@ CMakeFiles/cdr.dir/src/parser/parser.c.s: cmake_force
 CMakeFiles/cdr.dir/src/utils/tokens.c.o: CMakeFiles/cdr.dir/flags.make
 CMakeFiles/cdr.dir/src/utils/tokens.c.o: /mnt/e/projects/c/projects/libcdr/src/utils/tokens.c
 CMakeFiles/cdr.dir/src/utils/tokens.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_61) "Building C object CMakeFiles/cdr.dir/src/utils/tokens.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_62) "Building C object CMakeFiles/cdr.dir/src/utils/tokens.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/utils/tokens.c.o -MF CMakeFiles/cdr.dir/src/utils/tokens.c.o.d -o CMakeFiles/cdr.dir/src/utils/tokens.c.o -c /mnt/e/projects/c/projects/libcdr/src/utils/tokens.c
 
 CMakeFiles/cdr.dir/src/utils/tokens.c.i: cmake_force
@@ -926,7 +940,7 @@ CMakeFiles/cdr.dir/src/utils/tokens.c.s: cmake_force
 CMakeFiles/cdr.dir/src/utils/ustring.c.o: CMakeFiles/cdr.dir/flags.make
 CMakeFiles/cdr.dir/src/utils/ustring.c.o: /mnt/e/projects/c/projects/libcdr/src/utils/ustring.c
 CMakeFiles/cdr.dir/src/utils/ustring.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_62) "Building C object CMakeFiles/cdr.dir/src/utils/ustring.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_63) "Building C object CMakeFiles/cdr.dir/src/utils/ustring.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/utils/ustring.c.o -MF CMakeFiles/cdr.dir/src/utils/ustring.c.o.d -o CMakeFiles/cdr.dir/src/utils/ustring.c.o -c /mnt/e/projects/c/projects/libcdr/src/utils/ustring.c
 
 CMakeFiles/cdr.dir/src/utils/ustring.c.i: cmake_force
@@ -940,7 +954,7 @@ CMakeFiles/cdr.dir/src/utils/ustring.c.s: cmake_force
 CMakeFiles/cdr.dir/src/utils/utils.c.o: CMakeFiles/cdr.dir/flags.make
 CMakeFiles/cdr.dir/src/utils/utils.c.o: /mnt/e/projects/c/projects/libcdr/src/utils/utils.c
 CMakeFiles/cdr.dir/src/utils/utils.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_63) "Building C object CMakeFiles/cdr.dir/src/utils/utils.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_64) "Building C object CMakeFiles/cdr.dir/src/utils/utils.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/utils/utils.c.o -MF CMakeFiles/cdr.dir/src/utils/utils.c.o.d -o CMakeFiles/cdr.dir/src/utils/utils.c.o -c /mnt/e/projects/c/projects/libcdr/src/utils/utils.c
 
 CMakeFiles/cdr.dir/src/utils/utils.c.i: cmake_force
@@ -954,7 +968,7 @@ CMakeFiles/cdr.dir/src/utils/utils.c.s: cmake_force
 CMakeFiles/cdr.dir/src/writer/writer.c.o: CMakeFiles/cdr.dir/flags.make
 CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/writer/writer.c
 CMakeFiles/cdr.dir/src/writer/writer.c.o: CMakeFiles/cdr.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_64) "Building C object CMakeFiles/cdr.dir/src/writer/writer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_65) "Building C object CMakeFiles/cdr.dir/src/writer/writer.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cdr.dir/src/writer/writer.c.o -MF CMakeFiles/cdr.dir/src/writer/writer.c.o.d -o CMakeFiles/cdr.dir/src/writer/writer.c.o -c /mnt/e/projects/c/projects/libcdr/src/writer/writer.c
 
 CMakeFiles/cdr.dir/src/writer/writer.c.i: cmake_force
@@ -1021,11 +1035,12 @@ cdr_OBJECTS = \
 "CMakeFiles/cdr.dir/src/math/measure.c.o" \
 "CMakeFiles/cdr.dir/src/math/transform.c.o" \
 "CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.o" \
-"CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o" \
+"CMakeFiles/cdr.dir/src/parser/parser_content.c.o" \
 "CMakeFiles/cdr.dir/src/parser/parser_color.c.o" \
 "CMakeFiles/cdr.dir/src/parser/parser_embed.c.o" \
 "CMakeFiles/cdr.dir/src/parser/parser_font_table.c.o" \
 "CMakeFiles/cdr.dir/src/parser/parser_metadata.c.o" \
+"CMakeFiles/cdr.dir/src/parser/parser_wl.c.o" \
 "CMakeFiles/cdr.dir/src/parser/parser.c.o" \
 "CMakeFiles/cdr.dir/src/utils/tokens.c.o" \
 "CMakeFiles/cdr.dir/src/utils/ustring.c.o" \
@@ -1089,11 +1104,12 @@ libcdr.a: CMakeFiles/cdr.dir/src/io/io.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/math/measure.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/math/transform.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.o
-libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o
+libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_content.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_color.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_embed.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_font_table.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_metadata.c.o
+libcdr.a: CMakeFiles/cdr.dir/src/parser/parser_wl.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/parser/parser.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/utils/tokens.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/utils/ustring.c.o
@@ -1101,7 +1117,7 @@ libcdr.a: CMakeFiles/cdr.dir/src/utils/utils.c.o
 libcdr.a: CMakeFiles/cdr.dir/src/writer/writer.c.o
 libcdr.a: CMakeFiles/cdr.dir/build.make
 libcdr.a: CMakeFiles/cdr.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_65) "Linking C static library libcdr.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_66) "Linking C static library libcdr.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/cdr.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/cdr.dir/link.txt --verbose=$(VERBOSE)
 

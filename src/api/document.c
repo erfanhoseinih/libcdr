@@ -216,14 +216,20 @@ static const char *cdr_node_type_name(CDR_Node_Type type)
         return "START_CLOSE_DIRECT";
     case CDR_NODE_START_CLOSE_DUPLICATE:
         return "START_CLOSE_DUPLICATE";
+    case CDR_NODE_START_CLOSE_CUSP:
+        return "START_CLOSE_CUSP";
 
     case CDR_NODE_SMOOTH:
         return "SMOOTH";
+    case CDR_NODE_CUSP_DIRECT:
+        return "CUSP_DIRECT";
 
     case CDR_NODE_END_CLOSE_DIRECT:
         return "END_CLOSE_DIRECT";
     case CDR_NODE_END_CLOSE_DUPLICATE:
         return "END_CLOSE_DUPLICATE";
+    case CDR_NODE_END_CLOSE_ANCHOR:
+        return "END_CLOSE_ANCHOR";
 
     case CDR_NODE_ANCHOR_WITH_HANDLE:
         return "ANCHOR_WITH_HANDLE";
@@ -232,6 +238,8 @@ static const char *cdr_node_type_name(CDR_Node_Type type)
 
     case CDR_NODE_CUSP_WITH_HANDLE:
         return "CUSP_WITH_HANDLE";
+    case CDR_NODE_END_CLOSE_CUSP:
+        return "END_CLOSE_CUSP";
 
     case CDR_NODE_HANDLE:
         return "HANDLE";
@@ -242,7 +250,6 @@ static const char *cdr_node_type_name(CDR_Node_Type type)
         return "UNKNOWN";
     }
 }
-
 static const char *cdr_bitmap_channel_name(CDR_Bitmap_Channel channel)
 {
     switch (channel)

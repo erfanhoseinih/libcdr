@@ -16,8 +16,11 @@ CDR_TokenType cdr_get_chunk_token(const uint8_t id[4])
         return CDR_TOKEN_DISP;
     if (CDR_MATCH4(id, CDR_CHUNK_SUMI))
         return CDR_TOKEN_SUMI;
+    if (CDR_MATCH4(id, CDR_CHUNK_CCMM))
+        return CDR_TOKEN_CCMM;
 
     /* ================= CONFIG ================= */
+
     if (CDR_MATCH4(id, CDR_CHUNK_MCFG))
         return CDR_TOKEN_MCFG;
     if (CDR_MATCH4(id, CDR_CHUNK_PREF))
@@ -148,5 +151,88 @@ const char *cdr_token_color(CDR_TokenType t)
     /* ================= DEFAULT ================= */
     default:
         return CDR_CLR_RESET;
+    }
+}
+
+const char *cdr_token_name(CDR_TokenType t)
+{
+    switch (t)
+    {
+    case CDR_TOKEN_UNKNOWN:
+        return "UNKNOWN";
+    case CDR_TOKEN_RIFF:
+        return "RIFF";
+    case CDR_TOKEN_LIST:
+        return "LIST";
+    case CDR_TOKEN_CDR:
+        return "CDR";
+    case CDR_TOKEN_FVER:
+        return "fver";
+    case CDR_TOKEN_VRSN:
+        return "vrsn";
+    case CDR_TOKEN_DISP:
+        return "DISP";
+    case CDR_TOKEN_SUMI:
+        return "sumi";
+    case CDR_TOKEN_DOC:
+        return "doc ";
+    case CDR_TOKEN_PAGE:
+        return "page";
+    case CDR_TOKEN_GOBJ:
+        return "gobj";
+    case CDR_TOKEN_LAYR:
+        return "layr";
+    case CDR_TOKEN_LGOB:
+        return "lgob";
+    case CDR_TOKEN_OBJ:
+        return "obj ";
+    case CDR_TOKEN_CMPR:
+        return "cmpr";
+    case CDR_TOKEN_STLT:
+        return "stlt";
+    case CDR_TOKEN_INFO:
+        return "INFO";
+    case CDR_TOKEN_FILT:
+        return "filt";
+    case CDR_TOKEN_FILC:
+        return "filc";
+    case CDR_TOKEN_OTLT:
+        return "otlt";
+    case CDR_TOKEN_TRFL:
+        return "trfl";
+    case CDR_TOKEN_MCFG:
+        return "mcfg";
+    case CDR_TOKEN_PREF:
+        return "pref";
+    case CDR_TOKEN_PTRT:
+        return "ptrt";
+    case CDR_TOKEN_FONT:
+        return "font";
+    case CDR_TOKEN_LODA:
+        return "loda";
+    case CDR_TOKEN_SPID:
+        return "spid";
+    case CDR_TOKEN_FLGS:
+        return "flgs";
+    case CDR_TOKEN_BBOX:
+        return "bbox";
+    case CDR_TOKEN_OBBX:
+        return "obbx";
+    case CDR_TOKEN_USDN:
+        return "usdn";
+    case CDR_TOKEN_FTIL:
+        return "ftil";
+    case CDR_TOKEN_TRFD:
+        return "trfd";
+    case CDR_TOKEN_TXSM:
+        return "txsm";
+    case CDR_TOKEN_TXTJ:
+        return "txtj";
+    case CDR_TOKEN_FILD:
+        return "fild";
+    case CDR_TOKEN_OUTL:
+        return "outl";
+    default:
+        return "???";
     }
 }

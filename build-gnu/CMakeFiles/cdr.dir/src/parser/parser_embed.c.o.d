@@ -103,5 +103,5 @@ CMakeFiles/cdr.dir/src/parser/parser_embed.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h

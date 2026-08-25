@@ -53,9 +53,7 @@ set(LIBCDR_SOURCES
     src/export/svg/svg_rect.c
     src/export/svg/svg_text.c
     src/export/svg/svg.c
-
-    # src/export/pdf/pdf.c
-    
+ 
 
     src/export/pdf/pdf_content.c
     src/export/pdf/pdf_export.c
@@ -80,11 +78,12 @@ set(LIBCDR_SOURCES
 
 
     src/parser/parser_bitmaps.c
-    src/parser/parser_chunks.c
+    src/parser/parser_content.c
     src/parser/parser_color.c
     src/parser/parser_embed.c
     src/parser/parser_font_table.c
     src/parser/parser_metadata.c
+    src/parser/parser_wl.c
     src/parser/parser.c
   
 

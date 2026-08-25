@@ -1572,30 +1572,6 @@ src/parser/parser_bitmaps.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.s
 .PHONY : src/parser/parser_bitmaps.c.s
 
-src/parser/parser_chunks.o: src/parser/parser_chunks.c.o
-.PHONY : src/parser/parser_chunks.o
-
-# target to build an object file
-src/parser/parser_chunks.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_chunks.c.o
-.PHONY : src/parser/parser_chunks.c.o
-
-src/parser/parser_chunks.i: src/parser/parser_chunks.c.i
-.PHONY : src/parser/parser_chunks.i
-
-# target to preprocess a source file
-src/parser/parser_chunks.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_chunks.c.i
-.PHONY : src/parser/parser_chunks.c.i
-
-src/parser/parser_chunks.s: src/parser/parser_chunks.c.s
-.PHONY : src/parser/parser_chunks.s
-
-# target to generate assembly for a file
-src/parser/parser_chunks.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_chunks.c.s
-.PHONY : src/parser/parser_chunks.c.s
-
 src/parser/parser_color.o: src/parser/parser_color.c.o
 .PHONY : src/parser/parser_color.o
 
@@ -1619,6 +1595,30 @@ src/parser/parser_color.s: src/parser/parser_color.c.s
 src/parser/parser_color.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_color.c.s
 .PHONY : src/parser/parser_color.c.s
+
+src/parser/parser_content.o: src/parser/parser_content.c.o
+.PHONY : src/parser/parser_content.o
+
+# target to build an object file
+src/parser/parser_content.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_content.c.o
+.PHONY : src/parser/parser_content.c.o
+
+src/parser/parser_content.i: src/parser/parser_content.c.i
+.PHONY : src/parser/parser_content.i
+
+# target to preprocess a source file
+src/parser/parser_content.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_content.c.i
+.PHONY : src/parser/parser_content.c.i
+
+src/parser/parser_content.s: src/parser/parser_content.c.s
+.PHONY : src/parser/parser_content.s
+
+# target to generate assembly for a file
+src/parser/parser_content.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_content.c.s
+.PHONY : src/parser/parser_content.c.s
 
 src/parser/parser_embed.o: src/parser/parser_embed.c.o
 .PHONY : src/parser/parser_embed.o
@@ -1691,6 +1691,30 @@ src/parser/parser_metadata.s: src/parser/parser_metadata.c.s
 src/parser/parser_metadata.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_metadata.c.s
 .PHONY : src/parser/parser_metadata.c.s
+
+src/parser/parser_wl.o: src/parser/parser_wl.c.o
+.PHONY : src/parser/parser_wl.o
+
+# target to build an object file
+src/parser/parser_wl.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_wl.c.o
+.PHONY : src/parser/parser_wl.c.o
+
+src/parser/parser_wl.i: src/parser/parser_wl.c.i
+.PHONY : src/parser/parser_wl.i
+
+# target to preprocess a source file
+src/parser/parser_wl.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_wl.c.i
+.PHONY : src/parser/parser_wl.c.i
+
+src/parser/parser_wl.s: src/parser/parser_wl.c.s
+.PHONY : src/parser/parser_wl.s
+
+# target to generate assembly for a file
+src/parser/parser_wl.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_wl.c.s
+.PHONY : src/parser/parser_wl.c.s
 
 src/utils/tokens.o: src/utils/tokens.c.o
 .PHONY : src/utils/tokens.o
@@ -2068,12 +2092,12 @@ help:
 	@echo "... src/parser/parser_bitmaps.o"
 	@echo "... src/parser/parser_bitmaps.i"
 	@echo "... src/parser/parser_bitmaps.s"
-	@echo "... src/parser/parser_chunks.o"
-	@echo "... src/parser/parser_chunks.i"
-	@echo "... src/parser/parser_chunks.s"
 	@echo "... src/parser/parser_color.o"
 	@echo "... src/parser/parser_color.i"
 	@echo "... src/parser/parser_color.s"
+	@echo "... src/parser/parser_content.o"
+	@echo "... src/parser/parser_content.i"
+	@echo "... src/parser/parser_content.s"
 	@echo "... src/parser/parser_embed.o"
 	@echo "... src/parser/parser_embed.i"
 	@echo "... src/parser/parser_embed.s"
@@ -2083,6 +2107,9 @@ help:
 	@echo "... src/parser/parser_metadata.o"
 	@echo "... src/parser/parser_metadata.i"
 	@echo "... src/parser/parser_metadata.s"
+	@echo "... src/parser/parser_wl.o"
+	@echo "... src/parser/parser_wl.i"
+	@echo "... src/parser/parser_wl.s"
 	@echo "... src/utils/tokens.o"
 	@echo "... src/utils/tokens.i"
 	@echo "... src/utils/tokens.s"

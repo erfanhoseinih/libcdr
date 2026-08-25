@@ -15,7 +15,7 @@
 
 #include "parser.h"
 
-#include "parser_chunks.h"
+#include "parser_content.h"
 #include "parser_metadata.h"
 
 #define CDR_EMBED_SKIP_BYTES 4

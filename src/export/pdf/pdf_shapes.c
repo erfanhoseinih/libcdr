@@ -4,18 +4,40 @@
 
 #include "pdf_internal.h"
 
+static bool cdr_node_is_handle(CDR_Node_Type type)
+{
+    return type == CDR_NODE_HANDLE ||
+           type == CDR_NODE_HANDLE_DUP;
+}
+ 
+static bool cdr_node_is_subpath_start(CDR_Node_Type type)
+{
+    return type == CDR_NODE_START ||
+           type == CDR_NODE_START_CLOSE_DIRECT ||
+           type == CDR_NODE_START_CLOSE_DUPLICATE ||
+           type == CDR_NODE_START_CLOSE_CUSP;
+}
+
+ 
+static bool cdr_node_is_close_duplicate(CDR_Node_Type type)
+{
+    return type == CDR_NODE_START_CLOSE_DUPLICATE ||
+           type == CDR_NODE_END_CLOSE_DUPLICATE ||
+           type == CDR_NODE_ANCHOR_WITH_HANDLE_DUP;
+}
+
 void pdf_write_curve(pdf_buf *content, CDR_Object *obj)
 {
     CDR_Curve *c = &obj->data.curve;
     CDR_Transform *t = &obj->transform;
 
     double a = t->m[0];
-    double b = -t->m[1];  
-    double cc = -t->m[2];  
+    double b = -t->m[1];
+    double cc = -t->m[2];
     double d = t->m[3];
-    double e = t->m[4];  
-    double ff = t->m[5]; 
-    
+    double e = t->m[4];
+    double ff = t->m[5];
+
     double ox = g_pdf_page_w / 2.0;
     double oy = g_pdf_page_h / 2.0;
 
@@ -28,23 +50,39 @@ void pdf_write_curve(pdf_buf *content, CDR_Object *obj)
 
     PaintFlags pf = pdf_write_style(content, obj);
 
+    bool in_subpath = false;
+
     for (int i = 0; i < c->node_count;)
     {
-        if (i == 0)
+        /* نودِ آخر که فقط تکرارِ نقطه‌ی شروعِ همین زیرمسیر است -- رد کن،
+           چون pdf_close() پایین همین کار را می‌کند. */
+        bool at_subpath_end = (i == c->node_count - 1) ||
+                               cdr_node_is_subpath_start(c->nodes[i + 1].type);
+        if (at_subpath_end && cdr_node_is_close_duplicate(c->nodes[i].type))
         {
-            double rx, ry;
-            TP(c->nodes[0].x, c->nodes[0].y, &rx, &ry);
-
-            double x = svg_unit(rx) + ox;
-            double y = oy - svg_unit(ry);
-            pdf_moveto(content, x, y);
             i++;
             continue;
         }
 
-        if (i + 2 < c->node_count &&
-            (c->nodes[i].type == CDR_NODE_HANDLE ||
-             c->nodes[i].type == CDR_NODE_HANDLE_DUP))
+        /* شروعِ یک زیرمسیرِ تازه: اول قبلی را ببند، بعد moveto جدید بزن. */
+        if (cdr_node_is_subpath_start(c->nodes[i].type))
+        {
+            if (in_subpath)
+                pdf_close(content);
+
+            double rx, ry;
+            TP(c->nodes[i].x, c->nodes[i].y, &rx, &ry);
+
+            double x = svg_unit(rx) + ox;
+            double y = oy - svg_unit(ry);
+            pdf_moveto(content, x, y);
+
+            in_subpath = true;
+            i++;
+            continue;
+        }
+
+        if (i + 2 < c->node_count && cdr_node_is_handle(c->nodes[i].type))
         {
             CDR_Node *h1 = &c->nodes[i];
             CDR_Node *h2 = &c->nodes[i + 1];
@@ -72,7 +110,7 @@ void pdf_write_curve(pdf_buf *content, CDR_Object *obj)
 
 #undef TP
 
-    if (c->closed)
+    if (in_subpath)
         pdf_close(content);
 
     buf_appendf(content, "%s\n", pdf_paint_op(pf));

@@ -98,5 +98,5 @@ CMakeFiles/cdr.dir/src/parser/parser_font_table.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_chunks.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h
