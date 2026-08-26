@@ -83,6 +83,11 @@ extern "C"
     int cdr_measure_format(char *buf, size_t size, CDR_Measure m);
     void cdr_measure_print(CDR_Measure m);
 
+double cdr_in_to_cm(double v);
+ 
+
+double cdr_cm_to_in(double v);
+
 #ifdef __cplusplus
 }
 #endif

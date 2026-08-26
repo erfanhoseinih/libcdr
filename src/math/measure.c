@@ -133,3 +133,14 @@ void cdr_measure_print(CDR_Measure m)
            m.value,
            cdr_unit_type_name(m.unit));
 }
+
+
+double cdr_in_to_cm(double v)
+{
+    return v * CDR_CM_PER_INCH;
+}
+
+double cdr_cm_to_in(double v)
+{
+    return v / CDR_CM_PER_INCH;
+}

@@ -110,4 +110,5 @@ CMakeFiles/cdr.dir/src/parser/parser_content.c.o: \
  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.h
+ /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.h \
+ /mnt/e/projects/c/projects/libcdr/src/math/measure.h

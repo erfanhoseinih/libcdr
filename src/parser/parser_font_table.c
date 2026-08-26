@@ -29,8 +29,8 @@ int cdr_parser_fontTable(CDR_Context *context)
             continue;
         }
 
-        context->font_table->id = cdr_read_int(buffer.data, 4);
-        context->font_table->size = cdr_read_int(buffer.data + 4, 4);
+        context->font_table->id = cdr_read_uint(buffer.data, 4);
+        context->font_table->size = cdr_read_uint(buffer.data + 4, 4);
 
         // printf("FontTable id %d size %d\n", context->font_table->id, context->font_table->size);
     }

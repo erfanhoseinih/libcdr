@@ -174,7 +174,7 @@ int cdr_parse(CDR *cdr)
         }
         else
         {
-            // fprintf(stderr, "cdr_parse: پروفایل ICC پیدا نشد، fallback به فرمول ساده\n");
+   
             context->color->icc = cdr_icc_init(NULL, 0); /* explicit fallback */
         }
     }

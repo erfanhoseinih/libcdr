@@ -30,7 +30,7 @@ const char *cdr_get_filename_from_path(const char *path)
     return p ? p + 1 : path;
 }
 
-uint32_t cdr_read_int(const unsigned char *buf, int size)
+uint32_t cdr_read_uint(const unsigned char *buf, int size)
 {
     uint32_t value = 0;
 
@@ -40,6 +40,19 @@ uint32_t cdr_read_int(const unsigned char *buf, int size)
     }
 
     return value;
+}
+
+int32_t cdr_read_int(const unsigned char *buf, int size)
+{
+    uint32_t raw = 0;
+    for (int i = 0; i < size; i++)
+        raw |= ((uint32_t)buf[i]) << (8 * i);
+
+    uint32_t sign_bit = 1u << (8 * size - 1);
+    if (raw & sign_bit)
+        raw |= ~((sign_bit << 1) - 1);   
+
+    return (int32_t)raw;
 }
 
 double cdr_read_double(const unsigned char *buf)

@@ -236,7 +236,7 @@ void cdr_debug_print_riff_chunk_data(CDR_Riff_Node *chunk, CDR_Context_Generatio
 
     for (int i = 0; i < values_len; i++)
     {
-        values[i] = cdr_read_int(chunk->data + i * 4, 4);
+        values[i] = cdr_read_uint(chunk->data + i * 4, 4);
     }
 
     uint32_t size = chunk->size;

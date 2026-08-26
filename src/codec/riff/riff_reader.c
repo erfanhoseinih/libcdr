@@ -12,7 +12,7 @@ static void cdr_riff_parse_block(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *e
         memcpy(id, ptr, 4);
         ptr += 4;
 
-        uint32_t size = cdr_read_int(ptr, 4);
+        uint32_t size = cdr_read_uint(ptr, 4);
         ptr += 4;
 
         if (ptr + size > end)
@@ -97,7 +97,7 @@ static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr,
         memcpy(id, ptr, 4);
         ptr += 4;
 
-        uint32_t size = riff_sizes[cdr_read_int(ptr, 4)];
+        uint32_t size = riff_sizes[cdr_read_uint(ptr, 4)];
 
         memcpy(ptr, &size, sizeof(size));
 
@@ -194,7 +194,7 @@ int cdr_riff_decode(CDR_Riff *riff, CDR_Buffer buffer)
     memcpy(riff->header.magic, ptr, 4);
     ptr += 4;
 
-    riff->header.size = cdr_read_int(ptr, 4);
+    riff->header.size = cdr_read_uint(ptr, 4);
 
     ptr += 4;
 
@@ -233,7 +233,7 @@ int cdr_riff_decode_with_sizes(CDR_Riff *riff, CDR_Buffer buffer, uint32_t *riff
     memcpy(riff->header.magic, ptr, 4);
     ptr += 4;
 
-    riff->header.size = riff_sizes[cdr_read_int(ptr, 4)];
+    riff->header.size = riff_sizes[cdr_read_uint(ptr, 4)];
     memcpy(ptr, &riff->header.size, sizeof(riff->header.size));
     ptr += 4;
 

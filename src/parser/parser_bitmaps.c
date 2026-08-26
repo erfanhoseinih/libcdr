@@ -56,16 +56,16 @@ int cdr_parse_bitmaps(CDR_Context *context)
 
         CDR_Context_Bitmap bitmap;
 
-        bitmap.id = cdr_read_int(data + pos, 4);
+        bitmap.id = cdr_read_uint(data + pos, 4);
         pos += 4;
 
-        bitmap.param1 = cdr_read_int(data + pos, 4);
+        bitmap.param1 = cdr_read_uint(data + pos, 4);
         pos += 4;
 
-        bitmap.param2 = cdr_read_int(data + pos, 4);
+        bitmap.param2 = cdr_read_uint(data + pos, 4);
         pos += 4;
 
-        bitmap.size = cdr_read_int(data + pos, 4);
+        bitmap.size = cdr_read_uint(data + pos, 4);
         pos += 4;
 
         /* size must be at least 8 (it includes part of the header itself) */
@@ -87,14 +87,14 @@ int cdr_parse_bitmaps(CDR_Context *context)
 
         bitmap.data = data + pos - 16;
 
-        bitmap.param3 = cdr_read_int(data + pos + 4, 4);
-        bitmap.param4 = cdr_read_int(data + pos + 8, 4);
-        bitmap.raw_image_size = cdr_read_int(data + pos + 26, 4);
-        bitmap.width = cdr_read_int(data + pos + 46, 4);
+        bitmap.param3 = cdr_read_uint(data + pos + 4, 4);
+        bitmap.param4 = cdr_read_uint(data + pos + 8, 4);
+        bitmap.raw_image_size = cdr_read_uint(data + pos + 26, 4);
+        bitmap.width = cdr_read_uint(data + pos + 46, 4);
 
-        bitmap.height = cdr_read_int(data + pos + 50, 4);
+        bitmap.height = cdr_read_uint(data + pos + 50, 4);
 
-        bitmap.pixel_count = cdr_read_int(data + pos + 66, 4);
+        bitmap.pixel_count = cdr_read_uint(data + pos + 66, 4);
 
         bitmap.pixels = data + pos + 102;
 
@@ -102,7 +102,7 @@ int cdr_parse_bitmaps(CDR_Context *context)
         {
 
             bitmap.alphas = data + pos + 102 + bitmap.pixel_count + 78;
-            bitmap.alpha_count = cdr_read_int(data + pos + 102 + bitmap.pixel_count + 2, 4) - 78;
+            bitmap.alpha_count = cdr_read_uint(data + pos + 102 + bitmap.pixel_count + 2, 4) - 78;
             bitmap.has_alpha = true;
         }
         else

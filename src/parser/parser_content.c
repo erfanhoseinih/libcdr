@@ -23,6 +23,8 @@
 #include "json/json.h"
 #include "parser_content.h"
 
+#include "math/measure.h"
+
 #define ISJSON(p) (*p == '{' || *p == '[')
 
 uint32_t *cdr_cmpr_decode_sizes_part(const uint8_t *buf, size_t size, size_t *out_count)
@@ -56,10 +58,10 @@ int cdr_decode_cmpr(CDR_Riff_Node *node, CDR_Riff **out_riff)
     int err;
     uint8_t *ptr = node->data;
 
-    uint32_t C1 = cdr_read_int(ptr + 0, 4);
-    uint32_t U1 = cdr_read_int(ptr + 4, 4);
-    uint32_t C2 = cdr_read_int(ptr + 8, 4);
-    uint32_t U2 = cdr_read_int(ptr + 12, 4);
+    uint32_t C1 = cdr_read_uint(ptr + 0, 4);
+    uint32_t U1 = cdr_read_uint(ptr + 4, 4);
+    uint32_t C2 = cdr_read_uint(ptr + 8, 4);
+    uint32_t U2 = cdr_read_uint(ptr + 12, 4);
 
     uint8_t *cmp_part1 = ptr + 16 + 8;
     uint8_t *cmp_part2 = ptr + 16 + 8 + C1;
@@ -201,16 +203,16 @@ int cdr_parse_chuck_bbox(CDR_Context *codec, CDR_Context_Bbox *bbox, uint8_t *pt
     if (current_gen == CDR_FORMAT_GEN_4)
     {
 
-        bbox->data_file_id = cdr_read_int(ptr + 0, 4);
-        bbox->data_size = cdr_read_int(ptr + 4, 4);
-        bbox->data_offset = cdr_read_int(ptr + 8, 4);
+        bbox->data_file_id = cdr_read_uint(ptr + 0, 4);
+        bbox->data_size = cdr_read_uint(ptr + 4, 4);
+        bbox->data_offset = cdr_read_uint(ptr + 8, 4);
         ptr = codec->content_files[bbox->data_file_id].raw.data + bbox->data_offset;
     }
 
-    int32_t raw_x1 = (int32_t)cdr_read_int(ptr + 0, 4);
-    int32_t raw_y1 = (int32_t)cdr_read_int(ptr + 4, 4);
-    int32_t raw_x2 = (int32_t)cdr_read_int(ptr + 8, 4);
-    int32_t raw_y2 = (int32_t)cdr_read_int(ptr + 12, 4);
+    int32_t raw_x1 = (int32_t)cdr_read_uint(ptr + 0, 4);
+    int32_t raw_y1 = (int32_t)cdr_read_uint(ptr + 4, 4);
+    int32_t raw_x2 = (int32_t)cdr_read_uint(ptr + 8, 4);
+    int32_t raw_y2 = (int32_t)cdr_read_uint(ptr + 12, 4);
 
     // convert to double with scale
     double x1 = raw_x1;
@@ -232,17 +234,17 @@ int cdr_parse_chuck_obbx(CDR_Context *codec, CDR_Context_OBBX *obbx, uint8_t *pt
 {
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        obbx->data_file_id = cdr_read_int(ptr + 0, 4);
-        obbx->data_size = cdr_read_int(ptr + 4, 4);
-        obbx->data_offset = cdr_read_int(ptr + 8, 4);
+        obbx->data_file_id = cdr_read_uint(ptr + 0, 4);
+        obbx->data_size = cdr_read_uint(ptr + 4, 4);
+        obbx->data_offset = cdr_read_uint(ptr + 8, 4);
         ptr = codec->content_files[obbx->data_file_id].raw.data + obbx->data_offset;
     }
 
-    int32_t raw_x = cdr_read_int(ptr + 0, 4);
-    int32_t raw_y = cdr_read_int(ptr + 4, 4);
-    int32_t raw_w = cdr_read_int(ptr + 8, 4);
-    int32_t raw_h = cdr_read_int(ptr + 12, 4);
-    int32_t raw_angle = cdr_read_int(ptr + 16, 4);
+    int32_t raw_x = cdr_read_uint(ptr + 0, 4);
+    int32_t raw_y = cdr_read_uint(ptr + 4, 4);
+    int32_t raw_w = cdr_read_uint(ptr + 8, 4);
+    int32_t raw_h = cdr_read_uint(ptr + 12, 4);
+    int32_t raw_angle = cdr_read_uint(ptr + 16, 4);
 
     double x = raw_x;
     double y = raw_y;
@@ -255,10 +257,10 @@ int cdr_parse_chuck_obbx(CDR_Context *codec, CDR_Context_OBBX *obbx, uint8_t *pt
     obbx->xmax = w;
     obbx->ymax = h;
 
-    obbx->param1 = cdr_read_int(ptr + 20, 4);
-    obbx->param2 = cdr_read_int(ptr + 24, 4);
-    obbx->param3 = cdr_read_int(ptr + 28, 4);
-    obbx->param4 = cdr_read_int(ptr + 32, 4);
+    obbx->param1 = cdr_read_uint(ptr + 20, 4);
+    obbx->param2 = cdr_read_uint(ptr + 24, 4);
+    obbx->param3 = cdr_read_uint(ptr + 28, 4);
+    obbx->param4 = cdr_read_uint(ptr + 32, 4);
 
     return 0;
 }
@@ -267,9 +269,9 @@ int cdr_parse_chuck_spid(CDR_Context *codec, CDR_Context_Spid *spid, uint8_t *pt
 {
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        spid->data_file_id = cdr_read_int(ptr + 0, 4);
-        spid->data_size = cdr_read_int(ptr + 4, 4);
-        spid->data_offset = cdr_read_int(ptr + 8, 4);
+        spid->data_file_id = cdr_read_uint(ptr + 0, 4);
+        spid->data_size = cdr_read_uint(ptr + 4, 4);
+        spid->data_offset = cdr_read_uint(ptr + 8, 4);
         ptr = codec->content_files[spid->data_file_id].raw.data + spid->data_offset;
     }
 
@@ -282,9 +284,9 @@ int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, uint8_t *
 {
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        ftil->data_file_id = cdr_read_int(ptr + 0, 4);
-        ftil->data_size = cdr_read_int(ptr + 4, 4);
-        ftil->data_offset = cdr_read_int(ptr + 8, 4);
+        ftil->data_file_id = cdr_read_uint(ptr + 0, 4);
+        ftil->data_size = cdr_read_uint(ptr + 4, 4);
+        ftil->data_offset = cdr_read_uint(ptr + 8, 4);
         ptr = context->content_files[ftil->data_file_id].raw.data + ftil->data_offset;
     }
 
@@ -297,7 +299,7 @@ int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, uint8_t *
     //     {
     //         printf("\n");
     //     }
-    //     printf("%d   ", cdr_read_int(ptr + i, 4));
+    //     printf("%d   ", cdr_read_uint(ptr + i, 4));
     // }
     // printf("\n\n");
     // printf("ftil values  8 bytes");
@@ -307,7 +309,7 @@ int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, uint8_t *
     //     {
     //         printf("\n");
     //     }
-    //     printf("%d   ", cdr_read_int(ptr + i, 8));
+    //     printf("%d   ", cdr_read_uint(ptr + i, 8));
     // }
     // printf("\n\n");
     return 0;
@@ -317,9 +319,9 @@ int cdr_parse_chuck_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, uint8_t *
 {
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        trfd->data_file_id = cdr_read_int(ptr + 0, 4);
-        trfd->data_size = cdr_read_int(ptr + 4, 4);
-        trfd->data_offset = cdr_read_int(ptr + 8, 4);
+        trfd->data_file_id = cdr_read_uint(ptr + 0, 4);
+        trfd->data_size = cdr_read_uint(ptr + 4, 4);
+        trfd->data_offset = cdr_read_uint(ptr + 8, 4);
 
         ptr = context->content_files[trfd->data_file_id].raw.data + trfd->data_offset;
     }
@@ -335,86 +337,89 @@ int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, uint8_t *
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        txsm->data_file_id = cdr_read_int(ptr + 0, 4);
-        txsm->data_size = cdr_read_int(ptr + 4, 4);
-        txsm->data_offset = cdr_read_int(ptr + 8, 4);
+        txsm->data_file_id = cdr_read_uint(ptr + 0, 4);
+        txsm->data_size = cdr_read_uint(ptr + 4, 4);
+        txsm->data_offset = cdr_read_uint(ptr + 8, 4);
         txsm->style_count = 0;
         ptr = context->content_files[txsm->data_file_id].raw.data + txsm->data_offset;
     }
 
     if (context->state->current_shape_type == CDR_LODA_TEXT)
     {
-
-        int json_offset = 119;
-        uint32_t json_size = cdr_read_int(ptr + json_offset, 4);
-
-        if (context->version == 1600)
+        if (context->version > CDR_VER_600)
         {
-            json_size *= 2;
 
-            uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
-            if (!json_utf16)
-                return 1;
+            int json_offset = 119;
+            uint32_t json_size = cdr_read_uint(ptr + json_offset, 4);
 
-            memcpy(json_utf16, ptr + json_offset + 4, json_size);
-
-            json_utf16[json_size / sizeof(uint16_t)] = 0;
-
-            // cdr_string_set_utf16(&txsm->styles, json_utf16, json_size);
-
-            // uint32_t text_size = cdr_read_int(ptr + json_offset + 4 + json_size + 20, 4);
-            // text_size *= 2;
-
-            // uint32_t text_size2 = cdr_read_int(
-            //     ptr + json_offset + 4 + json_size + 20 + text_size + 4,
-            //     4);
-
-            // txsm->text = ptr + json_offset + 4 + json_size + 20 + text_size + 4 + (text_size2 * 8 + 8);
-        }
-        else
-        {
-            int json_pos = 0;
-
-            char *json_utf8 = malloc(json_size + 1);
-            txsm->styles = calloc((txsm->style_count + 1), sizeof(CDR_JSON *));
-            pos += json_offset + 4;
-
-            memcpy(json_utf8, ptr + pos, json_size);
-            json_utf8[json_size] = '\0';
-            txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
-            txsm->style_count++;
-
-            free(json_utf8);
-            pos += json_size;
-
-            while (pos + json_pos < txsm->data_size)
+            if (context->version == 1600)
             {
+                json_size *= 2;
 
-                if (CDR_MATCH(ptr + pos + json_pos, CDR_TXSM_OBJ, 2))
+                uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
+                if (!json_utf16)
+                    return 1;
+
+                memcpy(json_utf16, ptr + json_offset + 4, json_size);
+
+                json_utf16[json_size / sizeof(uint16_t)] = 0;
+
+                // cdr_string_set_utf16(&txsm->styles, json_utf16, json_size);
+
+                // uint32_t text_size = cdr_read_uint(ptr + json_offset + 4 + json_size + 20, 4);
+                // text_size *= 2;
+
+                // uint32_t text_size2 = cdr_read_uint(
+                //     ptr + json_offset + 4 + json_size + 20 + text_size + 4,
+                //     4);
+
+                // txsm->text = ptr + json_offset + 4 + json_size + 20 + text_size + 4 + (text_size2 * 8 + 8);
+            }
+            else
+            {
+                int json_pos = 0;
+
+                char *json_utf8 = malloc(json_size + 1);
+                txsm->styles = calloc((txsm->style_count + 1), sizeof(CDR_JSON *));
+                pos += json_offset + 4;
+
+                memcpy(json_utf8, ptr + pos, json_size);
+                json_utf8[json_size] = '\0';
+                txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
+                txsm->style_count++;
+
+                free(json_utf8);
+                pos += json_size;
+
+                while (pos + json_pos < txsm->data_size)
                 {
-                    pos += json_pos;
 
-                    json_size = cdr_read_int(ptr + pos - 4, 4);
+                    if (CDR_MATCH(ptr + pos + json_pos, CDR_TXSM_OBJ, 2))
+                    {
+                        pos += json_pos;
 
-                    json_utf8 = malloc(json_size + 1);
+                        json_size = cdr_read_uint(ptr + pos - 4, 4);
 
-                    memcpy(json_utf8, ptr + pos, json_size);
-                    json_utf8[json_size] = '\0';
-                    txsm->styles = realloc(txsm->styles, (txsm->style_count + 1) * sizeof(CDR_JSON *));
-                    txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
-                    txsm->style_count++;
+                        json_utf8 = malloc(json_size + 1);
 
-                    pos += json_size;
-                    json_pos = 0;
-                    free(json_utf8);
+                        memcpy(json_utf8, ptr + pos, json_size);
+                        json_utf8[json_size] = '\0';
+                        txsm->styles = realloc(txsm->styles, (txsm->style_count + 1) * sizeof(CDR_JSON *));
+                        txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
+                        txsm->style_count++;
+
+                        pos += json_size;
+                        json_pos = 0;
+                        free(json_utf8);
+                    }
+
+                    json_pos++;
                 }
 
-                json_pos++;
+                uint32_t text_size = cdr_read_uint(ptr + pos, 4);
+
+                txsm->text = ptr + pos + (text_size * 8 + 8);
             }
-
-            uint32_t text_size = cdr_read_int(ptr + pos, 4);
-
-            txsm->text = ptr + pos + (text_size * 8 + 8);
         }
     }
 
@@ -426,16 +431,16 @@ int cdr_parse_chuck_txtj(CDR_Context *context, CDR_Context_Txtj *txtj, uint8_t *
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        txtj->data_file_id = cdr_read_int(ptr + 0, 4);
-        txtj->data_size = cdr_read_int(ptr + 4, 4);
-        txtj->data_offset = cdr_read_int(ptr + 8, 4);
+        txtj->data_file_id = cdr_read_uint(ptr + 0, 4);
+        txtj->data_size = cdr_read_uint(ptr + 4, 4);
+        txtj->data_offset = cdr_read_uint(ptr + 8, 4);
 
         ptr = context->content_files[txtj->data_file_id].raw.data + txtj->data_offset;
     }
 
     // for (int i = 0; i < txtj->size; i += 2)
     // {
-    //     int value = cdr_read_int(ptr + i, 2);
+    //     int value = cdr_read_uint(ptr + i, 2);
     //     printf("  %d \n", value);
     // }
 
@@ -449,30 +454,29 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        loda->data_file_id = cdr_read_int(ptr + 0, 4);
-        loda->data_size = cdr_read_int(ptr + 4, 4);
-        loda->data_offset = cdr_read_int(ptr + 8, 4);
+        loda->data_file_id = cdr_read_uint(ptr + 0, 4);
+        loda->data_size = cdr_read_uint(ptr + 4, 4);
+        loda->data_offset = cdr_read_uint(ptr + 8, 4);
         ptr = context->content_files[loda->data_file_id].raw.data + loda->data_offset;
     }
-
 
     if (context->version >= CDR_VER_600)
     {
 
-        int size = cdr_read_int(ptr + pos, 4);
+        int size = cdr_read_uint(ptr + pos, 4);
         pos += 4;
 
-        loda->table_count = cdr_read_int(ptr + pos, 4);
+        loda->table_count = cdr_read_uint(ptr + pos, 4);
 
         pos += 4;
 
-        loda->table_offset = cdr_read_int(ptr + pos, 4);
+        loda->table_offset = cdr_read_uint(ptr + pos, 4);
         pos += 4;
 
-        loda->table_size = cdr_read_int(ptr + pos, 4);
+        loda->table_size = cdr_read_uint(ptr + pos, 4);
         pos += 4;
 
-        loda->shape_type = cdr_read_int(ptr + pos, 4);
+        loda->shape_type = cdr_read_uint(ptr + pos, 4);
         pos += 4;
 
         loda->tables = calloc(loda->table_count + 1, sizeof(CDR_Context_Table));
@@ -480,7 +484,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
 
         for (int i = 0; i < loda->table_size - loda->table_offset; i += 4)
         {
-            loda->tables[table_count].offset = cdr_read_int(ptr + pos + i, 4);
+            loda->tables[table_count].offset = cdr_read_uint(ptr + pos + i, 4);
             table_count++;
         }
         for (int i = 0; i < loda->table_count - 1; i++)
@@ -490,23 +494,23 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
         }
         pos += loda->table_size - loda->table_offset;
 
-        int value4 = cdr_read_int(ptr + pos, 4);
+        int value4 = cdr_read_uint(ptr + pos, 4);
         // printf("loda value4 %d\n", value4);
         pos += 4;
 
-        int value5 = cdr_read_int(ptr + pos, 4);
+        int value5 = cdr_read_uint(ptr + pos, 4);
         // printf("loda value5 %d\n", value5);
         pos += 4;
 
-        int value6 = cdr_read_int(ptr + pos, 4);
+        int value6 = cdr_read_uint(ptr + pos, 4);
         // printf("loda value6 %d\n", value6);
         pos += 4;
 
-        int value7 = cdr_read_int(ptr + pos, 4);
+        int value7 = cdr_read_uint(ptr + pos, 4);
         // printf("loda value7 %d\n", value7);
         pos += 4;
 
-        int value8 = cdr_read_int(ptr + pos, 4);
+        int value8 = cdr_read_uint(ptr + pos, 4);
 
         // printf("\n\n");
         switch (loda->shape_type)
@@ -555,7 +559,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                     continue;
                 }
 
-                uint32_t node_count = cdr_read_int(tdata, 4);
+                uint32_t node_count = cdr_read_uint(tdata, 4);
                 if (tsize == ((node_count * 2 * 4) + 4 + node_count))
                 {
                     loda->data.polygon.geometry.point_count = node_count;
@@ -567,8 +571,8 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
 
                     for (uint32_t n = 0; n < node_count; n++)
                     {
-                        int32_t x = cdr_read_int(coord_ptr, 4);
-                        int32_t y = cdr_read_int(coord_ptr + 4, 4);
+                        int32_t x = cdr_read_uint(coord_ptr, 4);
+                        int32_t y = cdr_read_uint(coord_ptr + 4, 4);
 
                         coord_ptr += 8;
 
@@ -626,12 +630,21 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
 
                 const uint8_t *p = tdata + 8;
 
-                uint32_t node_count = cdr_read_int(tdata, 4);
+                uint32_t node_count = cdr_read_uint(tdata, 4);
 
                 int isNode = node_count * 8 + node_count + 4 == tsize;
                 if (context->version == CDR_VER_1600 ||
                     context->version == CDR_VER_1500 ||
-                    context->version == CDR_VER_1400)
+                    context->version == CDR_VER_1400 ||
+                    context->version == CDR_VER_1300 ||
+                    context->version == CDR_VER_1200 ||
+                    context->version == CDR_VER_1100 ||
+                    context->version == CDR_VER_1000 ||
+                    context->version == CDR_VER_900 ||
+                    context->version == CDR_VER_800 ||
+                    context->version == CDR_VER_700 ||
+                    context->version == CDR_VER_600 ||
+                    context->version == CDR_VER_500)
                 {
                     isNode = node_count * 8 + node_count + 4 + 8 == tsize;
                 }
@@ -647,8 +660,8 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
 
                     for (uint32_t n = 0; n < node_count; n++)
                     {
-                        int32_t x = cdr_read_int(coord_ptr, 4);
-                        int32_t y = cdr_read_int(coord_ptr + 4, 4);
+                        int32_t x = cdr_read_uint(coord_ptr, 4);
+                        int32_t y = cdr_read_uint(coord_ptr + 4, 4);
 
                         coord_ptr += 8;
 
@@ -747,7 +760,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                            tdata,
                            sizeof(CDR_Context_Loda_Setting_Bitmap));
 
-                    uint32_t node_count = cdr_read_int(tdata + 18 * 4, 4);
+                    uint32_t node_count = cdr_read_uint(tdata + 18 * 4, 4);
 
                     loda->data.bitmap.geometry.point_count = node_count;
 
@@ -758,8 +771,8 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
 
                     for (uint32_t n = 0; n < node_count; n++)
                     {
-                        int32_t x = cdr_read_int(coord_ptr, 4);
-                        int32_t y = cdr_read_int(coord_ptr + 4, 4);
+                        int32_t x = cdr_read_uint(coord_ptr, 4);
+                        int32_t y = cdr_read_uint(coord_ptr + 4, 4);
 
                         coord_ptr += 8;
 
@@ -810,292 +823,228 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
         // }
         // printf(" \n");
 
-        int size = cdr_read_int(ptr + pos, 2);
+        int size = cdr_read_uint(ptr + pos, 2);
         pos += 2;
 
-        loda->table_count = cdr_read_int(ptr + pos, 2);
+        int param1 = cdr_read_uint(ptr + pos, 2);
 
         pos += 2;
 
-        loda->table_offset = cdr_read_int(ptr + pos, 2);
+        int param2 = cdr_read_uint(ptr + pos, 2);
         pos += 2;
 
-        loda->table_size = cdr_read_int(ptr + pos, 2);
+        int param3 = cdr_read_uint(ptr + pos, 2);
         pos += 2;
 
-        loda->shape_type = cdr_read_int(ptr + pos, 2);
+        loda->shape_type = cdr_read_uint(ptr + pos, 2);
+        pos += 2;
+
+        int param4 = cdr_read_uint(ptr + pos, 2);
+        pos += 2;
+
+        int param5 = cdr_read_uint(ptr + pos, 2);
+        pos += 2;
+
+        int param6 = cdr_read_uint(ptr + pos, 2);
         pos += 2;
 
         switch (loda->shape_type)
         {
-            // case CDR_LODA_ELLIPSE:
-            // for (int i = 0; i < loda->table_count - 1; i++)
+        case CDR_LODA_ELLIPSE:
+            pos += 22;
+
+            int raw_width = cdr_read_int(ptr + pos, 2);
+            pos += 2;
+            int raw_height = cdr_read_int(ptr + pos, 2);
+            pos += 2;
+            int start_angle = cdr_read_int(ptr + pos, 2);
+            pos += 2;
+            int end_angle = cdr_read_int(ptr + pos, 2);
+            pos += 2;
+
+            loda->data.ellipse.geometry.width = cdr_in_to_cm(raw_width);
+            loda->data.ellipse.geometry.height = cdr_in_to_cm(raw_height);
+            loda->data.ellipse.geometry.start_angle = start_angle;
+            loda->data.ellipse.geometry.end_angle = end_angle;
+
+            break;
+
+        case CDR_LODA_POLYGON:
+
+            printf("param1 %d param2 %d param3 %d\n", param1, param2, param3);
+            pos = param3;
+            const uint8_t *tdata = ptr + pos;
+            uint32_t node_count = cdr_read_int(tdata, 4);
+
+            printf("node_count %d\n", node_count);
+
+            loda->data.polygon.geometry.point_count = node_count;
+
+            // const uint8_t *coord_ptr = tdata + 4;
+            // const uint8_t *flag_ptr = coord_ptr + node_count * 4;
+
+            // loda->data.polygon.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+
+            // for (uint32_t n = 0; n < node_count; n++)
             // {
-            //     const uint32_t tsize = loda->tables[i].size;
-            //     const uint8_t *tdata = loda->tables[i].data;
+            //     int32_t x = cdr_read_int(coord_ptr, 2);
+            //     int32_t y = cdr_read_int(coord_ptr + 2, 2);
 
-            //     // ---- Geometry (Ellipse) ----
-            //     if (tsize == sizeof(CDR_Context_Loda_Geometry_Ellipse))
-            //     {
-            //         memcpy(&loda->data.ellipse.geometry,
-            //                tdata,
-            //                sizeof(CDR_Context_Loda_Geometry_Ellipse));
-            //         continue;
-            //     }
+            //     coord_ptr += 4;
 
-            //     // ---- JSON styles ----
-            //     // skip whitespace
-
-            //     const uint8_t *p = tdata + 8;
-
-            //     // check JSON
-            //     if (ISJSON(p))
-            //     {
-            //         cdr_parse_json_style(loda, tsize, tdata + 8);
-            //         continue;
-            //     }
+            //     loda->data.polygon.geometry.points[n].x = x;
+            //     loda->data.polygon.geometry.points[n].y = y;
+            //     loda->data.polygon.geometry.points[n].type = flag_ptr[n];
             // }
 
-            // break;
+            break;
 
-        // case CDR_LODA_POLYGON:
-        //     for (int i = 0; i < loda->table_count - 1; i++)
-        //     {
-        //         const uint32_t tsize = loda->tables[i].size;
-        //         const uint8_t *tdata = loda->tables[i].data;
+            // case CDR_LODA_RECT:
+            //     for (int i = 0; i < loda->table_count - 1; i++)
+            //     {
+            //         const uint32_t tsize = loda->tables[i].size;
+            //         const uint8_t *tdata = loda->tables[i].data;
 
-        //         if (tsize == sizeof(CDR_Context_Loda_Setting_Polygon))
-        //         {
-        //             memcpy(&loda->data.polygon.setting,
-        //                    tdata,
-        //                    sizeof(CDR_Context_Loda_Setting_Polygon));
-        //             continue;
-        //         }
+            //         if (tsize == sizeof(CDR_Context_Loda_Geometry_Rect))
+            //         {
+            //             memcpy(&loda->data.rect.geometry,
+            //                    tdata,
+            //                    sizeof(CDR_Context_Loda_Geometry_Rect));
+            //             continue;
+            //         }
 
-        //         uint32_t node_count = cdr_read_int(tdata, 4);
-        //         if (tsize == ((node_count * 2 * 4) + 4 + node_count))
-        //         {
-        //             loda->data.polygon.geometry.point_count = node_count;
+            //         const uint8_t *p = tdata + 8;
 
-        //             const uint8_t *coord_ptr = tdata + 4;
-        //             const uint8_t *flag_ptr = coord_ptr + node_count * 8;
+            //         // check JSON
+            //         if (ISJSON(p))
+            //         {
+            //             cdr_parse_json_style(loda, tsize, tdata + 8);
+            //             continue;
+            //         }
+            //     }
 
-        //             loda->data.polygon.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+            //     break;
 
-        //             for (uint32_t n = 0; n < node_count; n++)
-        //             {
-        //                 int32_t x = cdr_read_int(coord_ptr, 4);
-        //                 int32_t y = cdr_read_int(coord_ptr + 4, 4);
+        case CDR_LODA_CURVE:
+        {
 
-        //                 coord_ptr += 8;
+            pos = param3 + 12;
+            printf("param1 %d param2 %d param3 %d param4 %d param5 %d param6 %d pos %d\n", param1, param2, param3, param4, param5, param6, pos);
 
-        //                 loda->data.polygon.geometry.points[n].x = x;
-        //                 loda->data.polygon.geometry.points[n].y = y;
-        //                 loda->data.polygon.geometry.points[n].type = flag_ptr[n];
-        //             }
-        //             continue;
-        //         }
+            const uint8_t *tdata = ptr + pos;
+            uint32_t node_count = cdr_read_int(tdata, 4);
 
-        //         const uint8_t *p = tdata + 8;
+            printf("node_count %d\n", node_count);
 
-        //         // check JSON
-        //         if (ISJSON(p))
-        //         {
+            loda->data.curve.geometry.point_count = node_count;
 
-        //             cdr_parse_json_style(loda, tsize, tdata + 8);
-        //             continue;
-        //         }
-        //     }
+            const uint8_t *coord_ptr = tdata + 4;
+            const uint8_t *flag_ptr = coord_ptr + node_count * 4;
 
-        //     break;
-        // case CDR_LODA_RECT:
-        //     for (int i = 0; i < loda->table_count - 1; i++)
-        //     {
-        //         const uint32_t tsize = loda->tables[i].size;
-        //         const uint8_t *tdata = loda->tables[i].data;
+            loda->data.curve.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
 
-        //         if (tsize == sizeof(CDR_Context_Loda_Geometry_Rect))
-        //         {
-        //             memcpy(&loda->data.rect.geometry,
-        //                    tdata,
-        //                    sizeof(CDR_Context_Loda_Geometry_Rect));
-        //             continue;
-        //         }
+            for (uint32_t n = 0; n < node_count; n++)
+            {
+                int32_t x = cdr_read_int(coord_ptr, 2);
+                int32_t y = cdr_read_int(coord_ptr + 2, 2);
 
-        //         const uint8_t *p = tdata + 8;
+                coord_ptr += 4;
 
-        //         // check JSON
-        //         if (ISJSON(p))
-        //         {
-        //             cdr_parse_json_style(loda, tsize, tdata + 8);
-        //             continue;
-        //         }
-        //     }
+                loda->data.curve.geometry.points[n].x = x;
+                loda->data.curve.geometry.points[n].y = y;
+                loda->data.curve.geometry.points[n].type = flag_ptr[n];
+            }
+        }
+        break;
 
-        //     break;
+        case CDR_LODA_TEXT:
+            //     for (int i = 0; i < loda->table_count - 1; i++)
+            //     {
+            //         const uint32_t tsize = loda->tables[i].size;
+            //         const uint8_t *tdata = loda->tables[i].data;
 
-        // case CDR_LODA_CURVE:
-        // {
-        //     // for (int i = 0; i < loda->table_count - 1; i++)
-        //     // {
-        //     //     uint32_t tsize = loda->tables[i].size;
-        //     //     const uint8_t *tdata = loda->tables[i].data;
+            //         const uint8_t *p = tdata + 8;
 
-        //     //     const uint8_t *p = tdata + 8;
+            //         // check JSON
+            //         if (ISJSON(p))
+            //         {
+            //             cdr_parse_json_style(loda, tsize, tdata + 8);
+            //             continue;
+            //         }
+            //         if (loda->tables[i].size + loda->tables[i + 1].size + loda->tables[i + 2].size == 20)
+            //         {
 
-        //     //     uint32_t node_count = cdr_read_int(tdata, 4);
+            //             memcpy(&loda->data.text.setting,
+            //                    tdata,
+            //                    sizeof(CDR_Context_Loda_Setting_Text));
+            //         }
+            //     }
 
-        //     //     int isNode = node_count * 8 + node_count + 4 == tsize;
-        //     //     if (context->version == CDR_VER_1600 ||
-        //     //         context->version == CDR_VER_1500 ||
-        //     //         context->version == CDR_VER_1400)
-        //     //     {
-        //     //         isNode = node_count * 8 + node_count + 4 + 8 == tsize;
-        //     //     }
+            //     break;
 
-        //     //     if (isNode)
-        //     //     {
-        //     //         loda->data.curve.geometry.point_count = node_count;
+            // case CDR_LODA_TABLE:
+            //     for (int i = 0; i < loda->table_count - 1; i++)
+            //     {
+            //         const uint32_t tsize = loda->tables[i].size;
+            //         const uint8_t *tdata = loda->tables[i].data;
 
-        //     //         const uint8_t *coord_ptr = tdata + 4;
-        //     //         const uint8_t *flag_ptr = coord_ptr + node_count * 8;
+            //         const uint8_t *p = tdata + 8;
 
-        //     //         loda->data.curve.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+            //         // check JSON
+            //         if (ISJSON(p))
+            //         {
+            //             cdr_parse_json_style(loda, tsize, tdata + 8);
+            //             continue;
+            //         }
+            //     }
 
-        //     //         for (uint32_t n = 0; n < node_count; n++)
-        //     //         {
-        //     //             int32_t x = cdr_read_int(coord_ptr, 4);
-        //     //             int32_t y = cdr_read_int(coord_ptr + 4, 4);
+            break;
 
-        //     //             coord_ptr += 8;
+        case CDR_LODA_BITMAP:
+            //     for (int i = 0; i < loda->table_count - 1; i++)
+            //     {
+            //         const uint32_t tsize = loda->tables[i].size;
+            //         const uint8_t *tdata = loda->tables[i].data;
 
-        //     //             loda->data.curve.geometry.points[n].x = x;
-        //     //             loda->data.curve.geometry.points[n].y = y;
-        //     //             loda->data.curve.geometry.points[n].type = flag_ptr[n];
-        //     //         }
-        //     //     }
+            //         const uint8_t *p = tdata + 8;
+            //         if (tsize == 125)
+            //         {
+            //             memcpy(&loda->data.bitmap.setting,
+            //                    tdata,
+            //                    sizeof(CDR_Context_Loda_Setting_Bitmap));
 
-        //     //     // JSON styles table
-        //     //     if (ISJSON(p))
-        //     //     {
-        //     //         if (context->version == CDR_VER_1600 ||
-        //     //             context->version == CDR_VER_1500 ||
-        //     //             context->version == CDR_VER_1400)
-        //     //         {
+            //             uint32_t node_count = cdr_read_uint(tdata + 18 * 4, 4);
 
-        //     //             int json_size = tsize;
+            //             loda->data.bitmap.geometry.point_count = node_count;
 
-        //     //             uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
-        //     //             if (!json_utf16)
-        //     //                 return 1;
+            //             const uint8_t *coord_ptr = tdata + 4 + 18 * 4;
+            //             const uint8_t *flag_ptr = coord_ptr + node_count * 8;
 
-        //     //             memcpy(json_utf16, tdata + 8, json_size);
+            //             loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
 
-        //     //             json_utf16[json_size / sizeof(uint16_t)] = 0;
+            //             for (uint32_t n = 0; n < node_count; n++)
+            //             {
+            //                 int32_t x = cdr_read_uint(coord_ptr, 4);
+            //                 int32_t y = cdr_read_uint(coord_ptr + 4, 4);
 
-        //     //             tdata = cdr_utf16le_to_utf8(json_utf16, json_size);
+            //                 coord_ptr += 8;
 
-        //     //             cdr_parse_json_style(loda, tsize, tdata);
-        //     //         }
-        //     //         else
-        //     //         {
-        //     //             cdr_parse_json_style(loda, tsize, tdata + 8);
-        //     //         }
+            //                 loda->data.bitmap.geometry.points[n].x = x;
+            //                 loda->data.bitmap.geometry.points[n].y = y;
+            //                 loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
+            //             }
 
-        //     //         continue;
-        //     //     }
-        //     // }
-        // }
-        // break;
+            //             continue;
+            //         }
+            //         // check JSON
+            //         if (ISJSON(p))
+            //         {
+            //             cdr_parse_json_style(loda, tsize, tdata + 8);
+            //             continue;
+            //         }
+            //     }
 
-        // case CDR_LODA_TEXT:
-        //     for (int i = 0; i < loda->table_count - 1; i++)
-        //     {
-        //         const uint32_t tsize = loda->tables[i].size;
-        //         const uint8_t *tdata = loda->tables[i].data;
-
-        //         const uint8_t *p = tdata + 8;
-
-        //         // check JSON
-        //         if (ISJSON(p))
-        //         {
-        //             cdr_parse_json_style(loda, tsize, tdata + 8);
-        //             continue;
-        //         }
-        //         if (loda->tables[i].size + loda->tables[i + 1].size + loda->tables[i + 2].size == 20)
-        //         {
-
-        //             memcpy(&loda->data.text.setting,
-        //                    tdata,
-        //                    sizeof(CDR_Context_Loda_Setting_Text));
-        //         }
-        //     }
-
-        //     break;
-
-        // case CDR_LODA_TABLE:
-        //     for (int i = 0; i < loda->table_count - 1; i++)
-        //     {
-        //         const uint32_t tsize = loda->tables[i].size;
-        //         const uint8_t *tdata = loda->tables[i].data;
-
-        //         const uint8_t *p = tdata + 8;
-
-        //         // check JSON
-        //         if (ISJSON(p))
-        //         {
-        //             cdr_parse_json_style(loda, tsize, tdata + 8);
-        //             continue;
-        //         }
-        //     }
-
-        //     break;
-
-        // case CDR_LODA_BITMAP:
-        //     for (int i = 0; i < loda->table_count - 1; i++)
-        //     {
-        //         const uint32_t tsize = loda->tables[i].size;
-        //         const uint8_t *tdata = loda->tables[i].data;
-
-        //         const uint8_t *p = tdata + 8;
-        //         if (tsize == 125)
-        //         {
-        //             memcpy(&loda->data.bitmap.setting,
-        //                    tdata,
-        //                    sizeof(CDR_Context_Loda_Setting_Bitmap));
-
-        //             uint32_t node_count = cdr_read_int(tdata + 18 * 4, 4);
-
-        //             loda->data.bitmap.geometry.point_count = node_count;
-
-        //             const uint8_t *coord_ptr = tdata + 4 + 18 * 4;
-        //             const uint8_t *flag_ptr = coord_ptr + node_count * 8;
-
-        //             loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
-
-        //             for (uint32_t n = 0; n < node_count; n++)
-        //             {
-        //                 int32_t x = cdr_read_int(coord_ptr, 4);
-        //                 int32_t y = cdr_read_int(coord_ptr + 4, 4);
-
-        //                 coord_ptr += 8;
-
-        //                 loda->data.bitmap.geometry.points[n].x = x;
-        //                 loda->data.bitmap.geometry.points[n].y = y;
-        //                 loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
-        //             }
-
-        //             continue;
-        //         }
-        //         // check JSON
-        //         if (ISJSON(p))
-        //         {
-        //             cdr_parse_json_style(loda, tsize, tdata + 8);
-        //             continue;
-        //         }
-        //     }
-
-        //     break;
+            break;
 
         // case CDR_LODA_COMMON_SHAPE:
         //     for (int i = 0; i < loda->table_count - 1; i++)
@@ -1145,25 +1094,25 @@ int cdr_parse_chuck_mcfg(CDR_Context *codec, CDR_Context_Mcfg *mcfg, uint8_t *pt
     if (current_gen == CDR_FORMAT_GEN_4)
     {
 
-        uint32_t file_id = cdr_read_int(ptr + 0, 4);
-        uint32_t size = cdr_read_int(ptr + 4, 4);
-        uint32_t offset = cdr_read_int(ptr + 8, 4);
+        uint32_t file_id = cdr_read_uint(ptr + 0, 4);
+        uint32_t size = cdr_read_uint(ptr + 4, 4);
+        uint32_t offset = cdr_read_uint(ptr + 8, 4);
         ptr = codec->content_files[file_id].raw.data + offset;
-        mcfg->width = cdr_read_int(ptr + 12, 4);
-        mcfg->height = cdr_read_int(ptr + 16, 4);
+        mcfg->width = cdr_read_uint(ptr + 12, 4);
+        mcfg->height = cdr_read_uint(ptr + 16, 4);
     }
 
     else if (current_gen == CDR_FORMAT_GEN_3)
     {
 
-        mcfg->width = cdr_read_int(ptr + 12, 4);
-        mcfg->height = cdr_read_int(ptr + 16, 4);
+        mcfg->width = cdr_read_uint(ptr + 12, 4);
+        mcfg->height = cdr_read_uint(ptr + 16, 4);
     }
     else if (current_gen == CDR_FORMAT_GEN_2)
     {
 
-        mcfg->width = cdr_read_int(ptr, 2);
-        mcfg->height = cdr_read_int(ptr + 2, 2);
+        mcfg->width = cdr_read_uint(ptr, 2);
+        mcfg->height = cdr_read_uint(ptr + 2, 2);
     }
 }
 
@@ -1173,9 +1122,9 @@ int cdr_parse_chuck_outl(CDR_Context *codec, CDR_Context_Outl *mcfg, uint8_t *pt
     if (current_gen == CDR_FORMAT_GEN_4)
     {
 
-        uint32_t file_id = cdr_read_int(ptr + 0, 4);
-        uint32_t size = cdr_read_int(ptr + 4, 4);
-        uint32_t offset = cdr_read_int(ptr + 8, 4);
+        uint32_t file_id = cdr_read_uint(ptr + 0, 4);
+        uint32_t size = cdr_read_uint(ptr + 4, 4);
+        uint32_t offset = cdr_read_uint(ptr + 8, 4);
         ptr = codec->content_files[file_id].raw.data + offset;
     }
 
@@ -1184,7 +1133,7 @@ int cdr_parse_chuck_outl(CDR_Context *codec, CDR_Context_Outl *mcfg, uint8_t *pt
     }
     int pos = 0;
 
-    int param1 = cdr_read_int(ptr + pos, 4);
+    int param1 = cdr_read_uint(ptr + pos, 4);
     pos += 4;
 
     printf("param1 %d\n", param1);
@@ -1303,7 +1252,6 @@ int cdr_parse_list_layr(CDR_Context *context, CDR_Context_Layer *lyr, CDR_Riff_N
         else if (node->token == CDR_TOKEN_OBJ)
         {
 
-           
             CDR_Context_Object *object = cdr_create_context_object();
             object->size = node->size;
             object->offset = node->offset;
@@ -1363,9 +1311,9 @@ int cdr_parse_list_otlt(CDR_Context *context, CDR_Context_Otlt *mcfg, uint8_t *p
     if (current_gen == CDR_FORMAT_GEN_4)
     {
 
-        uint32_t file_id = cdr_read_int(ptr + 0, 4);
-        uint32_t size = cdr_read_int(ptr + 4, 4);
-        uint32_t offset = cdr_read_int(ptr + 8, 4);
+        uint32_t file_id = cdr_read_uint(ptr + 0, 4);
+        uint32_t size = cdr_read_uint(ptr + 4, 4);
+        uint32_t offset = cdr_read_uint(ptr + 8, 4);
         ptr = context->content_files[file_id].raw.data + offset;
     }
 
@@ -1462,7 +1410,7 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
 
             cdr_decode_cmpr(node, &riff);
 
-            // cdr_riff_dump_raw_data(riff, "./adsadad.dat");
+            cdr_riff_dump_raw_data(riff, "./adsadad.dat");
 
             context->riff = riff;
 

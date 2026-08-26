@@ -40,7 +40,7 @@ int cdr_get_version(unsigned char *buffer, int *version)
         if (version_size > 4)
             version_size = 4;
 
-        *version = cdr_read_int(buffer + 8 + version_offset, version_size);
+        *version = cdr_read_uint(buffer + 8 + version_offset, version_size);
 
         return 0;
     }
@@ -65,7 +65,7 @@ static void cdr_scan_version_buffer(CDR *cdr, CDR_Buffer *buffer)
 
 static void cdr_scan_version_wl(CDR *cdr, CDR_Buffer *buffer)
 {
-    cdr->version = cdr_read_int(buffer->data + 2, 2);
+    cdr->version = cdr_read_uint(buffer->data + 2, 2);
 }
 
 int cdr_detect_version(CDR *cdr)

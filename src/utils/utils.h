@@ -11,7 +11,7 @@
 #include "utils.h"
 #include "tokens.h"
 #include "riff/riff.h"
- 
+
 #define C_RESET "\033[0m"
 #define C_BOLD "\033[1m"
 #define C_DIM "\033[2m"
@@ -34,20 +34,22 @@
 
 #define C_SHAPE "\033[38;5;45m"
 
-  void *cdr_realloc_array(void *ptr, size_t new_count, size_t size);
+void *cdr_realloc_array(void *ptr, size_t new_count, size_t size);
 
- char *cdr_strdup(const char *s);
+char *cdr_strdup(const char *s);
 
 const char *cdr_get_filename_from_path(const char *path);
- 
+
 void cdr_print_info(CDR *cdr);
 
-uint32_t cdr_read_int(const unsigned char *buf, int size);
+uint32_t cdr_read_uint(const unsigned char *buf, int size);
 
 double cdr_read_double(const unsigned char *buf);
 
 void print_indent(int depth);
 
 const char *cdr_path_basename(const char *path);
+
+int32_t cdr_read_int(const unsigned char *buf, int size);
 
 #endif
