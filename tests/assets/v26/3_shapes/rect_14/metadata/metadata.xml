@@ -3,7 +3,10 @@
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
         <rdf:Description rdf:about="" xmlns="http://namespace.corel.com/Cdr/metadata">
             <FontsUsed>
-                <rdf:Bag />
+                <rdf:Bag>
+                    <rdf:li>Arial</rdf:li>
+                    <rdf:li>MS Gothic</rdf:li>
+                </rdf:Bag>
             </FontsUsed>
             <CoreVersion>1400</CoreVersion>
             <Keywords />
@@ -27,7 +30,7 @@
             <EmbeddedOleObjects>0</EmbeddedOleObjects>
             <FontsEmbedded>0</FontsEmbedded>
             <Language>1033</Language>
-            <DocID>489bd6c6-dc46-4d43-aeb2-0d6d27a690dd</DocID>
+            <DocID>f750db31-7184-4889-a896-48d603647c41</DocID>
             <NumPages>1</NumPages>
             <NumLayers>1</NumLayers>
             <PageWidth>2000000</PageWidth>
@@ -54,7 +57,7 @@
             <Objects>
                 <Total>1</Total>
                 <Group>0</Group>
-                <Curve>1</Curve>
+                <Curve>0</Curve>
                 <Rect>0</Rect>
                 <Bitmap>0</Bitmap>
                 <Ellipse>0</Ellipse>
@@ -69,12 +72,12 @@
                     <Definitions>0</Definitions>
                     <Instances>0</Instances>
                 </Symbol>
-                <Text>0</Text>
+                <Text>1</Text>
             </Objects>
             <CurveInfo>
-                <Subpaths>1</Subpaths>
-                <Nodes>7</Nodes>
-                <MaxNodes>7</MaxNodes>
+                <Subpaths>0</Subpaths>
+                <Nodes>0</Nodes>
+                <MaxNodes>0</MaxNodes>
             </CurveInfo>
             <BitmapInfo>
                 <Types>
@@ -86,47 +89,31 @@
             </BitmapInfo>
             <TextInfo>
                 <ParagraphText>0</ParagraphText>
-                <ArtisticText>0</ArtisticText>
+                <ArtisticText>1</ArtisticText>
                 <Frames>0</Frames>
                 <EmptyFrames>0</EmptyFrames>
                 <Paragraphs>0</Paragraphs>
-                <Lines>0</Lines>
-                <Words>0</Words>
-                <Characters>0</Characters>
+                <Lines>1</Lines>
+                <Words>1</Words>
+                <Characters>10</Characters>
                 <DocFormatterId>1500</DocFormatterId>
                 <Languages>
-                    <rdf:Bag />
+                    <rdf:Bag>
+                        <rdf:li>1033</rdf:li>
+                    </rdf:Bag>
                 </Languages>
             </TextInfo>
             <Styles>
                 <rdf:Bag />
             </Styles>
             <Fills>
-                <None>1</None>
-                <Uniform>0</Uniform>
+                <None>0</None>
+                <Uniform>1</Uniform>
                 <Fountain>0</Fountain>
                 <Texture>0</Texture>
                 <Postscript>0</Postscript>
                 <Hatch>0</Hatch>
                 <Pattern>0</Pattern>
-                <Colors>
-                    <rdf:Bag />
-                </Colors>
-                <Palettes>
-                    <rdf:Bag />
-                </Palettes>
-                <SpotColors>
-                    <rdf:Bag />
-                </SpotColors>
-            </Fills>
-            <Outlines>
-                <None>0</None>
-                <Solid>1</Solid>
-                <Dashed>0</Dashed>
-                <Enhanced>0</Enhanced>
-                <BehindFill>0</BehindFill>
-                <ScalePen>0</ScalePen>
-                <Hairline>0</Hairline>
                 <Colors>
                     <rdf:Bag>
                         <rdf:li>CMYK</rdf:li>
@@ -138,8 +125,26 @@
                 <SpotColors>
                     <rdf:Bag />
                 </SpotColors>
+            </Fills>
+            <Outlines>
+                <None>1</None>
+                <Solid>0</Solid>
+                <Dashed>0</Dashed>
+                <Enhanced>0</Enhanced>
+                <BehindFill>0</BehindFill>
+                <ScalePen>0</ScalePen>
+                <Hairline>0</Hairline>
+                <Colors>
+                    <rdf:Bag />
+                </Colors>
+                <Palettes>
+                    <rdf:Bag />
+                </Palettes>
+                <SpotColors>
+                    <rdf:Bag />
+                </SpotColors>
             </Outlines>
-            <ClipRect bottom="-661505" left="-561593" right="686985" top="513170" />
+            <ClipRect bottom="515349" left="-442223" right="7782" top="838500" />
             <Properties />
         </rdf:Description>
     </rdf:RDF>

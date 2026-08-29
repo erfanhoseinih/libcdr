@@ -82,6 +82,8 @@ CDR_TokenType cdr_get_list_token(const uint8_t name[4])
         return CDR_TOKEN_LGOB;
     if (CDR_MATCH4(name, CDR_LIST_OBJ))
         return CDR_TOKEN_OBJ;
+    if (CDR_MATCH4(name, CDR_LIST_GRP))
+        return CDR_TOKEN_GRP;
 
     /* ================= CONFIG ================= */
     if (CDR_MATCH4(name, CDR_LIST_CMPR))

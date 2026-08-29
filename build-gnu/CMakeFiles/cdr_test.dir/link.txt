@@ -1,1 +1,0 @@
-/usr/bin/cc -O3 -DNDEBUG CMakeFiles/cdr_test.dir/tests/tests.c.o CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o -o cdr_test  libcdr.a miniz/libminiz.a -lm -llcms2 

@@ -1,7 +1,7 @@
 
 
 #include <stdlib.h>
-#include "context.h"
+#include "context/context.h"
 
 CDR_Context *cdr_init_context()
 {
@@ -142,7 +142,7 @@ CDR_Context_Object *cdr_create_context_object()
 
     memset(object, 0, sizeof(CDR_Context_Object));
 
-    object->data_size = 0;
+    object->root_size = 0;
 
     return object;
 }

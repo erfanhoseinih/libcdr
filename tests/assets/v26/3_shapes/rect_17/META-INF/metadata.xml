@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-        <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:cdrinfo="http://namespace.corel.com/cdr/metadata/1.0/fileinfo/" xmlns:crl="http://namespace.corel.com/zcf/metadata/1.0/" xmlns:cdt="http://namespace.corel.com/cdt/metadata/1.0/" xmlns:cdr="http://namespace.corel.com/cdr/metadata/1.0/">
+        <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:cdrinfo="http://namespace.corel.com/cdr/metadata/1.0/fileinfo/" xmlns:cdr="http://namespace.corel.com/cdr/metadata/1.0/" xmlns:crl="http://namespace.corel.com/zcf/metadata/1.0/" xmlns:cdt="http://namespace.corel.com/cdt/metadata/1.0/">
             <dc:title>
                 <rdf:Alt />
             </dc:title>
@@ -13,23 +13,18 @@
             <dc:rights>
                 <rdf:Alt />
             </dc:rights>
-            <xmpMM:InstanceID>e60bee80-bd7f-4e87-8762-ade2ea927816</xmpMM:InstanceID>
-            <xmpMM:DocumentID>e60bee80-bd7f-4e87-8762-ade2ea927816</xmpMM:DocumentID>
-            <xmp:CreateDate>2026-08-24T02:45:25-07:00</xmp:CreateDate>
-            <xmp:ModifyDate>2026-08-24T02:49:26-07:00</xmp:ModifyDate>
-            <xmp:MetadataDate>2026-08-24T02:49:26-07:00</xmp:MetadataDate>
+            <xmpMM:InstanceID>f750db31-7184-4889-a896-48d603647c41</xmpMM:InstanceID>
+            <xmpMM:DocumentID>a9e1e0d1-0c69-42ca-b2a8-8f02f2e66233</xmpMM:DocumentID>
+            <xmp:CreateDate>2026-08-29T10:17:32-08:00</xmp:CreateDate>
+            <xmp:ModifyDate>2026-08-29T15:31:46-08:00</xmp:ModifyDate>
+            <xmp:MetadataDate>2026-08-29T15:31:46-08:00</xmp:MetadataDate>
             <dc:format>application/x-vnd.corel.draw.document+zip</dc:format>
             <cdrinfo:FontsUsed>
-                <rdf:Bag />
+                <rdf:Bag>
+                    <rdf:li>Arial</rdf:li>
+                    <rdf:li>MS Gothic</rdf:li>
+                </rdf:Bag>
             </cdrinfo:FontsUsed>
-            <crl:LastAuthor>erfan</crl:LastAuthor>
-            <cdt:Sided />
-            <cdt:Folds />
-            <cdt:Type />
-            <cdt:Industry />
-            <cdr:ProductName>CorelDRAW</cdr:ProductName>
-            <cdr:Locale>1033</cdr:Locale>
-            <cdrinfo:EmbeddedOleObjects>false</cdrinfo:EmbeddedOleObjects>
             <cdr:CoreVersion>1700</cdr:CoreVersion>
             <crl:Keywords>
                 <rdf:Alt />
@@ -40,19 +35,26 @@
             <crl:Subject>
                 <rdf:Alt />
             </crl:Subject>
-            <crl:Revision>6</crl:Revision>
-            <crl:Category>
-                <rdf:Alt />
-            </crl:Category>
+            <crl:Revision>7</crl:Revision>
+            <crl:LastAuthor>erfan</crl:LastAuthor>
+            <cdt:Sided />
+            <cdt:Folds />
+            <cdt:Type />
+            <cdt:Industry />
             <cdr:ProductId>0</cdr:ProductId>
-            <cdr:AppVersion>2610</cdr:AppVersion>
-            <cdr:BuildNumber>143</cdr:BuildNumber>
+            <cdr:ProductName>CorelDRAW X7</cdr:ProductName>
+            <cdr:AppVersion>1700</cdr:AppVersion>
+            <cdr:BuildNumber>491</cdr:BuildNumber>
             <cdr:Platform>0</cdr:Platform>
+            <cdr:Locale>1033</cdr:Locale>
+            <cdrinfo:EmbeddedOleObjects>false</cdrinfo:EmbeddedOleObjects>
             <cdrinfo:FontsEmbedded>false</cdrinfo:FontsEmbedded>
             <crl:Language>1033</crl:Language>
-            <dc:identifier>e60bee80-bd7f-4e87-8762-ade2ea927816</dc:identifier>
+            <dc:identifier>f750db31-7184-4889-a896-48d603647c41</dc:identifier>
             <crl:DerivedFrom>
-                <rdf:Seq />
+                <rdf:Seq>
+                    <rdf:li>a9e1e0d1-0c69-42ca-b2a8-8f02f2e66233</rdf:li>
+                </rdf:Seq>
             </crl:DerivedFrom>
             <xmp:Rating>0</xmp:Rating>
             <cdrinfo:NumPages>1</cdrinfo:NumPages>
@@ -81,7 +83,7 @@
             <cdrinfo:Objects rdf:parseType="Resource" xmlns:inObj="http://namespace.corel.com/cdr/metadata/1.0/objectInfo/">
                 <inObj:Total>1</inObj:Total>
                 <inObj:Group>0</inObj:Group>
-                <inObj:Curve>1</inObj:Curve>
+                <inObj:Curve>0</inObj:Curve>
                 <inObj:Rect>0</inObj:Rect>
                 <inObj:Bitmap>0</inObj:Bitmap>
                 <inObj:Ellipse>0</inObj:Ellipse>
@@ -92,9 +94,9 @@
                 <inObj:Guideline>0</inObj:Guideline>
                 <inObj:SymbolDefinitions>0</inObj:SymbolDefinitions>
                 <inObj:SymbolInstances>0</inObj:SymbolInstances>
-                <inObj:Text>0</inObj:Text>
+                <inObj:Text>1</inObj:Text>
             </cdrinfo:Objects>
-            <cdrinfo:CurveInfo inCrv:MaxNodes="7" inCrv:Nodes="7" inCrv:Subpaths="1" xmlns:inCrv="http://namespace.corel.com/cdr/metadata/1.0/curveInfo/" />
+            <cdrinfo:CurveInfo inCrv:MaxNodes="0" inCrv:Nodes="0" inCrv:Subpaths="0" xmlns:inCrv="http://namespace.corel.com/cdr/metadata/1.0/curveInfo/" />
             <cdrinfo:BitmapInfo rdf:parseType="Resource">
                 <cdrinfo:Types>
                     <rdf:Bag />
@@ -105,31 +107,35 @@
             </cdrinfo:BitmapInfo>
             <cdrinfo:TextInfo rdf:parseType="Resource" xmlns:inTxt="http://namespace.corel.com/cdr/metadata/1.0/textInfo/">
                 <inTxt:ParagraphText>0</inTxt:ParagraphText>
-                <inTxt:ArtisticText>0</inTxt:ArtisticText>
+                <inTxt:ArtisticText>1</inTxt:ArtisticText>
                 <inTxt:Frames>0</inTxt:Frames>
                 <inTxt:EmptyFrames>0</inTxt:EmptyFrames>
                 <inTxt:Paragraphs>0</inTxt:Paragraphs>
-                <inTxt:Lines>0</inTxt:Lines>
-                <inTxt:Words>0</inTxt:Words>
-                <inTxt:Characters>0</inTxt:Characters>
+                <inTxt:Lines>1</inTxt:Lines>
+                <inTxt:Words>1</inTxt:Words>
+                <inTxt:Characters>10</inTxt:Characters>
                 <inTxt:DocFormatterId>1700</inTxt:DocFormatterId>
                 <inTxt:Languages>
-                    <rdf:Bag />
+                    <rdf:Bag>
+                        <rdf:li>1033</rdf:li>
+                    </rdf:Bag>
                 </inTxt:Languages>
             </cdrinfo:TextInfo>
             <cdrinfo:Styles>
                 <rdf:Bag />
             </cdrinfo:Styles>
             <cdrinfo:FillInfo rdf:parseType="Resource" xmlns:inFill="http://namespace.corel.com/cdr/metadata/1.0/fillInfo/">
-                <inFill:None>1</inFill:None>
-                <inFill:Uniform>0</inFill:Uniform>
+                <inFill:None>0</inFill:None>
+                <inFill:Uniform>1</inFill:Uniform>
                 <inFill:Fountain>0</inFill:Fountain>
                 <inFill:Texture>0</inFill:Texture>
                 <inFill:Postscript>0</inFill:Postscript>
                 <inFill:Hatch>0</inFill:Hatch>
                 <inFill:Pattern>0</inFill:Pattern>
                 <inFill:Colors>
-                    <rdf:Bag />
+                    <rdf:Bag>
+                        <rdf:li>CMYK</rdf:li>
+                    </rdf:Bag>
                 </inFill:Colors>
                 <inFill:Palettes>
                     <rdf:Bag />
@@ -139,17 +145,15 @@
                 </inFill:SpotColors>
             </cdrinfo:FillInfo>
             <cdrinfo:OutlineInfo rdf:parseType="Resource" xmlns:inOtl="http://namespace.corel.com/cdr/metadata/1.0/outlineInfo/">
-                <inOtl:None>0</inOtl:None>
-                <inOtl:Solid>1</inOtl:Solid>
+                <inOtl:None>1</inOtl:None>
+                <inOtl:Solid>0</inOtl:Solid>
                 <inOtl:Dashed>0</inOtl:Dashed>
                 <inOtl:Enhanced>0</inOtl:Enhanced>
                 <inOtl:BehindFill>0</inOtl:BehindFill>
                 <inOtl:Hairline>0</inOtl:Hairline>
                 <inOtl:ScalePen>0</inOtl:ScalePen>
                 <inOtl:Colors>
-                    <rdf:Bag>
-                        <rdf:li>CMYK</rdf:li>
-                    </rdf:Bag>
+                    <rdf:Bag />
                 </inOtl:Colors>
                 <inOtl:Palettes>
                     <rdf:Bag />
@@ -158,7 +162,7 @@
                     <rdf:Bag />
                 </inOtl:SpotColors>
             </cdrinfo:OutlineInfo>
-            <cdr:ClipRect rect:bottom="-656299" rect:left="-493737" rect:right="754841" rect:top="518376" xmlns:rect="http://namespace.corel.com/cdr/metadata/1.0/rect/" />
+            <cdr:ClipRect rect:bottom="515349" rect:left="-442223" rect:right="7782" rect:top="838500" xmlns:rect="http://namespace.corel.com/cdr/metadata/1.0/rect/" />
             <cdrinfo:ColorInfo inClr:CmykProfileName="U.S. Web Coated (SWOP) v2" inClr:ColorMode="1" inClr:GrayscaleProfileName="Dot Gain 20%" inClr:RenderingIntent="1" inClr:RgbProfileName="sRGB IEC61966-2.1" xmlns:inClr="http://namespace.corel.com/cdr/metadata/1.0/colorInfo/" />
             <crl:OpenMetadata>
                 <rdf:Bag />

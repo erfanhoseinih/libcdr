@@ -54,8 +54,7 @@ void pdf_write_curve(pdf_buf *content, CDR_Object *obj)
 
     for (int i = 0; i < c->node_count;)
     {
-        /* نودِ آخر که فقط تکرارِ نقطه‌ی شروعِ همین زیرمسیر است -- رد کن،
-           چون pdf_close() پایین همین کار را می‌کند. */
+ 
         bool at_subpath_end = (i == c->node_count - 1) ||
                                cdr_node_is_subpath_start(c->nodes[i + 1].type);
         if (at_subpath_end && cdr_node_is_close_duplicate(c->nodes[i].type))
@@ -64,7 +63,7 @@ void pdf_write_curve(pdf_buf *content, CDR_Object *obj)
             continue;
         }
 
-        /* شروعِ یک زیرمسیرِ تازه: اول قبلی را ببند، بعد moveto جدید بزن. */
+ 
         if (cdr_node_is_subpath_start(c->nodes[i].type))
         {
             if (in_subpath)

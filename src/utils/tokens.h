@@ -43,6 +43,8 @@ static const uint8_t CDR_LIST_GOBJ[4] = {'g', 'o', 'b', 'j'};
 static const uint8_t CDR_LIST_LAYR[4] = {'l', 'a', 'y', 'r'};
 static const uint8_t CDR_LIST_LGOB[4] = {'l', 'g', 'o', 'b'};
 static const uint8_t CDR_LIST_OBJ[4] = {'o', 'b', 'j', ' '};
+static const uint8_t CDR_LIST_GRP[4] = {'g', 'r', 'p', ' '};
+
 
 /* =========================================================
    CONFIG / SETTINGS LISTS
@@ -177,6 +179,7 @@ typedef enum
    CDR_TOKEN_DOC,
    CDR_TOKEN_PAGE,
    CDR_TOKEN_GOBJ,
+   CDR_TOKEN_GRP,
    CDR_TOKEN_LAYR,
    CDR_TOKEN_LGOB,
    CDR_TOKEN_OBJ,

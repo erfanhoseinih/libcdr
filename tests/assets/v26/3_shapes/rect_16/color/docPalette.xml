@@ -1,2 +1,2 @@
 <?xml version="1.0"?>
-<palette guid="1fbc7d26-ab5a-4ef5-8562-5541535959a8" name="Document Palette"><colors><page><color cs="CMYK" tints="0,1,0.588235,0"/><color cs="CMYK" tints="0,0.894118,1,0"/><color cs="CMYK" tints="0.745098,0.784314,0,0"/></page></colors></palette>
+<palette guid="f6bf6fb3-5fa5-4f9b-9ab5-55a57a509c8f" name="Document Palette"><colors><page><color cs="CMYK" name="C0 M100 Y59 K0" tints="0,1,0.588235,0"/><color cs="CMYK" name="C0 M89 Y100 K0" tints="0,0.894118,1,0"/><color cs="CMYK" name="C75 M78 Y0 K0" tints="0.745098,0.784314,0,0"/></page></colors></palette>

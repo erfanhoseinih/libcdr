@@ -159,7 +159,7 @@ int cdr_parse(CDR *cdr)
     }
 
     // decode riff file gen4
-    if (cdr->version >= 1600)
+    if (cdr->version >= CDR_VER_1600)
     {
         cdr_set_context_gen(context, CDR_FORMAT_GEN_4);
         current_gen = CDR_FORMAT_GEN_4;
@@ -179,7 +179,7 @@ int cdr_parse(CDR *cdr)
         }
     }
 
-    // WL and RIFF format parse section
+    // RIFF and WL format parse section
     if (cdr->version > 200)
         cdr_parse_content(context);
     else

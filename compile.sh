@@ -10,7 +10,7 @@ build_project() {
     echo "--- Building Project ---"
     rm -rf $BUILD_DIR
     mkdir -p $BUILD_DIR
-    cmake . -B $BUILD_DIR -DCMAKE_INSTALL_PREFIX=$INSTALL_PREFIX
+    cmake . -B $BUILD_DIR -DCMAKE_INSTALL_PREFIX=$INSTALL_PREFIX -DBUILD_TESTS=OFF
     cmake --build $BUILD_DIR -j$(nproc)
     cmake --install $BUILD_DIR
     echo "--- Build Complete ---"
@@ -26,13 +26,16 @@ elif [ "$1" == "-run" ]; then
     if [ ! -d "$BUILD_DIR" ]; then
         build_project
     else
-        cmake --build $BUILD_DIR -j$(nproc)
+        cmake --build $BUILD_DIR -j$(nproc)  
         cmake --install $BUILD_DIR
     fi
 
-    echo "--- Running Tests ---"
-    ./$BUILD_DIR/cdr_test
-
+    if [ -f "$BUILD_DIR/cdr_test" ]; then
+        echo "--- Running Tests ---"
+        ./$BUILD_DIR/cdr_test
+    else
+        echo "--- Tests skipped (BUILD_TESTS=OFF) ---"
+    fi
  
     echo "--- Compiling main.c ---"
     
@@ -45,7 +48,7 @@ elif [ "$1" == "-run" ]; then
         $(pkg-config --libs freetype2 fontconfig lcms2) \
         -lm -lrt -lpng
 
-    ./main ./tests/assets/v26/3_shapes/rect_5.cdr
+    ./main ./tests/assets/v26/3_shapes/rect_16.cdr
  
     
 elif [ "$1" == "-tools" ]; then

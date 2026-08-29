@@ -79,15 +79,7 @@ static int gly_cubic_to(const FT_Vector *c1, const FT_Vector *c2, const FT_Vecto
     return 0;
 }
 
-/*
- * cdr_font_write_svg_path
- *
- * روی کاراکترهای run حلقه می‌زند، outline هر گلیف را (از طریق
- * FT_Outline_Decompose) به مسیر SVG تبدیل و مستقیم در ctx->f می‌نویسد.
- * pen_x_raw را جلو می‌برد تا برای run بعدی (اگر بود) قابل استفاده باشد.
- *
- * برمی‌گرداند: طول کل پیشروی قلم (advance) برای این run.
- */
+ 
 double cdr_font_write_svg_path(CDR_Font_Face face, CDR_Font_GlyphCtx *ctx)
 {
     FT_Outline_Funcs funcs =

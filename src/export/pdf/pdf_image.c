@@ -234,13 +234,10 @@ void pdf_write_image(PDF_Writer *w, pdf_buf *content, CDR_Object *obj, ImgResLis
     snprintf(name, sizeof(name), "Im%d", images->count);
     imglist_push(images, name, img_id);
 
-    /* --- موقعیت + چرخش/skew --- */
+ 
 
     double oy = g_pdf_page_h;
-
-    /* سایز محلی واقعی (قبل از چرخش) -- دقیقاً همون چیزی که نسخه‌ی SVG
-       استفاده می‌کند. استفاده از obj->transform.w/h اشتباه بود چون آن‌ها
-       اندازه‌ی باندینگ‌باکس بعد از چرخش‌اند، نه اندازه‌ی محلی تصویر. */
+ 
     double iw, ih;
     iw = obj->data.bitmap.display_width/10000;
     ih = -obj->data.bitmap.display_height/10000;
@@ -249,24 +246,19 @@ void pdf_write_image(PDF_Writer *w, pdf_buf *content, CDR_Object *obj, ImgResLis
     double half_w = iw / 2.0;
     double half_h = ih / 2.0;
 
-    /* همون ماتریس چرخش/skew که نسخه‌ی SVG استفاده می‌کند */
+ 
     double a = obj->transform.m[0];
     double b = obj->transform.m[1];
     double c = obj->transform.m[2];
     double d = obj->transform.m[3];
 
-    /*
-     * محور Y در PDF برخلاف SVG رو به بالاست، بنابراین ماتریس چرخش
-     * باید نسبت به محور X آینه (conjugate) شود: a و d همان می‌مانند،
-     * b و c علامتشان عوض می‌شود. برای حالت بدون چرخش (a=1,d=1,b=c=0)
-     * این دقیقاً به فرمول‌های قبلی (بدون چرخش) کاهش پیدا می‌کند.
-     */
+ 
     double A = a * iw * PT_PER_MM;
     double B = -b * iw * PT_PER_MM;
     double C = -c * ih * PT_PER_MM;
     double D = d * ih * PT_PER_MM;
 
-    /* گوشه‌ی پایین-چپ باکس (پیش از عبور از PX/PY) */
+ 
     double ex = svg_unit(obj->transform.x) - a * half_w + c * half_h;
     double ey = oy - svg_unit(obj->transform.y) - b * half_w + d * half_h;
 

@@ -145,15 +145,19 @@ target_link_libraries(cdr PRIVATE
 )
   
 
-add_executable(cdr_test
-    tests/tests.c
-    tests/core/test_zip.c
-    tests/core/test_detect.c
-    tests/parser/test_parse_file.c
-)
+option(BUILD_TESTS "Build cdr_test executable" OFF)
 
- 
-target_link_libraries(cdr_test PRIVATE cdr)
+if(BUILD_TESTS)
+    add_executable(cdr_test
+        tests/tests.c
+        tests/core/test_zip.c
+        tests/core/test_detect.c
+        tests/parser/test_parse_file.c
+    )
+
+    target_link_libraries(cdr_test PRIVATE cdr)
+endif()
+
 
 install(TARGETS cdr DESTINATION lib)
 

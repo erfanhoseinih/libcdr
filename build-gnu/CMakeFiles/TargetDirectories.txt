@@ -1,5 +1,4 @@
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/cdr.dir
-/mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/cdr_test.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/edit_cache.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/rebuild_cache.dir
 /mnt/e/projects/c/projects/libcdr/build-gnu/CMakeFiles/list_install_components.dir

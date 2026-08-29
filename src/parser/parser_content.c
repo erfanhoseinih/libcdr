@@ -106,6 +106,7 @@ int cdr_decode_cmpr(CDR_Riff_Node *node, CDR_Riff **out_riff)
     {
 
         CDR_Riff *riff = calloc(1, sizeof(CDR_Riff));
+
         cdr_riff_decode_with_sizes(riff, part1, riff_sizes);
 
         if (!CDR_MATCH4(riff->root->id, CDR_MAGIC_RIFF))
@@ -117,24 +118,49 @@ int cdr_decode_cmpr(CDR_Riff_Node *node, CDR_Riff **out_riff)
         }
 
         *out_riff = riff;
+
         // char path[256];
 
         // snprintf(path, sizeof(path),
-        //          "./%s.riff.dat", filename);
+        //          "./%s.riff.dat", "sasdada");
         // cdr_riff_write_to_path(path, riff);
-        // cdr_print_riff(riff, current_gen);
-        // printf("\n\n");
     }
 
-    free(part1.data);
-    free(part2.data);
+    // free(part1.data);
+    // free(part2.data);
     free(riff_sizes);
 
     return 0;
 }
 
-int cdr_parse_json_style(CDR_Context_Loda *loda, const uint32_t tsize, const uint8_t *tdata)
+int cdr_parse_json_style(CDR_Context *context, CDR_Context_Loda *loda, const uint32_t tsize, const uint8_t *tdata)
 {
+    if (context->version == CDR_VER_1600 ||
+        context->version == CDR_VER_1500 ||
+        context->version == CDR_VER_1400)
+    {
+
+        int json_size = tsize;
+
+        uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
+        if (!json_utf16)
+            return 1;
+
+        memcpy(json_utf16, tdata + 8, json_size);
+
+        json_utf16[json_size / sizeof(uint16_t)] = 0;
+
+        tdata = cdr_utf16le_to_utf8(json_utf16, json_size);
+
+        // cdr_parse_json_style(loda, tsize, tdata);
+    }
+    else
+    {
+        // cdr_parse_json_style(loda, tsize, tdata + 8);
+
+        tdata += 8;
+    }
+
     switch (loda->shape_type)
     {
     case CDR_LODA_ELLIPSE:
@@ -197,16 +223,28 @@ int cdr_parse_json_style(CDR_Context_Loda *loda, const uint32_t tsize, const uin
  *
  */
 
-int cdr_parse_chuck_bbox(CDR_Context *codec, CDR_Context_Bbox *bbox, uint8_t *ptr)
+int cdr_parse_chuck_bbox(CDR_Context *context, CDR_Context_Bbox *bbox, CDR_Riff_Node *node)
 {
+
+    uint8_t *ptr = node->data;
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
+        // parsing root chunck
+        bbox->file_id = cdr_read_uint(ptr + 0, 4);
+        bbox->size = cdr_read_uint(ptr + 4, 4);
+        bbox->offset = cdr_read_uint(ptr + 8, 4);
 
-        bbox->data_file_id = cdr_read_uint(ptr + 0, 4);
-        bbox->data_size = cdr_read_uint(ptr + 4, 4);
-        bbox->data_offset = cdr_read_uint(ptr + 8, 4);
-        ptr = codec->content_files[bbox->data_file_id].raw.data + bbox->data_offset;
+        bbox->root_size = node->size;
+        bbox->root_offset = node->offset;
+
+        ptr = context->content_files[bbox->file_id].raw.data + bbox->offset;
+    }
+    else
+    {
+
+        bbox->size = node->size;
+        bbox->offset = node->offset;
     }
 
     int32_t raw_x1 = (int32_t)cdr_read_uint(ptr + 0, 4);
@@ -230,14 +268,27 @@ int cdr_parse_chuck_bbox(CDR_Context *codec, CDR_Context_Bbox *bbox, uint8_t *pt
     double height = bbox->ymax - bbox->ymin;
 }
 
-int cdr_parse_chuck_obbx(CDR_Context *codec, CDR_Context_OBBX *obbx, uint8_t *ptr)
+int cdr_parse_chuck_obbx(CDR_Context *context, CDR_Context_OBBX *obbx, CDR_Riff_Node *node)
 {
+    uint8_t *ptr = node->data;
+
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        obbx->data_file_id = cdr_read_uint(ptr + 0, 4);
-        obbx->data_size = cdr_read_uint(ptr + 4, 4);
-        obbx->data_offset = cdr_read_uint(ptr + 8, 4);
-        ptr = codec->content_files[obbx->data_file_id].raw.data + obbx->data_offset;
+        // parsing root chunck
+        obbx->file_id = cdr_read_uint(ptr + 0, 4);
+        obbx->size = cdr_read_uint(ptr + 4, 4);
+        obbx->offset = cdr_read_uint(ptr + 8, 4);
+
+        obbx->root_size = node->size;
+        obbx->root_offset = node->offset;
+
+        ptr = context->content_files[obbx->file_id].raw.data + obbx->offset;
+    }
+    else
+    {
+
+        obbx->size = node->size;
+        obbx->offset = node->offset;
     }
 
     int32_t raw_x = cdr_read_uint(ptr + 0, 4);
@@ -265,14 +316,27 @@ int cdr_parse_chuck_obbx(CDR_Context *codec, CDR_Context_OBBX *obbx, uint8_t *pt
     return 0;
 }
 
-int cdr_parse_chuck_spid(CDR_Context *codec, CDR_Context_Spid *spid, uint8_t *ptr)
+int cdr_parse_chuck_spid(CDR_Context *context, CDR_Context_Spid *spid, CDR_Riff_Node *node)
 {
+    uint8_t *ptr = node->data;
+
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        spid->data_file_id = cdr_read_uint(ptr + 0, 4);
-        spid->data_size = cdr_read_uint(ptr + 4, 4);
-        spid->data_offset = cdr_read_uint(ptr + 8, 4);
-        ptr = codec->content_files[spid->data_file_id].raw.data + spid->data_offset;
+        // parsing root chunck
+        spid->file_id = cdr_read_uint(ptr + 0, 4);
+        spid->size = cdr_read_uint(ptr + 4, 4);
+        spid->offset = cdr_read_uint(ptr + 8, 4);
+
+        spid->root_size = node->size;
+        spid->root_offset = node->offset;
+
+        ptr = context->content_files[spid->file_id].raw.data + spid->offset;
+    }
+    else
+    {
+
+        spid->size = node->size;
+        spid->offset = node->offset;
     }
 
     memcpy(spid->guid, ptr, 16);
@@ -280,20 +344,33 @@ int cdr_parse_chuck_spid(CDR_Context *codec, CDR_Context_Spid *spid, uint8_t *pt
     return 0;
 }
 
-int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, uint8_t *ptr)
+int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, CDR_Riff_Node *node)
 {
+    uint8_t *ptr = node->data;
+
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        ftil->data_file_id = cdr_read_uint(ptr + 0, 4);
-        ftil->data_size = cdr_read_uint(ptr + 4, 4);
-        ftil->data_offset = cdr_read_uint(ptr + 8, 4);
-        ptr = context->content_files[ftil->data_file_id].raw.data + ftil->data_offset;
+        // parsing root chunck
+        ftil->file_id = cdr_read_uint(ptr + 0, 4);
+        ftil->size = cdr_read_uint(ptr + 4, 4);
+        ftil->offset = cdr_read_uint(ptr + 8, 4);
+
+        ftil->root_size = node->size;
+        ftil->root_offset = node->offset;
+
+        ptr = context->content_files[ftil->file_id].raw.data + ftil->offset;
+    }
+    else
+    {
+
+        ftil->size = node->size;
+        ftil->offset = node->offset;
     }
 
     memcpy(&ftil->data, ptr, sizeof(CDR_Context_Ftil_Data));
 
     // printf("ftil values  4 bytes");
-    // for (int i = 0; i < ftil->data_size; i += 4)
+    // for (int i = 0; i < ftil->root_size; i += 4)
     // {
     //     if ((i) % 16 == 0)
     //     {
@@ -303,7 +380,7 @@ int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, uint8_t *
     // }
     // printf("\n\n");
     // printf("ftil values  8 bytes");
-    // for (int i = 0; i < ftil->data_size; i += 8)
+    // for (int i = 0; i < ftil->root_size; i += 8)
     // {
     //     if ((i) % 16 == 0)
     //     {
@@ -315,15 +392,27 @@ int cdr_parse_chuck_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, uint8_t *
     return 0;
 }
 
-int cdr_parse_chuck_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, uint8_t *ptr)
+int cdr_parse_chuck_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, CDR_Riff_Node *node)
 {
+    uint8_t *ptr = node->data;
+
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        trfd->data_file_id = cdr_read_uint(ptr + 0, 4);
-        trfd->data_size = cdr_read_uint(ptr + 4, 4);
-        trfd->data_offset = cdr_read_uint(ptr + 8, 4);
+        // parsing root chunck
+        trfd->file_id = cdr_read_uint(ptr + 0, 4);
+        trfd->size = cdr_read_uint(ptr + 4, 4);
+        trfd->offset = cdr_read_uint(ptr + 8, 4);
 
-        ptr = context->content_files[trfd->data_file_id].raw.data + trfd->data_offset;
+        trfd->root_size = node->size;
+        trfd->root_offset = node->offset;
+
+        ptr = context->content_files[trfd->file_id].raw.data + trfd->offset;
+    }
+    else
+    {
+
+        trfd->size = node->size;
+        trfd->offset = node->offset;
     }
 
     memcpy(&trfd->data, ptr, sizeof(CDR_Context_Trfd_Data));
@@ -331,52 +420,167 @@ int cdr_parse_chuck_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, uint8_t *
     return 0;
 }
 
-int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, uint8_t *ptr)
+int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, CDR_Riff_Node *node)
 {
-    int pos = 0;
+
+    uint8_t *ptr = node->data;
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        txsm->data_file_id = cdr_read_uint(ptr + 0, 4);
-        txsm->data_size = cdr_read_uint(ptr + 4, 4);
-        txsm->data_offset = cdr_read_uint(ptr + 8, 4);
-        txsm->style_count = 0;
-        ptr = context->content_files[txsm->data_file_id].raw.data + txsm->data_offset;
+        // parsing root chunck
+        txsm->file_id = cdr_read_uint(ptr + 0, 4);
+        txsm->size = cdr_read_uint(ptr + 4, 4);
+        txsm->offset = cdr_read_uint(ptr + 8, 4);
+
+        txsm->root_size = node->size;
+        txsm->root_offset = node->offset;
+
+        ptr = context->content_files[txsm->file_id].raw.data + txsm->offset;
     }
+    else
+    {
+
+        txsm->size = node->size;
+        txsm->offset = node->offset;
+    }
+
+    txsm->style_count = 0;
+
+    int pos = 0;
 
     if (context->state->current_shape_type == CDR_LODA_TEXT)
     {
         if (context->version > CDR_VER_600)
         {
 
-            int json_offset = 119;
-            uint32_t json_size = cdr_read_uint(ptr + json_offset, 4);
-
-            if (context->version == 1600)
+            if (context->version == CDR_VER_1600)
             {
+
+                int json_offset = 119;
+                uint32_t json_size = cdr_read_uint(ptr + json_offset, 4);
+
                 json_size *= 2;
+
+                int json_pos = 0;
 
                 uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
                 if (!json_utf16)
                     return 1;
 
                 memcpy(json_utf16, ptr + json_offset + 4, json_size);
+                pos += json_offset + 4;
 
                 json_utf16[json_size / sizeof(uint16_t)] = 0;
 
-                // cdr_string_set_utf16(&txsm->styles, json_utf16, json_size);
+                const uint8_t CDR_TXSM_OBJ_2[3] = {0x7B, 0x00, 0x0A};
+                pos += json_size;
 
-                // uint32_t text_size = cdr_read_uint(ptr + json_offset + 4 + json_size + 20, 4);
-                // text_size *= 2;
+                while (pos + json_pos < txsm->size)
+                {
 
-                // uint32_t text_size2 = cdr_read_uint(
-                //     ptr + json_offset + 4 + json_size + 20 + text_size + 4,
-                //     4);
+                    if (CDR_MATCH(ptr + pos + json_pos, CDR_TXSM_OBJ_2, 3))
+                    {
+                        pos += json_pos;
 
-                // txsm->text = ptr + json_offset + 4 + json_size + 20 + text_size + 4 + (text_size2 * 8 + 8);
+                        json_size = cdr_read_uint(ptr + pos - 4, 4);
+                        json_size *= 2;
+
+                        pos += json_size;
+                        json_pos = 0;
+                    }
+
+                    json_pos++;
+                }
+
+                uint32_t text_size = cdr_read_uint(ptr + pos, 4);
+
+                txsm->text = calloc((size_t)text_size + 1, sizeof(char));
+
+                uint32_t text_offset = pos + (text_size * 8 + 8);
+
+                memcpy(
+                    txsm->text,
+                    ptr + text_offset,
+                    text_size);
+
+                txsm->text[text_size] = '\0';
+            }
+
+            else if (context->version == CDR_VER_1500)
+            {
+
+                pos = 137;
+                uint32_t text_size = cdr_read_uint(ptr + pos, 4);
+                printf("text_size %d\n", text_size);
+                txsm->text = calloc((size_t)text_size + 1, sizeof(char));
+
+                uint32_t text_offset = pos + (text_size * 8 + 8);
+
+                memcpy(
+                    txsm->text,
+                    ptr + text_offset,
+                    text_size);
+
+                txsm->text[text_size] = '\0';
+            }
+            else if (context->version == CDR_VER_1400 ||
+                     context->version == CDR_VER_1300)
+            {
+
+                pos = 124;
+                uint32_t text_size = cdr_read_uint(ptr + pos, 4);
+                printf("text_size %d\n", text_size);
+                txsm->text = calloc((size_t)text_size + 1, sizeof(char));
+
+                uint32_t text_offset = pos + (text_size * 8 + 8);
+
+                memcpy(
+                    txsm->text,
+                    ptr + text_offset,
+                    text_size);
+
+                txsm->text[text_size] = '\0';
+            }
+            else if ( context->version == CDR_VER_1200  )
+            {
+
+                pos = 117;
+                uint32_t text_size = cdr_read_uint(ptr + pos, 4);
+                printf("text_size %d\n", text_size);
+                txsm->text = calloc((size_t)text_size + 1, sizeof(char));
+
+                uint32_t text_offset = pos + (text_size * 8 + 8);
+
+                memcpy(
+                    txsm->text,
+                    ptr + text_offset,
+                    text_size);
+
+                txsm->text[text_size] = '\0';
+            }
+              else if (   context->version == CDR_VER_1100)
+            {
+
+                pos = 117;
+                uint32_t text_size = cdr_read_uint(ptr + pos, 4);
+                printf("text_size %d\n", text_size);
+                txsm->text = calloc((size_t)text_size + 1, sizeof(char));
+
+                uint32_t text_offset = pos + (text_size * 4 + 4);
+
+                memcpy(
+                    txsm->text,
+                    ptr + text_offset,
+                    text_size);
+
+                txsm->text[text_size] = '\0';
             }
             else
             {
+
+                int json_offset = 119;
+                uint32_t json_size = cdr_read_uint(ptr + json_offset, 4);
+
                 int json_pos = 0;
 
                 char *json_utf8 = malloc(json_size + 1);
@@ -391,7 +595,7 @@ int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, uint8_t *
                 free(json_utf8);
                 pos += json_size;
 
-                while (pos + json_pos < txsm->data_size)
+                while (pos + json_pos < txsm->size)
                 {
 
                     if (CDR_MATCH(ptr + pos + json_pos, CDR_TXSM_OBJ, 2))
@@ -399,7 +603,7 @@ int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, uint8_t *
                         pos += json_pos;
 
                         json_size = cdr_read_uint(ptr + pos - 4, 4);
-
+                        printf("json_size %d\n", json_size);
                         json_utf8 = malloc(json_size + 1);
 
                         memcpy(json_utf8, ptr + pos, json_size);
@@ -426,16 +630,28 @@ int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, uint8_t *
     return 0;
 }
 
-int cdr_parse_chuck_txtj(CDR_Context *context, CDR_Context_Txtj *txtj, uint8_t *ptr)
+int cdr_parse_chuck_txtj(CDR_Context *context, CDR_Context_Txtj *txtj, CDR_Riff_Node *node)
 {
+
+    uint8_t *ptr = node->data;
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        txtj->data_file_id = cdr_read_uint(ptr + 0, 4);
-        txtj->data_size = cdr_read_uint(ptr + 4, 4);
-        txtj->data_offset = cdr_read_uint(ptr + 8, 4);
+        // parsing root chunck
+        txtj->file_id = cdr_read_uint(ptr + 0, 4);
+        txtj->size = cdr_read_uint(ptr + 4, 4);
+        txtj->offset = cdr_read_uint(ptr + 8, 4);
 
-        ptr = context->content_files[txtj->data_file_id].raw.data + txtj->data_offset;
+        txtj->root_size = node->size;
+        txtj->root_offset = node->offset;
+
+        ptr = context->content_files[txtj->file_id].raw.data + txtj->offset;
+    }
+    else
+    {
+
+        txtj->size = node->size;
+        txtj->offset = node->offset;
     }
 
     // for (int i = 0; i < txtj->size; i += 2)
@@ -447,18 +663,31 @@ int cdr_parse_chuck_txtj(CDR_Context *context, CDR_Context_Txtj *txtj, uint8_t *
     return 0;
 }
 
-int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *ptr)
+int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_Node *node)
 {
 
-    int pos = 0;
+    uint8_t *ptr = node->data;
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
-        loda->data_file_id = cdr_read_uint(ptr + 0, 4);
-        loda->data_size = cdr_read_uint(ptr + 4, 4);
-        loda->data_offset = cdr_read_uint(ptr + 8, 4);
-        ptr = context->content_files[loda->data_file_id].raw.data + loda->data_offset;
+        // parsing root chunck
+        loda->file_id = cdr_read_uint(ptr + 0, 4);
+        loda->size = cdr_read_uint(ptr + 4, 4);
+        loda->offset = cdr_read_uint(ptr + 8, 4);
+
+        loda->root_size = node->size;
+        loda->root_offset = node->offset;
+
+        ptr = context->content_files[loda->file_id].raw.data + loda->offset;
     }
+    else
+    {
+
+        loda->size = node->size;
+        loda->offset = node->offset;
+    }
+
+    int pos = 0;
 
     if (context->version >= CDR_VER_600)
     {
@@ -538,7 +767,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 // check JSON
                 if (ISJSON(p))
                 {
-                    cdr_parse_json_style(loda, tsize, tdata + 8);
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
                 }
             }
@@ -560,7 +789,25 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 }
 
                 uint32_t node_count = cdr_read_uint(tdata, 4);
-                if (tsize == ((node_count * 2 * 4) + 4 + node_count))
+
+                int isNode = node_count * 8 + node_count + 4 == tsize;
+                if (context->version == CDR_VER_1600 ||
+                    context->version == CDR_VER_1500 ||
+                    context->version == CDR_VER_1400 ||
+                    context->version == CDR_VER_1300 ||
+                    context->version == CDR_VER_1200 ||
+                    context->version == CDR_VER_1100 ||
+                    context->version == CDR_VER_1000 ||
+                    context->version == CDR_VER_900 ||
+                    context->version == CDR_VER_800 ||
+                    context->version == CDR_VER_700 ||
+                    context->version == CDR_VER_600 ||
+                    context->version == CDR_VER_500)
+                {
+                    isNode = node_count * 8 + node_count + 4 + 8 == tsize;
+                }
+
+                if (isNode)
                 {
                     loda->data.polygon.geometry.point_count = node_count;
 
@@ -588,8 +835,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 // check JSON
                 if (ISJSON(p))
                 {
-
-                    cdr_parse_json_style(loda, tsize, tdata + 8);
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
                 }
             }
@@ -614,7 +860,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 // check JSON
                 if (ISJSON(p))
                 {
-                    cdr_parse_json_style(loda, tsize, tdata + 8);
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
                 }
             }
@@ -674,30 +920,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 // JSON styles table
                 if (ISJSON(p))
                 {
-                    if (context->version == CDR_VER_1600 ||
-                        context->version == CDR_VER_1500 ||
-                        context->version == CDR_VER_1400)
-                    {
-
-                        int json_size = tsize;
-
-                        uint16_t *json_utf16 = malloc(json_size + sizeof(uint16_t));
-                        if (!json_utf16)
-                            return 1;
-
-                        memcpy(json_utf16, tdata + 8, json_size);
-
-                        json_utf16[json_size / sizeof(uint16_t)] = 0;
-
-                        tdata = cdr_utf16le_to_utf8(json_utf16, json_size);
-
-                        cdr_parse_json_style(loda, tsize, tdata);
-                    }
-                    else
-                    {
-                        cdr_parse_json_style(loda, tsize, tdata + 8);
-                    }
-
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
                 }
             }
@@ -712,18 +935,19 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
 
                 const uint8_t *p = tdata + 8;
 
-                // check JSON
-                if (ISJSON(p))
-                {
-                    cdr_parse_json_style(loda, tsize, tdata + 8);
-                    continue;
-                }
                 if (loda->tables[i].size + loda->tables[i + 1].size + loda->tables[i + 2].size == 20)
                 {
 
                     memcpy(&loda->data.text.setting,
                            tdata,
                            sizeof(CDR_Context_Loda_Setting_Text));
+                }
+
+                // check JSON
+                if (ISJSON(p))
+                {
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
             }
 
@@ -740,7 +964,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 // check JSON
                 if (ISJSON(p))
                 {
-                    cdr_parse_json_style(loda, tsize, tdata + 8);
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
                 }
             }
@@ -786,7 +1010,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 // check JSON
                 if (ISJSON(p))
                 {
-                    cdr_parse_json_style(loda, tsize, tdata + 8);
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
                 }
             }
@@ -804,7 +1028,7 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
                 // check JSON
                 if (ISJSON(p))
                 {
-                    cdr_parse_json_style(loda, tsize, tdata + 8);
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
                 }
             }
@@ -1073,8 +1297,10 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, uint8_t *
     return 0;
 }
 
-int cdr_parse_chuck_flgs(CDR_Context *context, CDR_Context_Flags *flags, uint8_t *ptr)
+int cdr_parse_chuck_flgs(CDR_Context *context, CDR_Context_Flags *flags, CDR_Riff_Node *node)
 {
+    uint8_t *ptr = node->data;
+
     uint8_t locked = ptr[8];
     uint8_t visible = ptr[9];
     // for (int i = 0; i < 16; i++)
@@ -1088,49 +1314,91 @@ int cdr_parse_chuck_flgs(CDR_Context *context, CDR_Context_Flags *flags, uint8_t
     flags->locked = locked == 16 ? 1 : 0;
 }
 
-int cdr_parse_chuck_mcfg(CDR_Context *codec, CDR_Context_Mcfg *mcfg, uint8_t *ptr)
+int cdr_parse_chuck_mcfg(CDR_Context *context, CDR_Context_Mcfg *mcfg, CDR_Riff_Node *node)
 {
+
+    uint8_t *ptr = node->data;
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
+        // parsing root chunck
+        mcfg->file_id = cdr_read_uint(ptr + 0, 4);
+        mcfg->size = cdr_read_uint(ptr + 4, 4);
+        mcfg->offset = cdr_read_uint(ptr + 8, 4);
 
-        uint32_t file_id = cdr_read_uint(ptr + 0, 4);
-        uint32_t size = cdr_read_uint(ptr + 4, 4);
-        uint32_t offset = cdr_read_uint(ptr + 8, 4);
-        ptr = codec->content_files[file_id].raw.data + offset;
-        mcfg->width = cdr_read_uint(ptr + 12, 4);
-        mcfg->height = cdr_read_uint(ptr + 16, 4);
-    }
+        mcfg->root_size = node->size;
+        mcfg->root_offset = node->offset;
 
-    else if (current_gen == CDR_FORMAT_GEN_3)
-    {
+        ptr = context->content_files[mcfg->file_id].raw.data + mcfg->offset;
 
         mcfg->width = cdr_read_uint(ptr + 12, 4);
         mcfg->height = cdr_read_uint(ptr + 16, 4);
     }
-    else if (current_gen == CDR_FORMAT_GEN_2)
+    else
     {
 
+        mcfg->size = node->size;
+        mcfg->offset = node->offset;
+    }
+
+    if (context->version >= CDR_VER_1300)
+    {
+        mcfg->width = cdr_read_uint(ptr + 12, 4);
+        mcfg->height = cdr_read_uint(ptr + 16, 4);
+    }
+
+    else if (context->version == CDR_VER_600)
+    {
+
+        mcfg->width = cdr_read_uint(ptr + 28, 4);
+        mcfg->height = cdr_read_uint(ptr + 32, 4);
+    }
+    else if (context->version == CDR_VER_700 || context->version == CDR_VER_800)
+    {
+        mcfg->width = cdr_read_uint(ptr + 0, 4);
+        mcfg->height = cdr_read_uint(ptr + 4, 4);
+    }
+
+    else if (context->version == CDR_VER_900 || context->version == CDR_VER_1000 || context->version == CDR_VER_1100 || context->version == CDR_VER_1200)
+    {
+        mcfg->width = cdr_read_uint(ptr + 4, 4);
+        mcfg->height = cdr_read_uint(ptr + 8, 4);
+    }
+
+    else
+    {
         mcfg->width = cdr_read_uint(ptr, 2);
         mcfg->height = cdr_read_uint(ptr + 2, 2);
     }
 }
 
-int cdr_parse_chuck_outl(CDR_Context *codec, CDR_Context_Outl *mcfg, uint8_t *ptr)
+int cdr_parse_chuck_outl(CDR_Context *context, CDR_Context_Outl *outl, CDR_Riff_Node *node)
 {
+    uint8_t *ptr = node->data;
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
+        // parsing root chunck
+        outl->file_id = cdr_read_uint(ptr + 0, 4);
+        outl->size = cdr_read_uint(ptr + 4, 4);
+        outl->offset = cdr_read_uint(ptr + 8, 4);
 
-        uint32_t file_id = cdr_read_uint(ptr + 0, 4);
-        uint32_t size = cdr_read_uint(ptr + 4, 4);
-        uint32_t offset = cdr_read_uint(ptr + 8, 4);
-        ptr = codec->content_files[file_id].raw.data + offset;
+        outl->root_size = node->size;
+        outl->root_offset = node->offset;
+
+        ptr = context->content_files[outl->file_id].raw.data + outl->offset;
+    }
+    else
+    {
+
+        outl->size = node->size;
+        outl->offset = node->offset;
     }
 
-    else if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
     }
+
     int pos = 0;
 
     int param1 = cdr_read_uint(ptr + pos, 4);
@@ -1142,90 +1410,73 @@ int cdr_parse_chuck_outl(CDR_Context *codec, CDR_Context_Outl *mcfg, uint8_t *pt
 int cdr_parse_list_obj(CDR_Context *context, CDR_Context_Object *obj, CDR_Riff_Node *node)
 {
 
+    // int i =0;
+
     while (node)
     {
 
         // cdr_riff_print_node(node);
 
-        uint8_t *ptr = (uint8_t *)node->data;
         switch (node->token)
         {
         case CDR_TOKEN_SPID:
         {
-            obj->spid.size = node->size;
-            obj->spid.offset = node->offset;
-            cdr_parse_chuck_spid(context, &obj->spid, ptr);
-            obj->data_file_id = obj->spid.data_file_id;
-            obj->data_size += obj->spid.data_size;
-            obj->data_offset = obj->spid.data_offset;
+
+            cdr_parse_chuck_spid(context, &obj->spid, node);
+
             break;
         }
         case CDR_TOKEN_BBOX:
         {
-            obj->bbox.size = node->size;
-            obj->bbox.offset = node->offset;
-            cdr_parse_chuck_bbox(context, &obj->bbox, ptr);
-            obj->data_file_id = obj->bbox.data_file_id;
-            obj->data_size += obj->bbox.data_size;
+
+            cdr_parse_chuck_bbox(context, &obj->bbox, node);
+
             break;
         }
 
         case CDR_TOKEN_OBBX:
         {
-            obj->obbx.size = node->size;
-            obj->obbx.offset = node->offset;
-            cdr_parse_chuck_obbx(context, &obj->obbx, ptr);
-            obj->data_file_id = obj->obbx.data_file_id;
-            obj->data_size += obj->obbx.data_size;
+
+            cdr_parse_chuck_obbx(context, &obj->obbx, node);
+
             break;
         }
 
         case CDR_TOKEN_LODA:
         {
 
-            obj->loda.size = node->size;
-            obj->loda.offset = node->offset;
-            cdr_parse_chuck_loda(context, &obj->loda, ptr);
-            obj->data_file_id = obj->loda.data_file_id;
-            obj->data_size += obj->loda.data_size;
+            cdr_parse_chuck_loda(context, &obj->loda, node);
+
             break;
         }
         case CDR_TOKEN_FTIL:
         {
-            obj->ftil.size = node->size;
-            obj->ftil.offset = node->offset;
-            cdr_parse_chuck_ftil(context, &obj->ftil, ptr);
-            obj->data_file_id = obj->ftil.data_file_id;
-            obj->data_size += obj->ftil.data_size;
+
+            cdr_parse_chuck_ftil(context, &obj->ftil, node);
+
             break;
         }
         case CDR_TOKEN_TRFD:
         {
-            obj->trfd.size = node->size;
-            obj->trfd.offset = node->offset;
-            cdr_parse_chuck_trfd(context, &obj->trfd, ptr);
-            obj->data_file_id = obj->trfd.data_file_id;
-            obj->data_size += obj->trfd.data_size;
+
+            cdr_parse_chuck_trfd(context, &obj->trfd, node);
+
             break;
         }
         case CDR_TOKEN_TXSM:
         {
-            obj->txsm.size = node->size;
-            obj->txsm.offset = node->offset;
-            cdr_parse_chuck_txsm(context, &obj->txsm, ptr);
+
+            cdr_parse_chuck_txsm(context, &obj->txsm, node);
             obj->has_txsm = true;
-            obj->data_file_id = obj->txsm.data_file_id;
-            obj->data_size += obj->txsm.data_size;
+
             break;
         }
         case CDR_TOKEN_TXTJ:
         {
-            obj->txtj.size = node->size;
-            obj->txtj.offset = node->offset;
-            cdr_parse_chuck_txtj(context, &obj->txtj, ptr);
+
+            cdr_parse_chuck_txtj(context, &obj->txtj, node);
             obj->has_txtj = true;
-            obj->data_file_id = obj->txtj.data_file_id;
-            obj->data_size += obj->txtj.data_size;
+
             break;
         }
         default:
@@ -1240,15 +1491,52 @@ int cdr_parse_list_obj(CDR_Context *context, CDR_Context_Object *obj, CDR_Riff_N
     return 0;
 }
 
-int cdr_parse_list_layr(CDR_Context *context, CDR_Context_Layer *lyr, CDR_Riff_Node *node)
+int cdr_parse_list_grp(CDR_Context *context, CDR_Context_Layer *lyr, CDR_Riff_Node *node)
 {
     while (node)
     {
         if (node->token == CDR_TOKEN_FLGS)
         {
-            cdr_parse_chuck_flgs(context, &lyr->flags, (uint8_t *)node->data);
+            cdr_parse_chuck_flgs(context, &lyr->flags, node);
         }
 
+        else if (node->token == CDR_TOKEN_OBJ)
+        {
+
+            CDR_Context_Object *object = cdr_create_context_object();
+            object->size = node->size;
+            object->offset = node->offset;
+            context->state->current_object = object;
+            context->state->node_parent = CDR_TOKEN_OBJ;
+
+            cdr_parse_list_obj(context, object, node->children);
+            cdr_add_context_object(context->state->current_layer, object);
+        }
+        else if (node->token == CDR_TOKEN_GRP)
+        {
+
+            cdr_parse_list_grp(context, lyr, node->children);
+        }
+        node = node->next;
+    }
+
+    return 0;
+}
+
+int cdr_parse_list_layr(CDR_Context *context, CDR_Context_Layer *lyr, CDR_Riff_Node *node)
+{
+    while (node)
+    {
+
+        if (node->token == CDR_TOKEN_FLGS)
+        {
+            cdr_parse_chuck_flgs(context, &lyr->flags, node);
+        }
+        else if (node->token == CDR_TOKEN_GRP)
+        {
+
+            cdr_parse_list_grp(context, lyr, node->children);
+        }
         else if (node->token == CDR_TOKEN_OBJ)
         {
 
@@ -1268,56 +1556,31 @@ int cdr_parse_list_layr(CDR_Context *context, CDR_Context_Layer *lyr, CDR_Riff_N
     return 0;
 }
 
-int cdr_parse_list_page(CDR_Context *context, CDR_Context_Page *page, CDR_Riff_Node *node)
+int cdr_parse_list_otlt(CDR_Context *context, CDR_Context_Otlt *otlt, CDR_Riff_Node *node)
 {
-    while (node)
-    {
-        switch (node->token)
-        {
-        case CDR_TOKEN_LAYR:
-        {
-            CDR_Context_Layer *layer = cdr_create_context_layer();
 
-            context->state->current_layer = layer;
-            context->state->node_parent = CDR_TOKEN_LAYR;
-
-            cdr_parse_list_layr(context, layer, node->children);
-
-            cdr_add_context_layer(context->state->current_page, layer);
-
-            context->state->node_parent = CDR_TOKEN_PAGE;
-            break;
-        }
-
-        default:
-        {
-
-            if (node->children && node->token != CDR_TOKEN_OBJ)
-                cdr_parse_list_page(context, page, node->children);
-
-            break;
-        }
-        }
-
-        node = node->next;
-    }
-
-    return 0;
-}
-
-int cdr_parse_list_otlt(CDR_Context *context, CDR_Context_Otlt *mcfg, uint8_t *ptr, CDR_Riff_Node *node)
-{
+    uint8_t *ptr = node->data;
 
     if (current_gen == CDR_FORMAT_GEN_4)
     {
+        // parsing root chunck
+        otlt->file_id = cdr_read_uint(ptr + 0, 4);
+        otlt->size = cdr_read_uint(ptr + 4, 4);
+        otlt->offset = cdr_read_uint(ptr + 8, 4);
 
-        uint32_t file_id = cdr_read_uint(ptr + 0, 4);
-        uint32_t size = cdr_read_uint(ptr + 4, 4);
-        uint32_t offset = cdr_read_uint(ptr + 8, 4);
-        ptr = context->content_files[file_id].raw.data + offset;
+        otlt->root_size = node->size;
+        otlt->root_offset = node->offset;
+
+        ptr = context->content_files[otlt->file_id].raw.data + otlt->offset;
+    }
+    else
+    {
+
+        otlt->size = node->size;
+        otlt->offset = node->offset;
     }
 
-    else if (current_gen == CDR_FORMAT_GEN_3)
+    if (current_gen == CDR_FORMAT_GEN_3)
     {
     }
 
@@ -1364,33 +1627,81 @@ int cdr_parse_list_otlt(CDR_Context *context, CDR_Context_Otlt *mcfg, uint8_t *p
     // }
 }
 
+int cdr_parse_list_page(CDR_Context *context, CDR_Context_Page *page, CDR_Riff_Node *node)
+{
+    while (node)
+    {
+        switch (node->token)
+        {
+        case CDR_TOKEN_LAYR:
+        {
+            CDR_Context_Layer *layer = cdr_create_context_layer();
+
+            context->state->current_layer = layer;
+            context->state->node_parent = CDR_TOKEN_LAYR;
+
+            cdr_parse_list_layr(context, layer, node->children);
+
+            cdr_add_context_layer(context->state->current_page, layer);
+
+            context->state->node_parent = CDR_TOKEN_PAGE;
+            break;
+        }
+
+        default:
+        {
+
+            if (node->children && node->token != CDR_TOKEN_OBJ)
+                cdr_parse_list_page(context, page, node->children);
+
+            break;
+        }
+        }
+
+        node = node->next;
+    }
+
+    return 0;
+}
+
 int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
 {
 
     while (node)
     {
         uint8_t *ptr = (uint8_t *)node->data;
-        switch (node->token)
+
+        if (node->token == CDR_TOKEN_MCFG)
         {
-        case CDR_TOKEN_MCFG:
-        {
-            cdr_parse_chuck_mcfg(context, &context->root->doc.mcfg, ptr);
-            break;
-        }
-        case CDR_TOKEN_OTLT:
-        {
-            cdr_parse_list_otlt(context, &context->root->doc.otlt, ptr, node);
-            break;
+
+            cdr_parse_chuck_mcfg(context, &context->root->doc.mcfg, node);
+            node = node->next;
+            continue;
         }
 
-        default:
+        else if (node->token == CDR_TOKEN_OTLT)
         {
-            if (node->children && node->token != CDR_TOKEN_OBJ)
-                cdr_parse_list_doc(context, node->children);
+            cdr_parse_list_otlt(context, &context->root->doc.otlt, node);
+            node = node->next;
+            continue;
+        }
 
-            break;
+        else if (node->token == CDR_TOKEN_PAGE)
+
+        {
+
+            CDR_Context_Page *page = cdr_create_context_page();
+            context->state->current_page = page;
+            context->state->node_parent = CDR_TOKEN_PAGE;
+
+            cdr_parse_list_page(context, page, node->children);
+            cdr_add_context_page(context, page);
+            node = node->next;
+            continue;
         }
-        }
+
+        if (node->children && node->token != CDR_TOKEN_OBJ)
+            cdr_parse_list_doc(context, node->children);
 
         node = node->next;
     }
@@ -1404,23 +1715,27 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
     {
 
         uint8_t *ptr = (uint8_t *)node->data;
+
         if (node->token == CDR_TOKEN_CMPR)
         {
-            CDR_Riff *riff = calloc(1, sizeof(CDR_Riff));
+            CDR_Riff *riff_cmpr = calloc(1, sizeof(CDR_Riff));
+            cdr_decode_cmpr(node, &riff_cmpr);
+            cdr_riff_dump_raw_data(riff_cmpr, "./riff_cmpr.dat");
+            context->riff_cmpr = riff_cmpr;
 
-            cdr_decode_cmpr(node, &riff);
-
-            cdr_riff_dump_raw_data(riff, "./adsadad.dat");
-
-            context->riff = riff;
-
-            if (riff && riff->root)
-                cdr_parse_content_tree(context, context->riff->root);
+            if (riff_cmpr->root)
+            {
+                node = riff_cmpr->root;
+                continue;
+            }
         }
 
         else if (node->token == CDR_TOKEN_DOC)
         {
             cdr_parse_list_doc(context, node->children);
+
+            node = node->next;
+            continue;
         }
 
         else if (node->token == CDR_TOKEN_PAGE)

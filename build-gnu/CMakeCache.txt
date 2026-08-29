@@ -32,7 +32,7 @@ BUILD_NO_STDIO" Build a without stdio version":BOOL=OFF
 //Build shared library instead of static
 BUILD_SHARED_LIBS:BOOL=OFF
 
-//Build tests
+//Build cdr_test executable
 BUILD_TESTS:BOOL=OFF
 
 //Path to a program.

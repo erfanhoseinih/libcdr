@@ -202,7 +202,7 @@ static void cdr_embed_free(CDR_Context_Embed *embed)
 int cdr_parse_embed(CDR_Context *context)
 {
     int num_entries = cdr_zip_num_entries(&context->archive);
-
+    printf("num_entries %d\n", num_entries);
     for (int i = 0; i < num_entries; i++)
     {
         const char *filename = cdr_zip_get_name(&context->archive, i);
@@ -212,6 +212,9 @@ int cdr_parse_embed(CDR_Context *context)
         const char *base = cdr_path_basename(filename);
 
         if (strncmp(base, "embedding", 9) != 0)
+            continue;
+
+        if (strchr(base, '.') != NULL) 
             continue;
 
         CDR_Buffer buffer;

@@ -319,9 +319,9 @@ typedef struct CDR_Context_Loda
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     uint32_t table_count;
     uint32_t table_offset;
@@ -364,9 +364,9 @@ typedef struct CDR_Context_Trfd
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset; // offset inside content file
-    uint32_t data_size;   // actual internal chunk size
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     CDR_Context_Trfd_Data data;
 
@@ -389,9 +389,9 @@ typedef struct CDR_Context_Ftil
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     CDR_Context_Ftil_Data data;
 } CDR_Context_Ftil;
@@ -401,9 +401,10 @@ typedef struct CDR_Context_Usdn
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
 } CDR_Context_Usdn;
 
 typedef struct CDR_Context_Spid
@@ -411,9 +412,9 @@ typedef struct CDR_Context_Spid
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t  file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     // GUID store in here
     uint8_t guid[16];
@@ -424,9 +425,9 @@ typedef struct CDR_Context_OBBX
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     // ???
 
@@ -447,9 +448,9 @@ typedef struct CDR_Context_Bbox
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     double xmin;
     double xmax;
@@ -463,9 +464,9 @@ typedef struct CDR_Context_Txsm
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     uint32_t param1;
 
@@ -480,9 +481,9 @@ typedef struct CDR_Context_Txtj
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
 } CDR_Context_Txtj;
 
@@ -501,9 +502,9 @@ typedef struct CDR_Context_Object
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     CDR_Context_Flags flags;
     CDR_Context_Spid spid;
@@ -546,9 +547,9 @@ typedef struct CDR_Context_Ptrt
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 } CDR_Context_Ptrt;
 
 typedef struct CDR_Context_Pref
@@ -556,9 +557,9 @@ typedef struct CDR_Context_Pref
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 } CDR_Context_Pref;
 
 typedef struct CDR_Context_Mcfg
@@ -566,9 +567,9 @@ typedef struct CDR_Context_Mcfg
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     uint32_t width;
     uint32_t height;
@@ -579,9 +580,9 @@ typedef struct CDR_Context_Filt
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
 } CDR_Context_Filt;
 
@@ -590,9 +591,9 @@ typedef struct CDR_Context_Stlt
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
 } CDR_Context_Stlt;
 
@@ -601,9 +602,9 @@ typedef struct CDR_Context_Outl
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
 } CDR_Context_Outl;
 
@@ -612,15 +613,14 @@ typedef struct CDR_Context_Otlt
     uint32_t size;
     uint32_t offset;
 
-    int32_t data_file_id;
-    uint32_t data_offset;
-    uint32_t data_size;
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
 
     CDR_Context_Outl outl;
 
 } CDR_Context_Otlt;
 
- 
 typedef struct CDR_Context_Doc
 {
     CDR_Context_Mcfg mcfg;
@@ -749,7 +749,7 @@ typedef enum
     CDR_FONT_TYPE_UNKNOWN = 0,
     CDR_FONT_TYPE_TRUETYPE,   // 00 01 00 00
     CDR_FONT_TYPE_OPENTYPE,   // 'OTTO'
-    CDR_FONT_TYPE_TRUE,       // 'true' (نسخه‌ی قدیمی مک)
+    CDR_FONT_TYPE_TRUE,       // 'true' 
     CDR_FONT_TYPE_COLLECTION, // 'ttcf'
 } CDR_Font_Type;
 
@@ -882,6 +882,9 @@ typedef struct CDR_Context
 
     /* RIFF parser state */
     CDR_Riff *riff;
+
+    /* RIFF Compressed Parser state */
+    CDR_Riff *riff_cmpr;
 
     /* storage bitmaps and images */
     CDR_Context_Bitmap *bitmaps;

@@ -26,7 +26,7 @@ void cdr_font_init_context(
 
     ctx->scale = font_size_raw / units * 55;
 
-    /* pen_x ورودی، موقعیت شروع این run است (برای run های بعد از اولی) */
+ 
     ctx->pen_x_raw = pen_x;
 
     ctx->anchor_x = text->x;

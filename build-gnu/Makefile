@@ -175,19 +175,6 @@ cdr/fast:
 .PHONY : cdr/fast
 
 #=============================================================================
-# Target rules for targets named cdr_test
-
-# Build rule for target.
-cdr_test: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cdr_test
-.PHONY : cdr_test
-
-# fast build rule for target.
-cdr_test/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/build
-.PHONY : cdr_test/fast
-
-#=============================================================================
 # Target rules for targets named cdr2svg
 
 # Build rule for target.
@@ -1812,102 +1799,6 @@ src/writer/writer.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/writer/writer.c.s
 .PHONY : src/writer/writer.c.s
 
-tests/core/test_detect.o: tests/core/test_detect.c.o
-.PHONY : tests/core/test_detect.o
-
-# target to build an object file
-tests/core/test_detect.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/core/test_detect.c.o
-.PHONY : tests/core/test_detect.c.o
-
-tests/core/test_detect.i: tests/core/test_detect.c.i
-.PHONY : tests/core/test_detect.i
-
-# target to preprocess a source file
-tests/core/test_detect.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/core/test_detect.c.i
-.PHONY : tests/core/test_detect.c.i
-
-tests/core/test_detect.s: tests/core/test_detect.c.s
-.PHONY : tests/core/test_detect.s
-
-# target to generate assembly for a file
-tests/core/test_detect.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/core/test_detect.c.s
-.PHONY : tests/core/test_detect.c.s
-
-tests/core/test_zip.o: tests/core/test_zip.c.o
-.PHONY : tests/core/test_zip.o
-
-# target to build an object file
-tests/core/test_zip.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/core/test_zip.c.o
-.PHONY : tests/core/test_zip.c.o
-
-tests/core/test_zip.i: tests/core/test_zip.c.i
-.PHONY : tests/core/test_zip.i
-
-# target to preprocess a source file
-tests/core/test_zip.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/core/test_zip.c.i
-.PHONY : tests/core/test_zip.c.i
-
-tests/core/test_zip.s: tests/core/test_zip.c.s
-.PHONY : tests/core/test_zip.s
-
-# target to generate assembly for a file
-tests/core/test_zip.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/core/test_zip.c.s
-.PHONY : tests/core/test_zip.c.s
-
-tests/parser/test_parse_file.o: tests/parser/test_parse_file.c.o
-.PHONY : tests/parser/test_parse_file.o
-
-# target to build an object file
-tests/parser/test_parse_file.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.o
-.PHONY : tests/parser/test_parse_file.c.o
-
-tests/parser/test_parse_file.i: tests/parser/test_parse_file.c.i
-.PHONY : tests/parser/test_parse_file.i
-
-# target to preprocess a source file
-tests/parser/test_parse_file.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.i
-.PHONY : tests/parser/test_parse_file.c.i
-
-tests/parser/test_parse_file.s: tests/parser/test_parse_file.c.s
-.PHONY : tests/parser/test_parse_file.s
-
-# target to generate assembly for a file
-tests/parser/test_parse_file.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/parser/test_parse_file.c.s
-.PHONY : tests/parser/test_parse_file.c.s
-
-tests/tests.o: tests/tests.c.o
-.PHONY : tests/tests.o
-
-# target to build an object file
-tests/tests.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/tests.c.o
-.PHONY : tests/tests.c.o
-
-tests/tests.i: tests/tests.c.i
-.PHONY : tests/tests.i
-
-# target to preprocess a source file
-tests/tests.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/tests.c.i
-.PHONY : tests/tests.c.i
-
-tests/tests.s: tests/tests.c.s
-.PHONY : tests/tests.s
-
-# target to generate assembly for a file
-tests/tests.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr_test.dir/build.make CMakeFiles/cdr_test.dir/tests/tests.c.s
-.PHONY : tests/tests.c.s
-
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -1922,7 +1813,6 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... cdr"
 	@echo "... cdr2svg"
-	@echo "... cdr_test"
 	@echo "... cdrconcat"
 	@echo "... cdrunzip"
 	@echo "... folder2cdr"
@@ -2122,18 +2012,6 @@ help:
 	@echo "... src/writer/writer.o"
 	@echo "... src/writer/writer.i"
 	@echo "... src/writer/writer.s"
-	@echo "... tests/core/test_detect.o"
-	@echo "... tests/core/test_detect.i"
-	@echo "... tests/core/test_detect.s"
-	@echo "... tests/core/test_zip.o"
-	@echo "... tests/core/test_zip.i"
-	@echo "... tests/core/test_zip.s"
-	@echo "... tests/parser/test_parse_file.o"
-	@echo "... tests/parser/test_parse_file.i"
-	@echo "... tests/parser/test_parse_file.s"
-	@echo "... tests/tests.o"
-	@echo "... tests/tests.i"
-	@echo "... tests/tests.s"
 .PHONY : help
 
 

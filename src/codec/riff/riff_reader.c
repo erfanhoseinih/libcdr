@@ -233,7 +233,7 @@ int cdr_riff_decode_with_sizes(CDR_Riff *riff, CDR_Buffer buffer, uint32_t *riff
     memcpy(riff->header.magic, ptr, 4);
     ptr += 4;
 
-    riff->header.size = riff_sizes[cdr_read_uint(ptr, 4)];
+    riff->header.size = buffer.size;
     memcpy(ptr, &riff->header.size, sizeof(riff->header.size));
     ptr += 4;
 
