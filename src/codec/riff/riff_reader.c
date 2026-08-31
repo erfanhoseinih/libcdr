@@ -21,7 +21,6 @@ static void cdr_riff_parse_block(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *e
         }
 
         CDR_TokenType token_id = cdr_get_chunk_token(id);
- 
 
         /* ================= LIST ================= */
 
@@ -85,56 +84,55 @@ static void cdr_riff_parse_block(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *e
         if (size % 2)
             ptr++;
     }
-
-   
 }
 
-static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *end, uint8_t *base, uint32_t *riff_sizes)
+static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *end, uint8_t *base, uint32_t *riff_sizes)
 {
     while (ptr + 8 <= end)
     {
         uint8_t id[4];
         memcpy(id, ptr, 4);
         ptr += 4;
-
         uint32_t size = riff_sizes[cdr_read_uint(ptr, 4)];
-
         memcpy(ptr, &size, sizeof(size));
-
         ptr += 4;
-
         if (ptr + size > end)
         {
-            return;
+            return 0;
         }
-
         CDR_TokenType token_id = cdr_get_chunk_token(id);
-        // printf("size %d\n", size);
+        printf("[cdr_riff] chunk: id=\"%c%c%c%c\" offset=0x%08lx size=%u\n",
+           id[0], id[1], id[2], id[3],
+           (unsigned long)(ptr - base - 8),
+           size);
+        if (token_id == CDR_TOKEN_UNKNOWN)
+        {
+            /* chunk ناشناخته: فقط ازش رد می‌شیم و به سراغ بعدی می‌ریم */
+            ptr += size;
+            if (size % 2)
+                ptr++;
+            continue;
+        }
         /* ================= LIST ================= */
-
         if (token_id == CDR_TOKEN_LIST)
         {
             CDR_Riff_Node *node = cdr_riff_node_create(CDR_RIFF_NODE_LIST);
-
             // set list id
             memcpy(node->id, id, 4);
             // set list size
-
             node->size = size;
-
-            // memcpy(ptr, &size, sizeof(size));
             // set list offset
             node->offset = ptr - base - 8;
             // set list name
-
             memcpy(node->name, ptr, 4);
-
             ptr += 4;
             // set data pointer
             node->data = ptr;
             // set list token
-            CDR_TokenType token_name = cdr_get_list_token(node->name);
-            node->token = token_name;
+            node->token = cdr_get_list_token(node->name);
+            printf("[cdr_riff] LIST name=\"%c%c%c%c\" token=%d offset=0x%08lx size=%u\n",
+               node->name[0], node->name[1], node->name[2], node->name[3],
+               node->token, (unsigned long)node->offset, node->size);
 
             uint8_t *list_end = ptr + size - 4;
 
@@ -147,37 +145,50 @@ static void cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr,
                 cdr_riff_add_sibling(parent, node);
             }
 
-            cdr_riff_parse_block_with_sizes(
-                node,
-                ptr,
-                list_end,
-                base,
-                riff_sizes);
+            /* peek: بدون جلو بردن ptr، ببین اولین چیز داخل LIST یه chunk id شناخته‌شده هست یا نه */
+            int has_valid_first_chunk = 0;
+            if (ptr + 4 <= list_end)
+            {
+                uint8_t peek_id[4];
+                memcpy(peek_id, ptr, 4);
+                CDR_TokenType peek_token = cdr_get_chunk_token(peek_id);
+                has_valid_first_chunk = (peek_token != CDR_TOKEN_UNKNOWN);
+            }
+
+            if (has_valid_first_chunk)
+            {
+                cdr_riff_parse_block_with_sizes(
+                    node,
+                    ptr,
+                    list_end,
+                    base,
+                    riff_sizes);
+            }
+            else
+            {
+                printf("[cdr_riff] LIST \"%c%c%c%c\" -> no recognizable chunk at start, skipping whole list (size=%u)\n",
+                       node->name[0], node->name[1], node->name[2], node->name[3],
+                       node->size);
+            }
 
             ptr = list_end;
         }
-
         /* ================= CHUNK ================= */
-
         else
         {
             CDR_Riff_Node *node = cdr_riff_node_create(CDR_RIFF_NODE_CHUNK);
-
             memcpy(node->id, id, 4);
             node->size = size;
             node->offset = ptr - base - 8;
-
             node->data = ptr;
             node->token = token_id;
-
             cdr_riff_add_child(parent, node);
-
             ptr += size;
         }
-
         if (size % 2)
             ptr++;
     }
+    return 0;
 }
 
 int cdr_riff_decode(CDR_Riff *riff, CDR_Buffer buffer)
@@ -214,7 +225,6 @@ int cdr_riff_decode(CDR_Riff *riff, CDR_Buffer buffer)
         ptr,
         end,
         base);
- 
 
     return 0;
 }

@@ -103,6 +103,7 @@ CMakeFiles/cdr.dir/src/api/document.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
+ /mnt/e/projects/c/projects/libcdr/src/context/context.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
  /mnt/e/projects/c/projects/libcdr/src/math/measure.h

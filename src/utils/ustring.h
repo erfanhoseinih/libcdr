@@ -31,8 +31,8 @@ typedef struct
  *
  * Caller must free() the returned pointer.
  */
-char *cdr_utf16le_to_utf8(const uint16_t *input, size_t input_size_bytes);
-
+// char *cdr_utf16le_to_utf8(const uint16_t *input, size_t input_size_bytes);
+char *cdr_utf16le_to_utf8(const uint8_t *utf16_bytes, uint32_t byte_len);
 /**
  * Return UTF-8 view of a CDR_String.
  *

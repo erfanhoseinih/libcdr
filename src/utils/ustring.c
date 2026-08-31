@@ -51,85 +51,149 @@ void cdr_string_set_utf16(CDR_String *str, uint16_t *data, size_t size)
     str->string_utf16_size = size;
 }
 
-char *cdr_utf16le_to_utf8(const uint16_t *input, size_t input_size_bytes)
+
+
+// char *cdr_utf16le_to_utf8(const uint16_t *input, size_t input_size_bytes)
+// {
+//     if (!input || input_size_bytes == 0)
+//         return NULL;
+
+//     size_t len = input_size_bytes / sizeof(uint16_t);
+
+//     size_t out_capacity = (len * 4) + 1;
+//     char *out = (char *)malloc(out_capacity);
+//     if (!out)
+//         return NULL;
+
+//     size_t i = 0;
+//     size_t j = 0;
+
+//     while (i < len)
+//     {
+//         uint32_t codepoint;
+//         uint16_t w1 = input[i++];
+
+//         if (w1 == 0)
+//             break;
+
+//         if (w1 >= 0xD800 && w1 <= 0xDBFF)
+//         {
+//             if (i < len)
+//             {
+//                 uint16_t w2 = input[i];
+//                 if (w2 >= 0xDC00 && w2 <= 0xDFFF)
+//                 {
+//                     i++;
+//                     codepoint = 0x10000 + (((w1 - 0xD800) << 10) | (w2 - 0xDC00));
+//                 }
+//                 else
+//                 {
+//                     codepoint = 0xFFFD;
+//                 }
+//             }
+//             else
+//             {
+//                 codepoint = 0xFFFD;
+//             }
+//         }
+//         else if (w1 >= 0xDC00 && w1 <= 0xDFFF)
+//         {
+//             codepoint = 0xFFFD;
+//         }
+//         else
+//         {
+//             codepoint = w1;
+//         }
+
+//         if (codepoint <= 0x7F)
+//         {
+//             out[j++] = (char)codepoint;
+//         }
+//         else if (codepoint <= 0x7FF)
+//         {
+//             out[j++] = (char)(0xC0 | (codepoint >> 6));
+//             out[j++] = (char)(0x80 | (codepoint & 0x3F));
+//         }
+//         else if (codepoint <= 0xFFFF)
+//         {
+//             out[j++] = (char)(0xE0 | (codepoint >> 12));
+//             out[j++] = (char)(0x80 | ((codepoint >> 6) & 0x3F));
+//             out[j++] = (char)(0x80 | (codepoint & 0x3F));
+//         }
+//         else
+//         {
+//             out[j++] = (char)(0xF0 | (codepoint >> 18));
+//             out[j++] = (char)(0x80 | ((codepoint >> 12) & 0x3F));
+//             out[j++] = (char)(0x80 | ((codepoint >> 6) & 0x3F));
+//             out[j++] = (char)(0x80 | (codepoint & 0x3F));
+//         }
+//     }
+
+//     out[j] = '\0';
+//     return out;
+// }
+
+char *cdr_utf16le_to_utf8(const uint8_t *utf16_bytes, uint32_t byte_len)
 {
-    if (!input || input_size_bytes == 0)
-        return NULL;
-
-    size_t len = input_size_bytes / sizeof(uint16_t);
-
-    size_t out_capacity = (len * 4) + 1;
-    char *out = (char *)malloc(out_capacity);
+    uint32_t count = byte_len / 2;
+    /* worst case per code point: 4 utf8 bytes for a surrogate pair (2 units),
+       or 3 utf8 bytes for a single BMP unit -> 3 bytes/unit is a safe upper bound */
+    char *out = malloc((size_t)count * 3 + 1);
     if (!out)
         return NULL;
 
-    size_t i = 0;
-    size_t j = 0;
-
-    while (i < len)
+    size_t out_pos = 0;
+    for (uint32_t i = 0; i < count; i++)
     {
-        uint32_t codepoint;
-        uint16_t w1 = input[i++];
+        uint16_t unit = (uint16_t)(utf16_bytes[i * 2] | (utf16_bytes[i * 2 + 1] << 8));
+        uint32_t cp;
 
-        if (w1 == 0)
-            break;
-
-        if (w1 >= 0xD800 && w1 <= 0xDBFF)
+        if (unit >= 0xD800 && unit <= 0xDBFF && (i + 1) < count)
         {
-            if (i < len)
+            uint16_t low = (uint16_t)(utf16_bytes[(i + 1) * 2] | (utf16_bytes[(i + 1) * 2 + 1] << 8));
+            if (low >= 0xDC00 && low <= 0xDFFF)
             {
-                uint16_t w2 = input[i];
-                if (w2 >= 0xDC00 && w2 <= 0xDFFF)
-                {
-                    i++;
-                    codepoint = 0x10000 + (((w1 - 0xD800) << 10) | (w2 - 0xDC00));
-                }
-                else
-                {
-                    codepoint = 0xFFFD;
-                }
+                cp = 0x10000 + (((uint32_t)(unit - 0xD800)) << 10) + (low - 0xDC00);
+                i++;
             }
             else
             {
-                codepoint = 0xFFFD;
+                cp = unit; /* unpaired high surrogate, keep as-is */
             }
         }
-        else if (w1 >= 0xDC00 && w1 <= 0xDFFF)
-        {
-            codepoint = 0xFFFD;
-        }
         else
         {
-            codepoint = w1;
+            cp = unit;
         }
 
-        if (codepoint <= 0x7F)
+        if (cp < 0x80)
         {
-            out[j++] = (char)codepoint;
+            out[out_pos++] = (char)cp;
         }
-        else if (codepoint <= 0x7FF)
+        else if (cp < 0x800)
         {
-            out[j++] = (char)(0xC0 | (codepoint >> 6));
-            out[j++] = (char)(0x80 | (codepoint & 0x3F));
+            out[out_pos++] = (char)(0xC0 | (cp >> 6));
+            out[out_pos++] = (char)(0x80 | (cp & 0x3F));
         }
-        else if (codepoint <= 0xFFFF)
+        else if (cp < 0x10000)
         {
-            out[j++] = (char)(0xE0 | (codepoint >> 12));
-            out[j++] = (char)(0x80 | ((codepoint >> 6) & 0x3F));
-            out[j++] = (char)(0x80 | (codepoint & 0x3F));
+            out[out_pos++] = (char)(0xE0 | (cp >> 12));
+            out[out_pos++] = (char)(0x80 | ((cp >> 6) & 0x3F));
+            out[out_pos++] = (char)(0x80 | (cp & 0x3F));
         }
         else
         {
-            out[j++] = (char)(0xF0 | (codepoint >> 18));
-            out[j++] = (char)(0x80 | ((codepoint >> 12) & 0x3F));
-            out[j++] = (char)(0x80 | ((codepoint >> 6) & 0x3F));
-            out[j++] = (char)(0x80 | (codepoint & 0x3F));
+            out[out_pos++] = (char)(0xF0 | (cp >> 18));
+            out[out_pos++] = (char)(0x80 | ((cp >> 12) & 0x3F));
+            out[out_pos++] = (char)(0x80 | ((cp >> 6) & 0x3F));
+            out[out_pos++] = (char)(0x80 | (cp & 0x3F));
         }
     }
 
-    out[j] = '\0';
+    out[out_pos] = '\0';
     return out;
 }
+
 
 char *cdr_string_to_utf8(const CDR_String *str, int *out_needs_free)
 {
@@ -144,13 +208,13 @@ char *cdr_string_to_utf8(const CDR_String *str, int *out_needs_free)
         return str->string_utf8;
     }
 
-    if (str->type == CDR_UTF_16_LE)
-    {
-        char *converted = cdr_utf16le_to_utf8(str->string_utf16, str->string_utf16_size);
-        if (converted && out_needs_free)
-            *out_needs_free = 1;
-        return converted;
-    }
+    // if (str->type == CDR_UTF_16_LE)
+    // {
+    //     char *converted = cdr_utf16le_to_utf8(str->string_utf16, str->string_utf16_size);
+    //     if (converted && out_needs_free)
+    //         *out_needs_free = 1;
+    //     return converted;
+    // }
 
     return NULL;
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-        <rdf:Description rdf:about="" xmlns="http://namespace.corel.com/Cdr/metadata">
+        <rdf:Description rdf:about="" xmlns="http://namespace.corel.com/Cdr/metadata" xmlns:crl="http://namespace.corel.com/zcf/metadata/1.0/">
             <FontsUsed>
                 <rdf:Bag>
                     <rdf:li>Arial</rdf:li>
@@ -21,16 +21,16 @@
             <Type />
             <Industry />
             <ProductId>0</ProductId>
-            <ProductName>CorelDRAW X7</ProductName>
-            <AppVersion>1700</AppVersion>
-            <BuildNumber>491</BuildNumber>
+            <ProductName>CorelDRAW</ProductName>
+            <AppVersion>2700</AppVersion>
+            <BuildNumber>121</BuildNumber>
             <Platform>0</Platform>
             <Locale>1033</Locale>
             <RiffCompressionRatio>0</RiffCompressionRatio>
             <EmbeddedOleObjects>0</EmbeddedOleObjects>
             <FontsEmbedded>0</FontsEmbedded>
             <Language>1033</Language>
-            <DocID>f750db31-7184-4889-a896-48d603647c41</DocID>
+            <DocID>2b2de7bf-6c6a-4d39-b71e-22243d57050a</DocID>
             <NumPages>1</NumPages>
             <NumLayers>1</NumLayers>
             <PageWidth>2000000</PageWidth>
@@ -161,6 +161,9 @@
             <colorMode>1</colorMode>
             <renderingIntent>1</renderingIntent>
             <Properties />
+            <crl:Category>
+                <rdf:Alt />
+            </crl:Category>
         </rdf:Description>
     </rdf:RDF>
 </x:xmpmeta>
