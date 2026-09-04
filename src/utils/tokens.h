@@ -56,7 +56,11 @@ static const uint8_t CDR_LIST_FILC[4] = {'f', 'i', 'l', 'c'};
 static const uint8_t CDR_LIST_OTLT[4] = {'o', 't', 'l', 't'};
 static const uint8_t CDR_LIST_TRFL[4] = {'t', 'r', 'f', 'l'};
 static const uint8_t CDR_LIST_UIL[4] = {'u', 'i', 'l', ' '};
+static const uint8_t CDR_LIST_CLO[4] = {'c', 'l', 'o', ' '};
 
+static const uint8_t CDR_LIST_BMKT[4] = {'b', 'm', 'k', 't'};
+static const uint8_t CDR_LIST_BMPT[4] = {'b', 'm', 'p', 't'};
+ 
 /* =========================================================
    INTERNAL / DATA CHUNKS
    ========================================================= */
@@ -73,7 +77,8 @@ static const uint8_t CDR_CHUNK_FONT[4] = {'f', 'o', 'n', 't'};
 static const uint8_t CDR_CHUNK_LODA[4] = {'l', 'o', 'd', 'a'};
 static const uint8_t CDR_CHUNK_SPID[4] = {'s', 'p', 'i', 'd'};
 static const uint8_t CDR_CHUNK_SPND[4] = {'s', 'p', 'n', 'd'};
-
+static const uint8_t CDR_CHUNK_OSFP[4] = {'o', 's', 'f', 'p'};
+ 
 static const uint8_t CDR_CHUNK_FLGS[4] = {'f', 'l', 'g', 's'};
 static const uint8_t CDR_CHUNK_BBOX[4] = {'b', 'b', 'o', 'x'};
 static const uint8_t CDR_CHUNK_OBBX[4] = {'o', 'b', 'b', 'x'};
@@ -82,6 +87,12 @@ static const uint8_t CDR_CHUNK_FTIL[4] = {'f', 't', 'i', 'l'};
 static const uint8_t CDR_CHUNK_TRFD[4] = {'t', 'r', 'f', 'd'};
 static const uint8_t CDR_CHUNK_TXSM[4] = {'t', 'x', 's', 'm'};
 static const uint8_t CDR_CHUNK_TXTJ[4] = {'t', 'x', 't', 'j'};
+
+static const uint8_t CDR_CHUNK_CLOA[4] = {'c', 'l', 'o', 'a'};
+static const uint8_t CDR_CHUNK_CLOF[4] = {'c', 'l', 'o', 'f'};
+static const uint8_t CDR_CHUNK_CLOO[4] = {'c', 'l', 'o', 'o'};
+
+static const uint8_t CDR_CHUNK_BMRK[4] = {'b', 'm', 'r', 'k'};
 
 /* =========================================================
    STYLE / FILTER CHUNKS
@@ -210,10 +221,23 @@ typedef enum
    CDR_TOKEN_TRFD,
    CDR_TOKEN_TXSM,
    CDR_TOKEN_TXTJ,
+   CDR_TOKEN_CLO,
+
+   CDR_TOKEN_CLOA,
+
+   CDR_TOKEN_CLOF,
+   CDR_TOKEN_CLOO,
+
+   CDR_TOKEN_BMKT,
+   CDR_TOKEN_BMRK,
+
+   CDR_TOKEN_BMPT,
 
    /* style */
    CDR_TOKEN_FILD,
    CDR_TOKEN_OUTL,
+CDR_TOKEN_OSFP 
+
 
 } CDR_TokenType;
 

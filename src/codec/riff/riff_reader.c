@@ -101,11 +101,11 @@ static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, 
             return 0;
         }
         CDR_TokenType token_id = cdr_get_chunk_token(id);
-        printf("[cdr_riff] chunk: id=\"%c%c%c%c\" offset=0x%08lx size=%u\n",
-           id[0], id[1], id[2], id[3],
-           (unsigned long)(ptr - base - 8),
-           size);
-        if (token_id == CDR_TOKEN_UNKNOWN)
+        // printf("[cdr_riff] chunk: id=\"%c%c%c%c\" offset=0x%08lx size=%u\n",
+        //    id[0], id[1], id[2], id[3],
+        //    (unsigned long)(ptr - base - 8),
+        //    size);
+        if (token_id == CDR_TOKEN_UNKNOWN )
         {
             /* chunk ناشناخته: فقط ازش رد می‌شیم و به سراغ بعدی می‌ریم */
             ptr += size;
@@ -130,9 +130,9 @@ static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, 
             node->data = ptr;
             // set list token
             node->token = cdr_get_list_token(node->name);
-            printf("[cdr_riff] LIST name=\"%c%c%c%c\" token=%d offset=0x%08lx size=%u\n",
-               node->name[0], node->name[1], node->name[2], node->name[3],
-               node->token, (unsigned long)node->offset, node->size);
+            // printf("[cdr_riff] LIST name=\"%c%c%c%c\" token=%d offset=0x%08lx size=%u\n",
+            //    node->name[0], node->name[1], node->name[2], node->name[3],
+            //    node->token, (unsigned long)node->offset, node->size);
 
             uint8_t *list_end = ptr + size - 4;
 
@@ -166,9 +166,10 @@ static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, 
             }
             else
             {
-                printf("[cdr_riff] LIST \"%c%c%c%c\" -> no recognizable chunk at start, skipping whole list (size=%u)\n",
+                printf("[cdr_riff] LIST \"%c%c%c%c\" -> no recognizable chunk at start, skipping whole list (size=%u) offset %lu\n",
                        node->name[0], node->name[1], node->name[2], node->name[3],
-                       node->size);
+                       node->size,
+                     node->offset);
             }
 
             ptr = list_end;

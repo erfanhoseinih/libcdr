@@ -419,7 +419,7 @@ int cdr_parse_chuck_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, CDR_Riff_
 
     return 0;
 }
- 
+
 int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, CDR_Riff_Node *node)
 {
     uint8_t *ptr = node->data;
@@ -428,17 +428,17 @@ int cdr_parse_chuck_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, CDR_Riff_
     {
         /* parsing root chunk */
         txsm->file_id = cdr_read_uint(ptr + 0, 4);
-        txsm->size    = cdr_read_uint(ptr + 4, 4);
-        txsm->offset  = cdr_read_uint(ptr + 8, 4);
+        txsm->size = cdr_read_uint(ptr + 4, 4);
+        txsm->offset = cdr_read_uint(ptr + 8, 4);
 
-        txsm->root_size   = node->size;
+        txsm->root_size = node->size;
         txsm->root_offset = node->offset;
 
         ptr = context->content_files[txsm->file_id].raw.data + txsm->offset;
     }
     else
     {
-        txsm->size   = node->size;
+        txsm->size = node->size;
         txsm->offset = node->offset;
     }
 
@@ -914,22 +914,24 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
                 uint32_t node_count = cdr_read_uint(tdata, 4);
 
-                int isNode = node_count * 8 + node_count + 4 == tsize;
-                if (context->version == CDR_VER_1600 ||
-                    context->version == CDR_VER_1500 ||
-                    context->version == CDR_VER_1400 ||
-                    context->version == CDR_VER_1300 ||
-                    context->version == CDR_VER_1200 ||
-                    context->version == CDR_VER_1100 ||
-                    context->version == CDR_VER_1000 ||
-                    context->version == CDR_VER_900 ||
-                    context->version == CDR_VER_800 ||
-                    context->version == CDR_VER_700 ||
-                    context->version == CDR_VER_600 ||
-                    context->version == CDR_VER_500)
-                {
-                    isNode = node_count * 8 + node_count + 4 + 8 == tsize;
-                }
+                // printf("node_count %d\n",node_count);
+                int isNode = node_count * 8 + node_count + 4 == tsize || node_count * 8 + node_count + 4 + 8 == tsize;
+
+                // if (context->version == CDR_VER_1600 ||
+                //     context->version == CDR_VER_1500 ||
+                //     context->version == CDR_VER_1400 ||
+                //     // context->version == CDR_VER_1300 ||
+                //     context->version == CDR_VER_1200 ||
+                //     context->version == CDR_VER_1100 ||
+                //     context->version == CDR_VER_1000 ||
+                //     context->version == CDR_VER_900 ||
+                //     context->version == CDR_VER_800 ||
+                //     context->version == CDR_VER_700 ||
+                //     context->version == CDR_VER_600 ||
+                //     context->version == CDR_VER_500)
+                // {
+                //     isNode = node_count * 8 + node_count + 4 + 8 == tsize;
+                // }
 
                 if (isNode)
                 {
@@ -1013,8 +1015,38 @@ int cdr_parse_chuck_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
 
+                printf("tsize %d\n", tsize);
                 const uint8_t *p = tdata + 8;
                 if (tsize == 125)
+                {
+                    memcpy(&loda->data.bitmap.setting,
+                           tdata,
+                           sizeof(CDR_Context_Loda_Setting_Bitmap));
+
+                    uint32_t node_count = cdr_read_uint(tdata + 18 * 4, 4);
+
+                    loda->data.bitmap.geometry.point_count = node_count;
+
+                    const uint8_t *coord_ptr = tdata + 4 + 18 * 4;
+                    const uint8_t *flag_ptr = coord_ptr + node_count * 8;
+
+                    loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+
+                    for (uint32_t n = 0; n < node_count; n++)
+                    {
+                        int32_t x = cdr_read_uint(coord_ptr, 4);
+                        int32_t y = cdr_read_uint(coord_ptr + 4, 4);
+
+                        coord_ptr += 8;
+
+                        loda->data.bitmap.geometry.points[n].x = x;
+                        loda->data.bitmap.geometry.points[n].y = y;
+                        loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
+                    }
+
+                    continue;
+                }
+                else if (tsize == 121) // cdr_ver_16
                 {
                     memcpy(&loda->data.bitmap.setting,
                            tdata,

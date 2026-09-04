@@ -18,6 +18,12 @@ CDR_TokenType cdr_get_chunk_token(const uint8_t id[4])
         return CDR_TOKEN_SUMI;
     if (CDR_MATCH4(id, CDR_CHUNK_CCMM))
         return CDR_TOKEN_CCMM;
+    if (CDR_MATCH4(id, CDR_CHUNK_CLOA))
+        return CDR_TOKEN_CLOA;
+    if (CDR_MATCH4(id, CDR_CHUNK_CLOF))
+        return CDR_TOKEN_CLOF;
+    if (CDR_MATCH4(id, CDR_CHUNK_CLOO))
+        return CDR_TOKEN_CLOO;
 
     /* ================= CONFIG ================= */
 
@@ -35,9 +41,12 @@ CDR_TokenType cdr_get_chunk_token(const uint8_t id[4])
         return CDR_TOKEN_FILD;
     if (CDR_MATCH4(id, CDR_CHUNK_OUTL))
         return CDR_TOKEN_OUTL;
-    if (CDR_MATCH4(id, CDR_LIST_UIL))
-        return CDR_TOKEN_UIL;
-        
+
+    if (CDR_MATCH4(id, CDR_CHUNK_BMRK))
+        return CDR_TOKEN_BMRK;
+
+    if (CDR_MATCH4(id, CDR_CHUNK_OSFP))
+        return CDR_TOKEN_OSFP;
 
     /* ================= GEOMETRY / OBJECT ================= */
     if (CDR_MATCH4(id, CDR_CHUNK_LODA))
@@ -46,7 +55,7 @@ CDR_TokenType cdr_get_chunk_token(const uint8_t id[4])
         return CDR_TOKEN_SPID;
     if (CDR_MATCH4(id, CDR_CHUNK_SPND))
         return CDR_TOKEN_SPND;
-            
+
     if (CDR_MATCH4(id, CDR_CHUNK_FLGS))
         return CDR_TOKEN_FLGS;
     if (CDR_MATCH4(id, CDR_CHUNK_BBOX))
@@ -90,6 +99,17 @@ CDR_TokenType cdr_get_list_token(const uint8_t name[4])
         return CDR_TOKEN_OBJ;
     if (CDR_MATCH4(name, CDR_LIST_GRP))
         return CDR_TOKEN_GRP;
+    if (CDR_MATCH4(name, CDR_LIST_UIL))
+        return CDR_TOKEN_UIL;
+    if (CDR_MATCH4(name, CDR_LIST_CLO))
+        return CDR_TOKEN_CLO;
+
+    if (CDR_MATCH4(name, CDR_LIST_BMKT))
+        return CDR_TOKEN_BMKT;
+    if (CDR_MATCH4(name, CDR_LIST_BMPT))
+        return CDR_TOKEN_BMPT;
+
+   
 
     /* ================= CONFIG ================= */
     if (CDR_MATCH4(name, CDR_LIST_CMPR))
