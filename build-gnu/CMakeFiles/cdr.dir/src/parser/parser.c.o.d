@@ -102,10 +102,11 @@ CMakeFiles/cdr.dir/src/parser/parser.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_content.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_metadata.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_embed.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_bitmaps.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_font_table.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_color.h \
- /mnt/e/projects/c/projects/libcdr/src/parser/parser_wl.h
+ /mnt/e/projects/c/projects/libcdr/src/parser/./content/content.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./content/content_list.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./metadata/metadata.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./embed/embed.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./bitmaps/bitmaps.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./font_table/font_table.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./color/color.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./wl/wl.h

@@ -29,7 +29,10 @@ void cdr_builder_style(
     CDR_Object *object,
     CDR_Context_Object *src_obj,
     CDR_Context_Color_Setting *color_ctx,
-    CDR_ObjectType obj_type);
+    CDR_ObjectType obj_type,
+    CDR_Context_Filt filt,
+    CDR_Context_Otlt otlt,
+    CDR_Version version);
 
 int cdr_builder_transform(
     CDR_Object *object,

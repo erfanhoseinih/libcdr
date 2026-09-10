@@ -63,6 +63,7 @@ CDR_Object *cdr_builder_bitmap(CDR_Context_Object *src_obj, CDR_Layer *dst_layer
     CDR_Context_Loda_Bitmap *bl = &src_obj->loda.data.bitmap;
     CDR_Context_Bitmap *codec_bitmap;
     cdr_context_bitmap_get_by_id(context, bl->setting.id, &codec_bitmap);
+    
     CDR_Bitmap_Channel channel = cdr_get_bitmap_channel(codec_bitmap);
     CDR_Object *bitmap = cdr_bitmap(
         dst_layer,

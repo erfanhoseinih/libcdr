@@ -411,13 +411,13 @@ void cdr_debug_print_riff(CDR_Riff *riff, CDR_Context_Generation gen)
 
 void cdr_print_trfd(CDR_Context_Trfd *trfd)
 {
-    double a = trfd->data.param10;
-    double b = trfd->data.param11;
-    double c = trfd->data.param13;
-    double d = trfd->data.param14;
+    double a = trfd->data.matrix_a;
+    double b = trfd->data.matrix_c;
+    double c = trfd->data.matrix_b;
+    double d = trfd->data.matrix_d;
 
-    double posX = trfd->data.param12;
-    double posY = trfd->data.param15;
+    double posX = trfd->data.translate_x;
+    double posY = trfd->data.translate_y;
 
     // -----------------------------------------
     // 1) Scale
@@ -1075,14 +1075,17 @@ void cdr_debug_print(CDR *cdr)
         cdr_debug_print_riff(cdr->context->riff, cdr->context->generation);
     }
 
-    if (cdr->context->riff_cmpr != NULL)
+    if (cdr->context->riffs_cmpr != NULL)
     {
         printf("\n");
         printf("RIFF COMPRESSED Structure\n");
-        cdr_debug_print_riff(cdr->context->riff_cmpr, cdr->context->generation);
+        for (size_t i = 0; i < cdr->context->riff_cmpr_count; i++)
+        {
+            cdr_debug_print_riff(cdr->context->riffs_cmpr[i], cdr->context->generation);
+        }
     }
 
     printf("\n");
 
-    cdr_debug_context_print(cdr);
+    // cdr_debug_context_print(cdr);
 }

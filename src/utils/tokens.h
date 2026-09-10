@@ -84,6 +84,7 @@ static const uint8_t CDR_CHUNK_BBOX[4] = {'b', 'b', 'o', 'x'};
 static const uint8_t CDR_CHUNK_OBBX[4] = {'o', 'b', 'b', 'x'};
 static const uint8_t CDR_CHUNK_USDN[4] = {'u', 's', 'd', 'n'};
 static const uint8_t CDR_CHUNK_FTIL[4] = {'f', 't', 'i', 'l'};
+static const uint8_t CDR_CHUNK_FILL[4] = {'f', 'i', 'l', 'l'};
 static const uint8_t CDR_CHUNK_TRFD[4] = {'t', 'r', 'f', 'd'};
 static const uint8_t CDR_CHUNK_TXSM[4] = {'t', 'x', 's', 'm'};
 static const uint8_t CDR_CHUNK_TXTJ[4] = {'t', 'x', 't', 'j'};
@@ -93,6 +94,8 @@ static const uint8_t CDR_CHUNK_CLOF[4] = {'c', 'l', 'o', 'f'};
 static const uint8_t CDR_CHUNK_CLOO[4] = {'c', 'l', 'o', 'o'};
 
 static const uint8_t CDR_CHUNK_BMRK[4] = {'b', 'm', 'r', 'k'};
+static const uint8_t CDR_CHUNK_BMP[4] = {'b', 'm', 'p', ' '};
+ 
 
 /* =========================================================
    STYLE / FILTER CHUNKS
@@ -218,6 +221,7 @@ typedef enum
    CDR_TOKEN_OBBX,
    CDR_TOKEN_USDN,
    CDR_TOKEN_FTIL,
+   CDR_TOKEN_FILL,
    CDR_TOKEN_TRFD,
    CDR_TOKEN_TXSM,
    CDR_TOKEN_TXTJ,
@@ -232,6 +236,8 @@ typedef enum
    CDR_TOKEN_BMRK,
 
    CDR_TOKEN_BMPT,
+
+   CDR_TOKEN_BMP,
 
    /* style */
    CDR_TOKEN_FILD,

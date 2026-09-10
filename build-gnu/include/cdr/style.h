@@ -283,4 +283,7 @@ CDR_Color_Mode cdr_color_mode_from_raw(int raw);
 
 const char *cdr_color_mode_name(CDR_Color_Mode mode);
 
+
+void cdr_color_print(const CDR_Color *color);
+
 #endif

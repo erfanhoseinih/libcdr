@@ -1511,6 +1511,198 @@ src/math/transform.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/transform.c.s
 .PHONY : src/math/transform.c.s
 
+src/parser/bitmaps/bitmaps.o: src/parser/bitmaps/bitmaps.c.o
+.PHONY : src/parser/bitmaps/bitmaps.o
+
+# target to build an object file
+src/parser/bitmaps/bitmaps.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/bitmaps/bitmaps.c.o
+.PHONY : src/parser/bitmaps/bitmaps.c.o
+
+src/parser/bitmaps/bitmaps.i: src/parser/bitmaps/bitmaps.c.i
+.PHONY : src/parser/bitmaps/bitmaps.i
+
+# target to preprocess a source file
+src/parser/bitmaps/bitmaps.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/bitmaps/bitmaps.c.i
+.PHONY : src/parser/bitmaps/bitmaps.c.i
+
+src/parser/bitmaps/bitmaps.s: src/parser/bitmaps/bitmaps.c.s
+.PHONY : src/parser/bitmaps/bitmaps.s
+
+# target to generate assembly for a file
+src/parser/bitmaps/bitmaps.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/bitmaps/bitmaps.c.s
+.PHONY : src/parser/bitmaps/bitmaps.c.s
+
+src/parser/color/color.o: src/parser/color/color.c.o
+.PHONY : src/parser/color/color.o
+
+# target to build an object file
+src/parser/color/color.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/color/color.c.o
+.PHONY : src/parser/color/color.c.o
+
+src/parser/color/color.i: src/parser/color/color.c.i
+.PHONY : src/parser/color/color.i
+
+# target to preprocess a source file
+src/parser/color/color.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/color/color.c.i
+.PHONY : src/parser/color/color.c.i
+
+src/parser/color/color.s: src/parser/color/color.c.s
+.PHONY : src/parser/color/color.s
+
+# target to generate assembly for a file
+src/parser/color/color.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/color/color.c.s
+.PHONY : src/parser/color/color.c.s
+
+src/parser/content/content.o: src/parser/content/content.c.o
+.PHONY : src/parser/content/content.o
+
+# target to build an object file
+src/parser/content/content.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content.c.o
+.PHONY : src/parser/content/content.c.o
+
+src/parser/content/content.i: src/parser/content/content.c.i
+.PHONY : src/parser/content/content.i
+
+# target to preprocess a source file
+src/parser/content/content.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content.c.i
+.PHONY : src/parser/content/content.c.i
+
+src/parser/content/content.s: src/parser/content/content.c.s
+.PHONY : src/parser/content/content.s
+
+# target to generate assembly for a file
+src/parser/content/content.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content.c.s
+.PHONY : src/parser/content/content.c.s
+
+src/parser/content/content_chunk.o: src/parser/content/content_chunk.c.o
+.PHONY : src/parser/content/content_chunk.o
+
+# target to build an object file
+src/parser/content/content_chunk.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content_chunk.c.o
+.PHONY : src/parser/content/content_chunk.c.o
+
+src/parser/content/content_chunk.i: src/parser/content/content_chunk.c.i
+.PHONY : src/parser/content/content_chunk.i
+
+# target to preprocess a source file
+src/parser/content/content_chunk.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content_chunk.c.i
+.PHONY : src/parser/content/content_chunk.c.i
+
+src/parser/content/content_chunk.s: src/parser/content/content_chunk.c.s
+.PHONY : src/parser/content/content_chunk.s
+
+# target to generate assembly for a file
+src/parser/content/content_chunk.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content_chunk.c.s
+.PHONY : src/parser/content/content_chunk.c.s
+
+src/parser/content/content_list.o: src/parser/content/content_list.c.o
+.PHONY : src/parser/content/content_list.o
+
+# target to build an object file
+src/parser/content/content_list.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content_list.c.o
+.PHONY : src/parser/content/content_list.c.o
+
+src/parser/content/content_list.i: src/parser/content/content_list.c.i
+.PHONY : src/parser/content/content_list.i
+
+# target to preprocess a source file
+src/parser/content/content_list.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content_list.c.i
+.PHONY : src/parser/content/content_list.c.i
+
+src/parser/content/content_list.s: src/parser/content/content_list.c.s
+.PHONY : src/parser/content/content_list.s
+
+# target to generate assembly for a file
+src/parser/content/content_list.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/content_list.c.s
+.PHONY : src/parser/content/content_list.c.s
+
+src/parser/embed/embed.o: src/parser/embed/embed.c.o
+.PHONY : src/parser/embed/embed.o
+
+# target to build an object file
+src/parser/embed/embed.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/embed/embed.c.o
+.PHONY : src/parser/embed/embed.c.o
+
+src/parser/embed/embed.i: src/parser/embed/embed.c.i
+.PHONY : src/parser/embed/embed.i
+
+# target to preprocess a source file
+src/parser/embed/embed.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/embed/embed.c.i
+.PHONY : src/parser/embed/embed.c.i
+
+src/parser/embed/embed.s: src/parser/embed/embed.c.s
+.PHONY : src/parser/embed/embed.s
+
+# target to generate assembly for a file
+src/parser/embed/embed.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/embed/embed.c.s
+.PHONY : src/parser/embed/embed.c.s
+
+src/parser/font_table/font_table.o: src/parser/font_table/font_table.c.o
+.PHONY : src/parser/font_table/font_table.o
+
+# target to build an object file
+src/parser/font_table/font_table.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/font_table/font_table.c.o
+.PHONY : src/parser/font_table/font_table.c.o
+
+src/parser/font_table/font_table.i: src/parser/font_table/font_table.c.i
+.PHONY : src/parser/font_table/font_table.i
+
+# target to preprocess a source file
+src/parser/font_table/font_table.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/font_table/font_table.c.i
+.PHONY : src/parser/font_table/font_table.c.i
+
+src/parser/font_table/font_table.s: src/parser/font_table/font_table.c.s
+.PHONY : src/parser/font_table/font_table.s
+
+# target to generate assembly for a file
+src/parser/font_table/font_table.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/font_table/font_table.c.s
+.PHONY : src/parser/font_table/font_table.c.s
+
+src/parser/metadata/metadata.o: src/parser/metadata/metadata.c.o
+.PHONY : src/parser/metadata/metadata.o
+
+# target to build an object file
+src/parser/metadata/metadata.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/metadata/metadata.c.o
+.PHONY : src/parser/metadata/metadata.c.o
+
+src/parser/metadata/metadata.i: src/parser/metadata/metadata.c.i
+.PHONY : src/parser/metadata/metadata.i
+
+# target to preprocess a source file
+src/parser/metadata/metadata.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/metadata/metadata.c.i
+.PHONY : src/parser/metadata/metadata.c.i
+
+src/parser/metadata/metadata.s: src/parser/metadata/metadata.c.s
+.PHONY : src/parser/metadata/metadata.s
+
+# target to generate assembly for a file
+src/parser/metadata/metadata.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/metadata/metadata.c.s
+.PHONY : src/parser/metadata/metadata.c.s
+
 src/parser/parser.o: src/parser/parser.c.o
 .PHONY : src/parser/parser.o
 
@@ -1535,173 +1727,29 @@ src/parser/parser.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser.c.s
 .PHONY : src/parser/parser.c.s
 
-src/parser/parser_bitmaps.o: src/parser/parser_bitmaps.c.o
-.PHONY : src/parser/parser_bitmaps.o
+src/parser/wl/wl.o: src/parser/wl/wl.c.o
+.PHONY : src/parser/wl/wl.o
 
 # target to build an object file
-src/parser/parser_bitmaps.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.o
-.PHONY : src/parser/parser_bitmaps.c.o
+src/parser/wl/wl.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/wl/wl.c.o
+.PHONY : src/parser/wl/wl.c.o
 
-src/parser/parser_bitmaps.i: src/parser/parser_bitmaps.c.i
-.PHONY : src/parser/parser_bitmaps.i
-
-# target to preprocess a source file
-src/parser/parser_bitmaps.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.i
-.PHONY : src/parser/parser_bitmaps.c.i
-
-src/parser/parser_bitmaps.s: src/parser/parser_bitmaps.c.s
-.PHONY : src/parser/parser_bitmaps.s
-
-# target to generate assembly for a file
-src/parser/parser_bitmaps.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_bitmaps.c.s
-.PHONY : src/parser/parser_bitmaps.c.s
-
-src/parser/parser_color.o: src/parser/parser_color.c.o
-.PHONY : src/parser/parser_color.o
-
-# target to build an object file
-src/parser/parser_color.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_color.c.o
-.PHONY : src/parser/parser_color.c.o
-
-src/parser/parser_color.i: src/parser/parser_color.c.i
-.PHONY : src/parser/parser_color.i
+src/parser/wl/wl.i: src/parser/wl/wl.c.i
+.PHONY : src/parser/wl/wl.i
 
 # target to preprocess a source file
-src/parser/parser_color.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_color.c.i
-.PHONY : src/parser/parser_color.c.i
+src/parser/wl/wl.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/wl/wl.c.i
+.PHONY : src/parser/wl/wl.c.i
 
-src/parser/parser_color.s: src/parser/parser_color.c.s
-.PHONY : src/parser/parser_color.s
-
-# target to generate assembly for a file
-src/parser/parser_color.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_color.c.s
-.PHONY : src/parser/parser_color.c.s
-
-src/parser/parser_content.o: src/parser/parser_content.c.o
-.PHONY : src/parser/parser_content.o
-
-# target to build an object file
-src/parser/parser_content.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_content.c.o
-.PHONY : src/parser/parser_content.c.o
-
-src/parser/parser_content.i: src/parser/parser_content.c.i
-.PHONY : src/parser/parser_content.i
-
-# target to preprocess a source file
-src/parser/parser_content.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_content.c.i
-.PHONY : src/parser/parser_content.c.i
-
-src/parser/parser_content.s: src/parser/parser_content.c.s
-.PHONY : src/parser/parser_content.s
+src/parser/wl/wl.s: src/parser/wl/wl.c.s
+.PHONY : src/parser/wl/wl.s
 
 # target to generate assembly for a file
-src/parser/parser_content.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_content.c.s
-.PHONY : src/parser/parser_content.c.s
-
-src/parser/parser_embed.o: src/parser/parser_embed.c.o
-.PHONY : src/parser/parser_embed.o
-
-# target to build an object file
-src/parser/parser_embed.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_embed.c.o
-.PHONY : src/parser/parser_embed.c.o
-
-src/parser/parser_embed.i: src/parser/parser_embed.c.i
-.PHONY : src/parser/parser_embed.i
-
-# target to preprocess a source file
-src/parser/parser_embed.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_embed.c.i
-.PHONY : src/parser/parser_embed.c.i
-
-src/parser/parser_embed.s: src/parser/parser_embed.c.s
-.PHONY : src/parser/parser_embed.s
-
-# target to generate assembly for a file
-src/parser/parser_embed.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_embed.c.s
-.PHONY : src/parser/parser_embed.c.s
-
-src/parser/parser_font_table.o: src/parser/parser_font_table.c.o
-.PHONY : src/parser/parser_font_table.o
-
-# target to build an object file
-src/parser/parser_font_table.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_font_table.c.o
-.PHONY : src/parser/parser_font_table.c.o
-
-src/parser/parser_font_table.i: src/parser/parser_font_table.c.i
-.PHONY : src/parser/parser_font_table.i
-
-# target to preprocess a source file
-src/parser/parser_font_table.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_font_table.c.i
-.PHONY : src/parser/parser_font_table.c.i
-
-src/parser/parser_font_table.s: src/parser/parser_font_table.c.s
-.PHONY : src/parser/parser_font_table.s
-
-# target to generate assembly for a file
-src/parser/parser_font_table.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_font_table.c.s
-.PHONY : src/parser/parser_font_table.c.s
-
-src/parser/parser_metadata.o: src/parser/parser_metadata.c.o
-.PHONY : src/parser/parser_metadata.o
-
-# target to build an object file
-src/parser/parser_metadata.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_metadata.c.o
-.PHONY : src/parser/parser_metadata.c.o
-
-src/parser/parser_metadata.i: src/parser/parser_metadata.c.i
-.PHONY : src/parser/parser_metadata.i
-
-# target to preprocess a source file
-src/parser/parser_metadata.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_metadata.c.i
-.PHONY : src/parser/parser_metadata.c.i
-
-src/parser/parser_metadata.s: src/parser/parser_metadata.c.s
-.PHONY : src/parser/parser_metadata.s
-
-# target to generate assembly for a file
-src/parser/parser_metadata.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_metadata.c.s
-.PHONY : src/parser/parser_metadata.c.s
-
-src/parser/parser_wl.o: src/parser/parser_wl.c.o
-.PHONY : src/parser/parser_wl.o
-
-# target to build an object file
-src/parser/parser_wl.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_wl.c.o
-.PHONY : src/parser/parser_wl.c.o
-
-src/parser/parser_wl.i: src/parser/parser_wl.c.i
-.PHONY : src/parser/parser_wl.i
-
-# target to preprocess a source file
-src/parser/parser_wl.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_wl.c.i
-.PHONY : src/parser/parser_wl.c.i
-
-src/parser/parser_wl.s: src/parser/parser_wl.c.s
-.PHONY : src/parser/parser_wl.s
-
-# target to generate assembly for a file
-src/parser/parser_wl.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/parser_wl.c.s
-.PHONY : src/parser/parser_wl.c.s
+src/parser/wl/wl.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/wl/wl.c.s
+.PHONY : src/parser/wl/wl.c.s
 
 src/utils/tokens.o: src/utils/tokens.c.o
 .PHONY : src/utils/tokens.o
@@ -1976,30 +2024,36 @@ help:
 	@echo "... src/math/transform.o"
 	@echo "... src/math/transform.i"
 	@echo "... src/math/transform.s"
+	@echo "... src/parser/bitmaps/bitmaps.o"
+	@echo "... src/parser/bitmaps/bitmaps.i"
+	@echo "... src/parser/bitmaps/bitmaps.s"
+	@echo "... src/parser/color/color.o"
+	@echo "... src/parser/color/color.i"
+	@echo "... src/parser/color/color.s"
+	@echo "... src/parser/content/content.o"
+	@echo "... src/parser/content/content.i"
+	@echo "... src/parser/content/content.s"
+	@echo "... src/parser/content/content_chunk.o"
+	@echo "... src/parser/content/content_chunk.i"
+	@echo "... src/parser/content/content_chunk.s"
+	@echo "... src/parser/content/content_list.o"
+	@echo "... src/parser/content/content_list.i"
+	@echo "... src/parser/content/content_list.s"
+	@echo "... src/parser/embed/embed.o"
+	@echo "... src/parser/embed/embed.i"
+	@echo "... src/parser/embed/embed.s"
+	@echo "... src/parser/font_table/font_table.o"
+	@echo "... src/parser/font_table/font_table.i"
+	@echo "... src/parser/font_table/font_table.s"
+	@echo "... src/parser/metadata/metadata.o"
+	@echo "... src/parser/metadata/metadata.i"
+	@echo "... src/parser/metadata/metadata.s"
 	@echo "... src/parser/parser.o"
 	@echo "... src/parser/parser.i"
 	@echo "... src/parser/parser.s"
-	@echo "... src/parser/parser_bitmaps.o"
-	@echo "... src/parser/parser_bitmaps.i"
-	@echo "... src/parser/parser_bitmaps.s"
-	@echo "... src/parser/parser_color.o"
-	@echo "... src/parser/parser_color.i"
-	@echo "... src/parser/parser_color.s"
-	@echo "... src/parser/parser_content.o"
-	@echo "... src/parser/parser_content.i"
-	@echo "... src/parser/parser_content.s"
-	@echo "... src/parser/parser_embed.o"
-	@echo "... src/parser/parser_embed.i"
-	@echo "... src/parser/parser_embed.s"
-	@echo "... src/parser/parser_font_table.o"
-	@echo "... src/parser/parser_font_table.i"
-	@echo "... src/parser/parser_font_table.s"
-	@echo "... src/parser/parser_metadata.o"
-	@echo "... src/parser/parser_metadata.i"
-	@echo "... src/parser/parser_metadata.s"
-	@echo "... src/parser/parser_wl.o"
-	@echo "... src/parser/parser_wl.i"
-	@echo "... src/parser/parser_wl.s"
+	@echo "... src/parser/wl/wl.o"
+	@echo "... src/parser/wl/wl.i"
+	@echo "... src/parser/wl/wl.s"
 	@echo "... src/utils/tokens.o"
 	@echo "... src/utils/tokens.i"
 	@echo "... src/utils/tokens.s"

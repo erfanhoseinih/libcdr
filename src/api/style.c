@@ -4,6 +4,7 @@
 #include "cdr.h"
 #include "context.h"
 #include "color.h"
+#include <math.h>
 
 // static CDR_Color cdr_color_none(void)
 // {
@@ -71,22 +72,33 @@ CDR_Color cdr_color_cmyk(
 {
     CDR_Color color;
 
-    memset(
-        &color,
-        0,
-        sizeof(CDR_Color));
+    memset(&color, 0, sizeof(CDR_Color));
 
-    color.type =
-        CDR_PAINT_SOLID;
+    color.type = CDR_PAINT_SOLID;
 
-    color.c = c;
-    color.m = m;
-    color.y = y;
-    color.k = k;
+    /* CMYK: 0.0 ... 1.0 */
+    color.c = cdr_clamp01(c);
+    color.m = cdr_clamp01(m);
+    color.y = cdr_clamp01(y);
+    color.k = cdr_clamp01(k);
 
-    strcpy(
-        color.source,
-        "CMYK");
+    /*
+     * CMYK -> RGB
+     *
+     * C,M,Y,K = 0.0 ... 1.0
+     * RGB     = 0 ... 255
+     */
+    float rf = 1.0f - fminf(1.0f, color.c + color.k);
+    float gf = 1.0f - fminf(1.0f, color.m + color.k);
+    float bf = 1.0f - fminf(1.0f, color.y + color.k);
+
+    color.r = (unsigned char)lroundf(rf * 255.0f);
+    color.g = (unsigned char)lroundf(gf * 255.0f);
+    color.b = (unsigned char)lroundf(bf * 255.0f);
+
+    color.a = 255;
+
+    strcpy(color.source, "CMYK");
 
     return color;
 }
@@ -270,4 +282,133 @@ void cdr_set_stroke_opacity(CDR_Object *obj, float opacity)
         return;
 
     obj->style.stroke_opacity = cdr_clamp01(opacity);
+}
+
+
+
+#include <stdio.h>
+
+void cdr_color_print(const CDR_Color *color)
+{
+    if (!color)
+    {
+        printf("\n");
+        printf("========== CDR COLOR ==========\n");
+        printf("NULL COLOR\n");
+        printf("===============================\n");
+        return;
+    }
+
+    printf("\n");
+    printf("========== CDR COLOR ==========\n");
+
+    /* Paint type */
+    printf("type        : %d", color->type);
+
+    switch (color->type)
+    {
+        case CDR_PAINT_NONE:
+            printf(" (NONE)");
+            break;
+
+        case CDR_PAINT_SOLID:
+            printf(" (SOLID)");
+            break;
+
+        case CDR_PAINT_LINEAR_GRADIENT:
+            printf(" (LINEAR_GRADIENT)");
+            break;
+
+        case CDR_PAINT_RADIAL_GRADIENT:
+            printf(" (RADIAL_GRADIENT)");
+            break;
+
+        case CDR_PAINT_PATTERN:
+            printf(" (PATTERN)");
+            break;
+
+        case CDR_PAINT_UNKNOWN:
+            printf(" (UNKNOWN)");
+            break;
+
+        default:
+            printf(" (INVALID)");
+            break;
+    }
+
+    printf("\n");
+
+    /* Converted / renderable RGB */
+    printf("\n-- Rendered Color --\n");
+
+    printf("r           : %u\n",
+           (unsigned)color->r);
+
+    printf("g           : %u\n",
+           (unsigned)color->g);
+
+    printf("b           : %u\n",
+           (unsigned)color->b);
+
+    printf("a           : %u\n",
+           (unsigned)color->a);
+
+    printf("hex         : #%02X%02X%02X%02X\n",
+           (unsigned)color->r,
+           (unsigned)color->g,
+           (unsigned)color->b,
+           (unsigned)color->a);
+
+    /* Original CMYK */
+    printf("\n-- Original CMYK --\n");
+
+    printf("c           : %.4f\n",
+           color->c);
+
+    printf("m           : %.4f\n",
+           color->m);
+
+    printf("y           : %.4f\n",
+           color->y);
+
+    printf("k           : %.4f\n",
+           color->k);
+
+    /* Original RGB */
+    printf("\n-- Original RGB --\n");
+
+    printf("src_r       : %.4f\n",
+           color->src_r);
+
+    printf("src_g       : %.4f\n",
+           color->src_g);
+
+    printf("src_b       : %.4f\n",
+           color->src_b);
+
+    /* Grayscale */
+    printf("\n-- Grayscale --\n");
+
+    printf("gray        : %.4f\n",
+           color->gray);
+
+    /* Tint */
+    printf("\n-- Tint --\n");
+
+    printf("tint        : %.4f\n",
+           color->tint);
+
+    /* Metadata */
+    printf("\n-- Metadata --\n");
+
+    printf("source      : \"%s\"\n",
+           color->source);
+
+    printf("id          : \"%s\"\n",
+           color->id);
+
+    printf("name        : \"%s\"\n",
+           color->name);
+
+    printf("===============================\n");
 }

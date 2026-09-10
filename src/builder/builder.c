@@ -95,9 +95,15 @@ int cdr_builder(CDR *cdr)
                 }
 
                 if (!dst_obj)
-                    continue; 
+                    continue;
 
-                cdr_builder_style(dst_obj, src_obj, context->color, obj_type);
+                cdr_builder_style(dst_obj,
+                                  src_obj,
+                                  context->color,
+                                  obj_type,
+                                  root->doc.filt,
+                                  root->doc.otlt,
+                                  context->version);
                 cdr_builder_transform(dst_obj, src_obj, page_w, page_h);
             }
         }

@@ -15,6 +15,7 @@
 #include "io.h"
 #include "color.h"
 #include "transform.h"
+#include "style.h"
 
 CDR_Fill_Style cdr_get_fill_style(
     CDR_JSON *styles,
@@ -101,59 +102,167 @@ static CDR_Outline_Style cdr_get_outline_style(
 
     return result;
 }
+
 void cdr_builder_style(
     CDR_Object *object,
     CDR_Context_Object *src_obj,
     CDR_Context_Color_Setting *color_ctx,
-    CDR_ObjectType obj_type)
+    CDR_ObjectType obj_type,
+    CDR_Context_Filt filt,
+    CDR_Context_Otlt otlt,
+    CDR_Version version)
 {
-    CDR_JSON *styles = NULL;
 
-    switch (obj_type)
+    if (version == CDR_VER_1500 ||
+        version == CDR_VER_1400 ||
+        version == CDR_VER_1300 ||
+        version == CDR_VER_1200 ||
+        version == CDR_VER_1100 ||
+        version == CDR_VER_1000 ||
+        version == CDR_VER_900 ||
+        version == CDR_VER_800 ||
+        version == CDR_VER_700 ||
+        version == CDR_VER_600||
+        version == CDR_VER_500)
     {
-    case CDR_OBJ_RECT:
-        styles = src_obj->loda.data.rect.styles;
-        break;
+        int fill_id;
+        int outline_id;
+        switch (obj_type)
+        {
+        case CDR_OBJ_RECT:
+            fill_id = src_obj->loda.data.rect.fill_id;
+            outline_id = src_obj->loda.data.rect.outline_id;
+            break;
 
-    case CDR_OBJ_ELLIPSE:
-        styles = src_obj->loda.data.ellipse.styles;
-        break;
+        case CDR_OBJ_ELLIPSE:
+            fill_id = src_obj->loda.data.ellipse.fill_id;
+            outline_id = src_obj->loda.data.ellipse.outline_id;
+            break;
 
-    case CDR_OBJ_CURVE:
-        styles = src_obj->loda.data.curve.styles;
-        break;
+        case CDR_OBJ_CURVE:
+            fill_id = src_obj->loda.data.curve.fill_id;
+            outline_id = src_obj->loda.data.curve.outline_id;
+            break;
 
-    case CDR_OBJ_TEXT:
-        styles = src_obj->loda.data.text.styles;
-        break;
+        case CDR_OBJ_TEXT:
+            fill_id = src_obj->loda.data.text.fill_id;
+            outline_id = src_obj->loda.data.text.outline_id;
+            break;
 
-    case CDR_OBJ_BITMAP:
-        styles = src_obj->loda.data.bitmap.styles;
-        break;
+        case CDR_OBJ_BITMAP:
+            fill_id = src_obj->loda.data.bitmap.fill_id;
+            outline_id = src_obj->loda.data.bitmap.outline_id;
+            break;
 
-    case CDR_OBJ_POLYGON:
-        styles = src_obj->loda.data.polygon.styles;
-        break;
+        case CDR_OBJ_POLYGON:
+            fill_id = src_obj->loda.data.polygon.fill_id;
+            outline_id = src_obj->loda.data.polygon.outline_id;
+            break;
 
-    case CDR_OBJ_UNKNOWN:
-    default:
-        break;
+        case CDR_OBJ_UNKNOWN:
+        default:
+            break;
+        }
+
+        printf("fill_id %d  outline_id %d \n", fill_id, outline_id);
+        if (version > CDR_VER_600)
+        {
+            for (int i = 0; i < filt.filc_count; i++)
+            {
+                if (filt.filc[i].fild.id == fill_id)
+                {
+
+                    CDR_Context_Fild fild = filt.filc[i].fild;
+                    CDR_Color fill = cdr_color_cmyk(((float)fild.c) / 255, ((float)fild.m) / 255, ((float)fild.y) / 255, ((float)fild.k) / 255);
+
+                    cdr_set_fill(object, &fill);
+
+                    break;
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < filt.fill_count; i++)
+            {
+                if (filt.fill[i].id == fill_id)
+                {
+
+                    CDR_Context_Fill fill = filt.fill[i];
+                    CDR_Color color = cdr_color_cmyk(((float)fill.c) / 255, ((float)fill.m) / 255, ((float)fill.y) / 255, ((float)fill.k) / 255);
+
+                    cdr_set_fill(object, &color);
+
+                    break;
+                }
+            }
+        }
+
+        for (int i = 0; i < otlt.outl_count; i++)
+        {
+            if (otlt.outl[i].id == outline_id)
+            {
+
+                CDR_Context_Outl outl = otlt.outl[i];
+                CDR_Color outline = cdr_color_cmyk(((float)outl.c) / 255, ((float)outl.m) / 255, ((float)outl.y) / 255, ((float)outl.k) / 255);
+
+                cdr_set_stroke(object, &outline, outl.width);
+
+                break;
+            }
+        }
     }
-
-    if (!styles)
-        return; 
-
-    CDR_Fill_Style fill = cdr_get_fill_style(styles, color_ctx);
-
-    if (fill.enabled)
-        cdr_set_fill(object, &fill.color);
     else
-        cdr_set_no_fill(object);
+    {
 
-    CDR_Outline_Style outline = cdr_get_outline_style(styles, color_ctx);
+        CDR_JSON *styles = NULL;
 
-    if (outline.enabled)
-        cdr_set_stroke(object, &outline.color, outline.width);
+        switch (obj_type)
+        {
+        case CDR_OBJ_RECT:
+            styles = src_obj->loda.data.rect.styles;
+            break;
+
+        case CDR_OBJ_ELLIPSE:
+            styles = src_obj->loda.data.ellipse.styles;
+            break;
+
+        case CDR_OBJ_CURVE:
+            styles = src_obj->loda.data.curve.styles;
+            break;
+
+        case CDR_OBJ_TEXT:
+            styles = src_obj->loda.data.text.styles;
+            break;
+
+        case CDR_OBJ_BITMAP:
+            styles = src_obj->loda.data.bitmap.styles;
+            break;
+
+        case CDR_OBJ_POLYGON:
+            styles = src_obj->loda.data.polygon.styles;
+            break;
+
+        case CDR_OBJ_UNKNOWN:
+        default:
+            break;
+        }
+
+        if (!styles)
+            return;
+
+        CDR_Fill_Style fill = cdr_get_fill_style(styles, color_ctx);
+
+        if (fill.enabled)
+            cdr_set_fill(object, &fill.color);
+        else
+            cdr_set_no_fill(object);
+
+        CDR_Outline_Style outline = cdr_get_outline_style(styles, color_ctx);
+
+        if (outline.enabled)
+            cdr_set_stroke(object, &outline.color, outline.width);
+    }
 }
 
 int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *context_obj, float page_w, float page_h)
@@ -167,14 +276,14 @@ int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *context_obj, f
     cdr_transform_identity(t);
 
     /* -------- TRFD matrix -------- */
-    double a = context_obj->trfd.data.param10;
-    double b = -context_obj->trfd.data.param13;
-    double c = -context_obj->trfd.data.param11;
-    double d = context_obj->trfd.data.param14;
+    double a = context_obj->trfd.data.matrix_a;
+    double b = -context_obj->trfd.data.matrix_b;
+    double c = -context_obj->trfd.data.matrix_c;
+    double d = context_obj->trfd.data.matrix_d;
 
-    double posX = context_obj->trfd.data.param12;
-    double posY = context_obj->trfd.data.param15;
- 
+    double posX = context_obj->trfd.data.translate_x;
+    double posY = context_obj->trfd.data.translate_y;
+
     t->m[0] = a;
     t->m[1] = b;
     t->m[2] = c;
@@ -193,7 +302,7 @@ int cdr_builder_transform(CDR_Object *object, CDR_Context_Object *context_obj, f
 
     // printf(" %f  %f   \n ", context_obj->obbx.xmax - context_obj->obbx.xmin,
     //        context_obj->obbx.ymin - context_obj->obbx.ymax);
-    
+
     t->w = width;
     t->h = height;
 

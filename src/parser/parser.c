@@ -17,13 +17,13 @@
 #include "parser.h"
 
  
-#include "parser_content.h"
-#include "parser_metadata.h"
-#include "parser_embed.h"
-#include "parser_bitmaps.h"
-#include "parser_font_table.h"
-#include "parser_color.h"
-#include "parser_wl.h"
+#include "./content/content.h"
+#include "./metadata/metadata.h"
+#include "./embed/embed.h"
+#include "./bitmaps/bitmaps.h"
+#include "./font_table/font_table.h"
+#include "./color/color.h"
+#include "./wl/wl.h"
 
 // this is temrary for debuging
 
@@ -185,11 +185,11 @@ int cdr_parse(CDR *cdr)
     else
         cdr_parse_wl(context);
 
-    cdr_parse_bitmaps(context);
+    cdr_parser_bitmaps(context);
 
     cdr_parser_fontTable(context);
 
-    cdr_parse_embed(context);
+    cdr_parser_embed(context);
 
     return 0;
 }

@@ -111,4 +111,5 @@ CMakeFiles/cdr.dir/src/builder/builder_style.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
- /mnt/e/projects/c/projects/libcdr/src/math/transform.h
+ /mnt/e/projects/c/projects/libcdr/src/math/transform.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/style.h

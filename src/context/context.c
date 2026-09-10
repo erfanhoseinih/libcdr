@@ -53,6 +53,9 @@ CDR_Context *cdr_init_context()
         return NULL;
     }
 
+    context->riff_cmpr_count = 0;
+    context->riffs_cmpr = NULL;
+
     context->content_files = NULL;
     context->content_file_count = 0;
 
@@ -200,4 +203,87 @@ int cdr_context_add_file(CDR_Context *context, CDR_File file)
     context->content_file_count++;
 
     return 0;
+}
+
+CDR_Context_Filc *cdr_realloc_context_filc(CDR_Context_Filc *filc, size_t old_count, size_t count)
+{
+    CDR_Context_Filc *tmp = realloc(filc, (count + 1) * sizeof(CDR_Context_Filc));
+    if (!tmp)
+        return NULL;
+    filc = tmp;
+
+    if (count + 1 > old_count)
+        memset(filc + old_count, 0, (count + 1 - old_count) * sizeof(CDR_Context_Filc));
+
+    return filc;
+}
+
+CDR_Context_Filc *cdr_init_context_filc(void)
+{
+    CDR_Context_Filc *filc = calloc(1, sizeof(CDR_Context_Filc));
+    return filc; // calloc خودش صفر می‌کنه، نیازی به memset جدا نیست
+}
+
+int cdr_add_context_filc(CDR_Context *context, CDR_Context_Filc entry)
+{
+    CDR_Context_Root *root = context->root;
+    if (!root)
+        return -1;
+
+    size_t count = root->doc.filt.filc_count;
+
+    CDR_Context_Filc *tmp = realloc(root->doc.filt.filc, (count + 1) * sizeof(CDR_Context_Filc));
+    if (!tmp)
+        return -1;
+
+    root->doc.filt.filc = tmp;
+    root->doc.filt.filc[count] = entry;
+    root->doc.filt.filc_count++;
+
+    return 0;
+}
+
+
+
+ 
+CDR_Context_Outl *cdr_init_context_outl(void)
+{
+    CDR_Context_Outl *outl = calloc(1, sizeof(CDR_Context_Outl));
+    return outl;  
+}
+
+CDR_Context_Outl *cdr_realloc_context_outl(CDR_Context_Outl *outl, size_t old_count, size_t count)
+{
+    CDR_Context_Outl *tmp = realloc(outl, (count + 1) * sizeof(CDR_Context_Outl));
+    if (!tmp)
+        return NULL;
+    outl = tmp;
+
+    if (count + 1 > old_count)
+        memset(outl + old_count, 0, (count + 1 - old_count) * sizeof(CDR_Context_Outl));
+
+    return outl;
+}
+
+
+
+
+
+CDR_Context_Fill *cdr_realloc_context_fill(CDR_Context_Fill *fill, size_t old_count, size_t count)
+{
+    CDR_Context_Fill *tmp = realloc(fill, (count + 1) * sizeof(CDR_Context_Fill));
+    if (!tmp)
+        return NULL;
+    fill = tmp;
+
+    if (count + 1 > old_count)
+        memset(fill + old_count, 0, (count + 1 - old_count) * sizeof(CDR_Context_Fill));
+
+    return fill;
+}
+
+CDR_Context_Fill *cdr_init_context_fill(void)
+{
+    CDR_Context_Fill *fill = calloc(1, sizeof(CDR_Context_Fill));
+    return fill; // calloc خودش صفر می‌کنه، نیازی به memset جدا نیست
 }

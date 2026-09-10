@@ -76,14 +76,16 @@ set(LIBCDR_SOURCES
     src/math/measure.c
     src/math/transform.c
 
-
-    src/parser/parser_bitmaps.c
-    src/parser/parser_content.c
-    src/parser/parser_color.c
-    src/parser/parser_embed.c
-    src/parser/parser_font_table.c
-    src/parser/parser_metadata.c
-    src/parser/parser_wl.c
+ 
+    src/parser/bitmaps/bitmaps.c
+    src/parser/content/content_chunk.c
+    src/parser/content/content_list.c
+    src/parser/content/content.c
+    src/parser/color/color.c
+    src/parser/embed/embed.c
+    src/parser/font_table/font_table.c
+    src/parser/metadata/metadata.c
+    src/parser/wl/wl.c
     src/parser/parser.c
   
 

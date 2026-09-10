@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
   cdr_export_svg(cdr, "./test.svg");
   cdr_export_pdf(cdr, "./test.pdf");
 
-  cdr_debug_unzip(cdr->file->path, cdr_path_without_ext(cdr->file->path));
+  // cdr_debug_unzip(cdr->file->path, cdr_path_without_ext(cdr->file->path));
   cdr_print(cdr);
   cdr_destroy(cdr);
 

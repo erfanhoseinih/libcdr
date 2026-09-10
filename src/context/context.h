@@ -113,6 +113,9 @@ typedef struct
 
     CDR_JSON *styles;
 
+    int32_t fill_id;
+    int32_t outline_id;
+
 } CDR_Context_Loda_Rect;
 
 typedef struct
@@ -133,6 +136,9 @@ typedef struct
     CDR_Context_Loda_Geometry_Ellipse geometry;
 
     CDR_JSON *styles;
+
+    int32_t fill_id;
+    int32_t outline_id;
 
 } CDR_Context_Loda_Ellipse;
 
@@ -194,6 +200,9 @@ typedef struct
 
     CDR_JSON *styles;
 
+    int32_t fill_id;
+    int32_t outline_id;
+
 } CDR_Context_Loda_Curve;
 
 typedef struct
@@ -229,6 +238,9 @@ typedef struct
     CDR_Context_Loda_Geometry_Polygon geometry;
 
     CDR_JSON *styles;
+
+    int32_t fill_id;
+    int32_t outline_id;
 } CDR_Context_Loda_Polygon;
 
 typedef struct
@@ -245,6 +257,8 @@ typedef struct
     CDR_Context_Loda_Setting_Text setting;
     CDR_JSON *styles;
 
+    int32_t fill_id;
+    int32_t outline_id;
 } CDR_Context_Loda_Text;
 
 typedef struct
@@ -252,6 +266,8 @@ typedef struct
 
     CDR_JSON *styles;
 
+    int32_t fill_id;
+    int32_t outline_id;
 } CDR_Context_Loda_Table;
 
 typedef struct
@@ -293,12 +309,16 @@ typedef struct
     CDR_Context_Loda_Setting_Bitmap setting;
     CDR_Context_Loda_Geometry_Bitmap geometry;
 
+    int32_t fill_id;
+    int32_t outline_id;
 } CDR_Context_Loda_Bitmap;
 
 typedef struct
 {
     CDR_JSON *styles;
 
+    int32_t fill_id;
+    int32_t outline_id;
 } CDR_Context_Loda_Common_Shape;
 
 typedef union
@@ -348,12 +368,14 @@ typedef struct CDR_Context_Trfd_Data
     uint32_t param8;
 
     double param9;
-    double param10;
-    double param11;
-    double param12;
-    double param13;
-    double param14;
-    double param15;
+
+    double matrix_a;
+    double matrix_c;
+    double translate_x;
+    double matrix_b;
+    double matrix_d;
+    double translate_y;
+
     double param16;
 
 } CDR_Context_Trfd_Data;
@@ -412,7 +434,7 @@ typedef struct CDR_Context_Spid
     uint32_t size;
     uint32_t offset;
 
-    int32_t  file_id;
+    int32_t file_id;
     uint32_t root_offset;
     uint32_t root_size;
 
@@ -487,7 +509,7 @@ typedef struct CDR_Context_Txtj
 
 } CDR_Context_Txtj;
 
-typedef struct CDR_Context_Flags
+typedef struct CDR_Context_Flgs
 {
     uint32_t size;
     uint32_t offset;
@@ -495,7 +517,7 @@ typedef struct CDR_Context_Flags
     uint8_t locked;
     uint8_t visible;
 
-} CDR_Context_Flags;
+} CDR_Context_Flgs;
 
 typedef struct CDR_Context_Object
 {
@@ -506,7 +528,7 @@ typedef struct CDR_Context_Object
     uint32_t root_offset;
     uint32_t root_size;
 
-    CDR_Context_Flags flags;
+    CDR_Context_Flgs flags;
     CDR_Context_Spid spid;
     CDR_Context_Bbox bbox;
     CDR_Context_OBBX obbx;
@@ -524,7 +546,7 @@ typedef struct CDR_Context_Object
 
 typedef struct CDR_Context_Layer
 {
-    CDR_Context_Flags flags;
+    CDR_Context_Flgs flags;
     uint32_t layer_id;
     size_t object_count;
     CDR_Context_Object **objects;
@@ -575,17 +597,6 @@ typedef struct CDR_Context_Mcfg
     uint32_t height;
 } CDR_Context_Mcfg;
 
-typedef struct CDR_Context_Filt
-{
-    uint32_t size;
-    uint32_t offset;
-
-    int32_t file_id;
-    uint32_t root_offset;
-    uint32_t root_size;
-
-} CDR_Context_Filt;
-
 typedef struct CDR_Context_Stlt
 {
     uint32_t size;
@@ -606,6 +617,19 @@ typedef struct CDR_Context_Outl
     uint32_t root_offset;
     uint32_t root_size;
 
+    uint32_t id;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+    uint32_t param5;
+
+    uint8_t c;
+    uint8_t m;
+    uint8_t y;
+    uint8_t k;
+
+    int32_t width;
+
 } CDR_Context_Outl;
 
 typedef struct CDR_Context_Otlt
@@ -617,9 +641,83 @@ typedef struct CDR_Context_Otlt
     uint32_t root_offset;
     uint32_t root_size;
 
-    CDR_Context_Outl outl;
-
+    CDR_Context_Outl *outl;
+    size_t outl_count;
 } CDR_Context_Otlt;
+
+typedef struct CDR_Context_Fild
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+    uint32_t id;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+    uint32_t param5;
+
+    uint8_t c;
+    uint8_t m;
+    uint8_t y;
+    uint8_t k;
+
+} CDR_Context_Fild;
+
+typedef struct CDR_Context_Filc
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+    CDR_Context_Fild fild;
+
+} CDR_Context_Filc;
+
+typedef struct CDR_Context_Fill
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+    uint32_t id;
+    uint32_t param2;
+    uint32_t param3;
+    uint32_t param4;
+    uint32_t param5;
+
+    uint8_t c;
+    uint8_t m;
+    uint8_t y;
+    uint8_t k;
+
+} CDR_Context_Fill;
+
+typedef struct CDR_Context_Filt
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+    CDR_Context_Filc *filc;
+    size_t filc_count;
+
+    CDR_Context_Fill *fill;
+    size_t fill_count;
+
+} CDR_Context_Filt;
 
 typedef struct CDR_Context_Doc
 {
@@ -749,7 +847,7 @@ typedef enum
     CDR_FONT_TYPE_UNKNOWN = 0,
     CDR_FONT_TYPE_TRUETYPE,   // 00 01 00 00
     CDR_FONT_TYPE_OPENTYPE,   // 'OTTO'
-    CDR_FONT_TYPE_TRUE,       // 'true' 
+    CDR_FONT_TYPE_TRUE,       // 'true'
     CDR_FONT_TYPE_COLLECTION, // 'ttcf'
 } CDR_Font_Type;
 
@@ -884,7 +982,9 @@ typedef struct CDR_Context
     CDR_Riff *riff;
 
     /* RIFF Compressed Parser state */
-    CDR_Riff *riff_cmpr;
+    CDR_Riff **riffs_cmpr;
+
+    size_t riff_cmpr_count;
 
     /* storage bitmaps and images */
     CDR_Context_Bitmap *bitmaps;
@@ -923,5 +1023,19 @@ int cdr_set_context_gen(CDR_Context *context, CDR_Context_Generation gen);
 int cdr_context_bitmap_get_by_id(CDR_Context *context, int id, CDR_Context_Bitmap **out_bitmap);
 
 int cdr_context_add_file(CDR_Context *context, CDR_File file);
+
+CDR_Context_Filc *cdr_init_context_filc();
+
+CDR_Context_Filc *cdr_realloc_context_filc(CDR_Context_Filc *filc, size_t old_count, size_t count);
+
+int cdr_add_context_filc(CDR_Context *context, CDR_Context_Filc page);
+
+CDR_Context_Outl *cdr_init_context_outl(void);
+
+CDR_Context_Outl *cdr_realloc_context_outl(CDR_Context_Outl *outl, size_t old_count, size_t count);
+
+CDR_Context_Fill *cdr_realloc_context_fill(CDR_Context_Fill *fill, size_t old_count, size_t count);
+ 
+CDR_Context_Fill *cdr_init_context_fill(void);
 
 #endif /* CDR_CONTEXT_H */
