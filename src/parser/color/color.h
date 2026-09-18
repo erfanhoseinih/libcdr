@@ -4,6 +4,6 @@
 
 #include "context/context.h"
 
-int cdr_parse_color_profile(CDR_Context *context, CDR_Buffer icc_buffer);
+int cdr_parse_color(CDR_Context *context);
 
 #endif

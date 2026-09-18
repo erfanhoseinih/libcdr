@@ -1087,5 +1087,5 @@ void cdr_debug_print(CDR *cdr)
 
     printf("\n");
 
-    // cdr_debug_context_print(cdr);
+    cdr_debug_context_print(cdr);
 }

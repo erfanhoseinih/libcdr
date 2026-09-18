@@ -5114,6 +5114,7 @@ CMakeFiles/cdr.dir/src/parser/content/content.c.o: /mnt/e/projects/c/projects/li
   /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
   /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
   /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/json/json.h \
   /mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h \
@@ -5128,6 +5129,12 @@ CMakeFiles/cdr.dir/src/parser/content/content.c.o: /mnt/e/projects/c/projects/li
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/io/io.h \
   /mnt/e/projects/c/projects/libcdr/src/math/measure.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/bitmaps/bitmaps.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/content/content.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/embed/embed.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/font_table/font_table.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/metadata/metadata.h \
+  /mnt/e/projects/c/projects/libcdr/src/parser/wl/wl.h \
   /mnt/e/projects/c/projects/libcdr/src/parser/content/content.h \
   /mnt/e/projects/c/projects/libcdr/src/parser/content/content_list.h \
   /mnt/e/projects/c/projects/libcdr/src/parser/parser.h \
@@ -6334,21 +6341,21 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/utils/tokens.c:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/embed/embed.c:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/content/content_list.c:
+
 /mnt/e/projects/c/projects/libcdr/src/parser/wl/wl.h:
 
 /mnt/e/projects/c/projects/libcdr/src/parser/metadata/metadata.h:
 
 /mnt/e/projects/c/projects/libcdr/src/parser/font_table/font_table.h:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/bitmaps/bitmaps.h:
+/mnt/e/projects/c/projects/libcdr/src/parser/content/content.h:
 
 /mnt/e/projects/c/projects/libcdr/src/parser/font_table/font_table.c:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/embed/embed.c:
-
-/mnt/e/projects/c/projects/libcdr/src/parser/content/content_list.c:
-
-/mnt/e/projects/c/projects/libcdr/src/parser/content/content.h:
+/mnt/e/projects/c/projects/libcdr/src/parser/bitmaps/bitmaps.h:
 
 /mnt/e/projects/c/projects/libcdr/src/api/save.c:
 
@@ -6472,9 +6479,9 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/include/cdr/document.h:
 
-/mnt/e/projects/c/projects/libcdr/src/parser/embed/embed.h:
-
 /mnt/e/projects/c/projects/libcdr/src/parser/content/content_chunk.h:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/embed/embed.h:
 
 /mnt/e/projects/c/projects/libcdr/src/utils/ustring.h:
 

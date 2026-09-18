@@ -41,7 +41,7 @@ static int cdr_read(CDR *cdr)
 
     cdr_detect_version(cdr);
 
-    cdr_parse(cdr);
+    cdr_parser(cdr);
 
     cdr_builder(cdr);
 

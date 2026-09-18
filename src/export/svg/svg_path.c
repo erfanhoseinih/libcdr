@@ -7,6 +7,27 @@
 #include "cdr.h"
 #include "svg_common.h"
 
+/*
+ * ============================================================
+ * SVG PATH MODE
+ * ============================================================
+ *
+ * 0 = Absolute
+ * 1 = Relative
+ *
+ * Absolute:
+ *     M 100 100
+ *     C 120 100 130 120 150 150
+ *
+ * Relative:
+ *     m 100 100
+ *     c 20 0 30 20 50 50
+ *
+ * ============================================================
+ */
+
+#define SVG_USE_RELATIVE_PATH 0
+
 static void svg_curve_transform_point(
     CDR_Object *obj,
     double lx,
@@ -30,14 +51,13 @@ static void svg_curve_transform_point(
     *out_x = svg_unit(rx) + ox;
     *out_y = oy - svg_unit(ry);
 }
- 
+
 static bool cdr_node_is_handle(CDR_Node_Type type)
 {
     return type == CDR_NODE_HANDLE ||
            type == CDR_NODE_HANDLE_DUP;
 }
 
- 
 static bool cdr_node_is_subpath_start(CDR_Node_Type type)
 {
     return type == CDR_NODE_START ||
@@ -46,7 +66,6 @@ static bool cdr_node_is_subpath_start(CDR_Node_Type type)
            type == CDR_NODE_START_CLOSE_CUSP;
 }
 
- 
 static bool cdr_node_is_close_duplicate(CDR_Node_Type type)
 {
     return type == CDR_NODE_START_CLOSE_DUPLICATE ||
@@ -62,12 +81,21 @@ void svg_write_path(FILE *f, CDR_Object *obj)
 
     bool in_subpath = false;
 
+    /*
+     * Current SVG point.
+     *
+     * این نقطه بعد از هر M / C / L به‌روزرسانی می‌شود.
+     * برای Relative Path لازم است.
+     */
+    double current_x = 0.0;
+    double current_y = 0.0;
+
     for (int i = 0; i < c->node_count;)
     {
- 
         bool at_subpath_end =
             (i == c->node_count - 1) ||
-            (cdr_node_is_subpath_start(c->nodes[i + 1].type));
+            (cdr_node_is_subpath_start(
+                c->nodes[i + 1].type));
 
         if (at_subpath_end &&
             cdr_node_is_close_duplicate(c->nodes[i].type))
@@ -75,7 +103,13 @@ void svg_write_path(FILE *f, CDR_Object *obj)
             i++;
             continue;
         }
- 
+
+        /*
+         * ====================================================
+         * SUBPATH START
+         * ====================================================
+         */
+
         if (cdr_node_is_subpath_start(c->nodes[i].type))
         {
             if (in_subpath)
@@ -90,7 +124,43 @@ void svg_write_path(FILE *f, CDR_Object *obj)
                 &x,
                 &y);
 
-            fprintf(f, "M %.4f %.4f ", x, y);
+#if SVG_USE_RELATIVE_PATH
+
+            /*
+             * شروع subpath همیشه بهتر است با m نوشته شود.
+             *
+             * برای اولین M:
+             *     m x y
+             *
+             * برای subpath بعدی:
+             *     m dx dy
+             *
+             * اما چون بعد از Z، current point عملاً به
+             * نقطه شروع subpath برمی‌گردد، برای سادگی
+             * اینجا از absolute M استفاده می‌کنیم.
+             *
+             * اگر بخواهیم کاملاً relative باشد، می‌توانیم
+             * این قسمت را هم relative کنیم.
+             */
+
+            fprintf(
+                f,
+                "M %.4f %.4f ",
+                x,
+                y);
+
+#else
+
+            fprintf(
+                f,
+                "M %.4f %.4f ",
+                x,
+                y);
+
+#endif
+
+            current_x = x;
+            current_y = y;
 
             in_subpath = true;
 
@@ -99,18 +169,15 @@ void svg_write_path(FILE *f, CDR_Object *obj)
         }
 
         /*
-         * Bézier cubic:
+         * ====================================================
+         * BÉZIER CUBIC
+         * ====================================================
          *
          * HANDLE
          * HANDLE
-         * END/ANCHOR
-         *
-         *      h1       h2
-         *       \       /
-         *        \     /
-         *         \   /
-         *          end
+         * END / ANCHOR
          */
+
         if (i + 2 < c->node_count &&
             cdr_node_is_handle(c->nodes[i].type))
         {
@@ -143,6 +210,40 @@ void svg_write_path(FILE *f, CDR_Object *obj)
                 &x3,
                 &y3);
 
+#if SVG_USE_RELATIVE_PATH
+
+            /*
+             * Relative Bézier
+             *
+             * SVG:
+             *
+             * c dx1 dy1
+             *   dx2 dy2
+             *   dx3 dy3
+             */
+
+            double dx1 = x1 - current_x;
+            double dy1 = y1 - current_y;
+
+            double dx2 = x2 - current_x;
+            double dy2 = y2 - current_y;
+
+            double dx3 = x3 - current_x;
+            double dy3 = y3 - current_y;
+
+            fprintf(
+                f,
+                "c %.4f %.4f %.4f %.4f %.4f %.4f ",
+                dx1, dy1,
+                dx2, dy2,
+                dx3, dy3);
+
+#else
+
+            /*
+             * Absolute Bézier
+             */
+
             fprintf(
                 f,
                 "C %.4f %.4f %.4f %.4f %.4f %.4f ",
@@ -150,11 +251,24 @@ void svg_write_path(FILE *f, CDR_Object *obj)
                 x2, y2,
                 x3, y3);
 
+#endif
+
+            /*
+             * بعد از C/c نقطه فعلی endpoint است.
+             */
+            current_x = x3;
+            current_y = y3;
+
             i += 3;
         }
         else
         {
- 
+            /*
+             * =================================================
+             * LINE
+             * =================================================
+             */
+
             double x, y;
 
             svg_curve_transform_point(
@@ -164,21 +278,50 @@ void svg_write_path(FILE *f, CDR_Object *obj)
                 &x,
                 &y);
 
+#if SVG_USE_RELATIVE_PATH
+
+            double dx = x - current_x;
+            double dy = y - current_y;
+
+            fprintf(
+                f,
+                "l %.4f %.4f ",
+                dx,
+                dy);
+
+#else
+
             fprintf(
                 f,
                 "L %.4f %.4f ",
                 x,
                 y);
 
+#endif
+
+            current_x = x;
+            current_y = y;
+
             i++;
         }
     }
 
- 
+    /*
+     * ========================================================
+     * CLOSE
+     * ========================================================
+     *
+     * Z و z از نظر SVG هیچ تفاوتی ندارند.
+     *
+     * برای consistency همان Z را نگه می‌داریم.
+     */
+
     if (in_subpath)
         fprintf(f, "Z");
 
     fprintf(f, "\" ");
+
+    fprintf(f, "fill-rule=\"evenodd\" ");
 
     write_svg_style(f, obj);
 

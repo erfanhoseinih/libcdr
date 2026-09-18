@@ -17,9 +17,9 @@ void write_svg_rect_transform(FILE *f, CDR_Object *obj)
     // double w = fabs(svg_unit(t->w));
     // double h = fabs(svg_unit(t->h));
 
-    printf("write_svg_rect_transform: w=%f h=%f  w=%f h=%f  w=%f h=%f\n", w, h,
-           svg_unit(t->w), svg_unit(t->h),
-           svg_unit(t->bbox_width), svg_unit(t->bbox_height));
+    // printf("write_svg_rect_transform: w=%f h=%f  w=%f h=%f  w=%f h=%f\n", w, h,
+    //        svg_unit(t->w), svg_unit(t->h),
+    //        svg_unit(t->bbox_width), svg_unit(t->bbox_height));
 
     double a = t->m[0];
     double b = t->m[1];

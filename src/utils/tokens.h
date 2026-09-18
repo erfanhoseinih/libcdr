@@ -30,6 +30,7 @@ static const uint8_t CDR_CHUNK_VRSN[4] = {'v', 'r', 's', 'n'};
 static const uint8_t CDR_CHUNK_DISP[4] = {'D', 'I', 'S', 'P'};
 static const uint8_t CDR_CHUNK_SUMI[4] = {'s', 'u', 'm', 'i'};
 static const uint8_t CDR_CHUNK_CCMM[4] = {'c', 'c', 'm', 'm'};
+static const uint8_t CDR_CHUNK_VPAT[4] = {'v', 'p', 'a', 't'};
 
 /* =========================================================
    DOCUMENT STRUCTURE (LIST TYPES)
@@ -60,7 +61,8 @@ static const uint8_t CDR_LIST_CLO[4] = {'c', 'l', 'o', ' '};
 
 static const uint8_t CDR_LIST_BMKT[4] = {'b', 'm', 'k', 't'};
 static const uint8_t CDR_LIST_BMPT[4] = {'b', 'm', 'p', 't'};
- 
+static const uint8_t CDR_LIST_BPFT[4] = {'b', 'p', 'f', 't'};
+
 /* =========================================================
    INTERNAL / DATA CHUNKS
    ========================================================= */
@@ -78,7 +80,7 @@ static const uint8_t CDR_CHUNK_LODA[4] = {'l', 'o', 'd', 'a'};
 static const uint8_t CDR_CHUNK_SPID[4] = {'s', 'p', 'i', 'd'};
 static const uint8_t CDR_CHUNK_SPND[4] = {'s', 'p', 'n', 'd'};
 static const uint8_t CDR_CHUNK_OSFP[4] = {'o', 's', 'f', 'p'};
- 
+
 static const uint8_t CDR_CHUNK_FLGS[4] = {'f', 'l', 'g', 's'};
 static const uint8_t CDR_CHUNK_BBOX[4] = {'b', 'b', 'o', 'x'};
 static const uint8_t CDR_CHUNK_OBBX[4] = {'o', 'b', 'b', 'x'};
@@ -95,8 +97,9 @@ static const uint8_t CDR_CHUNK_CLOO[4] = {'c', 'l', 'o', 'o'};
 
 static const uint8_t CDR_CHUNK_BMRK[4] = {'b', 'm', 'r', 'k'};
 static const uint8_t CDR_CHUNK_BMP[4] = {'b', 'm', 'p', ' '};
- 
+static const uint8_t CDR_CHUNK_BMPF[4] = {'b', 'm', 'p', 'f'};
 
+ 
 /* =========================================================
    STYLE / FILTER CHUNKS
    ========================================================= */
@@ -239,12 +242,15 @@ typedef enum
 
    CDR_TOKEN_BMP,
 
+   CDR_TOKEN_VPAT,
+
    /* style */
    CDR_TOKEN_FILD,
    CDR_TOKEN_OUTL,
-CDR_TOKEN_OSFP 
+   CDR_TOKEN_OSFP,
 
-
+   CDR_TOKEN_BPFT, 
+CDR_TOKEN_BMPF
 } CDR_TokenType;
 
 CDR_TokenType cdr_get_chunk_token(const uint8_t id[4]);

@@ -110,7 +110,7 @@ static CDR_Color_Mode cdr_color_mode_from_string(const char *s)
 }
 
 // this in parser/layout_loader.c
-int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_Context_Color_Setting *color_ctx)
+int cdr_parse_color_string(const char *s, CDR_Color *out )
 {
 
     char mode[16] = {0};
@@ -213,14 +213,14 @@ int cdr_parse_color_string(const char *s, CDR_Color *out, CDR_Context_Color_Sett
             out->k = d;
         }
 
-        cdr_icc_cmyk_to_rgb(color_ctx->icc,
-                            out->c,
-                            out->m,
-                            out->y,
-                            out->k,
-                            &out->r,
-                            &out->g,
-                            &out->b);
+        // cdr_icc_cmyk_to_rgb(color_ctx->icc,
+        //                     out->c,
+        //                     out->m,
+        //                     out->y,
+        //                     out->k,
+        //                     &out->r,
+        //                     &out->g,
+        //                     &out->b);
 
         // printf("r %d g %d b %d \n", out->r, out->g, out->b);
 

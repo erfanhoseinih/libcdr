@@ -32,7 +32,7 @@ int cdr_parse_chunk_bbox(CDR_Context *context, CDR_Context_Bbox *bbox, CDR_Riff_
 
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         bbox->file_id = cdr_read_uint(ptr + 0, 4);
@@ -76,7 +76,7 @@ int cdr_parse_chunk_obbx(CDR_Context *context, CDR_Context_OBBX *obbx, CDR_Riff_
 {
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         obbx->file_id = cdr_read_uint(ptr + 0, 4);
@@ -124,7 +124,7 @@ int cdr_parse_chunk_spid(CDR_Context *context, CDR_Context_Spid *spid, CDR_Riff_
 {
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         spid->file_id = cdr_read_uint(ptr + 0, 4);
@@ -152,7 +152,7 @@ int cdr_parse_chunk_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, CDR_Riff_
 {
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         ftil->file_id = cdr_read_uint(ptr + 0, 4);
@@ -200,7 +200,7 @@ int cdr_parse_chunk_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, CDR_Riff_
 {
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         trfd->file_id = cdr_read_uint(ptr + 0, 4);
@@ -250,7 +250,7 @@ int cdr_parse_chunk_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, CDR_Riff_
 {
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         /* parsing root chunk */
         txsm->file_id = cdr_read_uint(ptr + 0, 4);
@@ -497,7 +497,7 @@ int cdr_parse_chunk_txtj(CDR_Context *context, CDR_Context_Txtj *txtj, CDR_Riff_
 
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         txtj->file_id = cdr_read_uint(ptr + 0, 4);
@@ -605,7 +605,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
     uint8_t *ptr = node->data;
     int version = context->version;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         loda->file_id = cdr_read_uint(ptr + 0, 4);
@@ -726,7 +726,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
             break;
 
         case CDR_LODA_POLYGON:
-            for (int i = 0; i < loda->table_count  ; i++)
+            for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
@@ -791,7 +791,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
             break;
         case CDR_LODA_RECT:
-            for (int i = 0; i < loda->table_count  ; i++)
+            for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
@@ -831,7 +831,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
         case CDR_LODA_CURVE:
         {
-            for (int i = 0; i < loda->table_count  ; i++)
+            for (int i = 0; i < loda->table_count; i++)
             {
                 uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
@@ -1138,12 +1138,12 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
         case CDR_LODA_POLYGON:
 
-            printf("param1 %d param2 %d param3 %d\n", param1, param2, param3);
+            // printf("param1 %d param2 %d param3 %d\n", param1, param2, param3);
             pos = param3;
             const uint8_t *tdata = ptr + pos;
             uint32_t node_count = cdr_read_int(tdata, 4);
 
-            printf("node_count %d\n", node_count);
+            // printf("node_count %d\n", node_count);
 
             loda->data.polygon.geometry.point_count = node_count;
 
@@ -1178,7 +1178,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
             const uint8_t *tdata = ptr + pos;
             uint32_t node_count = cdr_read_int(tdata, 4);
 
-            printf("node_count %d\n", node_count);
+            // printf("node_count %d\n", node_count);
 
             loda->data.curve.geometry.point_count = node_count;
 
@@ -1321,7 +1321,7 @@ int cdr_parse_chunk_mcfg(CDR_Context *context, CDR_Context_Mcfg *mcfg, CDR_Riff_
 
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         mcfg->file_id = cdr_read_uint(ptr + 0, 4);
@@ -1382,7 +1382,7 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
 
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         fild->file_id = cdr_read_uint(ptr + 0, 4);
@@ -1405,7 +1405,7 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
     int pos = 0;
     fild->id = cdr_read_uint(ptr + pos, 4);
     pos += 4;
-    printf("fild->id %d\n", fild->id);
+    // printf("fild->id %d\n", fild->id);
 
     fild->param2 = cdr_read_uint(ptr + pos, 4);
     pos += 4;
@@ -1413,6 +1413,9 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
     fild->param3 = cdr_read_uint(ptr + pos, 4);
     pos += 4;
     // printf("fild->param3 %d\n", fild->param3);
+
+    fild->mode = cdr_read_uint(ptr + pos, 2);
+     printf(" fild->mode  %d\n", fild->mode );
 
     pos = 35;
     if (context->version == CDR_VER_1200 ||
@@ -1447,7 +1450,7 @@ int cdr_parse_chunk_fill(CDR_Context *context, CDR_Context_Fill *fill, CDR_Riff_
 
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         fill->file_id = cdr_read_uint(ptr + 0, 4);
@@ -1510,7 +1513,7 @@ int cdr_parse_chunk_outl(CDR_Context *context, CDR_Context_Outl *outl, CDR_Riff_
 {
     uint8_t *ptr = node->data;
 
-    if (current_gen == CDR_FORMAT_GEN_4)
+    if (context->generation == CDR_FORMAT_GEN_4)
     {
         // parsing root chunck
         outl->file_id = cdr_read_uint(ptr + 0, 4);
@@ -1529,7 +1532,7 @@ int cdr_parse_chunk_outl(CDR_Context *context, CDR_Context_Outl *outl, CDR_Riff_
         outl->offset = node->offset;
     }
 
-    if (current_gen == CDR_FORMAT_GEN_3)
+    if (context->generation == CDR_FORMAT_GEN_3)
     {
     }
 

@@ -111,4 +111,11 @@ CMakeFiles/cdr.dir/src/parser/content/content.c.o: \
  /mnt/e/projects/c/projects/libcdr/src/context/context.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/content/./content.h \
  /mnt/e/projects/c/projects/libcdr/src/parser/content/./content_list.h \
- /mnt/e/projects/c/projects/libcdr/src/math/measure.h
+ /mnt/e/projects/c/projects/libcdr/src/math/measure.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./content/content.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./metadata/metadata.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./embed/embed.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./bitmaps/bitmaps.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./font_table/font_table.h \
+ /mnt/e/projects/c/projects/libcdr/src/./color/color.h \
+ /mnt/e/projects/c/projects/libcdr/src/parser/./wl/wl.h

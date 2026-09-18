@@ -75,6 +75,15 @@ CDR_TokenType cdr_get_chunk_token(const uint8_t id[4])
     if (CDR_MATCH4(id, CDR_CHUNK_TXTJ))
         return CDR_TOKEN_TXTJ;
 
+    if (CDR_MATCH4(id, CDR_CHUNK_VPAT))
+        return CDR_TOKEN_VPAT;
+
+    if (CDR_MATCH4(id, CDR_CHUNK_BMPF))
+        return CDR_TOKEN_BMPF;
+
+        
+    
+
     /* ================= TRANSFORM ================= */
     if (CDR_MATCH4(id, CDR_CHUNK_FTIL))
         return CDR_TOKEN_FTIL;
@@ -109,7 +118,12 @@ CDR_TokenType cdr_get_list_token(const uint8_t name[4])
         return CDR_TOKEN_UIL;
     if (CDR_MATCH4(name, CDR_LIST_CLO))
         return CDR_TOKEN_CLO;
+    if (CDR_MATCH4(name, CDR_LIST_BPFT))
+        return CDR_TOKEN_BPFT;
 
+
+
+        
     if (CDR_MATCH4(name, CDR_LIST_BMKT))
         return CDR_TOKEN_BMKT;
 

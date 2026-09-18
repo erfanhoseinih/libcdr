@@ -6,6 +6,6 @@
 #include <stdint.h>
 #include "cdr.h"
 
-int cdr_parse(CDR *cdr);
+int cdr_parser(CDR *cdr);
 
 #endif

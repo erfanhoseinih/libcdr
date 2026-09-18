@@ -16,6 +16,7 @@
 #include "color.h"
 #include "transform.h"
 #include "style.h"
+#include "color/icc.h"
 
 CDR_Fill_Style cdr_get_fill_style(
     CDR_JSON *styles,
@@ -48,9 +49,18 @@ CDR_Fill_Style cdr_get_fill_style(
 
             if (cdr_parse_color_string(
                     primaryColor,
-                    &color,
-                    color_ctx))
+                    &color))
             {
+
+                cdr_icc_cmyk_to_rgb(color_ctx->icc,
+                                    color.c,
+                                    color.m,
+                                    color.y,
+                                    color.k,
+                                    &color.r,
+                                    &color.g,
+                                    &color.b);
+
                 result.enabled = 1;
                 result.color = color;
             }
@@ -92,9 +102,17 @@ static CDR_Outline_Style cdr_get_outline_style(
 
         if (cdr_parse_color_string(
                 color,
-                &stroke_color,
-                color_ctx))
+                &stroke_color))
         {
+
+            cdr_icc_cmyk_to_rgb(color_ctx->icc,
+                                stroke_color.c,
+                                stroke_color.m,
+                                stroke_color.y,
+                                stroke_color.k,
+                                &stroke_color.r,
+                                &stroke_color.g,
+                                &stroke_color.b);
             result.enabled = 1;
             result.color = stroke_color;
         }
@@ -113,17 +131,7 @@ void cdr_builder_style(
     CDR_Version version)
 {
 
-    if (version == CDR_VER_1500 ||
-        version == CDR_VER_1400 ||
-        version == CDR_VER_1300 ||
-        version == CDR_VER_1200 ||
-        version == CDR_VER_1100 ||
-        version == CDR_VER_1000 ||
-        version == CDR_VER_900 ||
-        version == CDR_VER_800 ||
-        version == CDR_VER_700 ||
-        version == CDR_VER_600||
-        version == CDR_VER_500)
+    if (version <= CDR_VER_1500 && version >= CDR_VER_500)
     {
         int fill_id;
         int outline_id;
@@ -164,7 +172,6 @@ void cdr_builder_style(
             break;
         }
 
-        printf("fill_id %d  outline_id %d \n", fill_id, outline_id);
         if (version > CDR_VER_600)
         {
             for (int i = 0; i < filt.filc_count; i++)
@@ -173,9 +180,28 @@ void cdr_builder_style(
                 {
 
                     CDR_Context_Fild fild = filt.filc[i].fild;
-                    CDR_Color fill = cdr_color_cmyk(((float)fild.c) / 255, ((float)fild.m) / 255, ((float)fild.y) / 255, ((float)fild.k) / 255);
 
-                    cdr_set_fill(object, &fill);
+                    float c_pct = ((float)fild.c)  ;
+                    float m_pct = ((float)fild.m) ;
+                    float y_pct = ((float)fild.y) ;
+                    float k_pct = ((float)fild.k) ;
+
+                    CDR_Color fill = cdr_color_cmyk(c_pct / 100.0f, m_pct / 100.0f, y_pct / 100.0f, k_pct / 100.0f);
+
+                    cdr_icc_cmyk_to_rgb(color_ctx->icc,
+                                        c_pct, m_pct, y_pct, k_pct,
+                                        &fill.r,
+                                        &fill.g,
+                                        &fill.b);
+
+                    if (fild.mode == 1)
+                    {
+                        cdr_set_fill(object, &fill);
+                    }
+                    else
+                    {
+                        cdr_set_no_fill(object);
+                    }
 
                     break;
                 }
@@ -189,7 +215,19 @@ void cdr_builder_style(
                 {
 
                     CDR_Context_Fill fill = filt.fill[i];
-                    CDR_Color color = cdr_color_cmyk(((float)fill.c) / 255, ((float)fill.m) / 255, ((float)fill.y) / 255, ((float)fill.k) / 255);
+
+                    float c_pct = ((float)fill.c) * 100.0f / 255.0f;
+                    float m_pct = ((float)fill.m) * 100.0f / 255.0f;
+                    float y_pct = ((float)fill.y) * 100.0f / 255.0f;
+                    float k_pct = ((float)fill.k) * 100.0f / 255.0f;
+
+                    CDR_Color color = cdr_color_cmyk(c_pct / 100.0f, m_pct / 100.0f, y_pct / 100.0f, k_pct / 100.0f);
+
+                    cdr_icc_cmyk_to_rgb(color_ctx->icc,
+                                        c_pct, m_pct, y_pct, k_pct,
+                                        &color.r,
+                                        &color.g,
+                                        &color.b);
 
                     cdr_set_fill(object, &color);
 
@@ -204,7 +242,17 @@ void cdr_builder_style(
             {
 
                 CDR_Context_Outl outl = otlt.outl[i];
-                CDR_Color outline = cdr_color_cmyk(((float)outl.c) / 255, ((float)outl.m) / 255, ((float)outl.y) / 255, ((float)outl.k) / 255);
+
+                float c_pct = (float)outl.c;
+                float m_pct = (float)outl.m;
+                float y_pct = (float)outl.y;
+                float k_pct = (float)outl.k;
+
+                CDR_Color outline = cdr_color_cmyk(c_pct / 100.0f, m_pct / 100.0f, y_pct / 100.0f, k_pct / 100.0f);
+
+                cdr_icc_cmyk_to_rgb(color_ctx->icc,
+                                    c_pct, m_pct, y_pct, k_pct,
+                                    &outline.r, &outline.g, &outline.b);
 
                 cdr_set_stroke(object, &outline, outl.width);
 

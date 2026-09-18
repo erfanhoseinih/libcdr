@@ -660,6 +660,8 @@ typedef struct CDR_Context_Fild
     uint32_t param4;
     uint32_t param5;
 
+    uint32_t mode;
+
     uint8_t c;
     uint8_t m;
     uint8_t y;
