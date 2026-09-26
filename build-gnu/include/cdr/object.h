@@ -11,38 +11,56 @@
 typedef struct CDR_Layer CDR_Layer;
 typedef struct CDR_Font CDR_Font;
 
+
 typedef enum
 {
     CDR_NODE_START = 0x04,
+
     CDR_NODE_START_CLOSE_DIRECT = 0x0C,
+
     CDR_NODE_START_CLOSE_DUPLICATE = 0x0D,
 
-    // 0x1C = شروعِ زیرمسیر که می‌بندد + نوع cusp
-    // (جفتِ cusp برای START_CLOSE_DIRECT — معمولاً شروع یک حفره/counter داخلی)
+    // 0x1C = شروع زیرمسیر + close + cusp
+    // معمولاً شروع یک contour / counter داخلی
     CDR_NODE_START_CLOSE_CUSP = 0x1C,
 
+    // 0x44 = On-Curve Smooth Point
     CDR_NODE_SMOOTH = 0x44,
 
-    // 0x54 = نقطه‌ی on-curve با گوشه‌ی تیز (cusp) اما بدون رکورد handle جدا
-    // یعنی نسخه‌ی فشرده/مستقیم cusp، شبیه یک vertex ساده‌ی چندضلعی
+    // 0x54 = On-Curve Cusp Point بدون handle جدا
     CDR_NODE_CUSP_DIRECT = 0x54,
 
+    // 0x64 = Bezier anchor / segment marker
+    CDR_NODE_BEZIER_ANCHOR = 0x64,
+
+    // 0x48 = Smooth End Point + Close
     CDR_NODE_END_CLOSE_DIRECT = 0x48,
+
+    // 0x49 = Smooth End Point + Close + Duplicate
     CDR_NODE_END_CLOSE_DUPLICATE = 0x49,
 
+    // 0x84 = On-Curve Anchor with Handle Info
     CDR_NODE_ANCHOR_WITH_HANDLE = 0x84,
+
+    // 0x85 = Anchor with Handle Info + Duplicate
     CDR_NODE_ANCHOR_WITH_HANDLE_DUP = 0x85,
 
-    // 0x88 = نقطه‌ی پایانی که مسیر را می‌بندد، از خانواده‌ی anchor/with-handle
-    // (جفتِ END_CLOSE_DIRECT برای خانواده‌ی 0x84 به‌جای خانواده‌ی 0x44)
+    // 0x88 = End Point + Close از خانواده‌ی Anchor
     CDR_NODE_END_CLOSE_ANCHOR = 0x88,
 
+    // 0x94 = On-Curve Cusp Anchor with Handles
     CDR_NODE_CUSP_WITH_HANDLE = 0x94,
 
-    // 0x98 = نقطه‌ی پایانی که مسیر را می‌بندد، از خانواده‌ی cusp/with-handle
+    // 0x98 = End Point + Close از خانواده‌ی Cusp
     CDR_NODE_END_CLOSE_CUSP = 0x98,
 
+    // 0xA4 = Bezier anchor / segment marker
+    CDR_NODE_BEZIER_SEGMENT  = 0xA4,
+
+    // 0xC0 = Off-Curve Bezier Handle
     CDR_NODE_HANDLE = 0xC0,
+
+    // 0xC5 = Off-Curve Bezier Handle + Duplicate
     CDR_NODE_HANDLE_DUP = 0xC5
 
 } CDR_Node_Type;

@@ -599,6 +599,294 @@ int cdr_parse_json_style(CDR_Context *context, CDR_Context_Loda *loda, const uin
     }
 }
 
+int cdr_parse_chunk_flgs(CDR_Context *context, CDR_Context_Flgs *flgs, CDR_Riff_Node *node)
+{
+    uint8_t *ptr = node->data;
+
+    uint8_t locked = ptr[8];
+    uint8_t visible = ptr[9];
+    // for (int i = 0; i < 16; i++)
+    // {
+    //     printf("%d   ", ptr[i]);
+    // }
+    // printf(" \n");
+    // printf("%d   ", visible);
+    // printf(" \n");
+    flgs->visible = visible ? 0 : 1;
+    flgs->locked = locked == 16 ? 1 : 0;
+}
+
+int cdr_parse_chunk_mcfg(CDR_Context *context, CDR_Context_Mcfg *mcfg, CDR_Riff_Node *node)
+{
+
+    uint8_t *ptr = node->data;
+
+    if (context->generation == CDR_FORMAT_GEN_4)
+    {
+        // parsing root chunck
+        mcfg->file_id = cdr_read_uint(ptr + 0, 4);
+        mcfg->size = cdr_read_uint(ptr + 4, 4);
+        mcfg->offset = cdr_read_uint(ptr + 8, 4);
+
+        mcfg->root_size = node->size;
+        mcfg->root_offset = node->offset;
+
+        ptr = context->content_files[mcfg->file_id].raw.data + mcfg->offset;
+
+        mcfg->width = cdr_read_uint(ptr + 12, 4);
+        mcfg->height = cdr_read_uint(ptr + 16, 4);
+    }
+    else
+    {
+
+        mcfg->size = node->size;
+        mcfg->offset = node->offset;
+    }
+
+    if (context->version >= CDR_VER_1300)
+    {
+        mcfg->width = cdr_read_uint(ptr + 12, 4);
+        mcfg->height = cdr_read_uint(ptr + 16, 4);
+    }
+
+    else if (context->version == CDR_VER_600)
+    {
+
+        mcfg->width = cdr_read_uint(ptr + 28, 4);
+        mcfg->height = cdr_read_uint(ptr + 32, 4);
+    }
+    else if (context->version == CDR_VER_700 || context->version == CDR_VER_800)
+    {
+        mcfg->width = cdr_read_uint(ptr + 0, 4);
+        mcfg->height = cdr_read_uint(ptr + 4, 4);
+    }
+
+    else if (context->version == CDR_VER_900 || context->version == CDR_VER_1000 || context->version == CDR_VER_1100 || context->version == CDR_VER_1200)
+    {
+        mcfg->width = cdr_read_uint(ptr + 4, 4);
+        mcfg->height = cdr_read_uint(ptr + 8, 4);
+    }
+
+    else // CDR_VER_500 , CDR_VER_400 , CDR_VER_300 , CDR_VER_200 , CDR_VER_100
+    {
+        mcfg->width = cdr_read_uint(ptr, 2);
+        mcfg->width = cdr_in_to_cm(mcfg->width * 100);
+        mcfg->height = cdr_read_uint(ptr + 2, 2);
+        mcfg->height = cdr_in_to_cm(mcfg->height * 100);
+    }
+}
+
+int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_Node *node)
+{
+    // printf("cdr_parse_chunk_fild\n");
+
+    uint8_t *ptr = node->data;
+
+    if (context->generation == CDR_FORMAT_GEN_4)
+    {
+        // parsing root chunck
+        fild->file_id = cdr_read_uint(ptr + 0, 4);
+        fild->size = cdr_read_uint(ptr + 4, 4);
+        fild->offset = cdr_read_uint(ptr + 8, 4);
+
+        fild->root_size = node->size;
+        fild->root_offset = node->offset;
+
+        ptr = context->content_files[fild->file_id].raw.data + fild->offset;
+    }
+    else
+    {
+
+        fild->size = node->size;
+        fild->offset = node->offset;
+    }
+
+    // printf("fild->size %d fild->offset %d\n", fild->size, fild->offset);
+    int pos = 0;
+    fild->id = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    // printf("fild->id %d\n", fild->id);
+
+    fild->param2 = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    // printf("fild->param2 %d\n", fild->param2);
+    fild->param3 = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    // printf("fild->param3 %d\n", fild->param3);
+
+    fild->mode = cdr_read_uint(ptr + pos, 2);
+    printf(" fild->mode  %d\n", fild->mode);
+
+    pos = 35;
+    if (context->version == CDR_VER_1200 ||
+        context->version == CDR_VER_1100 ||
+        context->version == CDR_VER_1000 ||
+        context->version == CDR_VER_900 ||
+        context->version == CDR_VER_800 ||
+        context->version == CDR_VER_700 ||
+        context->version == CDR_VER_600 ||
+        context->version == CDR_VER_500)
+        pos = 16;
+
+    fild->c = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fild->c %d\n", fild->c);
+    fild->m = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fild->m %d\n", fild->m);
+    fild->y = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fild->y %d\n", fild->y);
+    fild->k = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fild->k %f\n", ((float)fild->k / 255.0) * 100);
+
+    return 0;
+}
+
+int cdr_parse_chunk_fill(CDR_Context *context, CDR_Context_Fill *fill, CDR_Riff_Node *node)
+{
+    // printf("cdr_parse_chunk_fild\n");
+
+    uint8_t *ptr = node->data;
+
+    if (context->generation == CDR_FORMAT_GEN_4)
+    {
+        // parsing root chunck
+        fill->file_id = cdr_read_uint(ptr + 0, 4);
+        fill->size = cdr_read_uint(ptr + 4, 4);
+        fill->offset = cdr_read_uint(ptr + 8, 4);
+
+        fill->root_size = node->size;
+        fill->root_offset = node->offset;
+
+        ptr = context->content_files[fill->file_id].raw.data + fill->offset;
+    }
+    else
+    {
+
+        fill->size = node->size;
+        fill->offset = node->offset;
+    }
+
+    // printf("fill->size %d fill->offset %d\n", fill->size, fill->offset);
+    int pos = 0;
+    fill->id = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    //   printf("fill->id %d\n", fill->id);
+
+    fill->param2 = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    // printf("fill->param2 %d\n", fill->param2);
+    fill->param3 = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    // printf("fill->param3 %d\n", fill->param3);
+
+    pos = 35;
+    if (context->version == CDR_VER_1200 ||
+        context->version == CDR_VER_1100 ||
+        context->version == CDR_VER_1000 ||
+        context->version == CDR_VER_900 ||
+        context->version == CDR_VER_800 ||
+        context->version == CDR_VER_700 ||
+        context->version == CDR_VER_600 ||
+        context->version == CDR_VER_500)
+        pos = 16;
+
+    fill->c = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fill->c %d\n", fill->c);
+    fill->m = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fill->m %d\n", fill->m);
+    fill->y = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fill->y %d\n", fill->y);
+    fill->k = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("fill->k %f\n", ((float)fill->k / 255.0) * 100);
+
+    return 0;
+}
+
+int cdr_parse_chunk_outl(CDR_Context *context, CDR_Context_Outl *outl, CDR_Riff_Node *node)
+{
+    uint8_t *ptr = node->data;
+
+    if (context->generation == CDR_FORMAT_GEN_4)
+    {
+        // parsing root chunck
+        outl->file_id = cdr_read_uint(ptr + 0, 4);
+        outl->size = cdr_read_uint(ptr + 4, 4);
+        outl->offset = cdr_read_uint(ptr + 8, 4);
+
+        outl->root_size = node->size;
+        outl->root_offset = node->offset;
+
+        ptr = context->content_files[outl->file_id].raw.data + outl->offset;
+    }
+    else
+    {
+
+        outl->size = node->size;
+        outl->offset = node->offset;
+    }
+
+    if (context->generation == CDR_FORMAT_GEN_3)
+    {
+    }
+
+    int pos = 0;
+    outl->id = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    // printf("outl->id %d\n", outl->id);
+
+    outl->param2 = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    //  printf("outl->param2 %d\n", outl->param2);
+    outl->param3 = cdr_read_uint(ptr + pos, 4);
+    pos += 4;
+    // printf("outl->param3 %d\n", outl->param3);
+
+    pos = 37;
+    if (context->version == CDR_VER_1200 ||
+        context->version == CDR_VER_1100 ||
+        context->version == CDR_VER_1000 ||
+        context->version == CDR_VER_900 ||
+        context->version == CDR_VER_800 ||
+        context->version == CDR_VER_700 ||
+        context->version == CDR_VER_600 ||
+        context->version == CDR_VER_500)
+        pos = 84;
+
+    outl->c = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    //  printf("outl->c %d\n", outl->c);
+    outl->m = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    //  printf("outl->m %d\n", outl->m);
+    outl->y = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    //  printf("outl->y %d\n", outl->y);
+    outl->k = cdr_read_uint(ptr + pos, 1);
+    pos += 1;
+    // printf("outl->k %d\n", outl->k);
+
+    pos = 81;
+    if (context->version == CDR_VER_1200 ||
+        context->version == CDR_VER_1100 ||
+        context->version == CDR_VER_1000 ||
+        context->version == CDR_VER_900 ||
+        context->version == CDR_VER_800 ||
+        context->version == CDR_VER_700 ||
+        context->version == CDR_VER_600 ||
+        context->version == CDR_VER_500)
+        pos = 12;
+
+    outl->width = cdr_read_int(ptr + pos, 4);
+    // printf(" outl->width  %d\n", outl->width);
+}
+
 int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_Node *node)
 {
 
@@ -1297,292 +1585,4 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
     context->state->current_shape_type = loda->shape_type;
 
     return 0;
-}
-
-int cdr_parse_chunk_flgs(CDR_Context *context, CDR_Context_Flgs *flgs, CDR_Riff_Node *node)
-{
-    uint8_t *ptr = node->data;
-
-    uint8_t locked = ptr[8];
-    uint8_t visible = ptr[9];
-    // for (int i = 0; i < 16; i++)
-    // {
-    //     printf("%d   ", ptr[i]);
-    // }
-    // printf(" \n");
-    // printf("%d   ", visible);
-    // printf(" \n");
-    flgs->visible = visible ? 0 : 1;
-    flgs->locked = locked == 16 ? 1 : 0;
-}
-
-int cdr_parse_chunk_mcfg(CDR_Context *context, CDR_Context_Mcfg *mcfg, CDR_Riff_Node *node)
-{
-
-    uint8_t *ptr = node->data;
-
-    if (context->generation == CDR_FORMAT_GEN_4)
-    {
-        // parsing root chunck
-        mcfg->file_id = cdr_read_uint(ptr + 0, 4);
-        mcfg->size = cdr_read_uint(ptr + 4, 4);
-        mcfg->offset = cdr_read_uint(ptr + 8, 4);
-
-        mcfg->root_size = node->size;
-        mcfg->root_offset = node->offset;
-
-        ptr = context->content_files[mcfg->file_id].raw.data + mcfg->offset;
-
-        mcfg->width = cdr_read_uint(ptr + 12, 4);
-        mcfg->height = cdr_read_uint(ptr + 16, 4);
-    }
-    else
-    {
-
-        mcfg->size = node->size;
-        mcfg->offset = node->offset;
-    }
-
-    if (context->version >= CDR_VER_1300)
-    {
-        mcfg->width = cdr_read_uint(ptr + 12, 4);
-        mcfg->height = cdr_read_uint(ptr + 16, 4);
-    }
-
-    else if (context->version == CDR_VER_600)
-    {
-
-        mcfg->width = cdr_read_uint(ptr + 28, 4);
-        mcfg->height = cdr_read_uint(ptr + 32, 4);
-    }
-    else if (context->version == CDR_VER_700 || context->version == CDR_VER_800)
-    {
-        mcfg->width = cdr_read_uint(ptr + 0, 4);
-        mcfg->height = cdr_read_uint(ptr + 4, 4);
-    }
-
-    else if (context->version == CDR_VER_900 || context->version == CDR_VER_1000 || context->version == CDR_VER_1100 || context->version == CDR_VER_1200)
-    {
-        mcfg->width = cdr_read_uint(ptr + 4, 4);
-        mcfg->height = cdr_read_uint(ptr + 8, 4);
-    }
-
-    else // CDR_VER_500 , CDR_VER_400 , CDR_VER_300 , CDR_VER_200 , CDR_VER_100
-    {
-        mcfg->width = cdr_read_uint(ptr, 2);
-        mcfg->width = cdr_in_to_cm(mcfg->width * 100);
-        mcfg->height = cdr_read_uint(ptr + 2, 2);
-        mcfg->height = cdr_in_to_cm(mcfg->height * 100);
-    }
-}
-
-int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_Node *node)
-{
-    // printf("cdr_parse_chunk_fild\n");
-
-    uint8_t *ptr = node->data;
-
-    if (context->generation == CDR_FORMAT_GEN_4)
-    {
-        // parsing root chunck
-        fild->file_id = cdr_read_uint(ptr + 0, 4);
-        fild->size = cdr_read_uint(ptr + 4, 4);
-        fild->offset = cdr_read_uint(ptr + 8, 4);
-
-        fild->root_size = node->size;
-        fild->root_offset = node->offset;
-
-        ptr = context->content_files[fild->file_id].raw.data + fild->offset;
-    }
-    else
-    {
-
-        fild->size = node->size;
-        fild->offset = node->offset;
-    }
-
-    // printf("fild->size %d fild->offset %d\n", fild->size, fild->offset);
-    int pos = 0;
-    fild->id = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    // printf("fild->id %d\n", fild->id);
-
-    fild->param2 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    // printf("fild->param2 %d\n", fild->param2);
-    fild->param3 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    // printf("fild->param3 %d\n", fild->param3);
-
-    fild->mode = cdr_read_uint(ptr + pos, 2);
-     printf(" fild->mode  %d\n", fild->mode );
-
-    pos = 35;
-    if (context->version == CDR_VER_1200 ||
-        context->version == CDR_VER_1100 ||
-        context->version == CDR_VER_1000 ||
-        context->version == CDR_VER_900 ||
-        context->version == CDR_VER_800 ||
-        context->version == CDR_VER_700 ||
-        context->version == CDR_VER_600 ||
-        context->version == CDR_VER_500)
-        pos = 16;
-
-    fild->c = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->c %d\n", fild->c);
-    fild->m = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->m %d\n", fild->m);
-    fild->y = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->y %d\n", fild->y);
-    fild->k = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->k %f\n", ((float)fild->k / 255.0) * 100);
-
-    return 0;
-}
-
-int cdr_parse_chunk_fill(CDR_Context *context, CDR_Context_Fill *fill, CDR_Riff_Node *node)
-{
-    // printf("cdr_parse_chunk_fild\n");
-
-    uint8_t *ptr = node->data;
-
-    if (context->generation == CDR_FORMAT_GEN_4)
-    {
-        // parsing root chunck
-        fill->file_id = cdr_read_uint(ptr + 0, 4);
-        fill->size = cdr_read_uint(ptr + 4, 4);
-        fill->offset = cdr_read_uint(ptr + 8, 4);
-
-        fill->root_size = node->size;
-        fill->root_offset = node->offset;
-
-        ptr = context->content_files[fill->file_id].raw.data + fill->offset;
-    }
-    else
-    {
-
-        fill->size = node->size;
-        fill->offset = node->offset;
-    }
-
-    // printf("fill->size %d fill->offset %d\n", fill->size, fill->offset);
-    int pos = 0;
-    fill->id = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    //   printf("fill->id %d\n", fill->id);
-
-    fill->param2 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    // printf("fill->param2 %d\n", fill->param2);
-    fill->param3 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    // printf("fill->param3 %d\n", fill->param3);
-
-    pos = 35;
-    if (context->version == CDR_VER_1200 ||
-        context->version == CDR_VER_1100 ||
-        context->version == CDR_VER_1000 ||
-        context->version == CDR_VER_900 ||
-        context->version == CDR_VER_800 ||
-        context->version == CDR_VER_700 ||
-        context->version == CDR_VER_600 ||
-        context->version == CDR_VER_500)
-        pos = 16;
-
-    fill->c = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fill->c %d\n", fill->c);
-    fill->m = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fill->m %d\n", fill->m);
-    fill->y = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fill->y %d\n", fill->y);
-    fill->k = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fill->k %f\n", ((float)fill->k / 255.0) * 100);
-
-    return 0;
-}
-
-int cdr_parse_chunk_outl(CDR_Context *context, CDR_Context_Outl *outl, CDR_Riff_Node *node)
-{
-    uint8_t *ptr = node->data;
-
-    if (context->generation == CDR_FORMAT_GEN_4)
-    {
-        // parsing root chunck
-        outl->file_id = cdr_read_uint(ptr + 0, 4);
-        outl->size = cdr_read_uint(ptr + 4, 4);
-        outl->offset = cdr_read_uint(ptr + 8, 4);
-
-        outl->root_size = node->size;
-        outl->root_offset = node->offset;
-
-        ptr = context->content_files[outl->file_id].raw.data + outl->offset;
-    }
-    else
-    {
-
-        outl->size = node->size;
-        outl->offset = node->offset;
-    }
-
-    if (context->generation == CDR_FORMAT_GEN_3)
-    {
-    }
-
-    int pos = 0;
-    outl->id = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    // printf("outl->id %d\n", outl->id);
-
-    outl->param2 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    //  printf("outl->param2 %d\n", outl->param2);
-    outl->param3 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
-    // printf("outl->param3 %d\n", outl->param3);
-
-    pos = 37;
-    if (context->version == CDR_VER_1200 ||
-        context->version == CDR_VER_1100 ||
-        context->version == CDR_VER_1000 ||
-        context->version == CDR_VER_900 ||
-        context->version == CDR_VER_800 ||
-        context->version == CDR_VER_700 ||
-        context->version == CDR_VER_600 ||
-        context->version == CDR_VER_500)
-        pos = 84;
-
-    outl->c = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    //  printf("outl->c %d\n", outl->c);
-    outl->m = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    //  printf("outl->m %d\n", outl->m);
-    outl->y = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    //  printf("outl->y %d\n", outl->y);
-    outl->k = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("outl->k %d\n", outl->k);
-
-    pos = 81;
-    if (context->version == CDR_VER_1200 ||
-        context->version == CDR_VER_1100 ||
-        context->version == CDR_VER_1000 ||
-        context->version == CDR_VER_900 ||
-        context->version == CDR_VER_800 ||
-        context->version == CDR_VER_700 ||
-        context->version == CDR_VER_600 ||
-        context->version == CDR_VER_500)
-        pos = 12;
-
-    outl->width = cdr_read_int(ptr + pos, 4);
-    // printf(" outl->width  %d\n", outl->width);
 }

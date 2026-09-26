@@ -11,19 +11,6 @@
  * ============================================================
  * SVG PATH MODE
  * ============================================================
- *
- * 0 = Absolute
- * 1 = Relative
- *
- * Absolute:
- *     M 100 100
- *     C 120 100 130 120 150 150
- *
- * Relative:
- *     m 100 100
- *     c 20 0 30 20 50 50
- *
- * ============================================================
  */
 
 #define SVG_USE_RELATIVE_PATH 0
@@ -35,11 +22,11 @@ static void svg_curve_transform_point(
     double *out_x,
     double *out_y)
 {
-    double a = obj->transform.m[0];
-    double b = obj->transform.m[1];
+    double a  = obj->transform.m[0];
+    double b  = obj->transform.m[1];
     double cc = obj->transform.m[2];
-    double d = obj->transform.m[3];
-    double e = obj->transform.m[4];
+    double d  = obj->transform.m[3];
+    double e  = obj->transform.m[4];
     double ff = obj->transform.m[5];
 
     double ox = g_page_w / 2.0;
@@ -73,6 +60,62 @@ static bool cdr_node_is_close_duplicate(CDR_Node_Type type)
            type == CDR_NODE_ANCHOR_WITH_HANDLE_DUP;
 }
 
+/*
+ * ============================================================
+ * WRITE CUBIC BEZIER
+ * ============================================================
+ */
+
+static void svg_write_cubic(
+    FILE *f,
+    double x1,
+    double y1,
+    double x2,
+    double y2,
+    double x3,
+    double y3,
+    double *current_x,
+    double *current_y)
+{
+#if SVG_USE_RELATIVE_PATH
+
+    double dx1 = x1 - *current_x;
+    double dy1 = y1 - *current_y;
+
+    double dx2 = x2 - *current_x;
+    double dy2 = y2 - *current_y;
+
+    double dx3 = x3 - *current_x;
+    double dy3 = y3 - *current_y;
+
+    fprintf(
+        f,
+        "c %.4f %.4f %.4f %.4f %.4f %.4f ",
+        dx1, dy1,
+        dx2, dy2,
+        dx3, dy3);
+
+#else
+
+    fprintf(
+        f,
+        "C %.4f %.4f %.4f %.4f %.4f %.4f ",
+        x1, y1,
+        x2, y2,
+        x3, y3);
+
+#endif
+
+    *current_x = x3;
+    *current_y = y3;
+}
+
+/*
+ * ============================================================
+ * SVG PATH
+ * ============================================================
+ */
+
 void svg_write_path(FILE *f, CDR_Object *obj)
 {
     CDR_Curve *c = &obj->data.curve;
@@ -81,17 +124,17 @@ void svg_write_path(FILE *f, CDR_Object *obj)
 
     bool in_subpath = false;
 
-    /*
-     * Current SVG point.
-     *
-     * این نقطه بعد از هر M / C / L به‌روزرسانی می‌شود.
-     * برای Relative Path لازم است.
-     */
     double current_x = 0.0;
     double current_y = 0.0;
 
     for (int i = 0; i < c->node_count;)
     {
+        /*
+         * ====================================================
+         * IGNORE CLOSE DUPLICATES
+         * ====================================================
+         */
+
         bool at_subpath_end =
             (i == c->node_count - 1) ||
             (cdr_node_is_subpath_start(
@@ -110,11 +153,9 @@ void svg_write_path(FILE *f, CDR_Object *obj)
          * ====================================================
          */
 
-        if (cdr_node_is_subpath_start(c->nodes[i].type))
+        if (cdr_node_is_subpath_start(
+                c->nodes[i].type))
         {
-            if (in_subpath)
-                fprintf(f, "Z ");
-
             double x, y;
 
             svg_curve_transform_point(
@@ -124,40 +165,11 @@ void svg_write_path(FILE *f, CDR_Object *obj)
                 &x,
                 &y);
 
-#if SVG_USE_RELATIVE_PATH
-
-            /*
-             * شروع subpath همیشه بهتر است با m نوشته شود.
-             *
-             * برای اولین M:
-             *     m x y
-             *
-             * برای subpath بعدی:
-             *     m dx dy
-             *
-             * اما چون بعد از Z، current point عملاً به
-             * نقطه شروع subpath برمی‌گردد، برای سادگی
-             * اینجا از absolute M استفاده می‌کنیم.
-             *
-             * اگر بخواهیم کاملاً relative باشد، می‌توانیم
-             * این قسمت را هم relative کنیم.
-             */
-
             fprintf(
                 f,
                 "M %.4f %.4f ",
                 x,
                 y);
-
-#else
-
-            fprintf(
-                f,
-                "M %.4f %.4f ",
-                x,
-                y);
-
-#endif
 
             current_x = x;
             current_y = y;
@@ -170,8 +182,185 @@ void svg_write_path(FILE *f, CDR_Object *obj)
 
         /*
          * ====================================================
-         * BÉZIER CUBIC
+         * BEZIER ANCHOR
          * ====================================================
+         *
+         * Pattern:
+         *
+         *   BEZIER_ANCHOR
+         *   HANDLE
+         *   HANDLE
+         *   BEZIER_SEGMENT
+         *
+         * In the current CDR samples, the anchor itself
+         * represents the beginning of a Bezier section.
+         *
+         * The following two handles are collected and the
+         * following BEZIER_SEGMENT marks the transition.
+         */
+
+        if (c->nodes[i].type == CDR_NODE_BEZIER_ANCHOR)
+        {
+            /*
+             * The anchor is an on-curve point.
+             */
+            double anchor_x;
+            double anchor_y;
+
+            svg_curve_transform_point(
+                obj,
+                c->nodes[i].x,
+                c->nodes[i].y,
+                &anchor_x,
+                &anchor_y);
+
+            /*
+             * If we have two handles after the anchor,
+             * keep them as the control pair.
+             */
+            if (i + 2 < c->node_count &&
+                cdr_node_is_handle(c->nodes[i + 1].type) &&
+                cdr_node_is_handle(c->nodes[i + 2].type))
+            {
+                /*
+                 * For now the anchor is the current on-curve
+                 * point and the two handles describe the next
+                 * cubic section.
+                 *
+                 * We do not emit a cubic yet because the
+                 * endpoint is represented by the following
+                 * BEZIER_SEGMENT / following geometry node.
+                 */
+
+                i++;
+
+                continue;
+            }
+
+            /*
+             * No handle pair:
+             * treat anchor as an ordinary on-curve point.
+             */
+            fprintf(
+                f,
+                "L %.4f %.4f ",
+                anchor_x,
+                anchor_y);
+
+            current_x = anchor_x;
+            current_y = anchor_y;
+
+            i++;
+            continue;
+        }
+
+        /*
+         * ====================================================
+         * BEZIER SEGMENT
+         * ====================================================
+         *
+         * Pattern observed:
+         *
+         *   HANDLE
+         *   HANDLE
+         *   BEZIER_SEGMENT
+         *   HANDLE
+         *   HANDLE
+         *   BEZIER_SEGMENT
+         *
+         * We need the two previous handles and the current
+         * segment marker to determine the cubic transition.
+         */
+
+        if (c->nodes[i].type == CDR_NODE_BEZIER_SEGMENT)
+        {
+            /*
+             * Current segment marker itself contains a point.
+             *
+             * In the observed CDR data this point is associated
+             * with the Bezier segment.
+             */
+            double x3, y3;
+
+            svg_curve_transform_point(
+                obj,
+                c->nodes[i].x,
+                c->nodes[i].y,
+                &x3,
+                &y3);
+
+            /*
+             * Look backwards for the two handles.
+             */
+            if (i >= 2 &&
+                cdr_node_is_handle(c->nodes[i - 2].type) &&
+                cdr_node_is_handle(c->nodes[i - 1].type))
+            {
+                double x1, y1;
+                double x2, y2;
+
+                svg_curve_transform_point(
+                    obj,
+                    c->nodes[i - 2].x,
+                    c->nodes[i - 2].y,
+                    &x1,
+                    &y1);
+
+                svg_curve_transform_point(
+                    obj,
+                    c->nodes[i - 1].x,
+                    c->nodes[i - 1].y,
+                    &x2,
+                    &y2);
+
+                /*
+                 * Emit cubic.
+                 *
+                 * IMPORTANT:
+                 *
+                 * current_x/current_y is the starting point.
+                 *
+                 * handle #1 = control point 1
+                 * handle #2 = control point 2
+                 * segment      = endpoint
+                 */
+                svg_write_cubic(
+                    f,
+                    x1,
+                    y1,
+                    x2,
+                    y2,
+                    x3,
+                    y3,
+                    &current_x,
+                    &current_y);
+
+                i++;
+                continue;
+            }
+
+            /*
+             * No handle pair.
+             */
+            fprintf(
+                f,
+                "L %.4f %.4f ",
+                x3,
+                y3);
+
+            current_x = x3;
+            current_y = y3;
+
+            i++;
+            continue;
+        }
+
+        /*
+         * ====================================================
+         * STANDARD HANDLE HANDLE END
+         * ====================================================
+         *
+         * Existing generic cubic support.
          *
          * HANDLE
          * HANDLE
@@ -179,7 +368,8 @@ void svg_write_path(FILE *f, CDR_Object *obj)
          */
 
         if (i + 2 < c->node_count &&
-            cdr_node_is_handle(c->nodes[i].type))
+            cdr_node_is_handle(c->nodes[i].type) &&
+            cdr_node_is_handle(c->nodes[i + 1].type))
         {
             CDR_Node *h1 = &c->nodes[i];
             CDR_Node *h2 = &c->nodes[i + 1];
@@ -210,65 +400,30 @@ void svg_write_path(FILE *f, CDR_Object *obj)
                 &x3,
                 &y3);
 
-#if SVG_USE_RELATIVE_PATH
-
-            /*
-             * Relative Bézier
-             *
-             * SVG:
-             *
-             * c dx1 dy1
-             *   dx2 dy2
-             *   dx3 dy3
-             */
-
-            double dx1 = x1 - current_x;
-            double dy1 = y1 - current_y;
-
-            double dx2 = x2 - current_x;
-            double dy2 = y2 - current_y;
-
-            double dx3 = x3 - current_x;
-            double dy3 = y3 - current_y;
-
-            fprintf(
+            svg_write_cubic(
                 f,
-                "c %.4f %.4f %.4f %.4f %.4f %.4f ",
-                dx1, dy1,
-                dx2, dy2,
-                dx3, dy3);
-
-#else
-
-            /*
-             * Absolute Bézier
-             */
-
-            fprintf(
-                f,
-                "C %.4f %.4f %.4f %.4f %.4f %.4f ",
-                x1, y1,
-                x2, y2,
-                x3, y3);
-
-#endif
-
-            /*
-             * بعد از C/c نقطه فعلی endpoint است.
-             */
-            current_x = x3;
-            current_y = y3;
+                x1,
+                y1,
+                x2,
+                y2,
+                x3,
+                y3,
+                &current_x,
+                &current_y);
 
             i += 3;
+            continue;
         }
-        else
-        {
-            /*
-             * =================================================
-             * LINE
-             * =================================================
-             */
 
+        /*
+         * ====================================================
+         * ANCHOR WITH HANDLE
+         * ====================================================
+         */
+
+        if (c->nodes[i].type ==
+            CDR_NODE_ANCHOR_WITH_HANDLE)
+        {
             double x, y;
 
             svg_curve_transform_point(
@@ -278,46 +433,69 @@ void svg_write_path(FILE *f, CDR_Object *obj)
                 &x,
                 &y);
 
-#if SVG_USE_RELATIVE_PATH
-
-            double dx = x - current_x;
-            double dy = y - current_y;
-
-            fprintf(
-                f,
-                "l %.4f %.4f ",
-                dx,
-                dy);
-
-#else
-
+            /*
+             * The anchor is an on-curve point.
+             */
             fprintf(
                 f,
                 "L %.4f %.4f ",
                 x,
                 y);
 
-#endif
-
             current_x = x;
             current_y = y;
 
             i++;
+            continue;
         }
+
+        /*
+         * ====================================================
+         * LINE / SMOOTH / OTHER ON-CURVE NODE
+         * ====================================================
+         */
+
+        double x, y;
+
+        svg_curve_transform_point(
+            obj,
+            c->nodes[i].x,
+            c->nodes[i].y,
+            &x,
+            &y);
+
+#if SVG_USE_RELATIVE_PATH
+
+        double dx = x - current_x;
+        double dy = y - current_y;
+
+        fprintf(
+            f,
+            "l %.4f %.4f ",
+            dx,
+            dy);
+
+#else
+
+        fprintf(
+            f,
+            "L %.4f %.4f ",
+            x,
+            y);
+
+#endif
+
+        current_x = x;
+        current_y = y;
+
+        i++;
     }
 
     /*
      * ========================================================
-     * CLOSE
+     * NO AUTOMATIC CLOSE
      * ========================================================
-     *
-     * Z و z از نظر SVG هیچ تفاوتی ندارند.
-     *
-     * برای consistency همان Z را نگه می‌داریم.
      */
-
-    if (in_subpath)
-        fprintf(f, "Z");
 
     fprintf(f, "\" ");
 

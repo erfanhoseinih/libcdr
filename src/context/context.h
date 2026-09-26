@@ -69,7 +69,8 @@ typedef enum
     CDR_LODA_BITMAP = 5,
     CDR_LODA_TABLE = 6,
     CDR_LODA_POLYGON = 20,
-    CDR_LODA_COMMON_SHAPE = 37
+    CDR_LODA_COMMON_SHAPE = 37,
+    CDR_LODA_B_SPLINE = 38
 
 } CDR_Context_Shape_Type;
 
@@ -159,6 +160,12 @@ typedef enum
 
     // 0x0D = On-Curve Start + Close Flag + Duplicate First Point
     CDR_CONTEXT_NODE_START_CLOSE_DUPLICATE = 0x0D,
+
+    // 0x64 = Anchor/segment marker associated with Bezier handles
+    CDR_CONTEXT_NODE_BEZIER_ANCHOR = 0x64,
+
+    // 0xA4 = Anchor/segment marker associated with Bezier handles
+    CDR_CONTEXT_NODE_BEZIER_ANCHOR_END = 0xA4,
 
     // 0x44 = On-Curve Smooth Point
     CDR_CONTEXT_NODE_SMOOTH = 0x44,
@@ -1037,7 +1044,7 @@ CDR_Context_Outl *cdr_init_context_outl(void);
 CDR_Context_Outl *cdr_realloc_context_outl(CDR_Context_Outl *outl, size_t old_count, size_t count);
 
 CDR_Context_Fill *cdr_realloc_context_fill(CDR_Context_Fill *fill, size_t old_count, size_t count);
- 
+
 CDR_Context_Fill *cdr_init_context_fill(void);
 
 #endif /* CDR_CONTEXT_H */

@@ -62,6 +62,7 @@ static const uint8_t CDR_LIST_CLO[4] = {'c', 'l', 'o', ' '};
 static const uint8_t CDR_LIST_BMKT[4] = {'b', 'm', 'k', 't'};
 static const uint8_t CDR_LIST_BMPT[4] = {'b', 'm', 'p', 't'};
 static const uint8_t CDR_LIST_BPFT[4] = {'b', 'p', 'f', 't'};
+static const uint8_t CDR_LIST_NPPS[4] = {'n', 'p', 'p', 's'};
 
 /* =========================================================
    INTERNAL / DATA CHUNKS
@@ -98,8 +99,9 @@ static const uint8_t CDR_CHUNK_CLOO[4] = {'c', 'l', 'o', 'o'};
 static const uint8_t CDR_CHUNK_BMRK[4] = {'b', 'm', 'r', 'k'};
 static const uint8_t CDR_CHUNK_BMP[4] = {'b', 'm', 'p', ' '};
 static const uint8_t CDR_CHUNK_BMPF[4] = {'b', 'm', 'p', 'f'};
+static const uint8_t CDR_CHUNK_PPID[4] = {'p', 'p', 'i', 'd'};
+static const uint8_t CDR_CHUNK_PPDT[4] = {'p', 'p', 'd', 't'};
 
- 
 /* =========================================================
    STYLE / FILTER CHUNKS
    ========================================================= */
@@ -249,8 +251,13 @@ typedef enum
    CDR_TOKEN_OUTL,
    CDR_TOKEN_OSFP,
 
-   CDR_TOKEN_BPFT, 
-CDR_TOKEN_BMPF
+   CDR_TOKEN_BPFT,
+   CDR_TOKEN_BMPF,
+
+   CDR_TOKEN_NPPS,
+
+   CDR_TOKEN_PPID,
+   CDR_TOKEN_PPDT
 } CDR_TokenType;
 
 CDR_TokenType cdr_get_chunk_token(const uint8_t id[4]);
