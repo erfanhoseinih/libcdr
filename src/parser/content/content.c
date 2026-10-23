@@ -326,14 +326,12 @@ int cdr_parse_content(CDR_Context *context)
     // decode riff file gen1
     if (context->generation == CDR_FORMAT_GEN_1)
     {
-
         context->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(context->riff, context->raw);
     }
     // decode riff file gen2
     if (context->generation == CDR_FORMAT_GEN_2)
     {
-
         context->riff = calloc(1, sizeof(CDR_Riff));
         cdr_riff_decode(context->riff, context->raw);
     }

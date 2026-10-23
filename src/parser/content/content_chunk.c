@@ -678,7 +678,7 @@ int cdr_parse_chunk_mcfg(CDR_Context *context, CDR_Context_Mcfg *mcfg, CDR_Riff_
 
 int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_Node *node)
 {
-    // printf("cdr_parse_chunk_fild\n");
+    printf("cdr_parse_chunk_fild\n");
 
     uint8_t *ptr = node->data;
 
@@ -715,7 +715,19 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
     // printf("fild->param3 %d\n", fild->param3);
 
     fild->mode = cdr_read_uint(ptr + pos, 2);
-    printf(" fild->mode  %d\n", fild->mode);
+    printf(" fild->mode  %d\n", fild->mode); // no fill = 0 , uniform fill = 1 ,
+    //  gradiant fill = 2 , pattern fill = 10 , bitmap fill = 9 ,
+    // 2color - fill = 8 , texture fill = 11 , archimedes = 6
+
+    if (fild->mode == 1)
+    {
+        pos = 27;
+        fild->palette_id = cdr_read_uint(ptr + pos, 2);
+        printf("fild->palette_id %d\n", fild->palette_id); 
+        //  normal color = 17
+        // pantone ... CV = 1 , pantone  color  = 25 , 165, 5
+
+    }
 
     pos = 35;
     if (context->version == CDR_VER_1200 ||
@@ -728,19 +740,38 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
         context->version == CDR_VER_500)
         pos = 16;
 
-    fild->c = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->c %d\n", fild->c);
-    fild->m = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->m %d\n", fild->m);
-    fild->y = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->y %d\n", fild->y);
-    fild->k = cdr_read_uint(ptr + pos, 1);
-    pos += 1;
-    // printf("fild->k %f\n", ((float)fild->k / 255.0) * 100);
+    // we have 2 mode in fill option  color , pantone
 
+    if (fild->mode == 1 && ( fild->palette_id == 17 ||  fild->palette_id == 3) ) // normal color
+    {
+        fild->c = cdr_read_uint(ptr + pos, 1);
+        pos += 1;
+        printf("fild->c %f\n", ((float)fild->c / 255.0) * 100);
+        fild->m = cdr_read_uint(ptr + pos, 1);
+        pos += 1;
+        printf("fild->m %f\n", ((float)fild->m / 255.0) * 100);
+        fild->y = cdr_read_uint(ptr + pos, 1);
+        pos += 1;
+        printf("fild->y %f\n", ((float)fild->y / 255.0) * 100);
+        fild->k = cdr_read_uint(ptr + pos, 1);
+        pos += 1;
+        printf("fild->k %f\n", ((float)fild->k / 255.0) * 100);
+    }
+    else if (fild->mode == 1 && fild->palette_id != 17) // pantone color
+    {
+
+        
+
+        fild->palette_color_id = cdr_read_uint(ptr + pos, 1);
+        pos += 1;
+        printf("fild->palette_color_id %d\n", fild->palette_color_id);
+        fild->palette_color_id2 = cdr_read_uint(ptr + pos, 1);
+        pos += 1;
+        printf("fild->palette_color_id2 %d\n", fild->palette_color_id2);
+        fild->palette_color_tint = cdr_read_uint(ptr + pos, 1);
+        pos += 1;
+        printf("fild->palette_color_tint %d\n", fild->palette_color_tint);
+    }
     return 0;
 }
 

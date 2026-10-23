@@ -669,6 +669,14 @@ typedef struct CDR_Context_Fild
 
     uint32_t mode;
 
+ 
+    uint32_t palette_id;
+    uint32_t palette_color_id;
+    uint32_t palette_color_id2;
+    uint32_t palette_color_tint;
+    uint8_t  palette_guid[16];
+    int      palette_has_guid;
+
     uint8_t c;
     uint8_t m;
     uint8_t y;
