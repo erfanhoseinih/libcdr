@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+        <rdf:Description rdf:about="" xmlns="http://namespace.corel.com/Cdr/metadata">
+            <FontsUsed>
+                <rdf:Bag>
+                    <rdf:li>Arial</rdf:li>
+                    <rdf:li>MS Gothic</rdf:li>
+                </rdf:Bag>
+            </FontsUsed>
+            <CoreVersion>1600</CoreVersion>
+            <Keywords />
+            <Notes />
+            <Author>erfan</Author>
+            <Subject />
+            <Copyright />
+            <Revision>8</Revision>
+            <LastAuthor>erfan</LastAuthor>
+            <Sided />
+            <Folds />
+            <Type />
+            <Industry />
+            <ProductId>0</ProductId>
+            <ProductName>CorelDRAW X7</ProductName>
+            <AppVersion>1700</AppVersion>
+            <BuildNumber>491</BuildNumber>
+            <Platform>0</Platform>
+            <Locale>1033</Locale>
+            <RiffCompressionRatio>0</RiffCompressionRatio>
+            <EmbeddedOleObjects>0</EmbeddedOleObjects>
+            <FontsEmbedded>0</FontsEmbedded>
+            <Language>1033</Language>
+            <DocID>a9e1e0d1-0c69-42ca-b2a8-8f02f2e66233</DocID>
+            <NumPages>1</NumPages>
+            <NumLayers>1</NumLayers>
+            <PageWidth>2000000</PageWidth>
+            <PageHeight>2000000</PageHeight>
+            <PageDimensions>20 x 20 cm</PageDimensions>
+            <PageSizeName />
+            <PageOrientation>1</PageOrientation>
+            <ResolutionX>300</ResolutionX>
+            <ResolutionY>300</ResolutionY>
+            <Effects>
+                <Perspective>0</Perspective>
+                <Envelope>0</Envelope>
+                <DropShadow>0</DropShadow>
+                <Blend>0</Blend>
+                <Extrude>0</Extrude>
+                <Bevel>0</Bevel>
+                <Contour>0</Contour>
+                <PowerClip>0</PowerClip>
+                <Clone>0</Clone>
+                <Lens>0</Lens>
+                <Transparency>0</Transparency>
+                <Distortion>0</Distortion>
+            </Effects>
+            <Objects>
+                <Total>15</Total>
+                <Group>0</Group>
+                <Curve>5</Curve>
+                <Rect>0</Rect>
+                <Bitmap>1</Bitmap>
+                <Ellipse>1</Ellipse>
+                <MeshFill>0</MeshFill>
+                <Polygon>6</Polygon>
+                <OLE>
+                    <Linked>0</Linked>
+                    <Embedded>0</Embedded>
+                </OLE>
+                <Guideline>0</Guideline>
+                <Symbol>
+                    <Definitions>0</Definitions>
+                    <Instances>0</Instances>
+                </Symbol>
+                <Text>2</Text>
+            </Objects>
+            <CurveInfo>
+                <Subpaths>17</Subpaths>
+                <Nodes>429</Nodes>
+                <MaxNodes>313</MaxNodes>
+            </CurveInfo>
+            <BitmapInfo>
+                <Types>
+                    <rdf:Bag>
+                        <rdf:li>3</rdf:li>
+                    </rdf:Bag>
+                </Types>
+                <LinkPaths>
+                    <rdf:Bag />
+                </LinkPaths>
+            </BitmapInfo>
+            <TextInfo>
+                <ParagraphText>0</ParagraphText>
+                <ArtisticText>2</ArtisticText>
+                <Frames>0</Frames>
+                <EmptyFrames>0</EmptyFrames>
+                <Paragraphs>0</Paragraphs>
+                <Lines>2</Lines>
+                <Words>2</Words>
+                <Characters>20</Characters>
+                <DocFormatterId>1700</DocFormatterId>
+                <Languages>
+                    <rdf:Bag>
+                        <rdf:li>1033</rdf:li>
+                    </rdf:Bag>
+                </Languages>
+            </TextInfo>
+            <Styles>
+                <rdf:Bag />
+            </Styles>
+            <Fills>
+                <None>11</None>
+                <Uniform>4</Uniform>
+                <Fountain>0</Fountain>
+                <Texture>0</Texture>
+                <Postscript>0</Postscript>
+                <Hatch>0</Hatch>
+                <Pattern>0</Pattern>
+                <Colors>
+                    <rdf:Bag>
+                        <rdf:li>CMYK</rdf:li>
+                        <rdf:li>CMYK255</rdf:li>
+                    </rdf:Bag>
+                </Colors>
+                <Palettes>
+                    <rdf:Bag>
+                        <rdf:li>Document Palette</rdf:li>
+                    </rdf:Bag>
+                </Palettes>
+                <SpotColors>
+                    <rdf:Bag />
+                </SpotColors>
+            </Fills>
+            <Outlines>
+                <None>4</None>
+                <Solid>11</Solid>
+                <Dashed>0</Dashed>
+                <Enhanced>0</Enhanced>
+                <BehindFill>0</BehindFill>
+                <ScalePen>0</ScalePen>
+                <Hairline>0</Hairline>
+                <Colors>
+                    <rdf:Bag>
+                        <rdf:li>CMYK</rdf:li>
+                    </rdf:Bag>
+                </Colors>
+                <Palettes>
+                    <rdf:Bag />
+                </Palettes>
+                <SpotColors>
+                    <rdf:Bag />
+                </SpotColors>
+            </Outlines>
+            <ClipRect bottom="-971379" left="-1112930" right="1153176" top="1031563" />
+            <Color>
+                <Profiles>
+                    <Rgb>
+                        <Name>sRGB IEC61966-2.1</Name>
+                    </Rgb>
+                    <Cmyk>
+                        <Name>U.S. Web Coated (SWOP) v2</Name>
+                    </Cmyk>
+                    <Grayscale>
+                        <Name>Dot Gain 20%</Name>
+                    </Grayscale>
+                </Profiles>
+            </Color>
+            <colorMode>1</colorMode>
+            <renderingIntent>1</renderingIntent>
+            <Properties />
+        </rdf:Description>
+    </rdf:RDF>
+</x:xmpmeta>

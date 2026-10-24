@@ -31,6 +31,7 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
 
 int cdr_parse_chunk_mcfg(CDR_Context *context, CDR_Context_Mcfg *mcfg, CDR_Riff_Node *node);
 
-int cdr_parse_chunk_flgs(CDR_Context *context, CDR_Context_Flgs *flags, CDR_Riff_Node *node);
+int cdr_parse_chunk_flgs(CDR_Context *context, CDR_Context_Flgs *flgs, CDR_Riff_Node *node);
 
+int cdr_parse_chunk_iccd(CDR_Context *context, CDR_Context_Iccd *iccd, CDR_Riff_Node *node);
 #endif

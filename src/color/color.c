@@ -260,3 +260,232 @@ int cdr_parse_color_string(const char *s, CDR_Color *out )
     }
     }
 }
+
+
+
+
+#include <math.h>
+
+/* -------------------------------------------------------
+ * Helpers
+ * ------------------------------------------------------- */
+
+static float clampf(float x, float min, float max)
+{
+    if (x < min) return min;
+    if (x > max) return max;
+    return x;
+}
+
+static uint8_t clamp_u8(float x)
+{
+    x = clampf(x, 0.0f, 255.0f);
+    return (uint8_t)(x + 0.5f);
+}
+
+/* sRGB gamma decoding: sRGB -> linear RGB */
+static float srgb_to_linear(float x)
+{
+    x /= 255.0f;
+
+    if (x <= 0.04045f)
+        return x / 12.92f;
+
+    return powf((x + 0.055f) / 1.055f, 2.4f);
+}
+
+/* Linear RGB -> sRGB gamma encoding */
+static float linear_to_srgb(float x)
+{
+    x = clampf(x, 0.0f, 1.0f);
+
+    if (x <= 0.0031308f)
+        x *= 12.92f;
+    else
+        x = 1.055f * powf(x, 1.0f / 2.4f) - 0.055f;
+
+    return x * 255.0f;
+}
+
+/* CIELAB helper */
+static float lab_f(float t)
+{
+    const float delta = 6.0f / 29.0f;
+    const float delta3 = delta * delta * delta;
+
+    if (t > delta3)
+        return cbrtf(t);
+
+    return t / (3.0f * delta * delta) + 4.0f / 29.0f;
+}
+
+static float lab_f_inverse(float t)
+{
+    const float delta = 6.0f / 29.0f;
+
+    if (t > delta)
+        return t * t * t;
+
+    return 3.0f * delta * delta * (t - 4.0f / 29.0f);
+}
+
+/* -------------------------------------------------------
+ * RGB -> CMYK
+ * Input RGB: 0..255
+ * Output CMYK: 0..100
+ * ------------------------------------------------------- */
+
+CDR_CMYK cdr_rgb_to_cmyk(CDR_RGB rgb)
+{
+    CDR_CMYK out;
+
+    float r = rgb.r / 255.0f;
+    float g = rgb.g / 255.0f;
+    float b = rgb.b / 255.0f;
+
+    float k = 1.0f - fmaxf(r, fmaxf(g, b));
+
+    if (k >= 1.0f - 1e-7f) {
+        out.c = 0.0f;
+        out.m = 0.0f;
+        out.y = 0.0f;
+        out.k = 100.0f;
+        return out;
+    }
+
+    float denominator = 1.0f - k;
+
+    out.c = (1.0f - r - k) / denominator * 100.0f;
+    out.m = (1.0f - g - k) / denominator * 100.0f;
+    out.y = (1.0f - b - k) / denominator * 100.0f;
+    out.k = k * 100.0f;
+
+    out.c = clampf(out.c, 0.0f, 100.0f);
+    out.m = clampf(out.m, 0.0f, 100.0f);
+    out.y = clampf(out.y, 0.0f, 100.0f);
+    out.k = clampf(out.k, 0.0f, 100.0f);
+
+    return out;
+}
+
+/* -------------------------------------------------------
+ * CMYK -> RGB
+ * Input CMYK: 0..100
+ * Output RGB: 0..255
+ * ------------------------------------------------------- */
+
+CDR_RGB cdr_cmyk_to_rgb(CDR_CMYK cmyk)
+{
+    CDR_RGB out;
+
+    float c = clampf(cmyk.c, 0.0f, 100.0f) / 100.0f;
+    float m = clampf(cmyk.m, 0.0f, 100.0f) / 100.0f;
+    float y = clampf(cmyk.y, 0.0f, 100.0f) / 100.0f;
+    float k = clampf(cmyk.k, 0.0f, 100.0f) / 100.0f;
+
+    out.r = clamp_u8(255.0f * (1.0f - c) * (1.0f - k));
+    out.g = clamp_u8(255.0f * (1.0f - m) * (1.0f - k));
+    out.b = clamp_u8(255.0f * (1.0f - y) * (1.0f - k));
+
+    return out;
+}
+
+/* -------------------------------------------------------
+ * RGB -> CIELAB
+ * Reference white: D65
+ * Color space: sRGB
+ * ------------------------------------------------------- */
+
+CDR_LAB cdr_rgb_to_lab(CDR_RGB rgb)
+{
+    CDR_LAB out;
+
+    float r = srgb_to_linear(rgb.r);
+    float g = srgb_to_linear(rgb.g);
+    float b = srgb_to_linear(rgb.b);
+
+    /* Linear sRGB -> XYZ, D65 */
+    float x = 0.4124564f * r
+            + 0.3575761f * g
+            + 0.1804375f * b;
+
+    float y = 0.2126729f * r
+            + 0.7151522f * g
+            + 0.0721750f * b;
+
+    float z = 0.0193339f * r
+            + 0.1191920f * g
+            + 0.9503041f * b;
+
+    /* Normalize by D65 reference white */
+    x /= 0.95047f;
+    y /= 1.00000f;
+    z /= 1.08883f;
+
+    float fx = lab_f(x);
+    float fy = lab_f(y);
+    float fz = lab_f(z);
+
+    out.L = 116.0f * fy - 16.0f;
+    out.a = 500.0f * (fx - fy);
+    out.b = 200.0f * (fy - fz);
+
+    return out;
+}
+
+/* -------------------------------------------------------
+ * CIELAB -> RGB
+ * Assumes CIELAB uses D65 reference white
+ * ------------------------------------------------------- */
+
+CDR_RGB cdr_lab_to_rgb(CDR_LAB lab)
+{
+    CDR_RGB out;
+
+    float fy = (lab.L + 16.0f) / 116.0f;
+    float fx = fy + lab.a / 500.0f;
+    float fz = fy - lab.b / 200.0f;
+
+    float x = 0.95047f * lab_f_inverse(fx);
+    float y = 1.00000f * lab_f_inverse(fy);
+    float z = 1.08883f * lab_f_inverse(fz);
+
+    /* XYZ D65 -> linear sRGB */
+    float r =  3.2404542f * x
+             - 1.5371385f * y
+             - 0.4985314f * z;
+
+    float g = -0.9692660f * x
+             + 1.8760108f * y
+             + 0.0415560f * z;
+
+    float b =  0.0556434f * x
+             - 0.2040259f * y
+             + 1.0572252f * z;
+
+    out.r = clamp_u8(linear_to_srgb(r));
+    out.g = clamp_u8(linear_to_srgb(g));
+    out.b = clamp_u8(linear_to_srgb(b));
+
+    return out;
+}
+
+/* -------------------------------------------------------
+ * CMYK -> CIELAB
+ * Uses approximate CMYK -> RGB -> Lab conversion
+ * ------------------------------------------------------- */
+
+CDR_LAB cdr_cmyk_to_lab(CDR_CMYK cmyk)
+{
+    return cdr_rgb_to_lab(cdr_cmyk_to_rgb(cmyk));
+}
+
+/* -------------------------------------------------------
+ * CIELAB -> CMYK
+ * Uses approximate Lab -> RGB -> CMYK conversion
+ * ------------------------------------------------------- */
+
+CDR_CMYK cdr_lab_to_cmyk(CDR_LAB lab)
+{
+    return cdr_rgb_to_cmyk(cdr_lab_to_rgb(lab));
+}

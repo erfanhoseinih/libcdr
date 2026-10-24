@@ -9,6 +9,8 @@
 #include "deflate/deflate.h"
 #include "io.h"
 #include "color.h"
+#include "icc.h"
+#include "palette.h"
 
 #include <stdlib.h>
 #include <time.h>
@@ -676,6 +678,243 @@ int cdr_parse_chunk_mcfg(CDR_Context *context, CDR_Context_Mcfg *mcfg, CDR_Riff_
     }
 }
 
+// #include <dirent.h>
+// #include <string.h>
+// #include <stdio.h>
+
+// int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_Node *node)
+// {
+//     printf("cdr_parse_chunk_fild\n");
+
+//     uint8_t *ptr = node->data;
+
+//     if (context->generation == CDR_FORMAT_GEN_4)
+//     {
+//         // parsing root chunck
+//         fild->file_id = cdr_read_uint(ptr + 0, 4);
+//         fild->size = cdr_read_uint(ptr + 4, 4);
+//         fild->offset = cdr_read_uint(ptr + 8, 4);
+
+//         fild->root_size = node->size;
+//         fild->root_offset = node->offset;
+
+//         ptr = context->content_files[fild->file_id].raw.data + fild->offset;
+//     }
+//     else
+//     {
+
+//         fild->size = node->size;
+//         fild->offset = node->offset;
+//     }
+
+//     // printf("fild->size %d fild->offset %d\n", fild->size, fild->offset);
+//     int pos = 0;
+//     fild->id = cdr_read_uint(ptr + pos, 4);
+//     pos += 4;
+//     // printf("fild->id %d\n", fild->id);
+
+//     fild->param2 = cdr_read_uint(ptr + pos, 4);
+//     pos += 4;
+//     // printf("fild->param2 %d\n", fild->param2);
+//     fild->param3 = cdr_read_uint(ptr + pos, 4);
+//     pos += 4;
+//     // printf("fild->param3 %d\n", fild->param3);
+
+//     fild->mode = cdr_read_uint(ptr + pos, 2);
+//     printf("fild->mode  %d\n", fild->mode); // no fill = 0 , uniform fill = 1 ,
+//     //  gradiant fill = 2 , pattern fill = 10 , bitmap fill = 9 ,
+//     // 2color - fill = 8 , texture fill = 11 , archimedes = 6
+
+//     if (fild->mode == 1)
+//     {
+//         pos = 27;
+//         fild->mode2 = cdr_read_uint(ptr + pos, 2);
+//         printf("fild->mode2 %d\n", fild->mode2);
+
+//         pos = 29;
+//         fild->palette_id = cdr_read_uint(ptr + pos, 2);
+//         printf("fild->palette_id %d\n", fild->palette_id);
+
+//         //  normal color = 17
+//         // pantone ... CV = 1 , pantone  color  = 25 , 165, 5
+//     }
+
+//     pos = 35;
+//     if (context->version == CDR_VER_1200 ||
+//         context->version == CDR_VER_1100 ||
+//         context->version == CDR_VER_1000 ||
+//         context->version == CDR_VER_900 ||
+//         context->version == CDR_VER_800 ||
+//         context->version == CDR_VER_700 ||
+//         context->version == CDR_VER_600 ||
+//         context->version == CDR_VER_500)
+//         pos = 16;
+
+//     // we have 2 mode in fill option  color , pantone
+
+//     if (fild->mode == 1 && (fild->mode2 == 17)) // normal color  ||    fild->mode2  == 3
+//     {
+//         fild->c = cdr_read_uint(ptr + pos, 1);
+//         pos += 1;
+//         printf("fild->c %f\n", ((float)fild->c / 255.0) * 100);
+//         fild->m = cdr_read_uint(ptr + pos, 1);
+//         pos += 1;
+//         printf("fild->m %f\n", ((float)fild->m / 255.0) * 100);
+//         fild->y = cdr_read_uint(ptr + pos, 1);
+//         pos += 1;
+//         printf("fild->y %f\n", ((float)fild->y / 255.0) * 100);
+//         fild->k = cdr_read_uint(ptr + pos, 1);
+//         pos += 1;
+//         printf("fild->k %f\n", ((float)fild->k / 255.0) * 100);
+//     }
+//     else if (fild->mode == 1 && fild->mode2 != 17) // pantone color
+//     {
+
+//         fild->palette_color_id = cdr_read_uint(ptr + pos, 1);
+//         pos += 1;
+
+//         fild->palette_color_id2 = cdr_read_uint(ptr + pos, 1);
+//         pos += 1;
+
+//         fild->palette_color_tint = cdr_read_uint(ptr + pos, 1);
+//         pos += 1;
+
+//         printf("fild->palette_color_id %u\n",
+//                (unsigned)fild->palette_color_id);
+//         printf("fild->palette_color_id2 %u\n",
+//                (unsigned)fild->palette_color_id2);
+//         printf("fild->palette_color_tint %u\n",
+//                (unsigned)fild->palette_color_tint);
+
+//         /* Read palette GUID */
+//         pos = 44;
+
+//         if (!ptr || node->size < pos + 16)
+//         {
+//             fprintf(stderr, "[FILD] Invalid palette GUID offset\n");
+//             return -1;
+//         }
+
+//         fild->palette_guid = malloc(16);
+
+//         if (!fild->palette_guid)
+//         {
+//             fprintf(stderr, "[FILD] Failed to allocate palette GUID\n");
+//             return -1;
+//         }
+
+//         memcpy(fild->palette_guid, ptr + pos, 16);
+//         fild->palette_has_guid = 1;
+
+//         /* Convert binary GUID to string */
+//         char guid_string[37];
+//         cdr_guid_to_string(fild->palette_guid, guid_string);
+
+//         printf("palette_guid: %s\n", guid_string);
+
+//         /* Find palette by GUID string */
+//         const CDR_Palette *palette =
+//             cdr_palette_get_by_guid(guid_string);
+
+//         if (!palette)
+//         {
+//             fprintf(stderr, "[FILD] Palette not found by GUID\n");
+
+//             for (int i = 0; i < 16; i++)
+//                 printf("%02X", fild->palette_guid[i]);
+
+//             printf("\n");
+//             return 0;
+//         }
+
+//         printf("palette_name: %s\n",
+//                palette->name ? palette->name : "(unnamed)");
+
+//         /* Find color in palette */
+//         const CDR_Palette_Color *palette_color =
+//             cdr_palette_find(palette, fild->palette_color_id);
+
+//         if (!palette_color)
+//         {
+//             fprintf(stderr,
+//                     "[FILD] Color ID %u not found in palette '%s'\n",
+//                     (unsigned)fild->palette_color_id,
+//                     palette->name ? palette->name : "(unnamed)");
+//             return 0;
+//         }
+
+//         printf("palette_name_color: %s\n",
+//                palette_color->name ? palette_color->name : "(unnamed)");
+
+//         printf("fild->c %u\n", (unsigned)palette_color->c);
+//         printf("fild->m %u\n", (unsigned)palette_color->m);
+//         printf("fild->y %u\n", (unsigned)palette_color->y);
+//         printf("fild->k %u\n", (unsigned)palette_color->k);
+//         float c, m, y, k;
+
+//         const char *icc_dir = "tests/icc";
+//         DIR *dir = opendir(icc_dir);
+
+//         if (!dir)
+//         {
+//             perror("opendir tests/icc");
+//         }
+//         else
+//         {
+//             struct dirent *entry;
+
+//             printf("\n========== ICC PROFILE TEST ==========\n");
+//             printf("Input CMYK: C=%u M=%u Y=%u K=%u\n",
+//                    palette_color->c,
+//                    palette_color->m,
+//                    palette_color->y,
+//                    palette_color->k);
+
+//             while ((entry = readdir(dir)) != NULL)
+//             {
+//                 size_t len = strlen(entry->d_name);
+
+//                 if (len < 4 ||
+//                     strcmp(entry->d_name + len - 4, ".icc") != 0)
+//                 {
+//                     continue;
+//                 }
+
+//                 char path[1024];
+
+//                 snprintf(path, sizeof(path), "%s/%s",
+//                          icc_dir, entry->d_name);
+
+//                 CDR_ColorEngine *icc = cdr_icc_init_from_file(path);
+
+//                 if (!icc)
+//                 {
+//                     printf("[SKIP] %s (not a usable CMYK profile)\n",
+//                            entry->d_name);
+//                     continue;
+//                 }
+
+//                 cdr_icc_cmyk_to_cmyk(
+//                     icc,
+//                     (float)palette_color->c,
+//                     (float)palette_color->m,
+//                     (float)palette_color->y,
+//                     (float)palette_color->k,
+//                     &c, &m, &y, &k);
+
+//                 printf("[RESULT] %-45s C=%8.3f M=%8.3f Y=%8.3f K=%8.3f\n",
+//                        entry->d_name, c, m, y, k);
+
+//                 cdr_icc_destroy(icc);
+//             }
+
+//             closedir(dir);
+//             printf("========== ICC TEST FINISHED ==========\n\n");
+//         }
+//     }
+//     return 0;
+// }
+
 int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_Node *node)
 {
     printf("cdr_parse_chunk_fild\n");
@@ -715,18 +954,22 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
     // printf("fild->param3 %d\n", fild->param3);
 
     fild->mode = cdr_read_uint(ptr + pos, 2);
-    printf(" fild->mode  %d\n", fild->mode); // no fill = 0 , uniform fill = 1 ,
+    printf("fild->mode  %d\n", fild->mode); // no fill = 0 , uniform fill = 1 ,
     //  gradiant fill = 2 , pattern fill = 10 , bitmap fill = 9 ,
     // 2color - fill = 8 , texture fill = 11 , archimedes = 6
 
     if (fild->mode == 1)
     {
         pos = 27;
+        fild->mode2 = cdr_read_uint(ptr + pos, 2);
+        printf("fild->mode2 %d\n", fild->mode2);
+
+        pos = 29;
         fild->palette_id = cdr_read_uint(ptr + pos, 2);
-        printf("fild->palette_id %d\n", fild->palette_id); 
+        printf("fild->palette_id %d\n", fild->palette_id);
+
         //  normal color = 17
         // pantone ... CV = 1 , pantone  color  = 25 , 165, 5
-
     }
 
     pos = 35;
@@ -742,35 +985,128 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
 
     // we have 2 mode in fill option  color , pantone
 
-    if (fild->mode == 1 && ( fild->palette_id == 17 ||  fild->palette_id == 3) ) // normal color
+    if (fild->mode == 1 && (fild->mode2 == 17)) // normal color  ||    fild->mode2  == 3
     {
         fild->c = cdr_read_uint(ptr + pos, 1);
         pos += 1;
-        printf("fild->c %f\n", ((float)fild->c / 255.0) * 100);
         fild->m = cdr_read_uint(ptr + pos, 1);
         pos += 1;
-        printf("fild->m %f\n", ((float)fild->m / 255.0) * 100);
         fild->y = cdr_read_uint(ptr + pos, 1);
         pos += 1;
-        printf("fild->y %f\n", ((float)fild->y / 255.0) * 100);
         fild->k = cdr_read_uint(ptr + pos, 1);
         pos += 1;
+
+        printf("fild->c %f\n", ((float)fild->c / 255.0) * 100);
+        printf("fild->m %f\n", ((float)fild->m / 255.0) * 100);
+        printf("fild->y %f\n", ((float)fild->y / 255.0) * 100);
         printf("fild->k %f\n", ((float)fild->k / 255.0) * 100);
     }
-    else if (fild->mode == 1 && fild->palette_id != 17) // pantone color
+    else if (fild->mode == 1 && fild->mode2 != 17) // pantone color
     {
-
-        
 
         fild->palette_color_id = cdr_read_uint(ptr + pos, 1);
         pos += 1;
-        printf("fild->palette_color_id %d\n", fild->palette_color_id);
         fild->palette_color_id2 = cdr_read_uint(ptr + pos, 1);
         pos += 1;
-        printf("fild->palette_color_id2 %d\n", fild->palette_color_id2);
         fild->palette_color_tint = cdr_read_uint(ptr + pos, 1);
         pos += 1;
-        printf("fild->palette_color_tint %d\n", fild->palette_color_tint);
+        
+        printf("fild->palette_color_id %u\n",
+               (unsigned)fild->palette_color_id);
+        printf("fild->palette_color_id2 %u\n",
+               (unsigned)fild->palette_color_id2);
+        printf("fild->palette_color_tint %u\n",
+               (unsigned)fild->palette_color_tint);
+
+        /* Read palette GUID */
+        pos = 44;
+
+        if (!ptr || node->size < pos + 16)
+        {
+            fprintf(stderr, "[FILD] Invalid palette GUID offset\n");
+            return -1;
+        }
+
+        fild->palette_guid = malloc(16);
+
+        if (!fild->palette_guid)
+        {
+            fprintf(stderr, "[FILD] Failed to allocate palette GUID\n");
+            return -1;
+        }
+
+        memcpy(fild->palette_guid, ptr + pos, 16);
+        fild->palette_has_guid = 1;
+
+        /* Convert binary GUID to string */
+        char guid_string[37];
+        cdr_guid_to_string(fild->palette_guid, guid_string);
+
+        printf("palette_guid: %s\n", guid_string);
+
+        /* Find palette by GUID string */
+        const CDR_Palette *palette =
+            cdr_palette_get_by_guid(guid_string);
+
+        if (!palette)
+        {
+            fprintf(stderr, "[FILD] Palette not found by GUID\n");
+
+            for (int i = 0; i < 16; i++)
+                printf("%02X", fild->palette_guid[i]);
+
+            printf("\n");
+            return 0;
+        }
+
+        printf("palette_name: %s\n",
+               palette->name ? palette->name : "(unnamed)");
+
+        /* Find color in palette */
+        const CDR_Palette_Color *palette_color =
+            cdr_palette_find(palette, fild->palette_color_id);
+
+        if (!palette_color)
+        {
+            fprintf(stderr,
+                    "[FILD] Color ID %u not found in palette '%s'\n",
+                    (unsigned)fild->palette_color_id,
+                    palette->name ? palette->name : "(unnamed)");
+            return 0;
+        }
+
+        printf("palette_name_color: %s\n",
+               palette_color->name ? palette_color->name : "(unnamed)");
+
+        printf("fild->c %u\n", (unsigned)palette_color->c);
+        printf("fild->m %u\n", (unsigned)palette_color->m);
+        printf("fild->y %u\n", (unsigned)palette_color->y);
+        printf("fild->k %u\n", (unsigned)palette_color->k);
+
+        float c, m, y, k;
+
+        CDR_ColorEngine *swop_icc =
+            cdr_icc_init_from_file("tests/icc/USWebCoatedSWOP.icc");
+
+        if (swop_icc)
+        {
+            cdr_icc_cmyk_to_cmyk(
+                swop_icc,
+                (float)palette_color->c,
+                (float)palette_color->m,
+                (float)palette_color->y,
+                (float)palette_color->k,
+                &c, &m, &y, &k);
+
+            printf("SWOP CMYK: C=%f M=%f Y=%f K=%f\n",
+                   c, m, y, k);
+            fild->c = c;
+            fild->y = y;
+            fild->k = k;
+            fild->m = m;
+
+            cdr_icc_destroy(swop_icc);
+        }
     }
     return 0;
 }
@@ -1616,4 +1952,45 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
     context->state->current_shape_type = loda->shape_type;
 
     return 0;
+}
+
+int cdr_parse_chunk_iccd(
+    CDR_Context *context,
+    CDR_Context_Iccd *iccd,
+    CDR_Riff_Node *node)
+{
+    uint8_t *ptr = node->data;
+
+    if (context->generation == CDR_FORMAT_GEN_4)
+    {
+        iccd->file_id = cdr_read_uint(ptr + 0, 4);
+        iccd->size = cdr_read_uint(ptr + 4, 4);
+        iccd->offset = cdr_read_uint(ptr + 8, 4);
+
+        iccd->root_size = node->size;
+        iccd->root_offset = node->offset;
+
+        if (iccd->file_id >= context->content_file_count)
+            return -1;
+
+        uint8_t *raw = context->content_files[iccd->file_id].raw.data;
+
+        if (!raw)
+            return -1;
+
+        iccd->data = raw + iccd->offset;
+    }
+    else
+    {
+        iccd->size = node->size;
+        iccd->offset = node->offset;
+        iccd->data = node->data;
+    }
+
+    if (!iccd->data || iccd->size == 0)
+        return -1;
+
+    context->color->icc = cdr_icc_init(iccd->data, iccd->size);
+
+    return context->color->icc ? 0 : -1;
 }

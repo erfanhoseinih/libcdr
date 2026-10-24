@@ -38,6 +38,8 @@ set(LIBCDR_SOURCES
  
     src/color/color.c
     src/color/icc.c
+    src/color/palette.c
+    src/color/palette_library.c
 
     src/context/context.c
     src/context/detect.c

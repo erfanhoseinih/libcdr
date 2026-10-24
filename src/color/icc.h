@@ -34,4 +34,12 @@ void cdr_icc_cmyk_to_rgb(CDR_ColorEngine *engine,
 
 void cdr_icc_destroy(CDR_ColorEngine *engine);
 
+void cdr_icc_cmyk_to_cmyk(
+    CDR_ColorEngine *engine,
+    float c, float m, float y, float k,
+    float *out_c, float *out_m,
+    float *out_y, float *out_k);
+
+CDR_ColorEngine * cdr_icc_init_from_file(const char *path);
+
 #endif /* CDR_ICC_H */

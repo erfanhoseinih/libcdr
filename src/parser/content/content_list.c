@@ -364,6 +364,53 @@ int cdr_parse_list_filt(CDR_Context *context, CDR_Context_Filt *filt, CDR_Riff_N
     return 0;
 }
 
+
+int cdr_parse_list_iccp(CDR_Context *context, CDR_Context_Iccp *iccp, CDR_Riff_Node *node)
+{
+    while (node)
+    {
+        if (node->token == CDR_TOKEN_ICCD)
+        {
+            CDR_Context_Iccd entry = {0};
+
+            cdr_parse_chunk_iccd(context, &entry, node);
+
+            if (iccp->iccd_count > 0)
+            {
+                CDR_Context_Iccd *tmp = cdr_realloc_context_iccd(
+                    iccp->iccd, iccp->iccd_count, iccp->iccd_count + 1);
+                if (!tmp)
+                    return -1;
+                iccp->iccd = tmp;
+            }
+            else
+            {
+                iccp->iccd = cdr_init_context_iccd();
+                if (!iccp->iccd)
+                    return -1;
+            }
+
+            iccp->iccd[iccp->iccd_count] = entry;
+            iccp->iccd_count++;
+
+            node = node->next;
+            continue;
+        }
+
+        
+        if (node->children)
+        {
+            cdr_parse_list_iccp(context, iccp, node->children);
+        }
+
+        node = node->next;
+    }
+
+    return 0;
+}
+
+
+
 int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
 {
 
@@ -416,3 +463,7 @@ int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
 
     return 0;
 }
+
+
+
+ 

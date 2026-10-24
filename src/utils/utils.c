@@ -6,6 +6,9 @@
 #include <math.h>
 #include <wchar.h>
 
+#include <stdint.h>
+#include <stdio.h>
+
 #include "parser.h"
 #include "utils.h"
 #include "tokens.h"
@@ -90,4 +93,26 @@ const char *cdr_path_basename(const char *path)
 {
     const char *slash = strrchr(path, '/');
     return slash ? slash + 1 : path;
+}
+
+
+
+void cdr_guid_to_string(const uint8_t guid[16], char out[37])
+{
+    snprintf(out, 37,
+        "%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X",
+        ((uint32_t)guid[3] << 24) |
+        ((uint32_t)guid[2] << 16) |
+        ((uint32_t)guid[1] << 8)  |
+        (uint32_t)guid[0],
+
+        ((uint16_t)guid[5] << 8) |
+        (uint16_t)guid[4],
+
+        ((uint16_t)guid[7] << 8) |
+        (uint16_t)guid[6],
+
+        guid[8], guid[9],
+        guid[10], guid[11], guid[12],
+        guid[13], guid[14], guid[15]);
 }

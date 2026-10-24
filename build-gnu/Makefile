@@ -863,6 +863,54 @@ src/color/icc.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/icc.c.s
 .PHONY : src/color/icc.c.s
 
+src/color/palette.o: src/color/palette.c.o
+.PHONY : src/color/palette.o
+
+# target to build an object file
+src/color/palette.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/palette.c.o
+.PHONY : src/color/palette.c.o
+
+src/color/palette.i: src/color/palette.c.i
+.PHONY : src/color/palette.i
+
+# target to preprocess a source file
+src/color/palette.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/palette.c.i
+.PHONY : src/color/palette.c.i
+
+src/color/palette.s: src/color/palette.c.s
+.PHONY : src/color/palette.s
+
+# target to generate assembly for a file
+src/color/palette.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/palette.c.s
+.PHONY : src/color/palette.c.s
+
+src/color/palette_library.o: src/color/palette_library.c.o
+.PHONY : src/color/palette_library.o
+
+# target to build an object file
+src/color/palette_library.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/palette_library.c.o
+.PHONY : src/color/palette_library.c.o
+
+src/color/palette_library.i: src/color/palette_library.c.i
+.PHONY : src/color/palette_library.i
+
+# target to preprocess a source file
+src/color/palette_library.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/palette_library.c.i
+.PHONY : src/color/palette_library.c.i
+
+src/color/palette_library.s: src/color/palette_library.c.s
+.PHONY : src/color/palette_library.s
+
+# target to generate assembly for a file
+src/color/palette_library.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/palette_library.c.s
+.PHONY : src/color/palette_library.c.s
+
 src/context/context.o: src/context/context.c.o
 .PHONY : src/context/context.o
 
@@ -1943,6 +1991,12 @@ help:
 	@echo "... src/color/icc.o"
 	@echo "... src/color/icc.i"
 	@echo "... src/color/icc.s"
+	@echo "... src/color/palette.o"
+	@echo "... src/color/palette.i"
+	@echo "... src/color/palette.s"
+	@echo "... src/color/palette_library.o"
+	@echo "... src/color/palette_library.i"
+	@echo "... src/color/palette_library.s"
 	@echo "... src/context/context.o"
 	@echo "... src/context/context.i"
 	@echo "... src/context/context.s"

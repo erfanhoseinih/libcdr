@@ -21,6 +21,9 @@ int cdr_parse_list_filc(CDR_Context *context, CDR_Context_Filc *filc, CDR_Riff_N
 
 int cdr_parse_list_filt(CDR_Context *context, CDR_Context_Filt *filt, CDR_Riff_Node *node);
 
+int cdr_parse_list_iccp(CDR_Context *context, CDR_Context_Iccp *iccp, CDR_Riff_Node *node);
+
 int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node);
+
 
 #endif

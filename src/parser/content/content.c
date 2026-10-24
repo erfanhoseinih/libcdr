@@ -25,8 +25,6 @@
 
 #include "math/measure.h"
 
-
-
 #include <stdlib.h>
 #include "cdr.h"
 
@@ -50,10 +48,6 @@
 #include "./font_table/font_table.h"
 #include "./color/color.h"
 #include "./wl/wl.h"
-
-
-
-#define ISJSON(p) (*p == '{' || *p == '[')
 
 uint32_t *cdr_cmpr_decode_sizes_part(const uint8_t *buf, size_t size, size_t *out_count)
 {
@@ -166,7 +160,14 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
     while (node)
     {
 
-        if (node->token == CDR_TOKEN_CMPR)
+        if (node->token == CDR_TOKEN_ICCP)
+        {
+            cdr_parse_list_iccp(context, &context->root->iccp, node->children);
+            node = node->next;
+            continue;
+        }
+
+        else if (node->token == CDR_TOKEN_CMPR)
         {
             context->riffs_cmpr = realloc(
                 context->riffs_cmpr,
@@ -197,22 +198,17 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
         else if (node->token == CDR_TOKEN_DOC)
         {
             cdr_parse_list_doc(context, node->children);
-
             node = node->next;
             continue;
         }
 
         else if (node->token == CDR_TOKEN_PAGE)
         {
-
             CDR_Context_Page *page = cdr_create_context_page();
             context->state->current_page = page;
             context->state->node_parent = CDR_TOKEN_PAGE;
-
             cdr_parse_list_page(context, page, node->children);
-
             cdr_add_context_page(context, page);
-
             node = node->next;
             continue;
         }
@@ -225,7 +221,7 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
 
     return 0;
 }
-  
+
 int cdr_parser_init_files(CDR_Context *context)
 {
     CDR_Zip_Archive *archive = &context->archive;

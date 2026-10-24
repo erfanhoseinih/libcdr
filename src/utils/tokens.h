@@ -31,6 +31,7 @@ static const uint8_t CDR_CHUNK_DISP[4] = {'D', 'I', 'S', 'P'};
 static const uint8_t CDR_CHUNK_SUMI[4] = {'s', 'u', 'm', 'i'};
 static const uint8_t CDR_CHUNK_CCMM[4] = {'c', 'c', 'm', 'm'};
 static const uint8_t CDR_CHUNK_VPAT[4] = {'v', 'p', 'a', 't'};
+static const uint8_t CDR_CHUNK_ICCD[4] = {'i', 'c', 'c', 'd'};
 
 /* =========================================================
    DOCUMENT STRUCTURE (LIST TYPES)
@@ -43,6 +44,7 @@ static const uint8_t CDR_LIST_LAYR[4] = {'l', 'a', 'y', 'r'};
 static const uint8_t CDR_LIST_LGOB[4] = {'l', 'g', 'o', 'b'};
 static const uint8_t CDR_LIST_OBJ[4] = {'o', 'b', 'j', ' '};
 static const uint8_t CDR_LIST_GRP[4] = {'g', 'r', 'p', ' '};
+static const uint8_t CDR_LIST_ICCP[4] = {'i', 'c', 'c', 'p'};
 
 /* =========================================================
    CONFIG / SETTINGS LISTS
@@ -257,7 +259,11 @@ typedef enum
    CDR_TOKEN_NPPS,
 
    CDR_TOKEN_PPID,
-   CDR_TOKEN_PPDT
+   CDR_TOKEN_PPDT,
+
+   CDR_TOKEN_ICCP,
+   CDR_TOKEN_ICCD,
+
 } CDR_TokenType;
 
 CDR_TokenType cdr_get_chunk_token(const uint8_t id[4]);

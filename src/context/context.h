@@ -668,13 +668,13 @@ typedef struct CDR_Context_Fild
     uint32_t param5;
 
     uint32_t mode;
-
+    uint32_t mode2;
  
     uint32_t palette_id;
     uint32_t palette_color_id;
     uint32_t palette_color_id2;
     uint32_t palette_color_tint;
-    uint8_t  palette_guid[16];
+    uint8_t  * palette_guid ;
     int      palette_has_guid;
 
     uint8_t c;
@@ -736,6 +736,34 @@ typedef struct CDR_Context_Filt
 
 } CDR_Context_Filt;
 
+typedef struct CDR_Context_Iccd
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+    uint8_t *data;
+    size_t data_size;
+} CDR_Context_Iccd;
+
+
+typedef struct CDR_Context_Iccp
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+    CDR_Context_Iccd *iccd;
+    size_t iccd_count;
+ 
+} CDR_Context_Iccp;
+
 typedef struct CDR_Context_Doc
 {
     CDR_Context_Mcfg mcfg;
@@ -754,6 +782,7 @@ typedef struct CDR_Context_Root
 {
     char format[4];
 
+    CDR_Context_Iccp iccp;
     CDR_Context_Doc doc;
 
     size_t page_count;
@@ -1054,5 +1083,9 @@ CDR_Context_Outl *cdr_realloc_context_outl(CDR_Context_Outl *outl, size_t old_co
 CDR_Context_Fill *cdr_realloc_context_fill(CDR_Context_Fill *fill, size_t old_count, size_t count);
 
 CDR_Context_Fill *cdr_init_context_fill(void);
+
+CDR_Context_Iccd *cdr_realloc_context_iccd(CDR_Context_Iccd *iccd, size_t old_count, size_t count);
+
+CDR_Context_Iccd *cdr_init_context_iccd(void);
 
 #endif /* CDR_CONTEXT_H */

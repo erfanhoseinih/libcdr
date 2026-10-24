@@ -34,6 +34,8 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.c" "CMakeFiles/cdr.dir/src/codec/zip/zip.c.o" "gcc" "CMakeFiles/cdr.dir/src/codec/zip/zip.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/color/color.c" "CMakeFiles/cdr.dir/src/color/color.c.o" "gcc" "CMakeFiles/cdr.dir/src/color/color.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/color/icc.c" "CMakeFiles/cdr.dir/src/color/icc.c.o" "gcc" "CMakeFiles/cdr.dir/src/color/icc.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/color/palette.c" "CMakeFiles/cdr.dir/src/color/palette.c.o" "gcc" "CMakeFiles/cdr.dir/src/color/palette.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/color/palette_library.c" "CMakeFiles/cdr.dir/src/color/palette_library.c.o" "gcc" "CMakeFiles/cdr.dir/src/color/palette_library.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/context/context.c" "CMakeFiles/cdr.dir/src/context/context.c.o" "gcc" "CMakeFiles/cdr.dir/src/context/context.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/context/detect.c" "CMakeFiles/cdr.dir/src/context/detect.c.o" "gcc" "CMakeFiles/cdr.dir/src/context/detect.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/debug/debug.c" "CMakeFiles/cdr.dir/src/debug/debug.c.o" "gcc" "CMakeFiles/cdr.dir/src/debug/debug.c.o.d"

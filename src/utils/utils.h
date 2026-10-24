@@ -52,4 +52,6 @@ const char *cdr_path_basename(const char *path);
 
 int32_t cdr_read_int(const unsigned char *buf, int size);
 
+void cdr_guid_to_string(const uint8_t guid[16], char out[37]);
+
 #endif

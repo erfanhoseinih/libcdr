@@ -100,8 +100,10 @@ CMakeFiles/cdr.dir/src/parser/content/content_chunk.c.o: \
  /usr/include/zipconf.h /usr/include/inttypes.h \
  /mnt/e/projects/c/projects/libcdr/src/codec/deflate/deflate.h \
  /mnt/e/projects/c/projects/libcdr/src/io/io.h \
- /mnt/e/projects/c/projects/libcdr/src/color/color.h /usr/include/math.h \
- /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+ /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+ /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+ /mnt/e/projects/c/projects/libcdr/src/color/palette.h \
+ /usr/include/math.h /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \

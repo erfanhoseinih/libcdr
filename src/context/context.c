@@ -285,5 +285,28 @@ CDR_Context_Fill *cdr_realloc_context_fill(CDR_Context_Fill *fill, size_t old_co
 CDR_Context_Fill *cdr_init_context_fill(void)
 {
     CDR_Context_Fill *fill = calloc(1, sizeof(CDR_Context_Fill));
-    return fill; // calloc خودش صفر می‌کنه، نیازی به memset جدا نیست
+    return fill; 
+}
+
+
+
+
+
+CDR_Context_Iccd *cdr_realloc_context_iccd(CDR_Context_Iccd *iccd, size_t old_count, size_t count)
+{
+    CDR_Context_Iccd *tmp = realloc(iccd, (count + 1) * sizeof(CDR_Context_Iccd));
+    if (!tmp)
+        return NULL;
+    iccd = tmp;
+
+    if (count + 1 > old_count)
+        memset(iccd + old_count, 0, (count + 1 - old_count) * sizeof(CDR_Context_Iccd));
+
+    return iccd;
+}
+
+CDR_Context_Iccd *cdr_init_context_iccd(void)
+{
+    CDR_Context_Iccd *iccd = calloc(1, sizeof(CDR_Context_Iccd));
+    return iccd;  
 }

@@ -2432,6 +2432,7 @@ CMakeFiles/cdr.dir/src/color/color.c.o: /mnt/e/projects/c/projects/libcdr/src/co
   /usr/include/lcms2.h \
   /usr/include/limits.h \
   /usr/include/linux/limits.h \
+  /usr/include/math.h \
   /usr/include/stdc-predef.h \
   /usr/include/stdint.h \
   /usr/include/stdio.h \
@@ -2443,9 +2444,16 @@ CMakeFiles/cdr.dir/src/color/color.c.o: /mnt/e/projects/c/projects/libcdr/src/co
   /usr/include/x86_64-linux-gnu/bits/endianness.h \
   /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
   /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
   /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
   /usr/include/x86_64-linux-gnu/bits/local_lim.h \
   /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
   /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
   /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
   /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
@@ -2578,6 +2586,52 @@ CMakeFiles/cdr.dir/src/color/icc.c.o: /mnt/e/projects/c/projects/libcdr/src/colo
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+
+CMakeFiles/cdr.dir/src/color/palette.c.o: /mnt/e/projects/c/projects/libcdr/src/color/palette.c \
+  /mnt/e/projects/c/projects/libcdr/src/color/palette.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/cdr.dir/src/color/palette_library.c.o: /mnt/e/projects/c/projects/libcdr/src/color/palette_library.c \
+  /mnt/e/projects/c/projects/libcdr/src/color/palette.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/cdr.dir/src/context/context.c.o: /mnt/e/projects/c/projects/libcdr/src/context/context.c \
   /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
@@ -5251,6 +5305,7 @@ CMakeFiles/cdr.dir/src/parser/content/content_chunk.c.o: /mnt/e/projects/c/proje
   /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.h \
   /mnt/e/projects/c/projects/libcdr/src/color/color.h \
   /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
+  /mnt/e/projects/c/projects/libcdr/src/color/palette.h \
   /mnt/e/projects/c/projects/libcdr/src/context/context.h \
   /mnt/e/projects/c/projects/libcdr/src/io/io.h \
   /mnt/e/projects/c/projects/libcdr/src/math/measure.h \
@@ -6357,6 +6412,10 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /mnt/e/projects/c/projects/libcdr/src/parser/bitmaps/bitmaps.h:
 
+/mnt/e/projects/c/projects/libcdr/src/parser/content/content.c:
+
+/mnt/e/projects/c/projects/libcdr/src/parser/color/color.h:
+
 /mnt/e/projects/c/projects/libcdr/src/api/save.c:
 
 /usr/include/x86_64-linux-gnu/gnu/stubs.h:
@@ -6525,6 +6584,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/x86_64-linux-gnu/sys/cdefs.h:
 
+/mnt/e/projects/c/projects/libcdr/src/color/palette.c:
+
 /mnt/e/projects/c/projects/libcdr/src/font/font_glyph.c:
 
 /mnt/e/projects/c/projects/libcdr/src/parser/content/content_chunk.c:
@@ -6637,8 +6698,6 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
-/mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h:
-
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
 /mnt/e/projects/c/projects/libcdr/src/color/color.h:
@@ -6650,6 +6709,10 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /usr/include/x86_64-linux-gnu/bits/math-vector.h:
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
+
+/mnt/e/projects/c/projects/libcdr/src/codec/riff/riff.h:
+
+/mnt/e/projects/c/projects/libcdr/src/color/palette.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
 
@@ -6750,6 +6813,8 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.c:
 
 /mnt/e/projects/c/projects/libcdr/src/color/color.c:
+
+/mnt/e/projects/c/projects/libcdr/src/color/palette_library.c:
 
 /usr/include/x86_64-linux-gnu/sys/types.h:
 
@@ -6882,7 +6947,3 @@ CMakeFiles/cdr.dir/src/writer/writer.c.o: /mnt/e/projects/c/projects/libcdr/src/
 /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
 
 /mnt/e/projects/c/projects/libcdr/src/parser/bitmaps/bitmaps.c:
-
-/mnt/e/projects/c/projects/libcdr/src/parser/color/color.h:
-
-/mnt/e/projects/c/projects/libcdr/src/parser/content/content.c:
