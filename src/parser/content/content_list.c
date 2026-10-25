@@ -24,7 +24,6 @@
 #include "./content.h"
 #include "./content_chunk.h"
 
-
 int cdr_parse_list_obj(CDR_Context *context, CDR_Context_Object *obj, CDR_Riff_Node *node)
 {
 
@@ -326,7 +325,7 @@ int cdr_parse_list_filt(CDR_Context *context, CDR_Context_Filt *filt, CDR_Riff_N
 
         if (node->token == CDR_TOKEN_FILL)
         {
- 
+
             CDR_Context_Fill entry = {0};
 
             cdr_parse_chunk_fill(context, &entry, node);
@@ -364,7 +363,6 @@ int cdr_parse_list_filt(CDR_Context *context, CDR_Context_Filt *filt, CDR_Riff_N
     return 0;
 }
 
-
 int cdr_parse_list_iccp(CDR_Context *context, CDR_Context_Iccp *iccp, CDR_Riff_Node *node)
 {
     while (node)
@@ -397,7 +395,6 @@ int cdr_parse_list_iccp(CDR_Context *context, CDR_Context_Iccp *iccp, CDR_Riff_N
             continue;
         }
 
-        
         if (node->children)
         {
             cdr_parse_list_iccp(context, iccp, node->children);
@@ -408,8 +405,6 @@ int cdr_parse_list_iccp(CDR_Context *context, CDR_Context_Iccp *iccp, CDR_Riff_N
 
     return 0;
 }
-
-
 
 int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
 {
@@ -425,7 +420,14 @@ int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
             continue;
         }
 
-        if (node->token == CDR_TOKEN_FILT)
+        else if (node->token == CDR_TOKEN_ICCP)
+        {
+            cdr_parse_list_iccp(context, &context->root->iccp, node->children);
+            node = node->next;
+            continue;
+        }
+
+        else if (node->token == CDR_TOKEN_FILT)
         {
 
             cdr_parse_list_filt(context, &context->root->doc.filt, node);
@@ -463,7 +465,3 @@ int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
 
     return 0;
 }
-
-
-
- 

@@ -940,37 +940,57 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
         fild->offset = node->offset;
     }
 
-    // printf("fild->size %d fild->offset %d\n", fild->size, fild->offset);
     int pos = 0;
     fild->id = cdr_read_uint(ptr + pos, 4);
     pos += 4;
+
+    if (context->version == CDR_VER_1300 
+        || context->version == CDR_VER_1400
+          || context->version == CDR_VER_1500)
+    {
+        fild->param2 = cdr_read_uint(ptr + pos, 4);
+        pos += 4;
+
+        fild->param3 = cdr_read_uint(ptr + pos, 4);
+        pos += 4;
+
+        fild->mode = cdr_read_uint(ptr + pos, 2);
+
+        if (fild->mode == 1)
+        {
+            pos = 27;
+            fild->mode2 = cdr_read_uint(ptr + pos, 2);
+
+            pos = 29;
+            fild->palette_id = cdr_read_uint(ptr + pos, 2);
+        }
+    }
+    else if (context->version == CDR_VER_1200 || context->version == CDR_VER_1100)
+    {
+
+        fild->mode = cdr_read_uint(ptr + pos, 2);
+        if (fild->mode == 1)
+        {
+            pos = 8;
+            fild->mode2 = cdr_read_uint(ptr + pos, 2);
+
+            pos = 10;
+            fild->palette_id = cdr_read_uint(ptr + pos, 2);
+        }
+    }
+
     // printf("fild->id %d\n", fild->id);
-
-    fild->param2 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
     // printf("fild->param2 %d\n", fild->param2);
-    fild->param3 = cdr_read_uint(ptr + pos, 4);
-    pos += 4;
     // printf("fild->param3 %d\n", fild->param3);
-
-    fild->mode = cdr_read_uint(ptr + pos, 2);
-    printf("fild->mode  %d\n", fild->mode); // no fill = 0 , uniform fill = 1 ,
+    printf("fild->mode  %d\n", fild->mode);
+    // no fill = 0 , uniform fill = 1 ,
     //  gradiant fill = 2 , pattern fill = 10 , bitmap fill = 9 ,
     // 2color - fill = 8 , texture fill = 11 , archimedes = 6
-
-    if (fild->mode == 1)
-    {
-        pos = 27;
-        fild->mode2 = cdr_read_uint(ptr + pos, 2);
-        printf("fild->mode2 %d\n", fild->mode2);
-
-        pos = 29;
-        fild->palette_id = cdr_read_uint(ptr + pos, 2);
-        printf("fild->palette_id %d\n", fild->palette_id);
-
-        //  normal color = 17
-        // pantone ... CV = 1 , pantone  color  = 25 , 165, 5
-    }
+    printf("fild->mode2 %d\n", fild->mode2);
+    printf("fild->palette_id %d\n", fild->palette_id);
+    //  normal color = 17
+    // pantone ... CV = 1 , pantone  color  = 25 , 165, 5
+    // printf("fild->size %d fild->offset %d\n", fild->size, fild->offset);
 
     pos = 35;
     if (context->version == CDR_VER_1200 ||
@@ -1004,49 +1024,39 @@ int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_
     else if (fild->mode == 1 && fild->mode2 != 17) // pantone color
     {
 
-        fild->palette_color_id = cdr_read_uint(ptr + pos, 1);
-        pos += 1;
-        fild->palette_color_id2 = cdr_read_uint(ptr + pos, 1);
-        pos += 1;
+        fild->palette_color_id = cdr_read_uint(ptr + pos, 2);
+        pos += 2;
+ 
         fild->palette_color_tint = cdr_read_uint(ptr + pos, 1);
         pos += 1;
-        
+
         printf("fild->palette_color_id %u\n",
                (unsigned)fild->palette_color_id);
-        printf("fild->palette_color_id2 %u\n",
-               (unsigned)fild->palette_color_id2);
+ 
         printf("fild->palette_color_tint %u\n",
                (unsigned)fild->palette_color_tint);
 
         /* Read palette GUID */
         pos = 44;
+        const CDR_Palette *palette = NULL;
 
-        if (!ptr || node->size < pos + 16)
+        if (context->version == CDR_VER_1300 
+            || context->version == CDR_VER_1400
+            || context->version == CDR_VER_1500)
         {
-            fprintf(stderr, "[FILD] Invalid palette GUID offset\n");
-            return -1;
+            fild->palette_guid = malloc(16);
+            memcpy(fild->palette_guid, ptr + pos, 16);
+            fild->palette_has_guid = 1;
+
+            char guid_string[37];
+            cdr_guid_to_string(fild->palette_guid, guid_string);
+
+            palette = cdr_palette_get_by_guid(guid_string);
         }
-
-        fild->palette_guid = malloc(16);
-
-        if (!fild->palette_guid)
+        else if (context->version == CDR_VER_1200 || context->version == CDR_VER_1100)
         {
-            fprintf(stderr, "[FILD] Failed to allocate palette GUID\n");
-            return -1;
+            palette = cdr_palette_get(fild->palette_id);
         }
-
-        memcpy(fild->palette_guid, ptr + pos, 16);
-        fild->palette_has_guid = 1;
-
-        /* Convert binary GUID to string */
-        char guid_string[37];
-        cdr_guid_to_string(fild->palette_guid, guid_string);
-
-        printf("palette_guid: %s\n", guid_string);
-
-        /* Find palette by GUID string */
-        const CDR_Palette *palette =
-            cdr_palette_get_by_guid(guid_string);
 
         if (!palette)
         {

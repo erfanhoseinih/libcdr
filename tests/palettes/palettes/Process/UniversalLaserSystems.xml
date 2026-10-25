@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<palette guid="8ebc5d85-0f13-4697-914a-6a30d39e801b" name="Universal Laser Systems" locked="true">
+<colors>
+<page>
+<color cs="CMYK" name="Black" tints="0,0,0,1"/>
+<color cs="CMYK" name="Red" tints="0,1,1,0"/>
+<color cs="CMYK" name="Green" tints="1,0,1,0"/>
+<color cs="CMYK" name="Yellow" tints="0,0,1,0"/>
+<color cs="CMYK" name="Blue" tints="1,1,0,0"/>
+<color cs="CMYK" name="Magenta" tints="0,1,0,0"/>
+<color cs="CMYK" name="Cyan" tints="1,0,0,0"/>
+<color cs="CMYK" name="Orange" tints="0,0.6,1,0"/>
+<color cs="CMYK" name="White" tints="0,0,0,0"/>
+<color cs="CMYK" name="5% Gray" tints="0,0,0,0.05"/>
+<color cs="CMYK" name="10% Gray" tints="0,0,0,0.1"/>
+<color cs="CMYK" name="15% Gray" tints="0,0,0,0.15"/>
+<color cs="CMYK" name="20% Gray" tints="0,0,0,0.2"/>
+<color cs="CMYK" name="25% Gray" tints="0,0,0,0.25"/>
+<color cs="CMYK" name="30% Gray" tints="0,0,0,0.3"/>
+<color cs="CMYK" name="35% Gray" tints="0,0,0,0.35"/>
+<color cs="CMYK" name="40% Gray" tints="0,0,0,0.4"/>
+<color cs="CMYK" name="45% Gray" tints="0,0,0,0.45"/>
+<color cs="CMYK" name="50% Gray" tints="0,0,0,0.5"/>
+<color cs="CMYK" name="55% Gray" tints="0,0,0,0.55"/>
+<color cs="CMYK" name="60% Gray" tints="0,0,0,0.6"/>
+<color cs="CMYK" name="65% Gray" tints="0,0,0,0.65"/>
+<color cs="CMYK" name="70% Gray" tints="0,0,0,0.7"/>
+<color cs="CMYK" name="75% Gray" tints="0,0,0,0.75"/>
+<color cs="CMYK" name="80% Gray" tints="0,0,0,0.8"/>
+<color cs="CMYK" name="85% Gray" tints="0,0,0,0.85"/>
+<color cs="CMYK" name="90% Gray" tints="0,0,0,0.9"/>
+<color cs="CMYK" name="95% Gray" tints="0,0,0,0.95"/>
+<color cs="RGB" name="RGB 100% Black" tints="0,0,0"/>
+</page>
+</colors>
+</palette>
