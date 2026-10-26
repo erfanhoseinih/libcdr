@@ -49,8 +49,8 @@ elif [ "$1" == "-run" ]; then
         -lm -lrt -lpng
 
 
-    ./main ./tests/assets/v26/3_shapes/cdr_13.cdr
-    # ./main ./tests/assets/v26/3_shapes/rect_15.cdr
+ 
+    ./main ./tests/assets/v26/3_shapes/rect_15_2.cdr
 
 
 

@@ -188,21 +188,21 @@ void cdr_builder_style(
 
                     CDR_Color fill = cdr_color_cmyk(c_pct / 100.0f, m_pct / 100.0f, y_pct / 100.0f, k_pct / 100.0f);
 
-                    cdr_icc_cmyk_to_rgb(color_ctx->icc,
+                    // cdr_icc_cmyk_to_rgb(color_ctx->icc,
+                    //                     c_pct, m_pct, y_pct, k_pct,
+                    //                     &fill.r,
+                    //                     &fill.g,
+                    //                     &fill.b);
+
+
+                      CDR_ColorEngine *swop_icc =
+            cdr_icc_init_from_file("tests/icc/USWebCoatedSWOP.icc");
+
+                    cdr_icc_cmyk_to_rgb(swop_icc,
                                         c_pct, m_pct, y_pct, k_pct,
                                         &fill.r,
                                         &fill.g,
                                         &fill.b);
-
-
-            //           CDR_ColorEngine *swop_icc =
-            // cdr_icc_init_from_file("tests/icc/USWebCoatedSWOP.icc");
-
-            //         cdr_icc_cmyk_to_rgb(swop_icc,
-            //                             c_pct, m_pct, y_pct, k_pct,
-            //                             &fill.r,
-            //                             &fill.g,
-            //                             &fill.b);
 
                     if (fild.mode == 1)
                     {

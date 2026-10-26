@@ -668,7 +668,7 @@ typedef struct CDR_Context_Fild
     uint32_t param5;
 
     uint32_t mode;
-    uint32_t mode2;
+    uint32_t uniform_fill_mode;
  
     uint32_t palette_id;
     uint32_t palette_color_id;
@@ -841,8 +841,9 @@ typedef struct
 
 typedef struct CDR_Context_Color_Setting
 {
-
-    CDR_ColorEngine *icc;
+    CDR_ColorEngine *rgb_icc;
+    CDR_ColorEngine *cmyk_icc;
+    CDR_ColorEngine *gray_icc;
 
 } CDR_Context_Color_Setting;
 
