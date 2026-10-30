@@ -198,7 +198,7 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
         CDR_Fill_Style fill =
             cdr_get_fill_style(
                 tl->styles,
-                context->color);
+                context->resources.color);
 
         if (fill.enabled)
         {

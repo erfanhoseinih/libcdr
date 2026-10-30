@@ -78,13 +78,13 @@ int cdr_detect_version(CDR *cdr)
         CDR_Buffer file = {0};
 
         /* try root.dat */
-        if (!cdr_zip_read_file(&cdr->context->archive, "content/root.dat", &file))
+        if (!cdr_zip_read_file(&cdr->context->source.archive, "content/root.dat", &file))
         {
             cdr_scan_version_buffer(cdr, &file);
             free(file.data);
         }
         /* fallback */
-        else if (!cdr_zip_read_file(&cdr->context->archive, "content/riffData.cdr", &file))
+        else if (!cdr_zip_read_file(&cdr->context->source.archive, "content/riffData.cdr", &file))
         {
             cdr_scan_version_buffer(cdr, &file);
             free(file.data);
@@ -92,11 +92,11 @@ int cdr_detect_version(CDR *cdr)
     }
     else if (cdr->context->format == CDR_FORMAT_RIFF)
     {
-        cdr_scan_version_buffer(cdr, &cdr->context->raw);
+        cdr_scan_version_buffer(cdr, &cdr->context->source.raw);
     }
     else if (cdr->context->format == CDR_FORMAT_WL)
     {
-        cdr_scan_version_wl(cdr, &cdr->context->raw);
+        cdr_scan_version_wl(cdr, &cdr->context->source.raw);
     }
 
     return 0;

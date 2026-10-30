@@ -5,7 +5,7 @@
             <FontsUsed>
                 <rdf:Bag />
             </FontsUsed>
-            <CoreVersion>1400</CoreVersion>
+            <CoreVersion>1500</CoreVersion>
             <Keywords />
             <Notes />
             <Author>erfan</Author>
@@ -19,7 +19,7 @@
             <Industry />
             <ProductId>0</ProductId>
             <ProductName>CorelDRAW X7</ProductName>
-            <AppVersion>1400</AppVersion>
+            <AppVersion>1700</AppVersion>
             <BuildNumber>491</BuildNumber>
             <Platform>0</Platform>
             <Locale>1033</Locale>
@@ -27,7 +27,7 @@
             <EmbeddedOleObjects>0</EmbeddedOleObjects>
             <FontsEmbedded>0</FontsEmbedded>
             <Language>1033</Language>
-            <DocID>9d23e6c7-7e0f-4c7f-941d-88b6eebec030</DocID>
+            <DocID>69098a33-eec0-4b8d-882c-b114e5818386</DocID>
             <NumPages>1</NumPages>
             <NumLayers>1</NumLayers>
             <PageWidth>2000000</PageWidth>
@@ -103,24 +103,23 @@
             </Styles>
             <Fills>
                 <None>0</None>
-                <Uniform>1</Uniform>
-                <Fountain>0</Fountain>
+                <Uniform>0</Uniform>
+                <Fountain>1</Fountain>
                 <Texture>0</Texture>
                 <Postscript>0</Postscript>
                 <Hatch>0</Hatch>
                 <Pattern>0</Pattern>
                 <Colors>
-                    <rdf:Bag />
+                    <rdf:Bag>
+                        <rdf:li>CMYK</rdf:li>
+                        <rdf:li>RGB</rdf:li>
+                    </rdf:Bag>
                 </Colors>
                 <Palettes>
-                    <rdf:Bag>
-                        <rdf:li>PANTONE® solid coated</rdf:li>
-                    </rdf:Bag>
+                    <rdf:Bag />
                 </Palettes>
                 <SpotColors>
-                    <rdf:Bag>
-                        <rdf:li>PANTONE 7489 C</rdf:li>
-                    </rdf:Bag>
+                    <rdf:Bag />
                 </SpotColors>
             </Fills>
             <Outlines>
@@ -144,6 +143,21 @@
                 </SpotColors>
             </Outlines>
             <ClipRect bottom="-873915" left="-899926" right="-802100" top="843259" />
+            <Color>
+                <Profiles>
+                    <Rgb>
+                        <Name>sRGB IEC61966-2.1</Name>
+                    </Rgb>
+                    <Cmyk>
+                        <Name>U.S. Web Coated (SWOP) v2</Name>
+                    </Cmyk>
+                    <Grayscale>
+                        <Name>Dot Gain 20%</Name>
+                    </Grayscale>
+                </Profiles>
+            </Color>
+            <colorMode>1</colorMode>
+            <renderingIntent>1</renderingIntent>
             <Properties />
         </rdf:Description>
     </rdf:RDF>

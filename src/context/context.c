@@ -30,8 +30,8 @@ CDR_Context *cdr_init_context()
         return NULL;
     }
 
-    context->wl = (CDR_Context_WL *)calloc(1, sizeof(CDR_Context_WL));
-    if (!context->wl)
+    context->source.wl = (CDR_Context_WL *)calloc(1, sizeof(CDR_Context_WL));
+    if (!context->source.wl)
     {
         fprintf(stderr, "cdr_init_context: cannot allocate decode context\n");
         free(context->root);
@@ -39,28 +39,28 @@ CDR_Context *cdr_init_context()
         return NULL;
     }
 
-    context->color = calloc(1, sizeof(CDR_Context_Color_Setting));
-    if (!context->color)
+    context->resources.color = calloc(1, sizeof(CDR_Context_Color_Setting));
+    if (!context->resources.color)
     {
         free(context);
         return NULL;
     }
 
-    context->font_table = calloc(1, sizeof(CDR_Context_FontTable));
-    if (!context->font_table)
+    context->resources.font_table = calloc(1, sizeof(CDR_Context_FontTable));
+    if (!context->resources.font_table)
     {
         free(context);
         return NULL;
     }
 
-    context->riff_cmpr_count = 0;
-    context->riffs_cmpr = NULL;
+    context->source.riff_cmpr_count = 0;
+    context->source.riffs_cmpr = NULL;
 
-    context->content_files = NULL;
-    context->content_file_count = 0;
+    context->resources.content_files = NULL;
+    context->resources.content_file_count = 0;
 
-    context->raw.data = NULL;
-    context->raw.size = 0;
+    context->source.raw.data = NULL;
+    context->source.raw.size = 0;
 
     context->generation = 0;
 
@@ -174,11 +174,11 @@ int cdr_set_context_gen(CDR_Context *context, CDR_Context_Generation gen)
 
 int cdr_context_bitmap_get_by_id(CDR_Context *context, int id, CDR_Context_Bitmap **out_bitmap)
 {
-    for (int i = 0; i < context->bitmap_count; i++)
+    for (int i = 0; i < context->resources.bitmap_count; i++)
     {
-        if (context->bitmaps[i].id == id)
+        if (context->resources.bitmaps[i].id == id)
         {
-            (*out_bitmap) = &context->bitmaps[i];
+            (*out_bitmap) = &context->resources.bitmaps[i];
             return 0;
         }
     }
@@ -190,17 +190,17 @@ int cdr_context_add_file(CDR_Context *context, CDR_File file)
 {
 
     CDR_File *tmp = realloc(
-        context->content_files,
-        (context->content_file_count + 1) * sizeof(CDR_File));
+        context->resources.content_files,
+        (context->resources.content_file_count + 1) * sizeof(CDR_File));
 
     if (!tmp)
         return -1;
 
-    context->content_files = tmp;
+    context->resources.content_files = tmp;
 
-    context->content_files[context->content_file_count] = file;
+    context->resources.content_files[context->resources.content_file_count] = file;
 
-    context->content_file_count++;
+    context->resources.content_file_count++;
 
     return 0;
 }

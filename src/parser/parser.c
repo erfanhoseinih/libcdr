@@ -21,7 +21,7 @@
 #include "./embed/embed.h"
 #include "./bitmaps/bitmaps.h"
 #include "./font_table/font_table.h"
-#include "./color/color.h"
+#include "./color/parser_color.h"
 #include "./wl/wl.h"
 
 int cdr_parser_generation(CDR_Context *context)
@@ -58,11 +58,11 @@ int cdr_parser(CDR *cdr)
     cdr_parser_generation(context);
 
     if (cdr->version > 200)
-        cdr_parse_content(context);
+        cdr_parser_content(context);
     else
-        cdr_parse_wl(context);
+        cdr_parser_wl(context);
 
-    cdr_parse_color(context);
+    cdr_parser_color(context);
 
     cdr_parser_bitmaps(context);
 

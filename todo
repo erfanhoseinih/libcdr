@@ -2,9 +2,11 @@
 
 just focus on 13 and up
 
-add full pallette library and check
+add full palette library and check
 add gridient color
+add common shapes
 
+حذف کردن پالت رنگ ها و پروفایل رنگ به جاش از تابع استفاده کنیم که هر وقت خواستیم ازش استفاده کنیم یا  کامپایل شده این داده هارو استفاده کنیم هم برای cdr هم ai 
 
 لایه‌ها: visible، locked، printable، لایه‌ی master.
 

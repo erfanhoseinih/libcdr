@@ -1,105 +1,102 @@
 #ifndef CDR_STYLE_H
 #define CDR_STYLE_H
 
+#include <stddef.h>
+#include <stdint.h>
+
 typedef struct CDR_Object CDR_Object;
 
 typedef enum
 {
     CDR_PAINT_NONE = 0,
-    CDR_PAINT_SOLID,
-    CDR_PAINT_LINEAR_GRADIENT,
-    CDR_PAINT_RADIAL_GRADIENT,
-    CDR_PAINT_PATTERN,
+    CDR_PAINT_UNIFORM,
+    CDR_PAINT_GRADIENT,
     CDR_PAINT_UNKNOWN
-} CDR_PaintType;
-
-typedef struct
-{
-    CDR_PaintType type;
-
-    /*
-     * Converted/renderable color.
-     * SVG/exporter should use these values.
-     */
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char a;
-
-    /*
-     * Original/source color model from CDR.
-     */
-    // CDR_ColorModel source_model;
-
-    /*
-     * Original CMYK values, normally 0..100.
-     */
-    float c;
-    float m;
-    float y;
-    float k;
-
-    /*
-     * Original RGB values, normally 0..255 or normalized depending on parser.
-     */
-    float src_r;
-    float src_g;
-    float src_b;
-
-    /*
-     * Original grayscale value, normally 0..100.
-     */
-    float gray;
-
-    /*
-     * Tint/shade/extra factor from Corel color string.
-     * For strings like:
-     * CMYK,USER,0,0,0,100,100,...
-     * this is usually 100.
-     */
-    float tint;
-
-    /*
-     * Metadata from original color definition.
-     */
-    char source[16]; /* e.g. "USER" */
-    char id[64];     /* GUID */
-    char name[64];   /* spot/named color if available */
-
-} CDR_Color;
+} CDR_Color_Type;
 
 typedef enum
 {
     CDR_COLOR_MODE_UNKNOWN = -1,
+    CDR_COLOR_MODE_CMYK,
+    CDR_COLOR_MODE_CMY,
+    CDR_COLOR_MODE_RGB,
+    CDR_COLOR_MODE_HSB,
+    CDR_COLOR_MODE_HLS,
+    CDR_COLOR_MODE_BW,
+    CDR_COLOR_MODE_GRAY,
+    CDR_COLOR_MODE_LAB,
+    CDR_COLOR_MODE_YIQ
+} CDR_Color_Uniform_Mode;
 
-    CDR_COLOR_MODE_CMYK = 0x00,
-    CDR_COLOR_MODE_CMYK255 = 0x01, /* CMYK with 0-255 component range instead of 0-100 */
-    CDR_COLOR_MODE_CMY = 0x02,
-    CDR_COLOR_MODE_RGB = 0x03,
-    CDR_COLOR_MODE_HSB = 0x04,
-    CDR_COLOR_MODE_HLS = 0x05,
-    CDR_COLOR_MODE_BW = 0x06, /* 1-bit black & white */
-    CDR_COLOR_MODE_GRAY = 0x07,
-    CDR_COLOR_MODE_YIQ255 = 0x08,
-    CDR_COLOR_MODE_LAB = 0x09,
-    CDR_COLOR_MODE_LAB600 = 0x0A, /* Lab with an extended/scaled range */
-    CDR_COLOR_MODE_YIQ = 0x0C,
-    CDR_COLOR_MODE_XYZ = 0x12,
-    CDR_COLOR_MODE_SPOT = 0x13
+typedef struct CDR_Color_Uniform
+{
 
-} CDR_Color_Mode;
+    CDR_Color_Uniform_Mode mode;
+
+    /* Converted/renderable color (SVG exporter uses these). */
+    unsigned char r, g, b, a;
+
+    /* Original CMYK, normally 0..100 */
+    float c, m, y, k;
+
+    /* Original RGB */
+    float src_r, src_g, src_b;
+
+    /* Original grayscale, normally 0..100 */
+    float gray;
+
+    /* Tint/shade factor from Corel color string */
+    float tint;
+
+    char source[16]; /* e.g. "USER" */
+    char id[64];     /* GUID */
+    char name[64];   /* spot/named color if available */
+
+} CDR_Color_Uniform;
+
+/* ---------------- Gradient ---------------- */
+
+typedef enum
+{
+    CDR_GRAD_KIND_NONE = 0,
+    CDR_GRAD_KIND_LINEAR,
+    CDR_GRAD_KIND_ELLIPTICAL,
+    CDR_GRAD_KIND_CONICAL,
+    CDR_GRAD_KIND_RECTANGULAR
+} CDR_GradientKind;
+
+typedef enum
+{
+    CDR_STYLE_SPREAD_PAD = 0,
+    CDR_STYLE_SPREAD_MIRROR = 1, /* SVG: reflect */
+    CDR_STYLE_SPREAD_REPEAT = 3, /* SVG: repeat  */
+    CDR_STYLE_SPREAD_REVERSE = 5 /* no SVG equivalent: reverse stops */
+} CDR_GradientSpread;
 
 typedef struct
 {
-    CDR_Color fill;
-    CDR_Color stroke;
+    CDR_Color_Uniform color; /* color.gradient is always NULL here */
+    float offset;            /* 0..1 */
+} CDR_GradientStop;
 
-    float stroke_width;
+struct CDR_Color_Gradient
+{
+    CDR_GradientKind kind;
+    float angle;    /* degrees */
+    float midpoint; /* 0..1, default 0.5 */
+    CDR_GradientSpread spread;
+    size_t count;
+    CDR_GradientStop *stops;
+};
 
-    float opacity;
-    float fill_opacity;
-    float stroke_opacity;
-} CDR_Style;
+typedef struct CDR_Color
+{
+    CDR_Color_Type type;
+
+    CDR_Color_Uniform *uniform;
+    CDR_Color_Gradient *gradient;
+
+} CDR_Color;
 
 typedef enum
 {
@@ -220,6 +217,23 @@ typedef struct CDR_Transform
 
 } CDR_Transform;
 
+typedef struct
+{
+    CDR_Color fill;
+    CDR_Color stroke;
+    CDR_Transform transform;
+
+    float stroke_width;
+
+    float opacity;
+    float fill_opacity;
+    float stroke_opacity;
+} CDR_Style;
+
+/* Gradient memory management */
+CDR_Color_Gradient *cdr_gradient_clone(const CDR_Color_Gradient *src);
+void cdr_gradient_free(CDR_Color_Gradient *g);
+
 /*
  * Empty color
  */
@@ -279,10 +293,9 @@ void cdr_set_fill_opacity(CDR_Object *obj, float opacity);
 
 void cdr_set_stroke_opacity(CDR_Object *obj, float opacity);
 
-CDR_Color_Mode cdr_color_mode_from_raw(int raw);
+CDR_Color_Uniform_Mode cdr_color_mode_from_raw(int raw);
 
-const char *cdr_color_mode_name(CDR_Color_Mode mode);
-
+const char *cdr_color_mode_name(CDR_Color_Uniform_Mode mode);
 
 void cdr_color_print(const CDR_Color *color);
 

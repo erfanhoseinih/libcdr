@@ -10,6 +10,6 @@
 
 extern CDR_Context_Generation current_gen;
 
-int cdr_parse_content(CDR_Context *context);
+int cdr_parser_content(CDR_Context *context);
 
 #endif

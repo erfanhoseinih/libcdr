@@ -1,0 +1,10 @@
+/mnt/e/projects/c/projects/libcdr/build/lib/libcdr.a
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/cdr.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/document.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/font.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/layer.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/load.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/object.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/page.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/save.h
+/mnt/e/projects/c/projects/libcdr/build/include/cdr/style.h

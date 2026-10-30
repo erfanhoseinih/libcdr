@@ -8,6 +8,6 @@
 #include "context/context.h"
 
  
-int cdr_parse_wl(CDR_Context *context);
+int cdr_parser_wl(CDR_Context *context);
 
 #endif

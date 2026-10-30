@@ -26,17 +26,17 @@ static int cdr_read(CDR *cdr)
 
     if (cdr->context->format == CDR_FORMAT_ZIP)
     {
-        cdr_zip_open_file(&cdr->context->archive, cdr->file->fp);
+        cdr_zip_open_file(&cdr->context->source.archive, cdr->file->fp);
     }
 
     if (cdr->context->format == CDR_FORMAT_RIFF)
     {
-        cdr_io_read_file(cdr->file, &cdr->context->raw);
+        cdr_io_read_file(cdr->file, &cdr->context->source.raw);
     }
 
     if (cdr->context->format == CDR_FORMAT_WL)
     {
-        cdr_io_read_file(cdr->file, &cdr->context->raw);
+        cdr_io_read_file(cdr->file, &cdr->context->source.raw);
     }
 
     cdr_detect_version(cdr);

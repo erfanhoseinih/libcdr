@@ -24,6 +24,7 @@
 #include "builder_rect.h"
 #include "builder_style.h"
 #include "builder_text.h"
+#include "builder_color.h"
 
 int cdr_builder(CDR *cdr)
 {
@@ -32,6 +33,12 @@ int cdr_builder(CDR *cdr)
 
     CDR_Context *context = cdr->context;
     CDR_Context_Root *root = context->root;
+    CDR_Context_Color_Setting *color = context->resources.color;
+
+    if (cdr_builder_color_init(color) != 0)
+    {
+        printf("icc profile color not found!\n");
+    }
 
     for (size_t p = 0; p < root->page_count; p++)
     {
@@ -99,7 +106,7 @@ int cdr_builder(CDR *cdr)
 
                 cdr_builder_style(dst_obj,
                                   src_obj,
-                                  context->color,
+                                  context->resources.color,
                                   obj_type,
                                   root->doc.filt,
                                   root->doc.otlt,

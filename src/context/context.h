@@ -652,6 +652,111 @@ typedef struct CDR_Context_Otlt
     size_t outl_count;
 } CDR_Context_Otlt;
 
+typedef enum
+{
+    CDR_FILL_NO = 0,
+    CDR_FILL_UNIFORM = 1,
+    CDR_FILL_GRADIENT = 2,
+    CDR_FILL_POSTSCRIPT = 6,
+    CDR_FILL_TWO_COLOR = 8,
+    CDR_FILL_BITMAP = 9,
+    CDR_FILL_PATTERN = 10,
+    CDR_FILL_TEXTURE = 11,
+
+} CDR_Fill_Mode;
+
+typedef enum
+{
+    CDR_FILL_DOC_PALETTE = 3,
+    CDR_FILL_CMY = 4,
+    CDR_FILL_RGB = 5,
+    CDR_FILL_HSB = 6,
+    CDR_FILL_HLS = 7,
+    CDR_FILL_GRAY = 9,
+    CDR_FILL_YIQ = 11,
+    CDR_FILL_PALETTE_LAB = 12,
+    CDR_FILL_CMYK = 17,
+    CDR_FILL_LAB = 18,
+    CDR_FILL_PALETTE = 25,
+    CDR_FILL_REG = 356,
+} CDR_Fill_Uniform_Mode;
+
+typedef struct CDR_Context_Fild_Uniform
+{
+
+    CDR_Fill_Uniform_Mode mode;
+
+    uint32_t palette_id;
+    uint32_t palette_color_id;
+    uint32_t palette_color_id2;
+    uint32_t palette_color_tint;
+    uint8_t *palette_guid;
+    int palette_has_guid;
+
+    uint8_t c;
+    uint8_t m;
+    uint8_t y;
+    uint8_t k;
+
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+
+    uint8_t s;
+    uint32_t h;
+
+    uint8_t l;
+    uint8_t a;
+
+    uint8_t i;
+    uint8_t q;
+
+} CDR_Context_Fild_Uniform;
+
+typedef struct
+{
+    uint16_t mode;  /* مقدار CDR_Uniform_Fill */
+    uint8_t raw[4]; /* بایت‌های خام رنگ */
+    uint8_t r, g, b;
+    uint8_t c, m, y, k;
+    uint16_t h;
+    uint8_t s, l, a, i, q;
+} CDR_Context_Color_Value;
+
+typedef struct
+{
+    CDR_Context_Color_Value color;
+    uint16_t position; /* 0..100 */
+} CDR_Context_Gradient_Stop;
+
+typedef enum
+{
+    CDR_GRADIENT_LINEAR = 1,
+    CDR_GRADIENT_ELLIPTICAL = 2,
+    CDR_GRADIENT_CONICAL = 3,
+    CDR_GRADIENT_RECTANGUAL = 4,
+
+} CDR_Context_Gradient_Type;
+
+typedef enum
+{
+    CDR_GRAD_SPREAD_MIRROR = 1,
+    CDR_GRAD_SPREAD_REPEAT = 3,
+    CDR_GRAD_SPREAD_REVERSE = 5
+
+} CDR_Context_Gradient_Spread;
+
+typedef struct
+{
+    CDR_Context_Gradient_Type type; /* 1 = احتمالاً linear */
+    double angle;                   /* درجه */
+    uint16_t midpoint;
+    uint16_t count;
+    CDR_Context_Gradient_Spread spread;
+    CDR_Context_Gradient_Stop *stops;
+
+} CDR_Context_Gradient;
+
 typedef struct CDR_Context_Fild
 {
     uint32_t size;
@@ -662,25 +767,15 @@ typedef struct CDR_Context_Fild
     uint32_t root_size;
 
     uint32_t id;
-    uint32_t param2;
+    uint32_t version;
     uint32_t param3;
     uint32_t param4;
     uint32_t param5;
 
-    uint32_t mode;
-    uint32_t uniform_fill_mode;
- 
-    uint32_t palette_id;
-    uint32_t palette_color_id;
-    uint32_t palette_color_id2;
-    uint32_t palette_color_tint;
-    uint8_t  * palette_guid ;
-    int      palette_has_guid;
+    CDR_Fill_Mode mode;
 
-    uint8_t c;
-    uint8_t m;
-    uint8_t y;
-    uint8_t k;
+    CDR_Context_Fild_Uniform uniform_fill;
+    CDR_Context_Gradient gradient;
 
 } CDR_Context_Fild;
 
@@ -749,7 +844,6 @@ typedef struct CDR_Context_Iccd
     size_t data_size;
 } CDR_Context_Iccd;
 
-
 typedef struct CDR_Context_Iccp
 {
     uint32_t size;
@@ -761,7 +855,7 @@ typedef struct CDR_Context_Iccp
 
     CDR_Context_Iccd *iccd;
     size_t iccd_count;
- 
+
 } CDR_Context_Iccp;
 
 typedef struct CDR_Context_Doc
@@ -838,14 +932,6 @@ typedef struct
     CDR_Context_ParsedColor color;
     float width;
 } CDR_Context_ParsedOutline;
-
-typedef struct CDR_Context_Color_Setting
-{
-    CDR_ColorEngine *rgb_icc;
-    CDR_ColorEngine *cmyk_icc;
-    CDR_ColorEngine *gray_icc;
-
-} CDR_Context_Color_Setting;
 
 typedef struct
 {
@@ -937,115 +1023,69 @@ typedef struct CDR_Context_Meta
     CDR_XML *xml;
 } CDR_Context_Meta;
 
+typedef struct CDR_Context_Color_Setting
+{
+    /* خروجی parser: بایت‌های خام ICC (خالی = در فایل نبود) */
+    CDR_Buffer rgb_icc_data;
+    CDR_Buffer cmyk_icc_data;
+    CDR_Buffer gray_icc_data;
+
+    /* خروجی builder: engineهای ساخته‌شده */
+    CDR_ColorEngine *rgb_icc;
+    CDR_ColorEngine *cmyk_icc;
+    CDR_ColorEngine *gray_icc;
+} CDR_Context_Color_Setting;
+
 /* =========================
  * CONTEXT ENGINE (CORE)
  * ========================= */
 
-//  typedef struct
-// {
-//
-
-//     CDR_Buffer raw;
-//     CDR_Zip_Archive archive;
-//     CDR_Riff *riff;
-//     CDR_Context_WL *wl;
-
-// } CDR_Context_Source;
-
-// typedef struct
-// {
-//     CDR_File *content_files;
-//     size_t content_file_count;
-
-//     CDR_FontTable *font_table;
-
-//     CDR_Embed *embeds;
-//     size_t embed_count;
-//     size_t embed_capacity;
-
-//     CDR_ColorSettings *color;
-//     CDR_Styles *styles;
-
-//     CDR_Metadata *metadatas;
-//     size_t metadata_count;
-
-//     CDR_Bitmap *bitmaps;
-//     size_t bitmap_count;
-
-// } CDR_Context_Resources;
-
-// typedef struct CDR_Context
-// {
-//     CDR_Context_Format format;
-//     CDR_Context_Generation generation;
-
-//     CDR_Context_Source source;
-//     CDR_Context_Resources resources;
-
-//     CDR_Context_Root *root;
-//     CDR_Context_State *state;
-
-// } CDR_Context;
-
-typedef struct CDR_Context
+/* ---- Input layer: how the file was read ---- */
+typedef struct
 {
-    /* format detection */ // ZIP, RIFF, WL
-    CDR_Context_Format format;
+    CDR_Buffer raw;          /* RIFF / WL: whole file data */
+    CDR_Zip_Archive archive; /* ZIP-based (X4+): archive handle */
 
-    /* version detection */
-    int version;
+    CDR_Riff *riff;        /* plain RIFF parser state */
+    CDR_Riff **riffs_cmpr; /* compressed RIFF chunks parser state */
+    size_t riff_cmpr_count;
 
-    CDR_Context_Generation generation;
+    CDR_Context_WL *wl; /* legacy (pre-RIFF) format */
+} CDR_Context_Source;
 
-    /* raw input */ // when format is raw file data RIFF or WL
-    CDR_Buffer raw;
-
-    /* archive layer */ // when format is ZIP, this is the zip archive handle
-    CDR_Zip_Archive archive;
-
-    // this storage content dir content/data/data1.dat content/data/page1.dat  content/data/masterpage.dat
-    CDR_File *content_files;
+/* ---- Extracted ZIP contents ---- */
+typedef struct
+{
+    CDR_File *content_files; /* content/data/data1.dat, page1.dat, masterpage.dat */
     size_t content_file_count;
 
-    // font dir font/fontTable.dat
-    CDR_Context_FontTable *font_table;
+    CDR_Context_FontTable *font_table; /* font/fontTable.dat */
 
-    // embed dir embed/embedding0 embed/embedding1 ...
-    CDR_Context_Embed *embeds;
+    CDR_Context_Embed *embeds; /* embed/embedding0, embedding1, ... */
     size_t embed_count;
     size_t embed_capacity;
 
-    // color dir color/profiles/cmyk/uswebcoatedswop.icc
-    CDR_Context_Color_Setting *color;
+    CDR_Context_Color_Setting *color; /* color/profiles/cmyk/*.icc */
+    CDR_Context_Styles *styles;       /* styles/document.cdss */
 
-    // styles dir styles/document.cdss
-    CDR_Context_Styles *styles;
-
-    // META-INF dir  META-INF/metadata.xml META-INF/container.xml META-INF/links.xml META-INF/xtinfo.xml
-    CDR_Context_Meta *metadatas;
+    CDR_Context_Meta *metadatas; /* META-INF/metadata.xml, container.xml, links.xml, xtinfo.xml */
     size_t metadata_count;
 
-    /* RIFF parser state */
-    CDR_Riff *riff;
-
-    /* RIFF Compressed Parser state */
-    CDR_Riff **riffs_cmpr;
-
-    size_t riff_cmpr_count;
-
-    /* storage bitmaps and images */
     CDR_Context_Bitmap *bitmaps;
     size_t bitmap_count;
+} CDR_Context_Resources;
 
-    /* for old version */
-    CDR_Context_WL *wl;
+typedef struct CDR_Context
+{
+    CDR_Context_Format format; /* ZIP, RIFF, WL */
+    CDR_Context_Generation generation;
+    int version;
 
-    /* parsed binary structure */
-    CDR_Context_Root *root;
+    CDR_Context_Source source;
+    CDR_Context_Resources resources;
 
-    /* state structure */
-    CDR_Context_State *state;
-
+    CDR_Context_Root *root;   /* parsed binary structure */
+    CDR_Context_State *state; /* parser state */
 } CDR_Context;
 
 int cdr_context_zlib_decompress(const uint8_t *input, size_t input_size,

@@ -560,8 +560,10 @@ char *cdr_path_without_ext(const char *path)
 
 int cdr_debug_context_print(CDR *cdr)
 {
-
-    CDR_Context_Root *root = cdr->context->root;
+    CDR_Context *context = cdr->context;
+    CDR_Context_Root *root = context->root;
+    CDR_File *content_files = context->resources.content_files;
+    size_t content_file_count = context->resources.content_file_count;
 
     if (root->page_count == 0)
     {
@@ -597,7 +599,7 @@ int cdr_debug_context_print(CDR *cdr)
                     printf("        Root Offset : %d\n", object->root_offset);
                     printf("        Size        : %d\n", object->size);
                     printf("        Offset      : %d\n", object->offset);
-                    printf("        File ID     : %s\n", cdr->context->content_files[object->file_id].filename);
+                    printf("        File ID     : %s\n", content_files[object->file_id].filename);
                 }
                 else
                 {
@@ -616,7 +618,7 @@ int cdr_debug_context_print(CDR *cdr)
 
                         printf("          Size        : %d\n", object->spid.size);
                         printf("          Offset      : %d\n", object->spid.offset);
-                        printf("          File ID     : %s\n\n", cdr->context->content_files[object->spid.file_id].filename);
+                        printf("          File ID     : %s\n\n", content_files[object->spid.file_id].filename);
                     }
                     else
                     {
@@ -637,7 +639,7 @@ int cdr_debug_context_print(CDR *cdr)
 
                     printf("          Size        : %d\n", object->bbox.size);
                     printf("          Offset      : %d\n", object->bbox.offset);
-                    printf("          File ID     : %s\n\n", cdr->context->content_files[object->bbox.file_id].filename);
+                    printf("          File ID     : %s\n\n", content_files[object->bbox.file_id].filename);
                 }
                 else
                 {
@@ -659,7 +661,7 @@ int cdr_debug_context_print(CDR *cdr)
 
                     printf("          Size        : %d\n", object->obbx.size);
                     printf("          Offset      : %d\n", object->obbx.offset);
-                    printf("          File ID     : %s\n\n", cdr->context->content_files[object->obbx.file_id].filename);
+                    printf("          File ID     : %s\n\n", content_files[object->obbx.file_id].filename);
                 }
                 else
                 {
@@ -683,7 +685,7 @@ int cdr_debug_context_print(CDR *cdr)
                     printf("          Root Offset : %d\n", object->loda.root_offset);
                     printf("          Size        : %d\n", object->loda.size);
                     printf("          Offset      : %d\n", object->loda.offset);
-                    printf("          File ID     : %s\n\n", cdr->context->content_files[object->loda.file_id].filename);
+                    printf("          File ID     : %s\n\n", content_files[object->loda.file_id].filename);
                 }
                 else
                 {
@@ -916,7 +918,7 @@ int cdr_debug_context_print(CDR *cdr)
                     printf("          Root Offset : %d\n", object->ftil.root_offset);
                     printf("          Size        : %d\n", object->ftil.size);
                     printf("          Offset      : %d\n", object->ftil.offset);
-                    printf("          File ID     : %s\n\n", cdr->context->content_files[object->ftil.file_id].filename);
+                    printf("          File ID     : %s\n\n", content_files[object->ftil.file_id].filename);
                 }
                 else
                 {
@@ -938,7 +940,7 @@ int cdr_debug_context_print(CDR *cdr)
                     printf("          Root Offset : %d\n", object->trfd.root_offset);
                     printf("          Size        : %d\n", object->trfd.size);
                     printf("          Offset      : %d\n", object->trfd.offset);
-                    printf("          File ID     : %s\n\n", cdr->context->content_files[object->trfd.file_id].filename);
+                    printf("          File ID     : %s\n\n", content_files[object->trfd.file_id].filename);
                 }
                 else
                 {
@@ -957,7 +959,7 @@ int cdr_debug_context_print(CDR *cdr)
                         printf("          Root Offset : %d\n", object->txsm.root_offset);
                         printf("          Size        : %d\n", object->txsm.size);
                         printf("          Offset      : %d\n", object->txsm.offset);
-                        printf("          File ID     : %s\n\n", cdr->context->content_files[object->txsm.file_id].filename);
+                        printf("          File ID     : %s\n\n", content_files[object->txsm.file_id].filename);
                     }
                     else
                     {
@@ -995,7 +997,7 @@ int cdr_debug_context_print(CDR *cdr)
                         printf("          Root Offset : %d\n", object->txtj.root_offset);
                         printf("          Size        : %d\n", object->txtj.size);
                         printf("          Offset      : %d\n", object->txtj.offset);
-                        printf("          File ID     : %s\n\n", cdr->context->content_files[object->txtj.file_id].filename);
+                        printf("          File ID     : %s\n\n", content_files[object->txtj.file_id].filename);
                     }
                     else
                     {
@@ -1012,8 +1014,88 @@ int cdr_debug_context_print(CDR *cdr)
     return 0;
 }
 
+// void cdr_debug_print(CDR *cdr)
+// {
+//     printf("\n");
+//     printf("filename: %s\n", cdr->file->filename);
+//     printf("Path: %s\n", cdr->file->path);
+//     printf("Format: %s\n", cdr->context->format == CDR_FORMAT_RIFF ? "RIFF" : "ZIP (xml , riff)");
+//     printf("Version: %d\n", cdr->version);
+//     if (cdr->has_create_date)
+//     {
+//         struct tm cd = cdr->create_date;
+//         printf("CreateDate: %d-%d-%dT%d:%d:%d\n", cd.tm_year, cd.tm_mon, cd.tm_mday, cd.tm_hour, cd.tm_min, cd.tm_sec);
+//     }
+//     if (cdr->has_modify_date)
+//     {
+//         struct tm md = cdr->modify_date;
+//         printf("ModifyDate: %d-%d-%dT%d:%d:%d\n", md.tm_year, md.tm_mon, md.tm_mday, md.tm_hour, md.tm_min, md.tm_sec);
+//     }
+//     if (cdr->has_author)
+//     {
+//         printf("Author: %s\n", cdr->author);
+//     }
+
+//     if (cdr->context->generation == CDR_FORMAT_GEN_3)
+//     {
+//         printf("Width: %d (%.2f cm)\n", cdr->context->root->doc.mcfg.width, ((double)(cdr->context->root->doc.mcfg.width) / 100000));
+//         printf("Height: %d (%.2f cm)\n", cdr->context->root->doc.mcfg.height, ((double)(cdr->context->root->doc.mcfg.height) / 100000));
+//     }
+
+//     else if (cdr->context->generation == CDR_FORMAT_GEN_1)
+//     {
+//         printf("Width: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.width, ((double)(cdr->context->root->doc.mcfg.width) / 1000));
+//         printf("Height: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.height, ((double)(cdr->context->root->doc.mcfg.height) / 1000));
+//     }
+//     printf("NumPages: %ld\n", cdr->page_count);
+
+//     printf("Pages: %ld\n", cdr->context->root->page_count);
+//     printf("\n");
+
+//     if (cdr->context->content_file_count > 0)
+//     {
+//         printf("Embedded Files (%zu):\n", cdr->context->content_file_count);
+//         printf("-----------------------------------------------\n");
+//         printf("%-4s %-40s %10s\n", "#", "Filename", "Size");
+//         printf("-----------------------------------------------\n");
+
+//         for (size_t i = 0; i < cdr->context->content_file_count; i++)
+//         {
+//             printf("%-4zu %-40s %10ld\n",
+//                    i,
+//                    cdr->context->content_files[i].filename,
+//                    cdr->context->content_files[i].raw.size);
+//         }
+
+//         printf("\n");
+//     }
+
+//     // // riff print section
+//     if (cdr->context->riff != NULL)
+//     {
+//         printf("RIFF Structure\n");
+//         cdr_debug_print_riff(cdr->context->riff, cdr->context->generation);
+//     }
+
+//     if (cdr->context->riffs_cmpr != NULL)
+//     {
+//         printf("\n");
+//         printf("RIFF COMPRESSED Structure\n");
+//         for (size_t i = 0; i < cdr->context->riff_cmpr_count; i++)
+//         {
+//             cdr_debug_print_riff(cdr->context->riffs_cmpr[i], cdr->context->generation);
+//         }
+//     }
+
+//     printf("\n");
+
+//     cdr_debug_context_print(cdr);
+// }
+
 void cdr_debug_print(CDR *cdr)
 {
+    CDR_Context *context = cdr->context;
+
     printf("\n");
     printf("filename: %s\n", cdr->file->filename);
     printf("Path: %s\n", cdr->file->path);
@@ -1045,43 +1127,50 @@ void cdr_debug_print(CDR *cdr)
         printf("Width: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.width, ((double)(cdr->context->root->doc.mcfg.width) / 1000));
         printf("Height: %d (%.3f inches)\n", cdr->context->root->doc.mcfg.height, ((double)(cdr->context->root->doc.mcfg.height) / 1000));
     }
-    printf("NumPages: %ld\n", cdr->page_count);
+    // printf("NumPages: %ld\n", cdr->page_count);
 
     printf("Pages: %ld\n", cdr->context->root->page_count);
     printf("\n");
 
-    if (cdr->context->content_file_count > 0)
+    CDR_File *content_files = context->resources.content_files;
+    size_t content_file_count = context->resources.content_file_count;
+
+    if (content_file_count > 0)
     {
-        printf("Embedded Files (%zu):\n", cdr->context->content_file_count);
+        printf("Embedded Files (%zu):\n", content_file_count);
         printf("-----------------------------------------------\n");
         printf("%-4s %-40s %10s\n", "#", "Filename", "Size");
         printf("-----------------------------------------------\n");
 
-        for (size_t i = 0; i < cdr->context->content_file_count; i++)
+        for (size_t i = 0; i < content_file_count; i++)
         {
             printf("%-4zu %-40s %10ld\n",
                    i,
-                   cdr->context->content_files[i].filename,
-                   cdr->context->content_files[i].raw.size);
+                   content_files[i].filename,
+                   content_files[i].raw.size);
         }
 
         printf("\n");
     }
 
+    CDR_Riff *riff = context->source.riff;
+    CDR_Riff **riffs_cmpr = context->source.riffs_cmpr;
+    size_t riff_cmpr_count = context->source.riff_cmpr_count;
+
     // // riff print section
-    if (cdr->context->riff != NULL)
+    if (riff != NULL)
     {
         printf("RIFF Structure\n");
-        cdr_debug_print_riff(cdr->context->riff, cdr->context->generation);
+        cdr_debug_print_riff(riff, context->generation);
     }
 
-    if (cdr->context->riffs_cmpr != NULL)
+    if (riffs_cmpr != NULL)
     {
         printf("\n");
         printf("RIFF COMPRESSED Structure\n");
-        for (size_t i = 0; i < cdr->context->riff_cmpr_count; i++)
+        for (size_t i = 0; i < riff_cmpr_count; i++)
         {
-            cdr_debug_print_riff(cdr->context->riffs_cmpr[i], cdr->context->generation);
+            cdr_debug_print_riff(riffs_cmpr[i], cdr->context->generation);
         }
     }
 

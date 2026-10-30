@@ -1,0 +1,1 @@
+/usr/bin/cc -O3 -DNDEBUG CMakeFiles/embed_icc_tool.dir/scripts/embed_icc.c.o -o embed_icc_tool 

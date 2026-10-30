@@ -5,6 +5,10 @@
 
 #include "icc.h"
 
+#if CDR_HAS_EMBEDDED_ICC
+#include "icc_profiles.h" /* generated: cdr_icc_swop_data / cdr_icc_swop_size */
+#endif
+
 static unsigned char cdr_clamp_u8(float v)
 {
     if (v < 0.0f)
@@ -61,36 +65,81 @@ static void cdr_cmyk_to_rgb_naive(float c, float m, float y, float k,
         *b = cdr_clamp_u8(bf);
 }
 
-
-
 static const char *cdr_icc_color_space_name(
     cmsColorSpaceSignature color_space)
 {
     switch (color_space)
     {
-        case cmsSigCmykData: return "CMYK";
-        case cmsSigRgbData:  return "RGB";
-        case cmsSigGrayData: return "Gray";
-        case cmsSigLabData:  return "Lab";
-        case cmsSigXYZData:  return "XYZ";
-        case cmsSigLuvData:  return "Luv";
-        case cmsSigYCbCrData:return "YCbCr";
-        case cmsSigYxyData:  return "Yxy";
-        case cmsSigHsvData:  return "HSV";
-        case cmsSigHlsData:  return "HLS";
-        case cmsSigCmyData:  return "CMY";
-        case cmsSigMCH1Data: return "MCH1";
-        case cmsSigMCH2Data: return "MCH2";
-        case cmsSigMCH3Data: return "MCH3";
-        case cmsSigMCH4Data: return "MCH4";
-        case cmsSigMCH5Data: return "MCH5";
-        case cmsSigMCH6Data: return "MCH6";
-        case cmsSigMCH7Data: return "MCH7";
-        case cmsSigMCH8Data: return "MCH8";
-        default:             return "Unknown";
+    case cmsSigCmykData:
+        return "CMYK";
+    case cmsSigRgbData:
+        return "RGB";
+    case cmsSigGrayData:
+        return "Gray";
+    case cmsSigLabData:
+        return "Lab";
+    case cmsSigXYZData:
+        return "XYZ";
+    case cmsSigLuvData:
+        return "Luv";
+    case cmsSigYCbCrData:
+        return "YCbCr";
+    case cmsSigYxyData:
+        return "Yxy";
+    case cmsSigHsvData:
+        return "HSV";
+    case cmsSigHlsData:
+        return "HLS";
+    case cmsSigCmyData:
+        return "CMY";
+    case cmsSigMCH1Data:
+        return "MCH1";
+    case cmsSigMCH2Data:
+        return "MCH2";
+    case cmsSigMCH3Data:
+        return "MCH3";
+    case cmsSigMCH4Data:
+        return "MCH4";
+    case cmsSigMCH5Data:
+        return "MCH5";
+    case cmsSigMCH6Data:
+        return "MCH6";
+    case cmsSigMCH7Data:
+        return "MCH7";
+    case cmsSigMCH8Data:
+        return "MCH8";
+    default:
+        return "Unknown";
     }
 }
 
+static char cdr_icc_profile_dir[512];
+
+void cdr_icc_set_profile_dir(const char *dir)
+{
+    if (!dir)
+    {
+        cdr_icc_profile_dir[0] = '\0';
+        return;
+    }
+    snprintf(cdr_icc_profile_dir, sizeof(cdr_icc_profile_dir), "%s", dir);
+}
+
+CDR_ColorEngine *cdr_icc_init_default(void)
+{
+#if CDR_HAS_EMBEDDED_ICC
+    return cdr_icc_init(
+        cdr_icc_swop_data,
+        cdr_icc_swop_size);
+#else
+    if (cdr_icc_profile_dir[0] == '\0')
+        return NULL;
+
+    char path[600];
+    snprintf(path, sizeof(path), "%s/USWebCoatedSWOP.icc", cdr_icc_profile_dir);
+    return cdr_icc_init_from_file(path);
+#endif
+}
 
 CDR_ColorEngine *cdr_icc_init(
     const unsigned char *icc_data,
@@ -161,36 +210,36 @@ CDR_ColorEngine *cdr_icc_init(
 
     switch (device_class)
     {
-        case cmsSigInputClass:
-            device_class_name = "Input";
-            break;
+    case cmsSigInputClass:
+        device_class_name = "Input";
+        break;
 
-        case cmsSigDisplayClass:
-            device_class_name = "Display";
-            break;
+    case cmsSigDisplayClass:
+        device_class_name = "Display";
+        break;
 
-        case cmsSigOutputClass:
-            device_class_name = "Output";
-            break;
+    case cmsSigOutputClass:
+        device_class_name = "Output";
+        break;
 
-        case cmsSigLinkClass:
-            device_class_name = "DeviceLink";
-            break;
+    case cmsSigLinkClass:
+        device_class_name = "DeviceLink";
+        break;
 
-        case cmsSigColorSpaceClass:
-            device_class_name = "ColorSpace";
-            break;
+    case cmsSigColorSpaceClass:
+        device_class_name = "ColorSpace";
+        break;
 
-        case cmsSigAbstractClass:
-            device_class_name = "Abstract";
-            break;
+    case cmsSigAbstractClass:
+        device_class_name = "Abstract";
+        break;
 
-        case cmsSigNamedColorClass:
-            device_class_name = "NamedColor";
-            break;
+    case cmsSigNamedColorClass:
+        device_class_name = "NamedColor";
+        break;
 
-        default:
-            break;
+    default:
+        break;
     }
 
     // printf("[ICC] Device class: %s\n", device_class_name);
@@ -336,6 +385,7 @@ void cdr_icc_cmyk_to_rgb(CDR_ColorEngine *ctx,
 {
     if (!ctx || !ctx->using_icc || !ctx->transform)
     {
+        fprintf(stderr, "CMYK: naive fallback (ctx=%p)\n", (void *)ctx);
         cdr_cmyk_to_rgb_naive(c, m, y, k, r, g, b);
         return;
     }
@@ -381,7 +431,6 @@ void cdr_icc_destroy(CDR_ColorEngine *ctx)
     free(ctx);
 }
 
-
 void cdr_icc_cmyk_to_cmyk(
     CDR_ColorEngine *engine,
     float c, float m, float y, float k,
@@ -417,7 +466,7 @@ void cdr_icc_cmyk_to_cmyk(
         return;
     }
 
-    cmsFloat32Number input[4] = { c, m, y, k };
+    cmsFloat32Number input[4] = {c, m, y, k};
     cmsFloat32Number output[4];
 
     for (int i = 0; i < 4; ++i)

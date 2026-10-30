@@ -103,8 +103,8 @@ int cdr_parse_list_bitmaps(CDR_Context *context, CDR_Riff_Node *node)
                 pos += payload_size;
 
                 CDR_Context_Bitmap *new_bitmaps = realloc(
-                    context->bitmaps,
-                    (context->bitmap_count + 1) * sizeof(CDR_Context_Bitmap));
+                    context->resources.bitmaps,
+                    (context->resources.bitmap_count + 1) * sizeof(CDR_Context_Bitmap));
 
                 if (!new_bitmaps)
                 {
@@ -114,9 +114,9 @@ int cdr_parse_list_bitmaps(CDR_Context *context, CDR_Riff_Node *node)
 
                 // printf("bitmap id %d size %d width %d height %d pixel_count %d raw_image_size %d param1 %d param2 %d param3 %d param4 %d  \n",
                 //        bitmap.id, bitmap.size, bitmap.width, bitmap.height, bitmap.pixel_count, bitmap.raw_image_size, bitmap.param1, bitmap.param2, bitmap.param3, bitmap.param4);
-                context->bitmaps = new_bitmaps;
-                context->bitmaps[context->bitmap_count] = bitmap;
-                context->bitmap_count++;
+                context->resources.bitmaps = new_bitmaps;
+                context->resources.bitmaps[context->resources.bitmap_count] = bitmap;
+                context->resources.bitmap_count++;
             }
         }
 
@@ -129,12 +129,12 @@ int cdr_parser_cmpr_bitmaps(CDR_Context *context)
     if (!context)
         return -1;
 
-    for (int i = 0; i < context->riff_cmpr_count; i++)
+    for (int i = 0; i < context->source.riff_cmpr_count; i++)
     {
-        if (!context->riffs_cmpr[i])
+        if (!context->source.riffs_cmpr[i])
             continue;
 
-        CDR_Riff_Node *root = context->riffs_cmpr[i]->root;
+        CDR_Riff_Node *root = context->source.riffs_cmpr[i]->root;
 
         if (!root)
             continue;
@@ -165,9 +165,9 @@ int cdr_parser_content_bitmaps(CDR_Context *context)
 {
     /* find the Bitmaps.dat file in the whole array, not just index 0 */
     int file_index = -1;
-    for (size_t i = 0; i < context->content_file_count; i++)
+    for (size_t i = 0; i < context->resources.content_file_count; i++)
     {
-        if (strcmp(context->content_files[i].filename, "Bitmaps.dat") == 0)
+        if (strcmp(context->resources.content_files[i].filename, "Bitmaps.dat") == 0)
         {
             file_index = (int)i;
             break;
@@ -177,8 +177,8 @@ int cdr_parser_content_bitmaps(CDR_Context *context)
     if (file_index < 0)
         return -1; /* file not found */
 
-    uint8_t *data = context->content_files[file_index].raw.data;
-    size_t size = context->content_files[file_index].raw.size;
+    uint8_t *data = context->resources.content_files[file_index].raw.data;
+    size_t size = context->resources.content_files[file_index].raw.size;
 
     size_t pos = 0;
 
@@ -251,8 +251,8 @@ int cdr_parser_content_bitmaps(CDR_Context *context)
         pos += payload_size;
 
         CDR_Context_Bitmap *new_bitmaps = realloc(
-            context->bitmaps,
-            (context->bitmap_count + 1) * sizeof(CDR_Context_Bitmap));
+            context->resources.bitmaps,
+            (context->resources.bitmap_count + 1) * sizeof(CDR_Context_Bitmap));
 
         if (!new_bitmaps)
         {
@@ -262,9 +262,9 @@ int cdr_parser_content_bitmaps(CDR_Context *context)
 
         // printf("bitmap id %d size %d width %d height %d pixel_count %d raw_image_size %d param1 %d param2 %d param3 %d param4 %d  \n",
         //        bitmap.id, bitmap.size, bitmap.width, bitmap.height, bitmap.pixel_count, bitmap.raw_image_size, bitmap.param1, bitmap.param2, bitmap.param3, bitmap.param4);
-        context->bitmaps = new_bitmaps;
-        context->bitmaps[context->bitmap_count] = bitmap;
-        context->bitmap_count++;
+        context->resources.bitmaps = new_bitmaps;
+        context->resources.bitmaps[context->resources.bitmap_count] = bitmap;
+        context->resources.bitmap_count++;
     }
 
     return 0;

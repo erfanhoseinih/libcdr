@@ -86,6 +86,8 @@ static void cdr_riff_parse_block(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *e
     }
 }
 
+const CDR_TokenType skipping_tokens[2] = {CDR_TOKEN_STLT, CDR_TOKEN_UIL};
+
 static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, uint8_t *end, uint8_t *base, uint32_t *riff_sizes)
 {
     while (ptr + 8 <= end)
@@ -105,7 +107,7 @@ static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, 
         //    id[0], id[1], id[2], id[3],
         //    (unsigned long)(ptr - base - 8),
         //    size);
-        if (token_id == CDR_TOKEN_UNKNOWN )
+        if (token_id == CDR_TOKEN_UNKNOWN)
         {
             /* chunk ناشناخته: فقط ازش رد می‌شیم و به سراغ بعدی می‌ریم */
             ptr += size;
@@ -166,10 +168,24 @@ static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, 
             }
             else
             {
-                printf("[cdr_riff] LIST \"%c%c%c%c\" -> no recognizable chunk at start, skipping whole list (size=%u) offset %lu\n",
-                       node->name[0], node->name[1], node->name[2], node->name[3],
-                       node->size,
-                     node->offset);
+                int is_skipping_token = 0;
+                for (int j = 0; j < 2; j++)
+                {
+                    if (node->token == skipping_tokens[j])
+                    {
+                        is_skipping_token = 1;
+                        break;
+                    }
+                }
+
+                if (!is_skipping_token)
+                {
+
+                    printf("[cdr_riff] LIST \"%c%c%c%c\" -> no recognizable chunk at start, skipping whole list (size=%u) offset %lu\n",
+                           node->name[0], node->name[1], node->name[2], node->name[3],
+                           node->size,
+                           node->offset);
+                }
             }
 
             ptr = list_end;

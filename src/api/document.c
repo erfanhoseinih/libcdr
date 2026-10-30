@@ -122,8 +122,8 @@ static void print_color_inline(const char *name, const CDR_Color *color)
         printf(C_GRAY "%s" C_RESET "=" C_BGREEN "#%02X%02X%02X" C_RESET,
                name, color->r, color->g, color->b);
 
-        if (color->a != 255)
-            printf(" " C_YELLOW "alpha" C_RESET "=%u", color->a);
+        // if (color->a != 255)
+        //     printf(" " C_YELLOW "alpha" C_RESET "=%u", color->a);
 
         return;
     }

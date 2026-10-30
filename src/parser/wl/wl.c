@@ -23,17 +23,17 @@
 #include "json/json.h"
  
 
-int cdr_parse_wl(CDR_Context *context)
+int cdr_parser_wl(CDR_Context *context)
 {
-    if (context->raw.size < sizeof(CDR_Context_WL))
+    if (context->source.raw.size < sizeof(CDR_Context_WL))
         return -1;
 
-    uint8_t *ptr = context->raw.data;
+    uint8_t *ptr = context->source.raw.data;
 
-    memcpy(context->wl, ptr, sizeof(CDR_Context_WL));
+    memcpy(context->source.wl, ptr, sizeof(CDR_Context_WL));
 
-    printf("Magic: %.2s\n", context->wl->magic);
-    printf("Version: %d\n", context->wl->version);
+    printf("Magic: %.2s\n", context->source.wl->magic);
+    printf("Version: %d\n", context->source.wl->version);
 
     return 0;
 }

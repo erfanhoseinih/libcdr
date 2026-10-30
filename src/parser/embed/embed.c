@@ -199,11 +199,11 @@ static void cdr_embed_free(CDR_Context_Embed *embed)
 
 int cdr_parser_embed(CDR_Context *context)
 {
-    int num_entries = cdr_zip_num_entries(&context->archive);
+    int num_entries = cdr_zip_num_entries(&context->source.archive);
     // printf("num_entries %d\n", num_entries);
     for (int i = 0; i < num_entries; i++)
     {
-        const char *filename = cdr_zip_get_name(&context->archive, i);
+        const char *filename = cdr_zip_get_name(&context->source.archive, i);
         if (!filename)
             continue;
 
@@ -216,25 +216,25 @@ int cdr_parser_embed(CDR_Context *context)
             continue;
 
         CDR_Buffer buffer;
-        if (cdr_zip_read_entry(&context->archive, i, &buffer) != 0)
+        if (cdr_zip_read_entry(&context->source.archive, i, &buffer) != 0)
         {
             fprintf(stderr, "cdr_parse_embed: failed to read entry %s\n", filename);
             continue;
         }
 
-        if (context->embed_count == context->embed_capacity)
+        if (context->resources.embed_count == context->resources.embed_capacity)
         {
-            size_t new_capacity = context->embed_capacity ? context->embed_capacity * 2 : 4;
-            CDR_Context_Embed *tmp = realloc(context->embeds,
+            size_t new_capacity = context->resources.embed_capacity ? context->resources.embed_capacity * 2 : 4;
+            CDR_Context_Embed *tmp = realloc(context->resources.embeds,
                                              new_capacity * sizeof(CDR_Context_Embed));
             if (!tmp)
                 return -1;
 
-            context->embeds = tmp;
-            context->embed_capacity = new_capacity;
+            context->resources.embeds = tmp;
+            context->resources.embed_capacity = new_capacity;
         }
 
-        CDR_Context_Embed *embed = &context->embeds[context->embed_count];
+        CDR_Context_Embed *embed = &context->resources.embeds[context->resources.embed_count];
         memset(embed, 0, sizeof(CDR_Context_Embed));
 
         embed->filename = strdup(base);
@@ -253,8 +253,8 @@ int cdr_parser_embed(CDR_Context *context)
             continue;
         }
 
-        context->embed_count++;
+        context->resources.embed_count++;
     }
 
-    return (context->embed_count > 0) ? 0 : -1;
+    return (context->resources.embed_count > 0) ? 0 : -1;
 }

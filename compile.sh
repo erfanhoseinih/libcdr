@@ -1,7 +1,7 @@
 #!/bin/bash
 
  
-BUILD_DIR="build-gnu"
+BUILD_DIR="build"
 INSTALL_PREFIX="${PWD}/${BUILD_DIR}"
 TOOLS_DIR="${BUILD_DIR}/tools"
 
@@ -50,7 +50,7 @@ elif [ "$1" == "-run" ]; then
 
 
  
-    ./main ./tests/assets/v26/3_shapes/rect_15_2.cdr
+    ./main ./tests/assets/v26/3_shapes/rect_15.cdr
 
 
 

@@ -42,4 +42,7 @@ void cdr_icc_cmyk_to_cmyk(
 
 CDR_ColorEngine * cdr_icc_init_from_file(const char *path);
 
+
+CDR_ColorEngine *cdr_icc_init_default(void);
+
 #endif /* CDR_ICC_H */

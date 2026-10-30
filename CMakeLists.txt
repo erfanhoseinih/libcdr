@@ -4,7 +4,90 @@ project(libcdr LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
- 
+
+# ============================================================
+# Options
+# ============================================================
+
+option(CDR_EMBED_ICC_SWOP
+    "Embed the ICC profiles (US Web Coated SWOP, Dot Gain 20%, sRGB) into the library" OFF)
+
+set(CDR_ENABLE_PALETTES OFF)
+
+if(CDR_ENABLE_PALETTES)
+    set(CDR_PALETTE_SOURCE src/color/palette.c)
+     set(CDR_PALETTE_DATA_SOURCE src/color/palette_library.c)
+    if(NOT EXISTS "${PROJECT_SOURCE_DIR}/${CDR_PALETTE_DATA_SOURCE}")
+        message(FATAL_ERROR
+            "CDR_ENABLE_PALETTES=ON but ${CDR_PALETTE_DATA_SOURCE} does not exist. "
+            "Generate it with tools/palette_gen.py or configure with -DCDR_ENABLE_PALETTES=OFF")
+    endif()
+endif()
+
+# ============================================================
+# Embedded ICC Profiles (only when CDR_EMBED_ICC_SWOP is ON)
+# ============================================================
+
+set(ICC_GENERATED_C "")   # stays empty when the option is OFF
+
+if(CDR_EMBED_ICC_SWOP)
+    set(ICC_RESOURCE_DIR "${PROJECT_SOURCE_DIR}/color-resources/icc")
+    set(ICC_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
+    set(ICC_GENERATED_C "${ICC_GENERATED_DIR}/icc_profiles.c")
+    set(ICC_GENERATED_H "${ICC_GENERATED_DIR}/icc_profiles.h")
+
+    set(ICC_PROFILE_FILES
+        "${ICC_RESOURCE_DIR}/USWebCoatedSWOP.icc"
+        "${ICC_RESOURCE_DIR}/Dot_Gain_20.icc"
+        "${ICC_RESOURCE_DIR}/sRGB_IEC61966-2-1_no_black_scaling.icc"
+    )
+
+    # fail while configuring, not in the middle of the build
+    foreach(icc_file ${ICC_PROFILE_FILES})
+        if(NOT EXISTS "${icc_file}")
+            message(FATAL_ERROR
+                "CDR_EMBED_ICC_SWOP=ON but ${icc_file} is missing "
+                "(configure with -DCDR_EMBED_ICC_SWOP=OFF to build without embedded profiles)")
+        endif()
+    endforeach()
+
+    # Build the ICC generator using the native compiler.
+    add_executable(embed_icc_tool
+        scripts/embed_icc.c
+    )
+
+    # Generate C source and header from ICC files.
+    add_custom_command(
+        OUTPUT
+            "${ICC_GENERATED_C}"
+            "${ICC_GENERATED_H}"
+
+        COMMAND
+            "${CMAKE_COMMAND}" -E make_directory
+            "${ICC_GENERATED_DIR}"
+
+        COMMAND
+            $<TARGET_FILE:embed_icc_tool>
+            "${ICC_RESOURCE_DIR}"
+            "${ICC_GENERATED_C}"
+            "${ICC_GENERATED_H}"
+
+        DEPENDS
+            embed_icc_tool
+            "${PROJECT_SOURCE_DIR}/scripts/embed_icc.c"
+            ${ICC_PROFILE_FILES}
+
+        COMMENT "Embedding ICC color profiles"
+
+        VERBATIM
+    )
+
+    set_source_files_properties(
+        "${ICC_GENERATED_C}"
+        PROPERTIES GENERATED TRUE
+    )
+endif()
+
 
 set(LIBCDR_SOURCES
 
@@ -16,7 +99,7 @@ set(LIBCDR_SOURCES
     src/api/save.c
     src/api/style.c
 
-    
+
     src/builder/builder_bitmap.c
     src/builder/builder_common.c
     src/builder/builder_curve.c
@@ -25,6 +108,7 @@ set(LIBCDR_SOURCES
     src/builder/builder_rect.c
     src/builder/builder_style.c
     src/builder/builder_text.c
+    src/builder/builder_color.c
     src/builder/builder.c
 
     src/codec/deflate/deflate.c
@@ -35,18 +119,18 @@ set(LIBCDR_SOURCES
     src/codec/riff/riff_writer.c
     src/codec/xml/xml.c
     src/codec/zip/zip.c
- 
+
     src/color/color.c
     src/color/icc.c
-    src/color/palette.c
-    src/color/palette_library.c
+    ${CDR_PALETTE_SOURCE}
+    ${CDR_PALETTE_DATA_SOURCE}
 
     src/context/context.c
     src/context/detect.c
 
     src/debug/debug.c
 
-    
+
     src/export/svg/svg_common.c
     src/export/svg/svg_ellipse.c
     src/export/svg/svg_image.c
@@ -55,7 +139,7 @@ set(LIBCDR_SOURCES
     src/export/svg/svg_rect.c
     src/export/svg/svg_text.c
     src/export/svg/svg.c
- 
+
 
     src/export/pdf/pdf_content.c
     src/export/pdf/pdf_export.c
@@ -78,18 +162,25 @@ set(LIBCDR_SOURCES
     src/math/measure.c
     src/math/transform.c
 
- 
+
     src/parser/bitmaps/bitmaps.c
-    src/parser/content/content_chunk.c
+    src/parser/content/chunks/chunk_doc.c
+    src/parser/content/chunks/chunk_fill.c
+    src/parser/content/chunks/chunk_icc.c
+    src/parser/content/chunks/chunk_loda.c
+    src/parser/content/chunks/chunk_object.c
+    src/parser/content/chunks/chunk_outline.c
+    src/parser/content/chunks/chunk_text.c
+    src/parser/content/chunks/chunk_transform.c
     src/parser/content/content_list.c
     src/parser/content/content.c
-    src/parser/color/color.c
+    src/parser/color/parser_color.c
     src/parser/embed/embed.c
     src/parser/font_table/font_table.c
     src/parser/metadata/metadata.c
     src/parser/wl/wl.c
     src/parser/parser.c
-  
+
 
 
     src/utils/tokens.c
@@ -97,7 +188,7 @@ set(LIBCDR_SOURCES
     src/utils/utils.c
 
     src/writer/writer.c
-  
+
 )
 
 find_package(PkgConfig REQUIRED)
@@ -105,9 +196,29 @@ pkg_check_modules(FREETYPE REQUIRED freetype2)
 pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
 pkg_check_modules(LCMS2 REQUIRED lcms2)
 pkg_check_modules(PNG REQUIRED libpng)
- 
 
-add_library(cdr STATIC ${LIBCDR_SOURCES})
+
+# NOTE: no quotes around ${ICC_GENERATED_C}: when the option is OFF it is empty,
+# and an empty quoted string would be an empty source file name (CMake error).
+add_library(cdr STATIC
+    ${LIBCDR_SOURCES}
+    ${ICC_GENERATED_C}
+)
+
+if(CDR_EMBED_ICC_SWOP)
+    add_dependencies(cdr embed_icc_tool)
+    target_include_directories(cdr PRIVATE "${ICC_GENERATED_DIR}")
+    # use PUBLIC instead of PRIVATE if a header in include/ tests this macro
+    target_compile_definitions(cdr PRIVATE CDR_HAS_EMBEDDED_ICC=1)
+else()
+    target_compile_definitions(cdr PRIVATE CDR_HAS_EMBEDDED_ICC=0)
+endif()
+
+if(CDR_ENABLE_PALETTES)
+    target_compile_definitions(cdr PRIVATE CDR_HAS_PALETTES=1)
+else()
+    target_compile_definitions(cdr PRIVATE CDR_HAS_PALETTES=0)
+endif()
 
 target_include_directories(cdr
     PUBLIC
@@ -147,7 +258,7 @@ target_link_libraries(cdr PRIVATE
     m
     ${LCMS2_LIBRARIES}
 )
-  
+
 
 option(BUILD_TESTS "Build cdr_test executable" OFF)
 

@@ -169,9 +169,9 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
 
         else if (node->token == CDR_TOKEN_CMPR)
         {
-            context->riffs_cmpr = realloc(
-                context->riffs_cmpr,
-                (context->riff_cmpr_count + 1) * sizeof(CDR_Riff *));
+            context->source.riffs_cmpr = realloc(
+                context->source.riffs_cmpr,
+                (context->source.riff_cmpr_count + 1) * sizeof(CDR_Riff *));
 
             CDR_Riff *riff_cmpr = calloc(1, sizeof(CDR_Riff));
 
@@ -182,10 +182,10 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
                 filename,
                 sizeof(filename),
                 "./riff_cmpr_%ld.dat",
-                context->riff_cmpr_count);
+                context->source.riff_cmpr_count);
             cdr_riff_dump_raw_data(riff_cmpr, filename);
 
-            context->riffs_cmpr[context->riff_cmpr_count++] = riff_cmpr;
+            context->source.riffs_cmpr[context->source.riff_cmpr_count++] = riff_cmpr;
 
             if (riff_cmpr->root)
             {
@@ -224,7 +224,7 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
 
 int cdr_parser_init_files(CDR_Context *context)
 {
-    CDR_Zip_Archive *archive = &context->archive;
+    CDR_Zip_Archive *archive = &context->source.archive;
 
     for (size_t i = 0; i < archive->num_entries; i++)
     {
@@ -256,7 +256,7 @@ int cdr_parser_init_content_files(CDR_Context *context)
 {
 
     CDR_Buffer filelist_buffer;
-    if (cdr_zip_read_file(&context->archive, "content/dataFileList.dat", &filelist_buffer) != 0)
+    if (cdr_zip_read_file(&context->source.archive, "content/dataFileList.dat", &filelist_buffer) != 0)
     {
         return -1;
     }
@@ -290,7 +290,7 @@ int cdr_parser_init_content_files(CDR_Context *context)
 
                 file.path = strdup(temp_path);
 
-                if (cdr_zip_read_file(&context->archive,
+                if (cdr_zip_read_file(&context->source.archive,
                                       file.path,
                                       &file.raw) != 0)
                 {
@@ -310,7 +310,7 @@ int cdr_parser_init_content_files(CDR_Context *context)
     return 0;
 }
 
-int cdr_parse_content(CDR_Context *context)
+int cdr_parser_content(CDR_Context *context)
 {
 
     // parse all xml files
@@ -322,14 +322,14 @@ int cdr_parse_content(CDR_Context *context)
     // decode riff file gen1
     if (context->generation == CDR_FORMAT_GEN_1)
     {
-        context->riff = calloc(1, sizeof(CDR_Riff));
-        cdr_riff_decode(context->riff, context->raw);
+        context->source.riff = calloc(1, sizeof(CDR_Riff));
+        cdr_riff_decode(context->source.riff, context->source.raw);
     }
     // decode riff file gen2
     if (context->generation == CDR_FORMAT_GEN_2)
     {
-        context->riff = calloc(1, sizeof(CDR_Riff));
-        cdr_riff_decode(context->riff, context->raw);
+        context->source.riff = calloc(1, sizeof(CDR_Riff));
+        cdr_riff_decode(context->source.riff, context->source.raw);
     }
 
     // decode riff file gen3
@@ -337,9 +337,9 @@ int cdr_parse_content(CDR_Context *context)
     if (context->generation == CDR_FORMAT_GEN_3)
     {
 
-        cdr_zip_read_file(&context->archive, "content/riffData.cdr", &riff_buffer);
-        context->riff = calloc(1, sizeof(CDR_Riff));
-        cdr_riff_decode(context->riff, riff_buffer);
+        cdr_zip_read_file(&context->source.archive, "content/riffData.cdr", &riff_buffer);
+        context->source.riff = calloc(1, sizeof(CDR_Riff));
+        cdr_riff_decode(context->source.riff, riff_buffer);
     }
 
     // decode riff file gen4
@@ -348,11 +348,11 @@ int cdr_parse_content(CDR_Context *context)
 
         cdr_parser_init_content_files(context);
 
-        cdr_zip_read_file(&context->archive, "content/root.dat", &riff_buffer);
-        context->riff = calloc(1, sizeof(CDR_Riff));
-        cdr_riff_decode(context->riff, riff_buffer);
+        cdr_zip_read_file(&context->source.archive, "content/root.dat", &riff_buffer);
+        context->source.riff = calloc(1, sizeof(CDR_Riff));
+        cdr_riff_decode(context->source.riff, riff_buffer);
     }
 
-    CDR_Riff_Node *root = context->riff->root;
+    CDR_Riff_Node *root = context->source.riff->root;
     cdr_parse_content_tree(context, root);
 }
