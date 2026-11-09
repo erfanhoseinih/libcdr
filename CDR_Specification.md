@@ -9,6 +9,7 @@ There are two categories of CDR files:
 - Start with `RIFF`: RIFF Format - used after 1992
 
 # Old Format
-- starts with ASCII bytes `WL`
+- starts with ASCII bytes `WL` 0 .. 2
+- starts with ASCII bytes `RIFF` 3 .. 12
 
  

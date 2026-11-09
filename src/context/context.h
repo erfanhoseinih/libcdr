@@ -38,12 +38,24 @@ typedef enum
 /* =========================
  * Table (Binary Structure)
  * ========================= */
+typedef enum
+{
+    CDR_CCONTEXT_TABLE_OUTLINE = 10,
+    CDR_CCONTEXT_TABLE_FILL = 20,
+    CDR_CONTEXT_TABLE_CODE_30 = 30,
+    CDR_CONTEXT_TABLE_JSON_STYLE = 201,
+    CDR_CONTEXT_TABLE_CODE_100 = 100,
+    CDR_CONTEXT_TABLE_CODE_200 = 200,
+    CDR_CONTEXT_TABLE_CODE_12000 = 12000,
+    CDR_CONTEXT_TABLE_CODE_19170 = 19170
+} CDR_Context_Table_Type;
 
 typedef struct
 {
     size_t offset;
     size_t size;
     uint8_t *data;
+    CDR_Context_Table_Type type;
 } CDR_Context_Table;
 
 typedef struct
@@ -74,6 +86,13 @@ typedef enum
 
 } CDR_Context_Shape_Type;
 
+typedef enum
+{
+    CDR_CONTEXT_RECT_CORNER_ROUNDED = 0,
+    CDR_CONTEXT_RECT_CORNER_SCALLOPED = 1,
+    CDR_CONTEXT_RECT_CORNER_CHAMFERED = 2
+} CDR_Context_Loda_Geometry_Rect_Corner_Type;
+
 typedef struct
 {
     double width;
@@ -84,25 +103,25 @@ typedef struct
     int32_t param3;
     int32_t param4;
     double corneradius1;
-    int32_t cornermode1;
+    CDR_Context_Loda_Geometry_Rect_Corner_Type cornermode1;
     int32_t param6;
 
     int32_t param7;
     int32_t param8;
     double corneradius2;
-    int32_t cornermode2;
+    CDR_Context_Loda_Geometry_Rect_Corner_Type cornermode2;
     int32_t param9;
 
     int32_t param10;
     int32_t param11;
     double corneradius3;
-    int32_t cornermode3;
+    CDR_Context_Loda_Geometry_Rect_Corner_Type cornermode3;
     int32_t param12;
 
     int32_t param13;
     int32_t param14;
     double corneradius4;
-    int32_t cornermode4;
+    CDR_Context_Loda_Geometry_Rect_Corner_Type cornermode4;
     int32_t param15;
 
 } CDR_Context_Loda_Geometry_Rect;
@@ -219,8 +238,8 @@ typedef struct
     uint32_t param1;
     uint32_t param2;
     uint32_t param3;
-    double param4; // 8 bytes
-    double param5; // 8 bytes
+    double scale_x; // 8 bytes
+    double scale_y; // 8 bytes
     int param6;    // 4 bytes
     int param7;    // 4 bytes
     // int param8;    // 4 bytes
@@ -615,6 +634,24 @@ typedef struct CDR_Context_Stlt
 
 } CDR_Context_Stlt;
 
+typedef enum
+{
+    CDR_CONTEXT_COLOR_CMYK100 = 2,
+    CDR_CONTEXT_COLOR_CMYK255 = 3,
+    CDR_CONTEXT_COLOR_CMY = 4,
+    CDR_CONTEXT_COLOR_RGB = 5,
+    CDR_CONTEXT_COLOR_HSB = 6,
+    CDR_CONTEXT_COLOR_HLS = 7,
+    CDR_CONTEXT_COLOR_GRAY = 9,
+    CDR_CONTEXT_COLOR_YIQ = 11,
+    CDR_CONTEXT_COLOR_CMYK = 17,
+    CDR_CONTEXT_COLOR_LAB = 18,
+    CDR_CONTEXT_COLOR_REG = 356,
+    CDR_CONTEXT_COLOR_PALETTE_LAB = 12,
+    CDR_CONTEXT_COLOR_PALETTE = 25,
+    CDR_CONTEXT_COLOR_UNKNOW,
+} CDR_Context_Fill_Uniform_Mode;
+
 typedef struct CDR_Context_Outl
 {
     uint32_t size;
@@ -624,16 +661,35 @@ typedef struct CDR_Context_Outl
     uint32_t root_offset;
     uint32_t root_size;
 
+    CDR_Context_Fill_Uniform_Mode mode;
+
     uint32_t id;
     uint32_t param2;
     uint32_t param3;
     uint32_t param4;
     uint32_t param5;
 
+    uint32_t palette_id;
+
+    uint8_t raw[4];
+
     uint8_t c;
     uint8_t m;
     uint8_t y;
     uint8_t k;
+
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+
+    uint8_t s;
+    uint32_t h;
+
+    uint8_t l;
+    uint8_t a;
+
+    uint8_t i;
+    uint8_t q;
 
     int32_t width;
 
@@ -654,37 +710,21 @@ typedef struct CDR_Context_Otlt
 
 typedef enum
 {
-    CDR_FILL_NO = 0,
-    CDR_FILL_UNIFORM = 1,
-    CDR_FILL_GRADIENT = 2,
-    CDR_FILL_POSTSCRIPT = 6,
-    CDR_FILL_TWO_COLOR = 8,
-    CDR_FILL_BITMAP = 9,
-    CDR_FILL_PATTERN = 10,
-    CDR_FILL_TEXTURE = 11,
+    CDR_CONTEXT_FILL_NO = 0,
+    CDR_CONTEXT_FILL_UNIFORM = 1,
+    CDR_CONTEXT_FILL_GRADIENT = 2,
+    CDR_CONTEXT_FILL_POSTSCRIPT = 6,
+    CDR_CONTEXT_FILL_TWO_COLOR = 8,
+    CDR_CONTEXT_FILL_BITMAP = 9,
+    CDR_CONTEXT_FILL_PATTERN = 10,
+    CDR_CONTEXT_FILL_TEXTURE = 11,
 
-} CDR_Fill_Mode;
-
-typedef enum
-{
-    CDR_FILL_DOC_PALETTE = 3,
-    CDR_FILL_CMY = 4,
-    CDR_FILL_RGB = 5,
-    CDR_FILL_HSB = 6,
-    CDR_FILL_HLS = 7,
-    CDR_FILL_GRAY = 9,
-    CDR_FILL_YIQ = 11,
-    CDR_FILL_PALETTE_LAB = 12,
-    CDR_FILL_CMYK = 17,
-    CDR_FILL_LAB = 18,
-    CDR_FILL_PALETTE = 25,
-    CDR_FILL_REG = 356,
-} CDR_Fill_Uniform_Mode;
+} CDR_Context_Fill_Mode;
 
 typedef struct CDR_Context_Fild_Uniform
 {
 
-    CDR_Fill_Uniform_Mode mode;
+    CDR_Context_Fill_Uniform_Mode mode;
 
     uint32_t palette_id;
     uint32_t palette_color_id;
@@ -715,8 +755,8 @@ typedef struct CDR_Context_Fild_Uniform
 
 typedef struct
 {
-    uint16_t mode;  /* مقدار CDR_Uniform_Fill */
-    uint8_t raw[4]; /* بایت‌های خام رنگ */
+    uint16_t mode;   
+    uint8_t raw[4];  
     uint8_t r, g, b;
     uint8_t c, m, y, k;
     uint16_t h;
@@ -731,25 +771,25 @@ typedef struct
 
 typedef enum
 {
-    CDR_GRADIENT_LINEAR = 1,
-    CDR_GRADIENT_ELLIPTICAL = 2,
-    CDR_GRADIENT_CONICAL = 3,
-    CDR_GRADIENT_RECTANGUAL = 4,
+    CDR_CONTEXT_GRAD_LINEAR = 1,
+    CDR_CONTEXT_GRAD_ELLIPTICAL = 2,
+    CDR_CONTEXT_GRAD_CONICAL = 3,
+    CDR_CONTEXT_GRAD_RECTANGULAR = 4,
 
 } CDR_Context_Gradient_Type;
 
 typedef enum
 {
-    CDR_GRAD_SPREAD_MIRROR = 1,
-    CDR_GRAD_SPREAD_REPEAT = 3,
-    CDR_GRAD_SPREAD_REVERSE = 5
+    CDR_CONTEXT_GRAD_SPREAD_MIRROR = 1,
+    CDR_CONTEXT_GRAD_SPREAD_REPEAT = 3,
+    CDR_CONTEXT_GRAD_SPREAD_REVERSE = 5
 
 } CDR_Context_Gradient_Spread;
 
 typedef struct
 {
-    CDR_Context_Gradient_Type type; /* 1 = احتمالاً linear */
-    double angle;                   /* درجه */
+    CDR_Context_Gradient_Type type;  
+    double angle;                    
     uint16_t midpoint;
     uint16_t count;
     CDR_Context_Gradient_Spread spread;
@@ -772,7 +812,7 @@ typedef struct CDR_Context_Fild
     uint32_t param4;
     uint32_t param5;
 
-    CDR_Fill_Mode mode;
+    CDR_Context_Fill_Mode mode;
 
     CDR_Context_Fild_Uniform uniform_fill;
     CDR_Context_Gradient gradient;
@@ -802,15 +842,15 @@ typedef struct CDR_Context_Fill
     uint32_t root_size;
 
     uint32_t id;
-    uint32_t param2;
+    uint32_t version;
     uint32_t param3;
     uint32_t param4;
     uint32_t param5;
 
-    uint8_t c;
-    uint8_t m;
-    uint8_t y;
-    uint8_t k;
+    CDR_Context_Fill_Mode mode;
+
+    CDR_Context_Fild_Uniform uniform_fill;
+    CDR_Context_Gradient gradient;
 
 } CDR_Context_Fill;
 
@@ -858,6 +898,30 @@ typedef struct CDR_Context_Iccp
 
 } CDR_Context_Iccp;
 
+typedef struct CDR_Context_Bmp
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+} CDR_Context_Bmp;
+
+typedef struct CDR_Context_Bmpt
+{
+    uint32_t size;
+    uint32_t offset;
+
+    int32_t file_id;
+    uint32_t root_offset;
+    uint32_t root_size;
+
+    CDR_Context_Bmp *bmps;
+    size_t bmp_count;
+} CDR_Context_Bmpt;
+
 typedef struct CDR_Context_Doc
 {
     CDR_Context_Mcfg mcfg;
@@ -877,6 +941,7 @@ typedef struct CDR_Context_Root
     char format[4];
 
     CDR_Context_Iccp iccp;
+    CDR_Context_Bmpt bmpt;
     CDR_Context_Doc doc;
 
     size_t page_count;
@@ -1025,15 +1090,15 @@ typedef struct CDR_Context_Meta
 
 typedef struct CDR_Context_Color_Setting
 {
-    /* خروجی parser: بایت‌های خام ICC (خالی = در فایل نبود) */
+ 
     CDR_Buffer rgb_icc_data;
     CDR_Buffer cmyk_icc_data;
     CDR_Buffer gray_icc_data;
 
-    /* خروجی builder: engineهای ساخته‌شده */
-    CDR_ColorEngine *rgb_icc;
-    CDR_ColorEngine *cmyk_icc;
-    CDR_ColorEngine *gray_icc;
+   
+    CDR_Color_Engine *rgb_icc;
+    CDR_Color_Engine *cmyk_icc;
+    CDR_Color_Engine *gray_icc;
 } CDR_Context_Color_Setting;
 
 /* =========================
@@ -1128,5 +1193,9 @@ CDR_Context_Fill *cdr_init_context_fill(void);
 CDR_Context_Iccd *cdr_realloc_context_iccd(CDR_Context_Iccd *iccd, size_t old_count, size_t count);
 
 CDR_Context_Iccd *cdr_init_context_iccd(void);
+
+CDR_Context_Bmp *cdr_realloc_context_bmp(CDR_Context_Bmp *bmp, size_t old_count, size_t count);
+
+CDR_Context_Bmp *cdr_init_context_bmp(void);
 
 #endif /* CDR_CONTEXT_H */

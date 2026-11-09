@@ -188,8 +188,7 @@ int cdr_parse_list_otlt(CDR_Context *context, CDR_Context_Otlt *otlt, CDR_Riff_N
 
             if (otlt->outl_count > 0)
             {
-                CDR_Context_Outl *tmp = cdr_realloc_context_outl(
-                    otlt->outl, otlt->outl_count, otlt->outl_count + 1);
+                CDR_Context_Outl *tmp = cdr_realloc_context_outl(otlt->outl, otlt->outl_count, otlt->outl_count + 1);
                 if (!tmp)
                     return -1;
                 otlt->outl = tmp;
@@ -406,6 +405,48 @@ int cdr_parse_list_iccp(CDR_Context *context, CDR_Context_Iccp *iccp, CDR_Riff_N
     return 0;
 }
 
+int cdr_parse_list_bmpt(CDR_Context *context, CDR_Context_Bmpt *bmpt, CDR_Riff_Node *node)
+{
+ while (node)
+    {
+        if (node->token == CDR_TOKEN_BMP)
+        {
+    
+            CDR_Context_Bmp entry = {0};
+
+            cdr_parse_chunk_bmp(context, &entry, node);
+
+            if (bmpt->bmp_count > 0)
+            {
+                CDR_Context_Bmp *tmp = cdr_realloc_context_bmp(
+                    bmpt->bmps, bmpt->bmp_count, bmpt->bmp_count + 1);
+                if (!tmp)
+                    return -1;
+                bmpt->bmps = tmp;
+            }
+            else
+            {
+                bmpt->bmps = cdr_init_context_bmp();
+                if (!bmpt->bmps)
+                    return -1;
+            }
+
+            bmpt->bmps[bmpt->bmp_count] = entry;
+            bmpt->bmp_count++;
+            node = node->next;
+            continue;
+        }
+
+        if (node->children)
+        {
+            cdr_parse_list_bmpt(context, bmpt, node->children);
+        }
+
+        node = node->next;
+    }
+    return 0;
+}
+
 int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
 {
 
@@ -423,6 +464,14 @@ int cdr_parse_list_doc(CDR_Context *context, CDR_Riff_Node *node)
         else if (node->token == CDR_TOKEN_ICCP)
         {
             cdr_parse_list_iccp(context, &context->root->iccp, node->children);
+            node = node->next;
+            continue;
+        }
+         
+        else if (node->token == CDR_TOKEN_BMPT)
+        {
+       
+            cdr_parse_list_bmpt(context, &context->root->bmpt, node->children);
             node = node->next;
             continue;
         }

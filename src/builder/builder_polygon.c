@@ -17,7 +17,7 @@
 
 #include "builder_common.h"
 
-CDR_Object *cdr_builder_polygon(CDR_Context_Object *src_obj, CDR_Layer *dst_layer)
+CDR_Object *cdr_builder_polygon(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, CDR_Context *context)
 {
 
     float x = 0.0f, y = 0.0f, w = 0.0f, h = 0.0f;
@@ -25,8 +25,8 @@ CDR_Object *cdr_builder_polygon(CDR_Context_Object *src_obj, CDR_Layer *dst_laye
     CDR_Context_Loda_Polygon *pl = &src_obj->loda.data.polygon;
 
     CDR_Object *polygon = cdr_polygon(dst_layer, pl->setting.sides_count, pl->setting.sharpness);
-    polygon->data.polygon.param1 = pl->setting.param4;
-    polygon->data.polygon.param2 = pl->setting.param5;
+    polygon->data.polygon.scale_x = pl->setting.scale_x;
+    polygon->data.polygon.scale_y = pl->setting.scale_y;
     polygon->data.polygon.param3 = pl->setting.param6;
     polygon->data.polygon.param4 = pl->setting.param7;
     if (!polygon)

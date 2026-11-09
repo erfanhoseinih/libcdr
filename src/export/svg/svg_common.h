@@ -7,7 +7,7 @@
 #include <math.h>
 #include <float.h>
 #include <string.h>
-
+#include "context/context.h"
 #include "cdr.h"
 
 extern double g_page_w;
@@ -22,7 +22,7 @@ typedef struct
 
 
 double svg_unit(double v);
-void write_svg_style(FILE *f, CDR_Object *obj);
+void write_svg_style(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile);
 void write_svg_transform(FILE *f, CDR_Object *obj);
 
 #endif

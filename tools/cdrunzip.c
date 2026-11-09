@@ -76,7 +76,7 @@ int main(int argc, char **argv)
 
         size_t name_len = strlen(name);
 
-        // اگر entry خودش directory باشد
+ 
         if (name[name_len - 1] == '/' || name[name_len - 1] == '\\')
         {
             make_parent_dirs(outpath);

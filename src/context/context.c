@@ -62,6 +62,10 @@ CDR_Context *cdr_init_context()
     context->source.raw.data = NULL;
     context->source.raw.size = 0;
 
+    context->resources.color->cmyk_icc = NULL;
+    context->resources.color->rgb_icc = NULL;
+    context->resources.color->gray_icc = NULL;
+
     context->generation = 0;
 
     return context;
@@ -309,4 +313,24 @@ CDR_Context_Iccd *cdr_init_context_iccd(void)
 {
     CDR_Context_Iccd *iccd = calloc(1, sizeof(CDR_Context_Iccd));
     return iccd;  
+}
+
+
+CDR_Context_Bmp *cdr_realloc_context_bmp(CDR_Context_Bmp *bmp, size_t old_count, size_t count)
+{
+    CDR_Context_Bmp *tmp = realloc(bmp, (count + 1) * sizeof(CDR_Context_Bmp));
+    if (!tmp)
+        return NULL;
+    bmp = tmp;
+
+    if (count + 1 > old_count)
+        memset(bmp + old_count, 0, (count + 1 - old_count) * sizeof(CDR_Context_Bmp));
+
+    return bmp;
+}
+
+CDR_Context_Bmp *cdr_init_context_bmp(void)
+{
+    CDR_Context_Bmp *bmp = calloc(1, sizeof(CDR_Context_Bmp));
+    return bmp;  
 }

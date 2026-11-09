@@ -1,6 +1,6 @@
 #include <string.h>
 
-#include "cdr.h"                 /* CDR_VER_1500 */
+#include "cdr.h"            
 #include "context/context.h"
 #include "zip/zip.h"
 #include "parser_color.h"

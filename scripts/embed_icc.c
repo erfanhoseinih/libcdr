@@ -184,7 +184,7 @@ int main(int argc, char **argv)
                 "#define CDR_ICC_PROFILES_H\n\n"
                 "#include <stddef.h>\n"
                 "#include <stdint.h>\n\n") < 0 ||
-        fprintf(source, "#include \"icc_profiles.h\"\n\n") < 0)
+        fprintf(source, "#include \"profiles.h\"\n\n") < 0)
     {
         ok = 0;
     }

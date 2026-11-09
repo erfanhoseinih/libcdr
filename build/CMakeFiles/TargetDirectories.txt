@@ -1,3 +1,4 @@
+/mnt/e/projects/c/projects/libcdr/build/CMakeFiles/embed_icc_tool.dir
 /mnt/e/projects/c/projects/libcdr/build/CMakeFiles/cdr.dir
 /mnt/e/projects/c/projects/libcdr/build/CMakeFiles/edit_cache.dir
 /mnt/e/projects/c/projects/libcdr/build/CMakeFiles/rebuild_cache.dir

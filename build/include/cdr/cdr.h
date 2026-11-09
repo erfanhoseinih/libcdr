@@ -10,9 +10,9 @@
 #include "page.h"
 #include "layer.h"
 #include "object.h"
-#include "style.h"
 #include "load.h"
 #include "save.h"
+#include "export.h"
 #include "font.h"
 
 typedef struct CDR_Context CDR_Context;
@@ -92,7 +92,7 @@ typedef struct CDR
     bool has_author;
     char *author;
 
-    CDR_Color_Mode color_mode;
+    // CDR_Color_Mode color_mode;
 
     CDR_File *file;
 
@@ -117,10 +117,6 @@ void cdr_destroy(CDR *cdr);
 void cdr_print(CDR *cdr);
 
 CDR *cdr_create(void);
-
-int cdr_export_svg(CDR *cdr, const char *filename);
-
-int cdr_export_pdf(CDR *cdr, const char *filename);
 
 void cdr_debug_print(CDR *cdr);
 

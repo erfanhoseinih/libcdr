@@ -9,6 +9,8 @@
 #include "cdr.h"
 #include "svg_common.h"
 #include "png_write.h"
+#include "context/context.h"
+
 
 static char *base64_encode(const unsigned char *data, size_t input_length, size_t *output_length)
 {
@@ -283,7 +285,7 @@ void write_svg_image_transform(FILE *f, CDR_Object *obj)
         a, b, c, d, e, ff);
 }
 
-void svg_write_image(FILE *f, CDR_Object *obj)
+void svg_write_image(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile,CDR_Version version)
 {
     CDR_Bitmap *bmp = &obj->data.bitmap;
 

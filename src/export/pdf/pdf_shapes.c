@@ -9,7 +9,7 @@ static bool cdr_node_is_handle(CDR_Node_Type type)
     return type == CDR_NODE_HANDLE ||
            type == CDR_NODE_HANDLE_DUP;
 }
- 
+
 static bool cdr_node_is_subpath_start(CDR_Node_Type type)
 {
     return type == CDR_NODE_START ||
@@ -18,7 +18,6 @@ static bool cdr_node_is_subpath_start(CDR_Node_Type type)
            type == CDR_NODE_START_CLOSE_CUSP;
 }
 
- 
 static bool cdr_node_is_close_duplicate(CDR_Node_Type type)
 {
     return type == CDR_NODE_START_CLOSE_DUPLICATE ||
@@ -54,16 +53,15 @@ void pdf_write_curve(pdf_buf *content, CDR_Object *obj)
 
     for (int i = 0; i < c->node_count;)
     {
- 
+
         bool at_subpath_end = (i == c->node_count - 1) ||
-                               cdr_node_is_subpath_start(c->nodes[i + 1].type);
+                              cdr_node_is_subpath_start(c->nodes[i + 1].type);
         if (at_subpath_end && cdr_node_is_close_duplicate(c->nodes[i].type))
         {
             i++;
             continue;
         }
 
- 
         if (cdr_node_is_subpath_start(c->nodes[i].type))
         {
             if (in_subpath)
@@ -122,12 +120,20 @@ void pdf_write_curve(pdf_buf *content, CDR_Object *obj)
         *(oy) = (b * (lx) + d * (ly)) + ff; \
     } while (0)
 
+static double pdf_clamp_radius(double r, double w, double h)
+{
+    double max = (w < h ? w : h) / 2.0;
+    r = fabs(r);
+    return r > max ? max : r;
+}
+
 void pdf_write_rect(pdf_buf *content, CDR_Object *obj)
 {
+    const CDR_Rect *rc = &obj->data.rect;
     CDR_Transform *t = &obj->transform;
 
-    double w = fabs(svg_unit(obj->data.rect.width));
-    double h = fabs(svg_unit(obj->data.rect.height));
+    double w = fabs(svg_unit(rc->width));
+    double h = fabs(svg_unit(rc->height));
 
     double a = t->m[0];
     double b = t->m[1];
@@ -143,14 +149,11 @@ void pdf_write_rect(pdf_buf *content, CDR_Object *obj)
     double e = cx - (a * half_w + c * half_h);
     double ff = cy - (b * half_w + d * half_h);
 
-    double rx = obj->data.rect.rx > 0 ? svg_unit(obj->data.rect.rx) : 0;
-    double ry = obj->data.rect.ry > 0 ? svg_unit(obj->data.rect.ry) : 0;
-    if (rx > w / 2)
-        rx = w / 2;
-    if (ry > h / 2)
-        ry = h / 2;
+    double tl = pdf_clamp_radius(svg_unit(rc->tl), w, h);
+    double tr = pdf_clamp_radius(svg_unit(rc->tr), w, h);
+    double br = pdf_clamp_radius(svg_unit(rc->br), w, h);
+    double bl = pdf_clamp_radius(svg_unit(rc->bl), w, h);
 
- 
 #define TP(lx, ly, ox, oy)                  \
     do                                      \
     {                                       \
@@ -160,58 +163,63 @@ void pdf_write_rect(pdf_buf *content, CDR_Object *obj)
 
     PaintFlags pf = pdf_write_style(content, obj);
 
-    if (rx <= 0 || ry <= 0)
-    {
-        double px, py;
-        TP(0, 0, &px, &py);
-        pdf_moveto(content, px, py);
-        TP(w, 0, &px, &py);
-        pdf_lineto(content, px, py);
-        TP(w, h, &px, &py);
-        pdf_lineto(content, px, py);
-        TP(0, h, &px, &py);
-        pdf_lineto(content, px, py);
-        pdf_close(content);
-    }
-    else
-    {
-        const double k = 0.5522847498;
-        double px, py, cx1, cy1, cx2, cy2;
+    const double k = 0.5522847498;
+    double px, py, cx1, cy1, cx2, cy2;
 
-        TP(rx, 0, &px, &py);
-        pdf_moveto(content, px, py);
+    /*
+     * مختصات محلی مثل SVG: مبدأ بالا-چپ، y رو به پایین.
+     * هر گوشه: از انتهای ضلع قبلی (رسیدن به نقطه‌ی شروع گوشه)
+     * به نقطه‌ی پایان گوشه (روی ضلع بعدی).
+     * (ax,ay) = شروع گوشه، (bx,by) = پایان گوشه، (qx,qy) = خود گوشه
+     * کنترل‌پوینت‌های گرد: از هر انتها به سمت گوشه به نسبت k.
+     */
+#define CORNER(radius, ax, ay, bx, by, qx, qy)                                                                          \
+    do                                                                                                                  \
+    {                                                                                                                   \
+        TP(ax, ay, &px, &py);                                                                                           \
+        pdf_lineto(content, px, py);                                                                                    \
+        if ((radius) > 0)                                                                                               \
+        {                                                                                                               \
+            if (rc->corner == CDR_RECT_CORNER_CHAMFERED)                                                                \
+            {                                                                                                           \
+                TP(bx, by, &px, &py);                                                                                   \
+                pdf_lineto(content, px, py);                                                                            \
+            }                                                                                                           \
+            else if (rc->corner == CDR_RECT_CORNER_SCALLOPED)                                                           \
+            {                                                                                                           \
+                /* مقعر: کنترل‌پوینت‌ها به سمت داخل (مرکز گوشه‌ی قرینه) */ \
+                double mx = (ax) + (bx) - (qx), my = (ay) + (by) - (qy);                                                \
+                TP((ax) + k * (mx - (ax)), (ay) + k * (my - (ay)), &cx1, &cy1);                                         \
+                TP((bx) + k * (mx - (bx)), (by) + k * (my - (by)), &cx2, &cy2);                                         \
+                TP(bx, by, &px, &py);                                                                                   \
+                pdf_curveto(content, cx1, cy1, cx2, cy2, px, py);                                                       \
+            }                                                                                                           \
+            else                                                                                                        \
+            {                                                                                                           \
+                TP((ax) + k * ((qx) - (ax)), (ay) + k * ((qy) - (ay)), &cx1, &cy1);                                     \
+                TP((bx) + k * ((qx) - (bx)), (by) + k * ((qy) - (by)), &cx2, &cy2);                                     \
+                TP(bx, by, &px, &py);                                                                                   \
+                pdf_curveto(content, cx1, cy1, cx2, cy2, px, py);                                                       \
+            }                                                                                                           \
+        }                                                                                                               \
+    } while (0)
 
-        TP(w - rx, 0, &px, &py);
-        pdf_lineto(content, px, py);
-        TP(w - rx + k * rx, 0, &cx1, &cy1);
-        TP(w, ry - k * ry, &cx2, &cy2);
-        TP(w, ry, &px, &py);
-        pdf_curveto(content, cx1, cy1, cx2, cy2, px, py);
+    /* شروع: روی ضلع بالا، بعد از گوشه‌ی بالا-چپ */
+    TP(tl, 0, &px, &py);
+    pdf_moveto(content, px, py);
 
-        TP(w, h - ry, &px, &py);
-        pdf_lineto(content, px, py);
-        TP(w, h - ry + k * ry, &cx1, &cy1);
-        TP(w - rx + k * rx, h, &cx2, &cy2);
-        TP(w - rx, h, &px, &py);
-        pdf_curveto(content, cx1, cy1, cx2, cy2, px, py);
+    /* بالا-راست */
+    CORNER(tr, w - tr, 0, w, tr, w, 0);
+    /* پایین-راست */
+    CORNER(br, w, h - br, w - br, h, w, h);
+    /* پایین-چپ */
+    CORNER(bl, bl, h, 0, h - bl, 0, h);
+    /* بالا-چپ: پایان روی نقطه‌ی شروع */
+    CORNER(tl, 0, tl, tl, 0, 0, 0);
 
-        TP(rx, h, &px, &py);
-        pdf_lineto(content, px, py);
-        TP(rx - k * rx, h, &cx1, &cy1);
-        TP(0, h - ry + k * ry, &cx2, &cy2);
-        TP(0, h - ry, &px, &py);
-        pdf_curveto(content, cx1, cy1, cx2, cy2, px, py);
+    pdf_close(content);
 
-        TP(0, ry, &px, &py);
-        pdf_lineto(content, px, py);
-        TP(0, ry - k * ry, &cx1, &cy1);
-        TP(rx - k * rx, 0, &cx2, &cy2);
-        TP(rx, 0, &px, &py);
-        pdf_curveto(content, cx1, cy1, cx2, cy2, px, py);
-
-        pdf_close(content);
-    }
-
+#undef CORNER
 #undef TP
 
     buf_appendf(content, "%s\n", pdf_paint_op(pf));
@@ -231,7 +239,7 @@ void pdf_write_ellipse(pdf_buf *content, CDR_Object *obj)
 
     double cx = svg_unit(t->x);
     double cy = g_pdf_page_h - svg_unit(t->y);
- 
+
     double e = cx;
     double ff = cy;
 
@@ -283,8 +291,8 @@ void pdf_write_polygon(pdf_buf *content, CDR_Object *obj)
     CDR_Polygon *p = &obj->data.polygon;
 
     double a = obj->transform.m[0];
-    double b = -obj->transform.m[1];   
-    double cc = -obj->transform.m[2];  
+    double b = -obj->transform.m[1];
+    double cc = -obj->transform.m[2];
     double d = obj->transform.m[3];
 
     double ox = g_pdf_page_w / 2.0;
@@ -336,8 +344,8 @@ void pdf_write_polygon(pdf_buf *content, CDR_Object *obj)
         }
     }
 
-    double sx = p->param1;
-    double sy = p->param2;
+    double sx = p->scale_x;
+    double sy = p->scale_y;
     double cx = (xmin + xmax) * 0.5;
     double cy = (ymin + ymax) * 0.5;
 

@@ -272,7 +272,7 @@ CDR_TokenType cdr_get_list_token(const uint8_t name[4]);
 
 const char *cdr_token_color(CDR_TokenType t);
 
-/* در cdr_tokens.h، کنار cdr_token_color اعلانش کن */
+ 
 const char *cdr_token_name(CDR_TokenType t);
 
 #endif /* CDR_TOKENS_H */

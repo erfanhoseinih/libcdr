@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "zip/zip.h" // اصلاح مسیر اینکلود
+#include "zip/zip.h"  
 
 int main(int argc, char **argv)
 {
@@ -22,23 +22,21 @@ int main(int argc, char **argv)
 
     unsigned char delimiter[16];
     memset(delimiter, 0xFF, sizeof(delimiter));
-
-    // ۱. استفاده از ساختار صحیح مطابق zip.h
+ 
     CDR_Zip_Archive archive = {0};
-
-    // ۲. پاس دادن آدرس ساختار به تابع open
+ 
     if (cdr_zip_open(&archive, input) != 0) {
         fprintf(stderr, "Failed to open CDR: %s\n", input);
         fclose(out);
         return 1;
     }
 
-    // ۳. استفاده از نام تابع صحیح (num_entries)
+ 
     int count = cdr_zip_num_entries(&archive);
 
     for (int i = 0; i < count; i++)
     {
-        // ۴. اصلاح تمام فراخوانی‌ها برای استفاده از آدرس archive
+     
         const char *name = cdr_zip_get_name(&archive, i);
         if (!name) continue;
 
@@ -49,7 +47,7 @@ int main(int argc, char **argv)
         fwrite(delimiter, 1, 16, out);
         fwrite(file.data, 1, file.size, out);
 
-        // آزاد کردن حافظه بافر اختصاص یافته توسط کتابخانه
+    
         if (file.data) {
             free(file.data);
         }
@@ -57,7 +55,7 @@ int main(int argc, char **argv)
 
     fclose(out);
     
-    // ۵. بستن آرشیو با آدرس ساختار
+ 
     cdr_zip_close(&archive);
 
     printf("Concatenation complete. Output: %s\n", output);

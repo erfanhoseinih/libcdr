@@ -5,13 +5,13 @@
             <FontsUsed>
                 <rdf:Bag />
             </FontsUsed>
-            <CoreVersion>1500</CoreVersion>
+            <CoreVersion>1400</CoreVersion>
             <Keywords />
             <Notes />
             <Author>erfan</Author>
             <Subject />
             <Copyright />
-            <Revision>9</Revision>
+            <Revision>2</Revision>
             <LastAuthor>erfan</LastAuthor>
             <Sided />
             <Folds />
@@ -19,7 +19,7 @@
             <Industry />
             <ProductId>0</ProductId>
             <ProductName>CorelDRAW X7</ProductName>
-            <AppVersion>1700</AppVersion>
+            <AppVersion>1400</AppVersion>
             <BuildNumber>491</BuildNumber>
             <Platform>0</Platform>
             <Locale>1033</Locale>
@@ -27,13 +27,13 @@
             <EmbeddedOleObjects>0</EmbeddedOleObjects>
             <FontsEmbedded>0</FontsEmbedded>
             <Language>1033</Language>
-            <DocID>69098a33-eec0-4b8d-882c-b114e5818386</DocID>
+            <DocID>706fa07f-e2b5-4f4c-8bfd-f939676bf1cd</DocID>
             <NumPages>1</NumPages>
             <NumLayers>1</NumLayers>
-            <PageWidth>2000000</PageWidth>
-            <PageHeight>2000000</PageHeight>
-            <PageDimensions>20 x 20 cm</PageDimensions>
-            <PageSizeName />
+            <PageWidth>2159000</PageWidth>
+            <PageHeight>2794000</PageHeight>
+            <PageDimensions>8.5 x 11 in</PageDimensions>
+            <PageSizeName>Letter</PageSizeName>
             <PageOrientation>1</PageOrientation>
             <ResolutionX>300</ResolutionX>
             <ResolutionY>300</ResolutionY>
@@ -52,14 +52,14 @@
                 <Distortion>0</Distortion>
             </Effects>
             <Objects>
-                <Total>1</Total>
+                <Total>7</Total>
                 <Group>0</Group>
                 <Curve>0</Curve>
                 <Rect>0</Rect>
                 <Bitmap>0</Bitmap>
-                <Ellipse>1</Ellipse>
+                <Ellipse>0</Ellipse>
                 <MeshFill>0</MeshFill>
-                <Polygon>0</Polygon>
+                <Polygon>7</Polygon>
                 <OLE>
                     <Linked>0</Linked>
                     <Embedded>0</Embedded>
@@ -72,9 +72,9 @@
                 <Text>0</Text>
             </Objects>
             <CurveInfo>
-                <Subpaths>1</Subpaths>
-                <Nodes>4</Nodes>
-                <MaxNodes>4</MaxNodes>
+                <Subpaths>3</Subpaths>
+                <Nodes>100</Nodes>
+                <MaxNodes>22</MaxNodes>
             </CurveInfo>
             <BitmapInfo>
                 <Types>
@@ -102,18 +102,15 @@
                 <rdf:Bag />
             </Styles>
             <Fills>
-                <None>0</None>
+                <None>7</None>
                 <Uniform>0</Uniform>
-                <Fountain>1</Fountain>
+                <Fountain>0</Fountain>
                 <Texture>0</Texture>
                 <Postscript>0</Postscript>
                 <Hatch>0</Hatch>
                 <Pattern>0</Pattern>
                 <Colors>
-                    <rdf:Bag>
-                        <rdf:li>CMYK</rdf:li>
-                        <rdf:li>RGB</rdf:li>
-                    </rdf:Bag>
+                    <rdf:Bag />
                 </Colors>
                 <Palettes>
                     <rdf:Bag />
@@ -124,7 +121,7 @@
             </Fills>
             <Outlines>
                 <None>0</None>
-                <Solid>1</Solid>
+                <Solid>7</Solid>
                 <Dashed>0</Dashed>
                 <Enhanced>0</Enhanced>
                 <BehindFill>0</BehindFill>
@@ -142,22 +139,7 @@
                     <rdf:Bag />
                 </SpotColors>
             </Outlines>
-            <ClipRect bottom="-873915" left="-899926" right="-802100" top="843259" />
-            <Color>
-                <Profiles>
-                    <Rgb>
-                        <Name>sRGB IEC61966-2.1</Name>
-                    </Rgb>
-                    <Cmyk>
-                        <Name>U.S. Web Coated (SWOP) v2</Name>
-                    </Cmyk>
-                    <Grayscale>
-                        <Name>Dot Gain 20%</Name>
-                    </Grayscale>
-                </Profiles>
-            </Color>
-            <colorMode>1</colorMode>
-            <renderingIntent>1</renderingIntent>
+            <ClipRect bottom="-1190844" left="-940851" right="765141" top="392735" />
             <Properties />
         </rdf:Description>
     </rdf:RDF>

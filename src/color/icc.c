@@ -6,7 +6,7 @@
 #include "icc.h"
 
 #if CDR_HAS_EMBEDDED_ICC
-#include "icc_profiles.h" /* generated: cdr_icc_swop_data / cdr_icc_swop_size */
+#include "profiles.h" /* generated: cdr_icc_swop_data / cdr_icc_swop_size */
 #endif
 
 static unsigned char cdr_clamp_u8(float v)
@@ -125,7 +125,7 @@ void cdr_icc_set_profile_dir(const char *dir)
     snprintf(cdr_icc_profile_dir, sizeof(cdr_icc_profile_dir), "%s", dir);
 }
 
-CDR_ColorEngine *cdr_icc_init_default(void)
+CDR_Color_Engine *cdr_icc_init_default(void)
 {
 #if CDR_HAS_EMBEDDED_ICC
     return cdr_icc_init(
@@ -141,11 +141,11 @@ CDR_ColorEngine *cdr_icc_init_default(void)
 #endif
 }
 
-CDR_ColorEngine *cdr_icc_init(
+CDR_Color_Engine *cdr_icc_init(
     const unsigned char *icc_data,
     size_t icc_size)
 {
-    CDR_ColorEngine *ctx = calloc(1, sizeof(*ctx));
+    CDR_Color_Engine *ctx = calloc(1, sizeof(*ctx));
     if (!ctx)
     {
         fprintf(stderr,
@@ -309,14 +309,18 @@ CDR_ColorEngine *cdr_icc_init(
 
     ctx->using_icc = 1;
 
+
+
+    
+
     // printf("[ICC] CMYK-to-sRGB transform initialized successfully\n");
 
     return ctx;
 }
 
-// CDR_ColorEngine *cdr_icc_init(const unsigned char *icc_data, size_t icc_size)
+// CDR_Color_Engine *cdr_icc_init(const unsigned char *icc_data, size_t icc_size)
 // {
-//     CDR_ColorEngine *ctx = calloc(1, sizeof(CDR_ColorEngine));
+//     CDR_Color_Engine *ctx = calloc(1, sizeof(CDR_Color_Engine));
 //     if (!ctx)
 //         return NULL;
 
@@ -374,14 +378,14 @@ CDR_ColorEngine *cdr_icc_init(
 //     return ctx;
 // }
 
-int cdr_icc_is_using_icc(const CDR_ColorEngine *ctx)
+int cdr_icc_is_using_icc(const CDR_Color_Engine *ctx)
 {
     return ctx ? ctx->using_icc : 0;
 }
 
-void cdr_icc_cmyk_to_rgb(CDR_ColorEngine *ctx,
+void cdr_icc_cmyk_to_rgb(CDR_Color_Engine *ctx,
                          float c, float m, float y, float k,
-                         unsigned char *r, unsigned char *g, unsigned char *b)
+                        uint8_t *r, uint8_t *g, uint8_t *b)
 {
     if (!ctx || !ctx->using_icc || !ctx->transform)
     {
@@ -416,7 +420,7 @@ void cdr_icc_cmyk_to_rgb(CDR_ColorEngine *ctx,
         *b = rgb_out[2];
 }
 
-void cdr_icc_destroy(CDR_ColorEngine *ctx)
+void cdr_icc_destroy(CDR_Color_Engine *ctx)
 {
     if (!ctx)
         return;
@@ -432,7 +436,7 @@ void cdr_icc_destroy(CDR_ColorEngine *ctx)
 }
 
 void cdr_icc_cmyk_to_cmyk(
-    CDR_ColorEngine *engine,
+    CDR_Color_Engine *engine,
     float c, float m, float y, float k,
     float *out_c, float *out_m,
     float *out_y, float *out_k)
@@ -487,7 +491,7 @@ void cdr_icc_cmyk_to_cmyk(
     cmsDeleteTransform(transform);
 }
 
-CDR_ColorEngine *cdr_icc_init_from_file(const char *path)
+CDR_Color_Engine *cdr_icc_init_from_file(const char *path)
 {
     if (!path)
     {
@@ -538,7 +542,7 @@ CDR_ColorEngine *cdr_icc_init_from_file(const char *path)
         return NULL;
     }
 
-    CDR_ColorEngine *engine =
+    CDR_Color_Engine *engine =
         cdr_icc_init(data, (size_t)file_size);
 
     free(data);
@@ -564,3 +568,5 @@ CDR_ColorEngine *cdr_icc_init_from_file(const char *path)
 
     return engine;
 }
+
+

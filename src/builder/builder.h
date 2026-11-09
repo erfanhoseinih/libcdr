@@ -8,7 +8,6 @@
 #include "cdr.h"
 #include "context/context.h"
 
- 
 int cdr_builder(CDR *cdr);
 
 #endif

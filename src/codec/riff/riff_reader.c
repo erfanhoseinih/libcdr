@@ -109,7 +109,7 @@ static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, 
         //    size);
         if (token_id == CDR_TOKEN_UNKNOWN)
         {
-            /* chunk ناشناخته: فقط ازش رد می‌شیم و به سراغ بعدی می‌ریم */
+            
             ptr += size;
             if (size % 2)
                 ptr++;
@@ -147,7 +147,7 @@ static int cdr_riff_parse_block_with_sizes(CDR_Riff_Node *parent, uint8_t *ptr, 
                 cdr_riff_add_sibling(parent, node);
             }
 
-            /* peek: بدون جلو بردن ptr، ببین اولین چیز داخل LIST یه chunk id شناخته‌شده هست یا نه */
+ 
             int has_valid_first_chunk = 0;
             if (ptr + 4 <= list_end)
             {
@@ -275,10 +275,8 @@ int cdr_riff_decode_with_sizes(CDR_Riff *riff, CDR_Buffer buffer, uint32_t *riff
 
     memcpy(riff->root->id, riff->header.magic, 4);
     memcpy(riff->root->name, riff->header.name, 4);
-    if (!CDR_MATCH4(riff->root->id, CDR_LIST_DOC))
-    {
-        riff->root->token = CDR_TOKEN_DOC;
-    }
+
+    riff->root->token = cdr_get_list_token(riff->root->name);
 
     CDR_Riff_Node *node = riff->root;
 

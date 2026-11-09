@@ -28,22 +28,22 @@ PaintFlags pdf_write_style(pdf_buf *b, CDR_Object *obj)
 {
     PaintFlags pf = {0, 0};
 
-    if (obj->style.fill.type != CDR_PAINT_NONE)
+    if (obj->fill.type != CDR_FILL_NONE)
     {
         buf_appendf(b, "%.4f %.4f %.4f rg\n",
-                    obj->style.fill.r / 255.0,
-                    obj->style.fill.g / 255.0,
-                    obj->style.fill.b / 255.0);
+                    obj->fill.uniform->color.r / 255.0,
+                    obj->fill.uniform->color.g / 255.0,
+                    obj->fill.uniform->color.b / 255.0);
         pf.has_fill = 1;
     }
 
-    if (obj->style.stroke.type != CDR_PAINT_NONE && obj->style.stroke_width > 0)
+    if (obj->outline.type != CDR_OUTLINE_NONE && obj->outline.width > 0)
     {
         buf_appendf(b, "%.4f %.4f %.4f RG\n",
-                    obj->style.stroke.r / 255.0,
-                    obj->style.stroke.g / 255.0,
-                    obj->style.stroke.b / 255.0);
-        buf_appendf(b, "%.4f w\n", (obj->style.stroke_width / 10000.0) * PT_PER_MM);
+                    obj->outline.color.r / 255.0,
+                    obj->outline.color.g / 255.0,
+                    obj->outline.color.b / 255.0);
+        buf_appendf(b, "%.4f w\n", (obj->outline.width / 10000.0) * PT_PER_MM);
         pf.has_stroke = 1;
     }
 

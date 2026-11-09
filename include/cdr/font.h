@@ -34,7 +34,7 @@ typedef struct CDR_Font_GlyphCtx
 
     double scale;
 
-    // offset شروع این run
+ 
     double pen_x_raw;
 
     double anchor_x;

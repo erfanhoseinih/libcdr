@@ -7,6 +7,7 @@
 #include "cdr.h"
 #include "svg_common.h"
 #include "font.h"
+#include "context/context.h"
 
 static void write_svg_run_style(
     FILE *f,
@@ -65,7 +66,8 @@ static double svg_write_text_run(
 
 void svg_write_text(
     FILE *f,
-    CDR_Object *obj)
+    CDR_Object *obj,
+    CDR_Context_Color_Setting * color_profile,CDR_Version version)
 {
     CDR_Text *t = &obj->data.text;
 

@@ -13,10 +13,11 @@
 #include "io.h"
 #include "color.h"
 #include "transform.h"
-#include "style.h"
+#include "fill.h"
+#include "outline.h"
 #include "color/icc.h"
-#include "icc_profiles.h"
-
+#include "profiles.h"
+#include "measure.h"
 /* ------------------------------------------------------------------ */
 /* JSON style helpers (newer versions)                                 */
 /* ------------------------------------------------------------------ */
@@ -42,7 +43,7 @@ CDR_Fill_Style cdr_get_fill_style(
         {
             CDR_Color color;
 
-            if (cdr_parse_color_string(primaryColor, &color))
+            if (cdr_color_from_hex(primaryColor, &color))
             {
                 cdr_icc_cmyk_to_rgb(color_ctx->cmyk_icc,
                                     color.c,
@@ -81,7 +82,7 @@ static CDR_Outline_Style cdr_get_outline_style(
     {
         CDR_Color stroke_color;
 
-        if (cdr_parse_color_string(color, &stroke_color))
+        if (cdr_color_from_hex(color, &stroke_color))
         {
             cdr_icc_cmyk_to_rgb(color_ctx->cmyk_icc,
                                 stroke_color.c,
@@ -189,145 +190,215 @@ void cdr_builder_style(
     CDR_Context_Otlt otlt,
     CDR_Version version)
 {
-    if (version <= CDR_VER_1500 && version >= CDR_VER_500)
+    if (version >= CDR_VER_400)
     {
         int fill_id;
         int outline_id;
 
         cdr_get_style_ids(src_obj, obj_type, &fill_id, &outline_id);
-
+        printf("fill_id %d  outline_id %d \n", fill_id, outline_id);
         /* ---- fill ---- */
-        if (version > CDR_VER_600)
+        if (fill_id != 0)
         {
-            for (int i = 0; i < filt.filc_count; i++)
+            if (version > CDR_VER_600)
             {
-                if (filt.filc[i].fild.id != fill_id)
-                    continue;
-
-                CDR_Color fill;
-                CDR_Context_Fild fild = filt.filc[i].fild;
-
-                if (fild.mode == CDR_FILL_UNIFORM)
+                for (int i = 0; i < filt.filc_count; i++)
                 {
-                    if (fild.uniform_fill.mode == CDR_FILL_CMYK ||
-                        fild.uniform_fill.mode == CDR_FILL_CMY)
+
+                    if (filt.filc[i].fild.id != fill_id)
+                        continue;
+                    // printf("filt.filc[i].fild.id %d  fill_id %d\n", filt.filc[i].fild.id, fill_id);
+                    CDR_Color fill_color;
+                    CDR_Context_Fild fild = filt.filc[i].fild;
+
+                    if (fild.mode == CDR_FILL_UNIFORM)
                     {
-                        int has_k = (fild.uniform_fill.mode == CDR_FILL_CMYK);
+                        if (fild.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK ||
+                            fild.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK255 ||
+                            fild.uniform_fill.mode == CDR_CONTEXT_COLOR_CMY)
+                        {
+                            int has_k = (fild.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK || fild.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK255);
 
-                        float c_pct = (float)fild.uniform_fill.c * 100.0f / 255.0f;
-                        float m_pct = (float)fild.uniform_fill.m * 100.0f / 255.0f;
-                        float y_pct = (float)fild.uniform_fill.y * 100.0f / 255.0f;
-                        float k_pct = has_k ? (float)fild.uniform_fill.k * 100.0f / 255.0f : 0.0f;
+                            float c_pct = ((float)fild.uniform_fill.c / 255) * 100.0f;
+                            float m_pct = ((float)fild.uniform_fill.m / 255) * 100.0f;
+                            float y_pct = ((float)fild.uniform_fill.y / 255) * 100.0f;
+                            float k_pct = has_k ? ((float)fild.uniform_fill.k / (fild.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK100 ? 100 : 255)) * 100.0f : 0.0f;
 
-                        fill = cdr_color_cmyk(c_pct / 100.0f,
-                                              m_pct / 100.0f,
-                                              y_pct / 100.0f,
-                                              k_pct / 100.0f);
-
-                        cdr_icc_cmyk_to_rgb(color_ctx->cmyk_icc,
-                                            c_pct, m_pct, y_pct, k_pct,
-                                            &fill.r,
-                                            &fill.g,
-                                            &fill.b);
-
+                            fill_color = cdr_color_cmyk(c_pct,
+                                                        m_pct,
+                                                        y_pct,
+                                                        k_pct);
+                        }
+                        if (fild.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK100)
+                        {
+                            fill_color = cdr_color_cmyk(fild.uniform_fill.c, fild.uniform_fill.m, fild.uniform_fill.y, fild.uniform_fill.k);
+                        }
+                        else if (fild.uniform_fill.mode == CDR_CONTEXT_COLOR_RGB)
+                        {
+                            fill_color = cdr_color_rgb(fild.uniform_fill.r, fild.uniform_fill.g, fild.uniform_fill.b, 255);
+                        }
                     }
-                    else if (fild.uniform_fill.mode == CDR_FILL_RGB)
+                    else if (fild.mode == CDR_CONTEXT_FILL_GRADIENT)
                     {
-                        fill = cdr_color_rgb(fild.uniform_fill.r, fild.uniform_fill.g, fild.uniform_fill.b, 255);
                     }
+
+                    if (fild.mode == CDR_FILL_UNIFORM)
+                        cdr_fill_set_uniform_color(&object->fill, &fill_color);
+                    else if (fild.mode == CDR_FILL_GRADIENT)
+                        cdr_fill_set_uniform_color(&object->fill, &fill_color); // cdr_fill_set_gradient(&object->fill, &fill);
+                    else
+                        cdr_fill_clear(&object->fill);
+
+                    break;
                 }
-                else if (fild.mode == CDR_FILL_GRADIENT)
+            }
+            else
+            {
+                for (int i = 0; i < filt.fill_count; i++)
                 {
+
+                    if (filt.fill[i].id != fill_id)
+                        continue;
+                    printf("filt.fill[i].id %d  fill_id %d\n", filt.fill[i].id, fill_id);
+                    CDR_Color fill_color;
+                    CDR_Context_Fill fill = filt.fill[i];
+
+                    if (fill.mode == CDR_FILL_UNIFORM)
+                    {
+                        if (fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK ||
+                            fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK255 ||
+                            fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK100 ||
+                            fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMY)
+                        {
+                            int has_k = (fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK || fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK255);
+
+                            float c_pct = ((float)fill.uniform_fill.c / 255) * 100.0f;
+                            float m_pct = ((float)fill.uniform_fill.m / 255) * 100.0f;
+                            float y_pct = ((float)fill.uniform_fill.y / 255) * 100.0f;
+                            float k_pct = has_k ? ((float)fill.uniform_fill.k / (fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK100 ? 100 : 255)) * 100.0f : 0.0f;
+
+                            fill_color = cdr_color_cmyk(c_pct,
+                                                        m_pct,
+                                                        y_pct,
+                                                        k_pct);
+                        }
+                        if (fill.uniform_fill.mode == CDR_CONTEXT_COLOR_CMYK100)
+                        {
+
+                            fill_color = cdr_color_cmyk(fill.uniform_fill.c, fill.uniform_fill.m, fill.uniform_fill.y, fill.uniform_fill.k);
+                        }
+
+                        else if (fill.uniform_fill.mode == CDR_CONTEXT_COLOR_RGB)
+                        {
+                            fill_color = cdr_color_rgb(fill.uniform_fill.r, fill.uniform_fill.g, fill.uniform_fill.b, 255);
+                        }
+                    }
+                    else if (fill.mode == CDR_CONTEXT_FILL_GRADIENT)
+                    {
+                    }
+
+                    if (fill.mode == CDR_FILL_UNIFORM)
+                        cdr_fill_set_uniform_color(&object->fill, &fill_color);
+                    else if (fill.mode == CDR_FILL_GRADIENT)
+                        cdr_fill_set_uniform_color(&object->fill, &fill_color); // cdr_fill_set_gradient(&object->fill, &fill);
+                    else
+                        cdr_fill_clear(&object->fill);
+
+                    break;
                 }
-
-                if (fild.mode == 1)
-                    cdr_set_fill(object, &fill);
-                else
-                    cdr_set_no_fill(object);
-
-                break;
             }
         }
         else
         {
-            for (int i = 0; i < filt.fill_count; i++)
-            {
-                if (filt.fill[i].id != fill_id)
-                    continue;
-
-                CDR_Context_Fill fill = filt.fill[i];
-
-                float c_pct = ((float)fill.c) * 100.0f / 255.0f;
-                float m_pct = ((float)fill.m) * 100.0f / 255.0f;
-                float y_pct = ((float)fill.y) * 100.0f / 255.0f;
-                float k_pct = ((float)fill.k) * 100.0f / 255.0f;
-
-                CDR_Color color = cdr_color_cmyk(c_pct / 100.0f,
-                                                 m_pct / 100.0f,
-                                                 y_pct / 100.0f,
-                                                 k_pct / 100.0f);
-
-                cdr_icc_cmyk_to_rgb(color_ctx->cmyk_icc,
-                                    c_pct, m_pct, y_pct, k_pct,
-                                    &color.r,
-                                    &color.g,
-                                    &color.b);
-
-                cdr_set_fill(object, &color);
-
-                break;
-            }
         }
 
         /* ---- outline ---- */
-        for (int i = 0; i < otlt.outl_count; i++)
+        if (outline_id != 0)
         {
-            if (otlt.outl[i].id != outline_id)
-                continue;
+            for (size_t i = 0; i < otlt.outl_count; i++)
+            {
+                printf("otlt.outl[i].id %d  outline_id %d\n", otlt.outl[i].id, outline_id);
 
-            CDR_Context_Outl outl = otlt.outl[i];
+                if (otlt.outl[i].id != outline_id)
+                    continue;
 
-            float c_pct = (float)outl.c;
-            float m_pct = (float)outl.m;
-            float y_pct = (float)outl.y;
-            float k_pct = (float)outl.k;
+                const CDR_Context_Outl *outl = &otlt.outl[i];
+                CDR_Color outline = cdr_color_none();
 
-            CDR_Color outline = cdr_color_cmyk(c_pct / 100.0f,
-                                               m_pct / 100.0f,
-                                               y_pct / 100.0f,
-                                               k_pct / 100.0f);
+                switch (outl->mode)
+                {
+                case CDR_CONTEXT_COLOR_CMYK100:
+                    outline = cdr_color_cmyk(outl->c, outl->m, outl->y, outl->k);
+                    break;
 
-            cdr_icc_cmyk_to_rgb(color_ctx->cmyk_icc,
-                                c_pct, m_pct, y_pct, k_pct,
-                                &outline.r,
-                                &outline.g,
-                                &outline.b);
+                case CDR_CONTEXT_COLOR_CMYK:
+                case CDR_CONTEXT_COLOR_CMYK255: /* 0..255 */
+                    outline = cdr_color_cmyk(outl->c / 255.0f * 100.0f,
+                                             outl->m / 255.0f * 100.0f,
+                                             outl->y / 255.0f * 100.0f,
+                                             outl->k / 255.0f * 100.0f);
+                    break;
 
-            cdr_set_stroke(object, &outline, outl.width);
+                case CDR_CONTEXT_COLOR_CMY:
+                    outline = cdr_color_cmy(outl->c / 255.0f * 100.0f,
+                                            outl->m / 255.0f * 100.0f,
+                                            outl->y / 255.0f * 100.0f);
+                    break;
 
-            break;
+                case CDR_CONTEXT_COLOR_RGB:
+                    outline = cdr_color_rgb(outl->r, outl->g, outl->b, 255);
+                    break;
+
+                case CDR_CONTEXT_COLOR_GRAY:
+                    outline = cdr_color_gray(outl->k / 255.0f * 100.0f);
+                    break;
+
+                default:
+                    break;
+                }
+
+                int outline_width = outl->width;
+                if (version < CDR_VER_600)
+                {
+                    outline_width = cdr_in_to_cm(outline_width) * 100;
+                }
+
+                if (!cdr_color_is_none(&outline))
+                    cdr_set_outline(object, &outline, (float)outline_width);
+
+                break;
+            }
+        }
+        else
+        {
+            if (version <= CDR_VER_1300)
+            {
+                CDR_Color outline = cdr_color_cmyk(0, 0, 0, 100);
+                cdr_set_outline(object, &outline, 762);
+            }
         }
     }
-    else
-    {
 
-        CDR_JSON *styles = cdr_get_object_styles(src_obj, obj_type);
+    // else
+    // {
 
-        if (!styles)
-            return;
+    //     CDR_JSON *styles = cdr_get_object_styles(src_obj, obj_type);
 
-        CDR_Fill_Style fill = cdr_get_fill_style(styles, color_ctx);
+    //     if (!styles)
+    //         return;
 
-        if (fill.enabled)
-            cdr_set_fill(object, &fill.color);
-        else
-            cdr_set_no_fill(object);
+    //     CDR_Fill_Style fill = cdr_get_fill_style(styles, color_ctx);
 
-        CDR_Outline_Style outline = cdr_get_outline_style(styles, color_ctx);
+    //     // if (fill.enabled)
+    //     //     cdr_set_fill(object, &fill.color);
+    //     // else
+    //     //     cdr_set_no_fill(object);
 
-        if (outline.enabled)
-            cdr_set_stroke(object, &outline.color, outline.width);
-    }
+    //     CDR_Outline_Style outline = cdr_get_outline_style(styles, color_ctx);
+
+    //     // if (outline.enabled)
+    //     //     cdr_set_stroke(object, &outline.color, outline.width);
+    // }
 }
 
 /* ------------------------------------------------------------------ */

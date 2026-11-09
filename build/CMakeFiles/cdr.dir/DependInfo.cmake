@@ -8,13 +8,18 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/mnt/e/projects/c/projects/libcdr/build/generated/profiles.c" "CMakeFiles/cdr.dir/generated/profiles.c.o" "gcc" "CMakeFiles/cdr.dir/generated/profiles.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/api/color.c" "CMakeFiles/cdr.dir/src/api/color.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/color.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/api/document.c" "CMakeFiles/cdr.dir/src/api/document.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/document.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/api/fill.c" "CMakeFiles/cdr.dir/src/api/fill.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/fill.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/api/layer.c" "CMakeFiles/cdr.dir/src/api/layer.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/layer.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/api/load.c" "CMakeFiles/cdr.dir/src/api/load.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/load.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/api/object.c" "CMakeFiles/cdr.dir/src/api/object.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/object.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/api/outline.c" "CMakeFiles/cdr.dir/src/api/outline.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/outline.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/api/page.c" "CMakeFiles/cdr.dir/src/api/page.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/page.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/api/save.c" "CMakeFiles/cdr.dir/src/api/save.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/save.c.o.d"
-  "/mnt/e/projects/c/projects/libcdr/src/api/style.c" "CMakeFiles/cdr.dir/src/api/style.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/style.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/api/shape.c" "CMakeFiles/cdr.dir/src/api/shape.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/shape.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/api/transform.c" "CMakeFiles/cdr.dir/src/api/transform.c.o" "gcc" "CMakeFiles/cdr.dir/src/api/transform.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/builder/builder.c" "CMakeFiles/cdr.dir/src/builder/builder.c.o" "gcc" "CMakeFiles/cdr.dir/src/builder/builder.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/builder/builder_bitmap.c" "CMakeFiles/cdr.dir/src/builder/builder_bitmap.c.o" "gcc" "CMakeFiles/cdr.dir/src/builder/builder_bitmap.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/builder/builder_color.c" "CMakeFiles/cdr.dir/src/builder/builder_color.c.o" "gcc" "CMakeFiles/cdr.dir/src/builder/builder_color.c.o.d"
@@ -33,7 +38,6 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/e/projects/c/projects/libcdr/src/codec/riff/riff_writer.c" "CMakeFiles/cdr.dir/src/codec/riff/riff_writer.c.o" "gcc" "CMakeFiles/cdr.dir/src/codec/riff/riff_writer.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/codec/xml/xml.c" "CMakeFiles/cdr.dir/src/codec/xml/xml.c.o" "gcc" "CMakeFiles/cdr.dir/src/codec/xml/xml.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/codec/zip/zip.c" "CMakeFiles/cdr.dir/src/codec/zip/zip.c.o" "gcc" "CMakeFiles/cdr.dir/src/codec/zip/zip.c.o.d"
-  "/mnt/e/projects/c/projects/libcdr/src/color/color.c" "CMakeFiles/cdr.dir/src/color/color.c.o" "gcc" "CMakeFiles/cdr.dir/src/color/color.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/color/icc.c" "CMakeFiles/cdr.dir/src/color/icc.c.o" "gcc" "CMakeFiles/cdr.dir/src/color/icc.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/context/context.c" "CMakeFiles/cdr.dir/src/context/context.c.o" "gcc" "CMakeFiles/cdr.dir/src/context/context.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/context/detect.c" "CMakeFiles/cdr.dir/src/context/detect.c.o" "gcc" "CMakeFiles/cdr.dir/src/context/detect.c.o.d"
@@ -61,9 +65,9 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/e/projects/c/projects/libcdr/src/image/png_write.c" "CMakeFiles/cdr.dir/src/image/png_write.c.o" "gcc" "CMakeFiles/cdr.dir/src/image/png_write.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/io/io.c" "CMakeFiles/cdr.dir/src/io/io.c.o" "gcc" "CMakeFiles/cdr.dir/src/io/io.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/math/measure.c" "CMakeFiles/cdr.dir/src/math/measure.c.o" "gcc" "CMakeFiles/cdr.dir/src/math/measure.c.o.d"
-  "/mnt/e/projects/c/projects/libcdr/src/math/transform.c" "CMakeFiles/cdr.dir/src/math/transform.c.o" "gcc" "CMakeFiles/cdr.dir/src/math/transform.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/parser/bitmaps/bitmaps.c" "CMakeFiles/cdr.dir/src/parser/bitmaps/bitmaps.c.o" "gcc" "CMakeFiles/cdr.dir/src/parser/bitmaps/bitmaps.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/parser/color/parser_color.c" "CMakeFiles/cdr.dir/src/parser/color/parser_color.c.o" "gcc" "CMakeFiles/cdr.dir/src/parser/color/parser_color.c.o.d"
+  "/mnt/e/projects/c/projects/libcdr/src/parser/content/chunks/chunk_bmp.c" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_bmp.c.o" "gcc" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_bmp.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/parser/content/chunks/chunk_doc.c" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_doc.c.o" "gcc" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_doc.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/parser/content/chunks/chunk_fill.c" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_fill.c.o" "gcc" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_fill.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/parser/content/chunks/chunk_icc.c" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_icc.c.o" "gcc" "CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_icc.c.o.d"
@@ -84,6 +88,12 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/e/projects/c/projects/libcdr/src/utils/utils.c" "CMakeFiles/cdr.dir/src/utils/utils.c.o" "gcc" "CMakeFiles/cdr.dir/src/utils/utils.c.o.d"
   "/mnt/e/projects/c/projects/libcdr/src/writer/writer.c" "CMakeFiles/cdr.dir/src/writer/writer.c.o" "gcc" "CMakeFiles/cdr.dir/src/writer/writer.c.o.d"
   )
+
+# Pairs of files generated by the same build rule.
+set(CMAKE_MULTIPLE_OUTPUT_PAIRS
+  "/mnt/e/projects/c/projects/libcdr/build/generated/profiles.h" "/mnt/e/projects/c/projects/libcdr/build/generated/profiles.c"
+  )
+
 
 # Targets to which this target links which contain Fortran sources.
 set(CMAKE_Fortran_TARGET_LINKED_INFO_FILES

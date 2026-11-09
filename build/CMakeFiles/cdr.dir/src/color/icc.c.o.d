@@ -62,19 +62,9 @@ CMakeFiles/cdr.dir/src/color/icc.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
  /mnt/e/projects/c/projects/libcdr/src/color/icc.h \
- /mnt/e/projects/c/projects/libcdr/src/color/color.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/color.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h
+ /mnt/e/projects/c/projects/libcdr/src/color/profiles.h

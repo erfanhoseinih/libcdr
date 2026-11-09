@@ -29,8 +29,6 @@
 
 #define ISJSON(p) (*p == '{' || *p == '[')
 
-
-
 int cdr_parse_chunk_ftil(CDR_Context *context, CDR_Context_Ftil *ftil, CDR_Riff_Node *node)
 {
     uint8_t *ptr = node->data;
@@ -106,7 +104,7 @@ int cdr_parse_chunk_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, CDR_Riff_
     {
         memcpy(&trfd->data, ptr, sizeof(CDR_Context_Trfd_Data));
     }
-    else
+    else if (context->version <= CDR_VER_1200 && context->version >= CDR_VER_600)
     {
 
         int pos = 0;
@@ -119,6 +117,26 @@ int cdr_parse_chunk_trfd(CDR_Context *context, CDR_Context_Trfd *trfd, CDR_Riff_
         trfd->data.translate_x = cdr_read_double(ptr + pos);
         pos += 8;
         trfd->data.matrix_c = cdr_read_double(ptr + pos);
+        pos += 8;
+        trfd->data.matrix_d = cdr_read_double(ptr + pos);
+        pos += 8;
+        trfd->data.translate_y = cdr_read_double(ptr + pos);
+        pos += 8;
+    }
+    else if (context->version < CDR_VER_600)
+    {
+        if (trfd->size < 64)
+            return -1;  
+ 
+        int pos = (trfd->size == 64 ? 16 : 18);
+
+        trfd->data.matrix_a = cdr_read_double(ptr + pos);
+        pos += 8;
+        trfd->data.matrix_c = cdr_read_double(ptr + pos);
+        pos += 8;
+        trfd->data.translate_x = cdr_read_double(ptr + pos);
+        pos += 8;
+        trfd->data.matrix_b = cdr_read_double(ptr + pos);
         pos += 8;
         trfd->data.matrix_d = cdr_read_double(ptr + pos);
         pos += 8;

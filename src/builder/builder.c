@@ -79,13 +79,13 @@ int cdr_builder(CDR *cdr)
                 switch (obj_type)
                 {
                 case CDR_OBJ_RECT:
-                    dst_obj = cdr_builder_rect(src_obj, dst_layer);
+                    dst_obj = cdr_builder_rect(src_obj, dst_layer, context);
                     break;
                 case CDR_OBJ_ELLIPSE:
-                    dst_obj = cdr_builder_ellipse(src_obj, dst_layer);
+                    dst_obj = cdr_builder_ellipse(src_obj, dst_layer, context);
                     break;
                 case CDR_OBJ_CURVE:
-                    dst_obj = cdr_builder_curve(src_obj, dst_layer);
+                    dst_obj = cdr_builder_curve(src_obj, dst_layer, context);
                     break;
                 case CDR_OBJ_TEXT:
                     dst_obj = cdr_builder_text(src_obj, dst_layer, context);
@@ -94,7 +94,7 @@ int cdr_builder(CDR *cdr)
                     dst_obj = cdr_builder_bitmap(src_obj, dst_layer, context);
                     break;
                 case CDR_OBJ_POLYGON:
-                    dst_obj = cdr_builder_polygon(src_obj, dst_layer);
+                    dst_obj = cdr_builder_polygon(src_obj, dst_layer, context);
                     break;
                 case CDR_OBJ_UNKNOWN:
                 default:

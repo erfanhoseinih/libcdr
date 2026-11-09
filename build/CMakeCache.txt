@@ -37,10 +37,7 @@ BUILD_TESTS:BOOL=OFF
 
 //Embed the ICC profiles (US Web Coated SWOP, Dot Gain 20%, sRGB)
 // into the library
-CDR_EMBED_ICC_SWOP:BOOL=OFF
-
-//Include the color palette data (Pantone, HKS, ...) in the library
-CDR_ENABLE_PALETTES:BOOL=OFF
+CDR_EMBED_ICC_SWOP:BOOL=ON
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=/usr/bin/addr2line

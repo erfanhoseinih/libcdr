@@ -14,6 +14,7 @@
 #include "io.h"
 #include "color.h"
 #include "transform.h"
+#include "measure.h"
 
 #include "builder_common.h"
 
@@ -61,10 +62,19 @@ CDR_Object *cdr_builder_bitmap(CDR_Context_Object *src_obj, CDR_Layer *dst_layer
     int has_bbox = (cdr_builder_get_bbox(src_obj, &x, &y, &w, &h) == 0);
 
     CDR_Context_Loda_Bitmap *bl = &src_obj->loda.data.bitmap;
-    CDR_Context_Bitmap *codec_bitmap;
+    CDR_Context_Bitmap *codec_bitmap = malloc(sizeof(CDR_Context_Bitmap));
     cdr_context_bitmap_get_by_id(context, bl->setting.id, &codec_bitmap);
-    
+
     CDR_Bitmap_Channel channel = cdr_get_bitmap_channel(codec_bitmap);
+    if (context->version < CDR_VER_600)
+    {
+        bl->setting.display_width = cdr_in_to_cm(abs(bl->setting.display_width * 100));
+        bl->setting.display_height = cdr_in_to_cm(abs(bl->setting.display_height * 100));
+    }
+    printf("bitmap channel %d\n", channel);
+    printf("bitmap width %d height %d\n", bl->setting.pixel_width, bl->setting.pixel_height);
+    printf("bitmap display width %d height %d\n", bl->setting.display_width, bl->setting.display_height);
+    printf("bitmap pixel_count %d alpha_count %d has_alpha %d\n", codec_bitmap->pixel_count, codec_bitmap->alpha_count, codec_bitmap->has_alpha);
     CDR_Object *bitmap = cdr_bitmap(
         dst_layer,
         codec_bitmap->pixels,
@@ -74,8 +84,8 @@ CDR_Object *cdr_builder_bitmap(CDR_Context_Object *src_obj, CDR_Layer *dst_layer
         0,
         0,
 
-        bl->setting.pixel_width,
-        bl->setting.pixel_height,
+        codec_bitmap->width,
+        codec_bitmap->height,
         channel);
 
     bitmap->data.bitmap.display_width = bl->setting.display_width;

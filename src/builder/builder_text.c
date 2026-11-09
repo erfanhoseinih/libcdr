@@ -202,11 +202,11 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
 
         if (fill.enabled)
         {
-            cdr_set_fill(text_obj, &fill.color);
+            // cdr_set_fill(text_obj, &fill.color);
         }
         else
         {
-            cdr_set_no_fill(text_obj);
+            // cdr_set_no_fill(text_obj);
         }
 
         style.fill_color = fill.color;
@@ -217,7 +217,7 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
 
         if (font_size)
         {
-            style.mask |= CDR_STYLE_FONT_SIZE;
+            style.mask |= CDR_TEXT_STYLE_FONT_SIZE;
 
             style.font_size = cdr_string_to_int(font_size) / 3527.7778 / 4;
         }
@@ -227,7 +227,7 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
 
         if (font_name)
         {
-            style.mask |= CDR_STYLE_FONT_NAME;
+            style.mask |= CDR_TEXT_STYLE_FONT_NAME;
 
             style.font_name = font_name;
         }
@@ -237,7 +237,7 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
 
         if (bold)
         {
-            style.mask |= CDR_STYLE_BOLD;
+            style.mask |= CDR_TEXT_STYLE_BOLD;
             style.bold = bold;
         }
 
@@ -246,7 +246,7 @@ CDR_Object *cdr_builder_text(CDR_Context_Object *src_obj, CDR_Layer *dst_layer, 
 
         if (italic)
         {
-            style.mask |= CDR_STYLE_ITALIC;
+            style.mask |= CDR_TEXT_STYLE_ITALIC;
             style.italic = italic;
         }
     }

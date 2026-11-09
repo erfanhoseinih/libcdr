@@ -88,15 +88,18 @@ void cdr_close(CDR *cdr)
     }
 }
 
-static const char *paint_type_name(CDR_PaintType type)
+static const char *color_mode_name(CDR_Color_Mode mode)
 {
-    switch (type)
+    switch (mode)
     {
-    case CDR_PAINT_NONE:
-        return "none";
+    case CDR_COLOR_MODE_UNKNOWN:
+        return "unknown";
 
-    case CDR_PAINT_SOLID:
-        return "color";
+    case CDR_COLOR_MODE_RGB:
+        return "rgb";
+
+    case CDR_COLOR_MODE_CMYK:
+        return "cmyk";
 
     default:
         return "unknown";
@@ -111,24 +114,54 @@ static void print_color_inline(const char *name, const CDR_Color *color)
         return;
     }
 
-    if (color->type == CDR_PAINT_NONE)
+    if (color->mode == CDR_COLOR_MODE_UNKNOWN)
     {
         printf(C_GRAY "%s" C_RESET "=" C_DIM "none" C_RESET, name);
         return;
     }
 
-    if (color->type == CDR_PAINT_SOLID)
+ 
+
+    switch (color->mode)
     {
-        printf(C_GRAY "%s" C_RESET "=" C_BGREEN "#%02X%02X%02X" C_RESET,
-               name, color->r, color->g, color->b);
+    case CDR_COLOR_MODE_RGB:
+        printf(C_BGREEN "rgb(%d, %d, %d) #%02X%02X%02X" C_RESET,
+               color->r, color->g, color->b, color->r, color->g, color->b);
+        break;
 
-        // if (color->a != 255)
-        //     printf(" " C_YELLOW "alpha" C_RESET "=%u", color->a);
+    case CDR_COLOR_MODE_CMYK:
+        printf(C_BGREEN "cmyk(%.1f%%, %.1f%%, %.1f%%, %.1f%%)" C_RESET
+                        " " C_DIM "~#%02X%02X%02X" C_RESET,
+               color->c, color->m, color->y, color->k,
+               color->r, color->g, color->b);
+        break;
 
-        return;
+    case CDR_COLOR_MODE_CMY:
+        printf(C_BGREEN "cmy(%.1f%%, %.1f%%, %.1f%%)" C_RESET
+                        " " C_DIM "~#%02X%02X%02X" C_RESET,
+               color->c, color->m, color->y,
+               color->r, color->g, color->b);
+        break;
+
+    case CDR_COLOR_MODE_GRAY:
+    case CDR_COLOR_MODE_BW:
+        printf(C_BGREEN "%s(%.1f%%)" C_RESET " " C_DIM "~#%02X%02X%02X" C_RESET,
+               color_mode_name(color->mode), color->gray,
+               color->r, color->g, color->b);
+        break;
+
+    default:
+        printf(C_BGREEN "%s" C_RESET " " C_DIM "~#%02X%02X%02X" C_RESET,
+               color_mode_name(color->mode),
+               color->r, color->g, color->b);
+        break;
     }
 
-    printf(C_GRAY "%s" C_RESET "=%s", name, paint_type_name(color->type));
+    if (color->a != 255)
+        printf(" " C_YELLOW "alpha" C_RESET "=%u", color->a);
+
+    if (color->tint != 1.0f && color->tint != 0.0f)
+        printf(" " C_YELLOW "tint" C_RESET "=%.2f", color->tint);
 }
 
 static void print_transform(const CDR_Transform *t, int indent)
@@ -138,7 +171,7 @@ static void print_transform(const CDR_Transform *t, int indent)
 
     print_indent(indent);
 
-    printf(C_BMAG "TRANSFORM" C_RESET " ");
+    printf(C_BBLUE "TRANSFORM" C_RESET " ");
 
     printf(C_CYAN "pos" C_RESET "=(" C_BGREEN "%.3f" C_RESET ", " C_BGREEN "%.3f" C_RESET ") ",
            t->x / 100000, t->y / 100000);
@@ -177,33 +210,150 @@ static void print_transform(const CDR_Transform *t, int indent)
     printf("\n");
 }
 
-static void print_style(const CDR_Style *style, int indent)
+static const char *fill_type_name(CDR_Fill_Type t)
 {
-    if (!style)
+    switch (t)
+    {
+    case CDR_FILL_NONE:
+        return "none";
+    case CDR_FILL_UNIFORM:
+        return "uniform";
+    case CDR_FILL_GRADIENT:
+        return "gradient";
+    default:
+        return "unknown";
+    }
+}
+
+static const char *gradient_kind_name(CDR_Gradient_Kind k)
+{
+    switch (k)
+    {
+    case CDR_GRAD_KIND_LINEAR:
+        return "linear";
+    case CDR_GRAD_KIND_ELLIPTICAL:
+        return "elliptical";
+    case CDR_GRAD_KIND_CONICAL:
+        return "conical";
+    case CDR_GRAD_KIND_RECTANGULAR:
+        return "rectangular";
+    default:
+        return "none";
+    }
+}
+
+static const char *gradient_spread_name(CDR_Gradient_Spread s)
+{
+    switch (s)
+    {
+    case CDR_GRAD_SPREAD_PAD:
+        return "pad";
+    case CDR_GRAD_SPREAD_MIRROR:
+        return "mirror";
+    case CDR_GRAD_SPREAD_REPEAT:
+        return "repeat";
+    case CDR_GRAD_SPREAD_REVERSE:
+        return "reverse";
+    default:
+        return "?";
+    }
+}
+
+static const char *uniform_mode_name(CDR_Fill_Uniform_Mode m)
+{
+    switch (m)
+    {
+    case CDR_Fill_UNIFORM_COLOR:
+        return "color";
+    case CDR_Fill_UNIFORM_PALETTE:
+        return "palette";
+    case CDR_Fill_UNIFORM_SPOT:
+        return "spot";
+    default:
+        return "unknown";
+    }
+}
+
+static const char *outline_type_name(CDR_Outline_Type t)
+{
+    switch (t)
+    {
+    case CDR_OUTLINE_NONE:
+        return "none";
+    case CDR_OUTLINE_SOLID:
+        return "solid";
+    case CDR_OUTLINE_DASHED:
+        return "dashed";
+    case CDR_OUTLINE_DOTTED:
+        return "dotted";
+    default:
+        return "?";
+    }
+}
+
+static void print_fill(const CDR_Fill *fill, int indent)
+{
+    if (!fill)
         return;
 
     print_indent(indent);
 
-    printf(C_BBLUE "STYLE" C_RESET " ");
+    printf(C_BBLUE "FILL" C_RESET " " C_CYAN "type" C_RESET "=" C_YELLOW "%s" C_RESET, fill_type_name(fill->type));
+    printf(" " C_CYAN "opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET " ",
+           fill->opacity);
 
-    print_color_inline("fill", &style->fill);
+    if (fill->type == CDR_FILL_UNIFORM)
+    {
+        const CDR_Fill_Uniform *u = fill->uniform;
+
+        print_color_inline("color", &u->color);
+
+        if (u->source[0])
+            printf(" " C_CYAN "source" C_RESET "=" C_YELLOW "%s" C_RESET, u->source);
+        if (u->id[0])
+            printf(" " C_CYAN "id" C_RESET "=" C_YELLOW "%s" C_RESET, u->id);
+        if (u->name[0])
+            printf(" " C_CYAN "name" C_RESET "=" C_YELLOW "%s" C_RESET, u->name);
+        printf("\n");
+    }
+    else if (fill->type == CDR_FILL_GRADIENT && fill->gradient)
+    {
+        const CDR_Fill_Gradient *g = fill->gradient;
+
+        print_indent(indent + 1);
+        printf(C_CYAN "kind" C_RESET "=" C_YELLOW "%s" C_RESET
+                      " " C_CYAN "angle" C_RESET "=" C_YELLOW "%.3f" C_RESET
+                      " " C_CYAN "midpoint" C_RESET "=" C_YELLOW "%.3f" C_RESET
+                      " " C_CYAN "spread" C_RESET "=" C_YELLOW "%s" C_RESET
+                      " " C_CYAN "stops" C_RESET "=" C_YELLOW "%zu" C_RESET "\n",
+               gradient_kind_name(g->kind), g->angle, g->midpoint,
+               gradient_spread_name(g->spread), g->count);
+
+        for (size_t i = 0; i < g->count; i++)
+        {
+            print_indent(indent + 2);
+            printf(C_CYAN "stop %zu" C_RESET " " C_CYAN "offset" C_RESET "=" C_YELLOW "%.3f" C_RESET " ", i, g->stops[i].offset);
+            print_color_inline("color", &g->stops[i].color);
+            printf("\n");
+        }
+    }
+}
+
+static void print_outline(const CDR_Outline *outline, int indent)
+{
+    if (!outline)
+        return;
+
+    print_indent(indent);
+    printf(C_BBLUE "OUTLINE" C_RESET " " C_CYAN "type" C_RESET "=" C_YELLOW "%s" C_RESET,
+           outline_type_name(outline->type));
+
     printf(" ");
+    print_color_inline("color", &outline->color); /* آدرس رنگ by-value */
 
-    print_color_inline("stroke", &style->stroke);
-
-    printf(" " C_CYAN "stroke_width" C_RESET "=" C_YELLOW "%.3f" C_RESET,
-           style->stroke_width);
-
-    printf(" " C_CYAN "opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET,
-           style->opacity);
-
-    printf(" " C_CYAN "fill_opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET,
-           style->fill_opacity);
-
-    printf(" " C_CYAN "stroke_opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET,
-           style->stroke_opacity);
-
-    printf("\n");
+    printf(" " C_CYAN "width" C_RESET "=" C_YELLOW "%.3f" C_RESET
+           " " C_CYAN "opacity" C_RESET "=" C_YELLOW "%.3f" C_RESET "\n",
+           outline->width, outline->opacity);
 }
 
 static const char *cdr_node_type_name(CDR_Node_Type type)
@@ -317,6 +467,21 @@ void cdr_read_bitmap_pixels(CDR_Bitmap bitmap)
     }
 }
 
+static const char *rect_corner_name(CDR_Rect_Corner_Type t)
+{
+    switch (t)
+    {
+    case CDR_RECT_CORNER_ROUNDED:
+        return "rounded";
+    case CDR_RECT_CORNER_SCALLOPED:
+        return "scalloped";
+    case CDR_RECT_CORNER_CHAMFERED:
+        return "chamfered";
+    default:
+        return "?";
+    }
+}
+
 static void print_object(CDR_Object *obj, int indent)
 {
     if (!obj)
@@ -328,16 +493,22 @@ static void print_object(CDR_Object *obj, int indent)
     {
     case CDR_OBJ_RECT:
     {
-        double w = fabs(cdr_internal_to_cm(obj->data.rect.width));
-        double h = fabs(cdr_internal_to_cm(obj->data.rect.height));
+        const CDR_Rect *r = &obj->data.rect;
 
-        printf(C_SHAPE "RECT" C_RESET " w=" C_YELLOW "%.2f cm" C_RESET
+        double w = fabs(cdr_internal_to_cm(r->width));
+        double h = fabs(cdr_internal_to_cm(r->height));
+
+        printf(C_SHAPE "RECT" C_RESET
+                       " w=" C_YELLOW "%.2f cm" C_RESET
                        " h=" C_YELLOW "%.2f cm" C_RESET
-                       " rx=%.2f ry=%.2f\n",
-               w,
-               h,
-               obj->data.rect.rx,
-               obj->data.rect.ry);
+                       " corner=" C_YELLOW "%s" C_RESET
+                       " radius(tl,tr,br,bl)=" C_YELLOW "%.2f %.2f %.2f %.2f cm" C_RESET "\n",
+               w, h,
+               rect_corner_name(r->corner),
+               cdr_internal_to_cm(r->tl),
+               cdr_internal_to_cm(r->tr),
+               cdr_internal_to_cm(r->br),
+               cdr_internal_to_cm(r->bl));
     }
     break;
 
@@ -521,7 +692,8 @@ static void print_object(CDR_Object *obj, int indent)
         break;
     }
 
-    print_style(&obj->style, indent + 1);
+    print_fill(&obj->fill, indent + 1);
+    print_outline(&obj->outline, indent + 1);
     print_transform(&obj->transform, indent + 1);
 }
 
@@ -531,8 +703,6 @@ CDR_Color_Mode cdr_color_mode_from_raw(int raw)
     {
     case 0x00:
         return CDR_COLOR_MODE_CMYK;
-    case 0x01:
-        return CDR_COLOR_MODE_CMYK255;
     case 0x02:
         return CDR_COLOR_MODE_CMY;
     case 0x03:
@@ -545,53 +715,12 @@ CDR_Color_Mode cdr_color_mode_from_raw(int raw)
         return CDR_COLOR_MODE_BW;
     case 0x07:
         return CDR_COLOR_MODE_GRAY;
-    case 0x08:
-        return CDR_COLOR_MODE_YIQ255;
     case 0x09:
         return CDR_COLOR_MODE_LAB;
-    case 0x0A:
-        return CDR_COLOR_MODE_LAB600;
     case 0x0C:
         return CDR_COLOR_MODE_YIQ;
-    case 0x12:
-        return CDR_COLOR_MODE_XYZ;
     default:
         return CDR_COLOR_MODE_UNKNOWN;
-    }
-}
-
-const char *cdr_color_mode_name(CDR_Color_Mode mode)
-{
-    switch (mode)
-    {
-    case CDR_COLOR_MODE_CMYK:
-        return "CMYK";
-    case CDR_COLOR_MODE_CMYK255:
-        return "CMYK255";
-    case CDR_COLOR_MODE_CMY:
-        return "CMY";
-    case CDR_COLOR_MODE_RGB:
-        return "RGB";
-    case CDR_COLOR_MODE_HSB:
-        return "HSB";
-    case CDR_COLOR_MODE_HLS:
-        return "HLS";
-    case CDR_COLOR_MODE_BW:
-        return "BW";
-    case CDR_COLOR_MODE_GRAY:
-        return "Grayscale";
-    case CDR_COLOR_MODE_YIQ255:
-        return "YIQ255";
-    case CDR_COLOR_MODE_LAB:
-        return "Lab";
-    case CDR_COLOR_MODE_LAB600:
-        return "Lab600";
-    case CDR_COLOR_MODE_YIQ:
-        return "YIQ";
-    case CDR_COLOR_MODE_XYZ:
-        return "XYZ";
-    default:
-        return "Unknown";
     }
 }
 

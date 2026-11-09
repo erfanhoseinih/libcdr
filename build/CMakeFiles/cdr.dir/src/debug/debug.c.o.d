@@ -76,12 +76,21 @@ CMakeFiles/cdr.dir/src/debug/debug.c.o: \
  /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/document.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/page.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/layer.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/object.h \
- /mnt/e/projects/c/projects/libcdr/include/cdr/style.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/fill.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/color.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/outline.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/transform.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/curve.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/shape.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/text.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/bitmap.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/load.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/save.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/export.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/font.h \
  /mnt/e/projects/c/projects/libcdr/include/cdr/cdr.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
@@ -108,7 +117,7 @@ CMakeFiles/cdr.dir/src/debug/debug.c.o: \
  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
- /mnt/e/projects/c/projects/libcdr/src/color/color.h \
+ /mnt/e/projects/c/projects/libcdr/include/cdr/color.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/utils.h \
  /mnt/e/projects/c/projects/libcdr/src/utils/tokens.h \
  /mnt/e/projects/c/projects/libcdr/src/debug/debug.h \

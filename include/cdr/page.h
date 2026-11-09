@@ -17,10 +17,8 @@ typedef struct CDR_Page
 
 } CDR_Page;
 
-
 CDR_Page *cdr_master_page_set(CDR *cdr, float width, float height);
 
 CDR_Page *cdr_page_add(CDR *cdr, float width, float height);
-
 
 #endif

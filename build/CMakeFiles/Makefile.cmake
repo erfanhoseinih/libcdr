@@ -62,6 +62,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
+  "CMakeFiles/embed_icc_tool.dir/DependInfo.cmake"
   "CMakeFiles/cdr.dir/DependInfo.cmake"
   "tools/CMakeFiles/cdr2svg.dir/DependInfo.cmake"
   "tools/CMakeFiles/cdrunzip.dir/DependInfo.cmake"

@@ -46,7 +46,7 @@
 #include "./embed/embed.h"
 #include "./bitmaps/bitmaps.h"
 #include "./font_table/font_table.h"
-#include "./color/color.h"
+#include "./color/parser_color.h"
 #include "./wl/wl.h"
 
 uint32_t *cdr_cmpr_decode_sizes_part(const uint8_t *buf, size_t size, size_t *out_count)
@@ -160,6 +160,7 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
     while (node)
     {
 
+
         if (node->token == CDR_TOKEN_ICCP)
         {
             cdr_parse_list_iccp(context, &context->root->iccp, node->children);
@@ -167,6 +168,15 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
             continue;
         }
 
+        
+        else if (node->token == CDR_TOKEN_BMPT)
+        {
+       
+            cdr_parse_list_bmpt(context,&context->root->bmpt, node->children);
+            node = node->next;
+            continue;
+        }
+        
         else if (node->token == CDR_TOKEN_CMPR)
         {
             context->source.riffs_cmpr = realloc(

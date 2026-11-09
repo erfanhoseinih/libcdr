@@ -116,7 +116,7 @@ static void svg_write_cubic(
  * ============================================================
  */
 
-void svg_write_path(FILE *f, CDR_Object *obj)
+void svg_write_path(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile,CDR_Version version)
 {
     CDR_Curve *c = &obj->data.curve;
 
@@ -501,7 +501,7 @@ void svg_write_path(FILE *f, CDR_Object *obj)
 
     fprintf(f, "fill-rule=\"evenodd\" ");
 
-    write_svg_style(f, obj);
+    write_svg_style(f, obj,color_profile);
 
     fprintf(f, "/>\n");
 }

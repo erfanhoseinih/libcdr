@@ -66,6 +66,9 @@ int cdr_parse_chunk_iccd(
     if (!iccd->data || iccd->size == 0)
         return -1;
 
-    context->resources.color->rgb_icc_data.data = iccd->data;
-    context->resources.color->rgb_icc_data.size = iccd->size;
+
+    
+
+    // context->resources.color->rgb_icc_data.data = iccd->data;
+    // context->resources.color->rgb_icc_data.size = iccd->size;
 }

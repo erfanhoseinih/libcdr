@@ -103,6 +103,197 @@ int cdr_parse_json_style(CDR_Context *context, CDR_Context_Loda *loda, const uin
     }
 }
 
+int cdr_parse_chunk_loda_fill_id(CDR_Context *context, CDR_Context_Loda *loda, CDR_Context_Table table)
+{
+    int version = context->version;
+    if (version >= CDR_VER_700)
+    {
+        CDR_Context_Filt filt = context->root->doc.filt;
+
+        int fill_id = cdr_read_uint(table.data, 4);
+
+        for (int i = 0; i < filt.filc_count; i++)
+        {
+            // printf("filt.filc[i].fild.id %d fill_id %d\n", filt.filc[i].fild.id, fill_id);
+            if (filt.filc[i].fild.id == fill_id)
+            {
+
+                if (loda->shape_type == CDR_LODA_RECT)
+                {
+                    loda->data.rect.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_ELLIPSE)
+                {
+                    loda->data.ellipse.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_CURVE)
+                {
+                    loda->data.curve.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TEXT)
+                {
+                    loda->data.text.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TEXT)
+                {
+                    loda->data.text.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_BITMAP)
+                {
+                    loda->data.bitmap.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TABLE)
+                {
+                    loda->data.table.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_POLYGON)
+                {
+                    loda->data.polygon.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_COMMON_SHAPE)
+                {
+                    loda->data.common_shape.fill_id = fill_id;
+                }
+
+                return 1;
+            }
+            else
+            {
+                continue;
+            }
+        }
+    }
+    else if (version <= CDR_VER_600)
+    {
+
+        CDR_Context_Filt filt = context->root->doc.filt;
+
+        int fill_id = cdr_read_uint(table.data, 4);
+
+        for (int i = 0; i < filt.fill_count; i++)
+        {
+
+            if (filt.fill[i].id == fill_id)
+            {
+                // printf("filt.filc[i].fild.id %d fill_id %d\n", filt.fill[i].id, fill_id);
+                if (loda->shape_type == CDR_LODA_RECT)
+                {
+                    loda->data.rect.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_ELLIPSE)
+                {
+                    loda->data.ellipse.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_CURVE)
+                {
+                    loda->data.curve.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TEXT)
+                {
+                    loda->data.text.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TEXT)
+                {
+                    loda->data.text.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_BITMAP)
+                {
+                    loda->data.bitmap.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TABLE)
+                {
+                    loda->data.table.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_POLYGON)
+                {
+                    loda->data.polygon.fill_id = fill_id;
+                }
+                else if (loda->shape_type == CDR_LODA_COMMON_SHAPE)
+                {
+                    loda->data.common_shape.fill_id = fill_id;
+                }
+
+                return 1;
+            }
+            else
+            {
+                continue;
+            }
+        }
+    }
+
+    return 0;
+}
+
+int cdr_parse_chunk_loda_outline_id(CDR_Context *context, CDR_Context_Loda *loda, CDR_Context_Table table)
+{
+
+    int version = context->version;
+    if (version >= CDR_VER_500)
+    {
+        CDR_Context_Otlt otlt = context->root->doc.otlt;
+
+        int outline_id = cdr_read_uint(table.data, 4);
+
+        for (int i = 0; i < otlt.outl_count; i++)
+        {
+
+            if (otlt.outl[i].id == outline_id)
+            {
+                // printf("otlt.outl[i].id %d outline_id %d\n", otlt.outl[i].id, outline_id);
+                if (loda->shape_type == CDR_LODA_RECT)
+                {
+                    loda->data.rect.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_ELLIPSE)
+                {
+                    loda->data.ellipse.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_CURVE)
+                {
+                    loda->data.curve.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TEXT)
+                {
+                    loda->data.text.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TEXT)
+                {
+                    loda->data.text.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_BITMAP)
+                {
+                    loda->data.bitmap.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_TABLE)
+                {
+                    loda->data.table.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_POLYGON)
+                {
+                    loda->data.polygon.outline_id = outline_id;
+                }
+                else if (loda->shape_type == CDR_LODA_COMMON_SHAPE)
+                {
+                    loda->data.common_shape.outline_id = outline_id;
+                }
+                return 1;
+            }
+            else
+            {
+                continue;
+            }
+        }
+    }
+
+    return 0;
+}
+
+int cdr_parse_chunk_loda_init_table(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_Node *node)
+{
+    return 0;
+}
+
 int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_Node *node)
 {
 
@@ -135,132 +326,129 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
         int size = cdr_read_uint(ptr + pos, 4);
         pos += 4;
-
         loda->table_count = cdr_read_uint(ptr + pos, 4);
-
         pos += 4;
-
         loda->table_offset = cdr_read_uint(ptr + pos, 4);
         pos += 4;
-
         loda->table_size = cdr_read_uint(ptr + pos, 4);
         pos += 4;
-
         loda->shape_type = cdr_read_uint(ptr + pos, 4);
         pos += 4;
 
+        printf("loda->table_count %d loda->table_offset %d loda->table_size %d\n", loda->table_count, loda->table_offset, loda->table_size);
         loda->tables = calloc(loda->table_count + 1, sizeof(CDR_Context_Table));
         size_t table_count = 0;
 
         for (int i = 0; i < loda->table_size - loda->table_offset; i += 4)
         {
-            loda->tables[table_count].offset = cdr_read_uint(ptr + pos + i, 4);
+            loda->tables[table_count].offset = cdr_read_uint(ptr + loda->table_offset + i, 4);
             table_count++;
         }
         for (int i = 0; i < loda->table_count; i++)
         {
             loda->tables[i].size = loda->tables[i + 1].offset - loda->tables[i].offset;
             loda->tables[i].data = ptr + loda->tables[i].offset;
+            loda->tables[i].type = cdr_read_uint(ptr + loda->table_size + ((loda->table_count - i - 1) * 4), 4);
+            printf("loda->tables[i].type %d offset %ld\n", loda->tables[i].type, loda->tables[i].offset);
         }
+
         pos += loda->table_size - loda->table_offset;
 
-        int value4 = cdr_read_uint(ptr + pos, 4);
-        // printf("loda value4 %d\n", value4);
-        pos += 4;
-
-        int value5 = cdr_read_uint(ptr + pos, 4);
-        // printf("loda value5 %d\n", value5);
-        pos += 4;
-
-        int value6 = cdr_read_uint(ptr + pos, 4);
-        // printf("loda value6 %d\n", value6);
-        pos += 4;
-
-        int value7 = cdr_read_uint(ptr + pos, 4);
-        // printf("loda value7 %d\n", value7);
-        pos += 4;
-
-        int value8 = cdr_read_uint(ptr + pos, 4);
-
-        // printf("\n\n");
+        int has_fill_id = 0, has_outline_id = 0;
         switch (loda->shape_type)
         {
         case CDR_LODA_ELLIPSE:
-
             for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
+                if (type == CDR_CCONTEXT_TABLE_FILL)
                 {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.ellipse.fill_id = cdr_read_uint(tdata, 4);
-                    }
-
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.ellipse.outline_id = cdr_read_uint(tdata, 4);
-                    }
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
                 }
 
-                // printf("offset %ld\n", loda->tables[i].offset);
-                // ---- Geometry (Ellipse) ----
-                if (tsize == sizeof(CDR_Context_Loda_Geometry_Ellipse))
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
                 {
-                    memcpy(&loda->data.ellipse.geometry,
-                           tdata,
-                           sizeof(CDR_Context_Loda_Geometry_Ellipse));
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                // ---- Geometry (Ellipse) ----
+                if (type == 30) // Geometry Ellipse Type 30
+                {
+                    printf("CDR_Context_Loda_Geometry_Ellipse type %d\n", type);
+                    memcpy(&loda->data.ellipse.geometry, tdata, sizeof(CDR_Context_Loda_Geometry_Ellipse));
                     continue;
                 }
 
                 // ---- JSON styles ----
-                if (tsize > 8)
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
-                    {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
-                    }
+                    printf("json Ellipse type %d\n", type);
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
             }
 
             break;
 
         case CDR_LODA_POLYGON:
+
             for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
+                if (type == CDR_CCONTEXT_TABLE_FILL)
                 {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.polygon.fill_id = cdr_read_uint(tdata, 4);
-                    }
-
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.polygon.outline_id = cdr_read_uint(tdata, 4);
-                    }
-                }
-
-                if (tsize == sizeof(CDR_Context_Loda_Setting_Polygon))
-                {
-                    memcpy(&loda->data.polygon.setting,
-                           tdata,
-                           sizeof(CDR_Context_Loda_Setting_Polygon));
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
                     continue;
                 }
 
-                uint32_t node_count = cdr_read_uint(tdata, 4);
-
-                int isNode = node_count * 8 + node_count + 4 == tsize || node_count * 8 + node_count + 4 + 8 == tsize;
-                if (isNode)
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
                 {
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                if (type == 11000) //  Setting Polygon Type 11000
+                {
+                    printf("CDR_Context_Loda_Setting_Polygon type %d\n", type);
+
+                    if (version < 1300)
+                    {
+                        loda->data.polygon.setting.sides_count = cdr_read_uint(tdata + 4, 4);
+
+                        loda->data.polygon.setting.sharpness = 0;
+                        loda->data.polygon.setting.scale_x = cdr_read_double(tdata + 16);
+                        loda->data.polygon.setting.scale_y = cdr_read_double(tdata + 24);
+                    }
+                    else
+                    {
+                        memcpy(&loda->data.polygon.setting, tdata, sizeof(CDR_Context_Loda_Setting_Polygon));
+                    }
+                    continue;
+                }
+
+                if (type == 30) // Geometry Polygon Type 30
+                {
+                    uint32_t node_count;
+                    int node_count_size;
+                    if (version < 1400)
+                    {
+                        node_count_size = 2;
+                    }
+                    else
+                    {
+                        node_count_size = 4;
+                    }
+                    node_count = cdr_read_uint(tdata, node_count_size);
+                    printf("CDR_Context_Loda_Geometry_Polygon node_count %d\n", node_count);
                     loda->data.polygon.geometry.point_count = node_count;
 
                     const uint8_t *coord_ptr = tdata + 4;
@@ -282,83 +470,100 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                     continue;
                 }
 
-                if (tsize > 8)
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
-                    {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
-                    }
+                    printf("json Polygon type %d\n", type);
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
             }
 
             break;
         case CDR_LODA_RECT:
+
             for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
-                {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.rect.fill_id = cdr_read_uint(tdata, 4);
-                    }
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.rect.outline_id = cdr_read_uint(tdata, 4);
-                    }
-                }
-
-                if (tsize == sizeof(CDR_Context_Loda_Geometry_Rect))
+                if (type == CDR_CCONTEXT_TABLE_FILL)
                 {
-                    memcpy(&loda->data.rect.geometry,
-                           tdata,
-                           sizeof(CDR_Context_Loda_Geometry_Rect));
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
                     continue;
                 }
 
-                if (tsize > 8)
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
                 {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                if (type == 30)
+                {
+                    if (version > CDR_VER_1400)
                     {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
+                        memcpy(&loda->data.rect.geometry,
+                               tdata, sizeof(CDR_Context_Loda_Geometry_Rect));
                     }
+                    else if (version <= CDR_VER_1400 && version >= CDR_VER_900)
+                    {
+                        loda->data.rect.geometry.width = cdr_read_uint(tdata, 4);
+                        loda->data.rect.geometry.height = cdr_read_uint(tdata + 4, 4);
+                        loda->data.rect.geometry.corneradius1 = cdr_read_uint(tdata + 8, 4);
+                        loda->data.rect.geometry.corneradius2 = cdr_read_uint(tdata + 12, 4);
+                        loda->data.rect.geometry.corneradius3 = cdr_read_uint(tdata + 16, 4);
+                        loda->data.rect.geometry.corneradius4 = cdr_read_uint(tdata + 20, 4);
+                    }
+                    else if (version <= CDR_VER_800)
+                    {
+                        loda->data.rect.geometry.width = cdr_read_uint(tdata, 4);
+                        loda->data.rect.geometry.height = cdr_read_uint(tdata + 4, 4);
+                        loda->data.rect.geometry.corneradius1 = cdr_read_uint(tdata + 8, 4);
+                        loda->data.rect.geometry.corneradius2 = loda->data.rect.geometry.corneradius1;
+                        loda->data.rect.geometry.corneradius3 = loda->data.rect.geometry.corneradius1;
+                        loda->data.rect.geometry.corneradius4 = loda->data.rect.geometry.corneradius1;
+                    }
+
+                    continue;
+                }
+
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
+                {
+                    // printf("json Polygon type %d\n", type);
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
             }
 
             break;
 
         case CDR_LODA_CURVE:
-        {
+
             for (int i = 0; i < loda->table_count; i++)
             {
                 uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                uint32_t node_count = cdr_read_uint(tdata, 4);
-
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
+                if (type == CDR_CCONTEXT_TABLE_FILL)
                 {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.curve.fill_id = cdr_read_uint(tdata, 4);
-                    }
-
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.curve.outline_id = cdr_read_uint(tdata, 4);
-                    }
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
                 }
-                // printf("node_count %d\n",node_count);
-                int isNode = node_count * 8 + node_count + 4 == tsize || node_count * 8 + node_count + 4 + 8 == tsize;
 
-                if (isNode)
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
                 {
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                if (type == 30) // Geometry Curve Type 30
+                {
+                    uint32_t node_count = cdr_read_uint(tdata, 4);
+                    printf("CDR_Context_Loda_Geometry_Curve type %d\n", type);
                     loda->data.curve.geometry.point_count = node_count;
 
                     const uint8_t *coord_ptr = tdata + 4;
@@ -379,208 +584,174 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                     }
                 }
 
-                if (tsize > 8)
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
-                    {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
-                    }
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
             }
-        }
-        break;
+
+            break;
 
         case CDR_LODA_TEXT:
-            for (int i = 0; i < loda->table_count - 1; i++)
+
+            for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
+                if (type == CDR_CCONTEXT_TABLE_FILL)
                 {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.text.fill_id = cdr_read_uint(tdata, 4);
-                    }
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
+                }
 
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.text.outline_id = cdr_read_uint(tdata, 4);
-                    }
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
+                {
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
+                {
+                    // printf("json Polygon type %d\n", type);
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
 
                 if (loda->tables[i].size + loda->tables[i + 1].size + loda->tables[i + 2].size == 20)
                 {
-
-                    memcpy(&loda->data.text.setting,
-                           tdata,
-                           sizeof(CDR_Context_Loda_Setting_Text));
-                }
-
-                if (tsize > 8)
-                {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
-                    {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
-                    }
+                    printf("CDR_Context_Loda_Setting_Text type %d\n", type);
+                    memcpy(&loda->data.text.setting, tdata, sizeof(CDR_Context_Loda_Setting_Text));
                 }
             }
 
             break;
 
         case CDR_LODA_TABLE:
-            for (int i = 0; i < loda->table_count - 1; i++)
+
+            for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
+                if (type == CDR_CCONTEXT_TABLE_FILL)
                 {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.table.fill_id = cdr_read_uint(tdata, 4);
-                    }
-
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.table.outline_id = cdr_read_uint(tdata, 4);
-                    }
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
                 }
 
-                if (tsize > 8)
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
                 {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
-                    {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
-                    }
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
+                {
+                    // printf("json Polygon type %d\n", type);
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
             }
 
             break;
 
         case CDR_LODA_BITMAP:
-            for (int i = 0; i < loda->table_count - 1; i++)
+
+            for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
 
-                // printf("tsize %d\n", tsize);
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
-                {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.bitmap.fill_id = cdr_read_uint(tdata, 4);
-                    }
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.bitmap.outline_id = cdr_read_uint(tdata, 4);
-                    }
+                printf("CDR_Context_Loda Bitmap  offset %ld type %d\n", loda->tables[i].offset, type);
+
+                if (type == CDR_CCONTEXT_TABLE_FILL)
+                {
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
                 }
 
-                if (tsize == 125)
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
                 {
-                    memcpy(&loda->data.bitmap.setting,
-                           tdata,
-                           sizeof(CDR_Context_Loda_Setting_Bitmap));
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
 
-                    uint32_t node_count = cdr_read_uint(tdata + 18 * 4, 4);
+                if (type == 30)
+                {
 
-                    loda->data.bitmap.geometry.point_count = node_count;
+                    memcpy(&loda->data.bitmap.setting, tdata, sizeof(CDR_Context_Loda_Setting_Bitmap));
+                    // printf("loda->data.bitmap.setting.id %d\n",loda->data.bitmap.setting.id);
+                    // const int geo_pos = version < CDR_VER_900 ? 64 : 72;  // 8v . 64 , 7v . 70 , 9v . 72,
+                    // uint32_t node_count = cdr_read_uint(tdata + geo_pos, 4);
+                    // printf("CDR_Context_Loda_Setting_Bitmap  node_count %d\n", node_count);
 
-                    const uint8_t *coord_ptr = tdata + 4 + 18 * 4;
-                    const uint8_t *flag_ptr = coord_ptr + node_count * 8;
+                    // loda->data.bitmap.geometry.point_count = node_count;
 
-                    loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+                    // const uint8_t *coord_ptr = tdata + 4 + geo_pos;
+                    // const uint8_t *flag_ptr = coord_ptr + node_count * 8;
 
-                    for (uint32_t n = 0; n < node_count; n++)
-                    {
-                        int32_t x = cdr_read_uint(coord_ptr, 4);
-                        int32_t y = cdr_read_uint(coord_ptr + 4, 4);
+                    // loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
 
-                        coord_ptr += 8;
+                    // for (uint32_t n = 0; n < node_count; n++)
+                    // {
+                    //     int32_t x = cdr_read_uint(coord_ptr, 4);
+                    //     int32_t y = cdr_read_uint(coord_ptr + 4, 4);
 
-                        loda->data.bitmap.geometry.points[n].x = x;
-                        loda->data.bitmap.geometry.points[n].y = y;
-                        loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
-                    }
+                    //     coord_ptr += 8;
+
+                    //     loda->data.bitmap.geometry.points[n].x = x;
+                    //     loda->data.bitmap.geometry.points[n].y = y;
+                    //     loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
+                    // }
 
                     continue;
                 }
-                else if (tsize == 121) // cdr_ver_16
+
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {
-                    memcpy(&loda->data.bitmap.setting,
-                           tdata,
-                           sizeof(CDR_Context_Loda_Setting_Bitmap));
+                    // printf("json Polygon type %d\n", type);
 
-                    uint32_t node_count = cdr_read_uint(tdata + 18 * 4, 4);
-
-                    loda->data.bitmap.geometry.point_count = node_count;
-
-                    const uint8_t *coord_ptr = tdata + 4 + 18 * 4;
-                    const uint8_t *flag_ptr = coord_ptr + node_count * 8;
-
-                    loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
-
-                    for (uint32_t n = 0; n < node_count; n++)
-                    {
-                        int32_t x = cdr_read_uint(coord_ptr, 4);
-                        int32_t y = cdr_read_uint(coord_ptr + 4, 4);
-
-                        coord_ptr += 8;
-
-                        loda->data.bitmap.geometry.points[n].x = x;
-                        loda->data.bitmap.geometry.points[n].y = y;
-                        loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
-                    }
-
+                    cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
-                }
-                if (tsize > 8)
-                {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
-                    {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
-                    }
                 }
             }
 
             break;
 
         case CDR_LODA_COMMON_SHAPE:
-            for (int i = 0; i < loda->table_count - 1; i++)
+
+            for (int i = 0; i < loda->table_count; i++)
             {
                 const uint32_t tsize = loda->tables[i].size;
                 const uint8_t *tdata = loda->tables[i].data;
-                if (version <= CDR_VER_1500 && version >= CDR_VER_600)
-                {
-                    if (loda->table_count - 2 == i)
-                    {
-                        loda->data.common_shape.fill_id = cdr_read_uint(tdata, 4);
-                    }
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                    if (loda->table_count - 1 == i)
-                    {
-                        loda->data.common_shape.outline_id = cdr_read_uint(tdata, 4);
-                    }
+                if (type == CDR_CCONTEXT_TABLE_FILL)
+                {
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
                 }
 
-                if (tsize > 8)
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
                 {
-                    const uint8_t *p = tdata + 8;
-                    if (ISJSON(p))
-                    {
-                        cdr_parse_json_style(context, loda, tsize, tdata);
-                        continue;
-                    }
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
+                {
+                    // printf("json Polygon type %d\n", type);
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
                 }
             }
 
@@ -590,120 +761,159 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
         }
     }
 
-    else
+    else if (version < CDR_VER_600 && version >= CDR_VER_300) // 5 .. 3
     {
 
         int size = cdr_read_uint(ptr + pos, 2);
         pos += 2;
-
-        int param1 = cdr_read_uint(ptr + pos, 2);
-
+        loda->table_count = cdr_read_uint(ptr + pos, 2);
         pos += 2;
-
-        int param2 = cdr_read_uint(ptr + pos, 2);
+        loda->table_offset = cdr_read_uint(ptr + pos, 2);
         pos += 2;
-
-        int param3 = cdr_read_uint(ptr + pos, 2);
+        loda->table_size = cdr_read_uint(ptr + pos, 2);
         pos += 2;
-
         loda->shape_type = cdr_read_uint(ptr + pos, 2);
         pos += 2;
 
-        int param4 = cdr_read_uint(ptr + pos, 2);
-        pos += 2;
+        loda->tables = calloc(loda->table_count + 1, sizeof(CDR_Context_Table));
+        size_t table_count = 0;
 
-        int param5 = cdr_read_uint(ptr + pos, 2);
-        pos += 2;
+        for (int i = 0; i < loda->table_size - loda->table_offset; i += 2)
+        {
+            loda->tables[table_count].offset = cdr_read_uint(ptr + pos + i, 2);
+            table_count++;
+        }
 
-        int param6 = cdr_read_uint(ptr + pos, 2);
-        pos += 2;
+        for (int i = 0; i < loda->table_count; i++)
+        {
+            loda->tables[i].size = loda->tables[i + 1].offset - loda->tables[i].offset;
+            loda->tables[i].data = ptr + loda->tables[i].offset;
+            loda->tables[i].type = cdr_read_uint(ptr + loda->table_size + ((loda->table_count - i - 1) * 2), 2);
+            printf("loda->tables[i].type %d offset %d\n", loda->tables[i].type, loda->table_size + ((loda->table_count - i - 1) * 2));
+        }
 
         switch (loda->shape_type)
         {
         case CDR_LODA_ELLIPSE:
-            pos += 14;
 
-            int raw_width = cdr_read_int(ptr + pos, 2);
-            pos += 2;
-            int raw_height = cdr_read_int(ptr + pos, 2);
+            for (int i = 0; i < loda->table_count; i++)
+            {
+                const uint32_t tsize = loda->tables[i].size;
+                const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-            pos = 34;
-            int start_angle = cdr_read_int(ptr + pos, 2);
-            pos += 2;
-            int end_angle = cdr_read_int(ptr + pos, 2);
-            pos += 2;
+                if (type == CDR_CCONTEXT_TABLE_FILL)
+                {
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
+                }
 
-            loda->data.ellipse.geometry.width = cdr_in_to_cm(raw_width) * 100;
-            loda->data.ellipse.geometry.height = cdr_in_to_cm(raw_height) * 100;
-            loda->data.ellipse.geometry.start_angle = start_angle;
-            loda->data.ellipse.geometry.end_angle = end_angle;
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
+                {
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
 
-            break;
+                // ---- Geometry (Ellipse) ----
+                if (type == 30)
+                {
 
-        case CDR_LODA_POLYGON:
+                    loda->data.ellipse.geometry.width = cdr_read_int(tdata, 2);
+                    loda->data.ellipse.geometry.height = cdr_read_int(tdata + 2, 2);
+                    loda->data.ellipse.geometry.start_angle = cdr_read_int(tdata + 4, 2);
+                    loda->data.ellipse.geometry.end_angle = cdr_read_int(tdata + 6, 2);
 
-            // printf("param1 %d param2 %d param3 %d\n", param1, param2, param3);
-            pos = param3;
-            const uint8_t *tdata = ptr + pos;
-            uint32_t node_count = cdr_read_int(tdata, 4);
-
-            // printf("node_count %d\n", node_count);
-
-            loda->data.polygon.geometry.point_count = node_count;
-
-            // const uint8_t *coord_ptr = tdata + 4;
-            // const uint8_t *flag_ptr = coord_ptr + node_count * 4;
-
-            // loda->data.polygon.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
-
-            // for (uint32_t n = 0; n < node_count; n++)
-            // {
-            //     int32_t x = cdr_read_int(coord_ptr, 2);
-            //     int32_t y = cdr_read_int(coord_ptr + 2, 2);
-
-            //     coord_ptr += 4;
-
-            //     loda->data.polygon.geometry.points[n].x = x;
-            //     loda->data.polygon.geometry.points[n].y = y;
-            //     loda->data.polygon.geometry.points[n].type = flag_ptr[n];
-            // }
-
+                    continue;
+                }
+            }
             break;
 
         case CDR_LODA_RECT:
 
+            for (int i = 0; i < loda->table_count; i++)
+            {
+                const uint32_t tsize = loda->tables[i].size;
+                const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
+
+                if (type == CDR_CCONTEXT_TABLE_FILL)
+                {
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
+                {
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                // ---- Geometry (Ellipse) ----
+                if (type == 30)
+                {
+
+                    loda->data.rect.geometry.width = cdr_read_int(tdata, 2);
+                    loda->data.rect.geometry.height = cdr_read_int(tdata + 2, 2);
+                    const CDR_Context_Loda_Geometry_Rect *g = &loda->data.rect.geometry;
+
+                    continue;
+                }
+            }
             break;
 
         case CDR_LODA_CURVE:
-        {
 
-            pos = param3 + 12;
-
-            const uint8_t *tdata = ptr + pos;
-            uint32_t node_count = cdr_read_int(tdata, 4);
-
-            // printf("node_count %d\n", node_count);
-
-            loda->data.curve.geometry.point_count = node_count;
-
-            const uint8_t *coord_ptr = tdata + 4;
-            const uint8_t *flag_ptr = coord_ptr + node_count * 4;
-
-            loda->data.curve.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
-
-            for (uint32_t n = 0; n < node_count; n++)
+            for (int i = 0; i < loda->table_count; i++)
             {
-                int32_t x = cdr_read_int(coord_ptr, 2);
-                int32_t y = cdr_read_int(coord_ptr + 2, 2);
+                uint32_t tsize = loda->tables[i].size;
+                const uint8_t *tdata = loda->tables[i].data;
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-                coord_ptr += 4;
+                if (type == CDR_CCONTEXT_TABLE_FILL)
+                {
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
+                }
 
-                loda->data.curve.geometry.points[n].x = x;
-                loda->data.curve.geometry.points[n].y = y;
-                loda->data.curve.geometry.points[n].type = flag_ptr[n];
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
+                {
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
+
+                if (type == 30) // Geometry Curve Type 30
+                {
+                    uint32_t node_count = cdr_read_uint(tdata, 4);
+                    printf("CDR_Context_Loda_Geometry_Curve type %d\n", type);
+                    loda->data.curve.geometry.point_count = node_count;
+
+                    const uint8_t *coord_ptr = tdata + 4;
+                    const uint8_t *flag_ptr = coord_ptr + node_count * 4;
+
+                    loda->data.curve.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+
+                    for (uint32_t n = 0; n < node_count; n++)
+                    {
+                        int32_t x = cdr_read_int(coord_ptr, 2);
+                        int32_t y = cdr_read_int(coord_ptr + 2, 2);
+
+                        coord_ptr += 4;
+
+                        loda->data.curve.geometry.points[n].x = x;
+                        loda->data.curve.geometry.points[n].y = y;
+                        loda->data.curve.geometry.points[n].type = flag_ptr[n];
+                    }
+                }
+
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
+                {
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
+                }
             }
-        }
-        break;
+
+            break;
 
         case CDR_LODA_TEXT:
             //     for (int i = 0; i < loda->table_count - 1; i++)
@@ -731,48 +941,48 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
             break;
 
         case CDR_LODA_BITMAP:
-            //     for (int i = 0; i < loda->table_count - 1; i++)
-            //     {
-            //         const uint32_t tsize = loda->tables[i].size;
-            //         const uint8_t *tdata = loda->tables[i].data;
+            for (int i = 0; i < loda->table_count; i++)
+            {
+                const uint32_t tsize = loda->tables[i].size;
+                const uint8_t *tdata = loda->tables[i].data;
 
-            //         const uint8_t *p = tdata + 8;
-            //         if (tsize == 125)
-            //         {
-            //             memcpy(&loda->data.bitmap.setting,
-            //                    tdata,
-            //                    sizeof(CDR_Context_Loda_Setting_Bitmap));
+                CDR_Context_Table_Type type = loda->tables[i].type;
 
-            //             uint32_t node_count = cdr_read_uint(tdata + 18 * 4, 4);
+                printf("CDR_Context_Loda Bitmap  offset %ld type %d\n", loda->tables[i].offset, type);
 
-            //             loda->data.bitmap.geometry.point_count = node_count;
+                if (type == CDR_CCONTEXT_TABLE_FILL)
+                {
+                    cdr_parse_chunk_loda_fill_id(context, loda, loda->tables[i]);
+                    continue;
+                }
 
-            //             const uint8_t *coord_ptr = tdata + 4 + 18 * 4;
-            //             const uint8_t *flag_ptr = coord_ptr + node_count * 8;
+                if (type == CDR_CCONTEXT_TABLE_OUTLINE)
+                {
+                    cdr_parse_chunk_loda_outline_id(context, loda, loda->tables[i]);
+                    continue;
+                }
 
-            //             loda->data.bitmap.geometry.points = malloc(sizeof(CDR_Context_Point) * node_count);
+                if (type == 30)
+                {
 
-            //             for (uint32_t n = 0; n < node_count; n++)
-            //             {
-            //                 int32_t x = cdr_read_uint(coord_ptr, 4);
-            //                 int32_t y = cdr_read_uint(coord_ptr + 4, 4);
+                    loda->data.bitmap.setting.display_width = cdr_read_int(tdata, 2);
+                    loda->data.bitmap.setting.display_height = cdr_read_int(tdata + 2, 2);
 
-            //                 coord_ptr += 8;
+                    loda->data.bitmap.setting.pixel_width = cdr_read_int(tdata + 8, 2);
+                    loda->data.bitmap.setting.pixel_height = cdr_read_int(tdata + 10, 2);
+                    loda->data.bitmap.setting.id = cdr_read_int(tdata + 12, 2);
+                    // printf("loda->data.bitmap.setting.id %d\n",loda->data.bitmap.setting.id);
 
-            //                 loda->data.bitmap.geometry.points[n].x = x;
-            //                 loda->data.bitmap.geometry.points[n].y = y;
-            //                 loda->data.bitmap.geometry.points[n].type = flag_ptr[n];
-            //             }
+                    continue;
+                }
 
-            //             continue;
-            //         }
-            //         // check JSON
-            //         if (ISJSON(p))
-            //         {
-            //             cdr_parse_json_style(loda, tsize, tdata + 8);
-            //             continue;
-            //         }
-            //     }
+                if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
+                {
+
+                    cdr_parse_json_style(context, loda, tsize, tdata);
+                    continue;
+                }
+            }
 
             break;
 

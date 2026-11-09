@@ -51,7 +51,7 @@ elif [ "$1" == "-run" ]; then
 
  
     ./main ./tests/assets/v26/3_shapes/rect_15.cdr
-
+    # ./main ./tests/assets/v26/3_shapes/rect_15_2400_fill.cdr
 
 
 

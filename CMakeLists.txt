@@ -10,7 +10,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 # ============================================================
 
 option(CDR_EMBED_ICC_SWOP
-    "Embed the ICC profiles (US Web Coated SWOP, Dot Gain 20%, sRGB) into the library" OFF)
+    "Embed the ICC profiles (US Web Coated SWOP, Dot Gain 20%, sRGB) into the library" ON)
 
 set(CDR_ENABLE_PALETTES OFF)
 
@@ -33,8 +33,8 @@ set(ICC_GENERATED_C "")   # stays empty when the option is OFF
 if(CDR_EMBED_ICC_SWOP)
     set(ICC_RESOURCE_DIR "${PROJECT_SOURCE_DIR}/color-resources/icc")
     set(ICC_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
-    set(ICC_GENERATED_C "${ICC_GENERATED_DIR}/icc_profiles.c")
-    set(ICC_GENERATED_H "${ICC_GENERATED_DIR}/icc_profiles.h")
+    set(ICC_GENERATED_C "${ICC_GENERATED_DIR}/profiles.c")
+    set(ICC_GENERATED_H "${ICC_GENERATED_DIR}/profiles.h")
 
     set(ICC_PROFILE_FILES
         "${ICC_RESOURCE_DIR}/USWebCoatedSWOP.icc"
@@ -97,7 +97,11 @@ set(LIBCDR_SOURCES
     src/api/object.c
     src/api/page.c
     src/api/save.c
-    src/api/style.c
+    src/api/color.c
+    src/api/fill.c
+    src/api/transform.c
+    src/api/outline.c
+    src/api/shape.c
 
 
     src/builder/builder_bitmap.c
@@ -120,7 +124,7 @@ set(LIBCDR_SOURCES
     src/codec/xml/xml.c
     src/codec/zip/zip.c
 
-    src/color/color.c
+
     src/color/icc.c
     ${CDR_PALETTE_SOURCE}
     ${CDR_PALETTE_DATA_SOURCE}
@@ -160,10 +164,10 @@ set(LIBCDR_SOURCES
     src/io/io.c
 
     src/math/measure.c
-    src/math/transform.c
 
 
     src/parser/bitmaps/bitmaps.c
+    src/parser/content/chunks/chunk_bmp.c
     src/parser/content/chunks/chunk_doc.c
     src/parser/content/chunks/chunk_fill.c
     src/parser/content/chunks/chunk_icc.c

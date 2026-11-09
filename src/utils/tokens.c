@@ -225,6 +225,8 @@ const char *cdr_token_name(CDR_TokenType t)
         return "vrsn";
     case CDR_TOKEN_DISP:
         return "DISP";
+    case CDR_TOKEN_BMPT:
+        return "BMPT";
     case CDR_TOKEN_SUMI:
         return "sumi";
     case CDR_TOKEN_DOC:

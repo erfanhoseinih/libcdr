@@ -1,14 +1,4 @@
-/*
- * folder2cdr.c
- *
- * ابزار خط فرمان برای بسته‌بندی محتویات یک پوشه (به صورت recursive) در
- * یک آرشیو زیپ، با استفاده از write API که به zip.c/zip.h (بر پایه‌ی
- * miniz) اضافه شد.
- *
- * توجه: فرمت CDR واقعی (CorelDRAW) بر پایه‌ی RIFF هست نه ZIP. این ابزار
- * صرفاً یک آرشیو ZIP معتبر می‌سازه؛ اگر خروجی قراره با CorelDRAW یا با
- * پارسر RIFF-based خودت باز بشه، این ابزار مناسب اون کار نیست.
- */
+ 
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,11 +13,7 @@
 #include "zip/zip.h"
 
 #ifndef _WIN32
-/*
- * پیمایش recursive یک پوشه و اضافه کردن هر فایل معمولی به آرشیو.
- * base_path برای محاسبه‌ی مسیر نسبی (entry name داخل زیپ) استفاده می‌شه
- * تا ساختار پوشه‌ها داخل آرشیو حفظ بشه.
- */
+ 
 static int add_folder_recursive(CDR_Zip_Archive *archive, const char *base_path,
                                  const char *current_path, int *had_error)
 {
@@ -55,9 +41,7 @@ static int add_folder_recursive(CDR_Zip_Archive *archive, const char *base_path,
             *had_error = 1;
             continue;
         }
-
-        /* lstat به عمد به‌جای stat: symlink ها را دنبال نمی‌کنیم تا از
-         * حلقه‌ی بی‌نهایت روی symlink حلقوی جلوگیری بشه. */
+ 
         struct stat st;
         if (lstat(full_path, &st) != 0)
         {
@@ -72,7 +56,7 @@ static int add_folder_recursive(CDR_Zip_Archive *archive, const char *base_path,
         }
         else if (S_ISREG(st.st_mode))
         {
-            /* مسیر نسبی نسبت به پوشه‌ی ریشه = نام entry داخل زیپ */
+          
             const char *rel = full_path;
             if (base_len > 0 && strncmp(full_path, base_path, base_len) == 0)
             {
@@ -93,7 +77,7 @@ static int add_folder_recursive(CDR_Zip_Archive *archive, const char *base_path,
         }
         else
         {
-            /* symlink، socket، device و غیره: نادیده گرفته می‌شن */
+           
             fprintf(stderr, "Skipping non-regular entry: %s\n", full_path);
         }
     }

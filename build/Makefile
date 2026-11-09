@@ -162,6 +162,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named embed_icc_tool
+
+# Build rule for target.
+embed_icc_tool: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 embed_icc_tool
+.PHONY : embed_icc_tool
+
+# fast build rule for target.
+embed_icc_tool/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/embed_icc_tool.dir/build.make CMakeFiles/embed_icc_tool.dir/build
+.PHONY : embed_icc_tool/fast
+
+#=============================================================================
 # Target rules for targets named cdr
 
 # Build rule for target.
@@ -239,6 +252,78 @@ miniz/fast:
 	$(MAKE) $(MAKESILENT) -f miniz/CMakeFiles/miniz.dir/build.make miniz/CMakeFiles/miniz.dir/build
 .PHONY : miniz/fast
 
+generated/profiles.o: generated/profiles.c.o
+.PHONY : generated/profiles.o
+
+# target to build an object file
+generated/profiles.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/generated/profiles.c.o
+.PHONY : generated/profiles.c.o
+
+generated/profiles.i: generated/profiles.c.i
+.PHONY : generated/profiles.i
+
+# target to preprocess a source file
+generated/profiles.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/generated/profiles.c.i
+.PHONY : generated/profiles.c.i
+
+generated/profiles.s: generated/profiles.c.s
+.PHONY : generated/profiles.s
+
+# target to generate assembly for a file
+generated/profiles.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/generated/profiles.c.s
+.PHONY : generated/profiles.c.s
+
+scripts/embed_icc.o: scripts/embed_icc.c.o
+.PHONY : scripts/embed_icc.o
+
+# target to build an object file
+scripts/embed_icc.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/embed_icc_tool.dir/build.make CMakeFiles/embed_icc_tool.dir/scripts/embed_icc.c.o
+.PHONY : scripts/embed_icc.c.o
+
+scripts/embed_icc.i: scripts/embed_icc.c.i
+.PHONY : scripts/embed_icc.i
+
+# target to preprocess a source file
+scripts/embed_icc.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/embed_icc_tool.dir/build.make CMakeFiles/embed_icc_tool.dir/scripts/embed_icc.c.i
+.PHONY : scripts/embed_icc.c.i
+
+scripts/embed_icc.s: scripts/embed_icc.c.s
+.PHONY : scripts/embed_icc.s
+
+# target to generate assembly for a file
+scripts/embed_icc.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/embed_icc_tool.dir/build.make CMakeFiles/embed_icc_tool.dir/scripts/embed_icc.c.s
+.PHONY : scripts/embed_icc.c.s
+
+src/api/color.o: src/api/color.c.o
+.PHONY : src/api/color.o
+
+# target to build an object file
+src/api/color.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/color.c.o
+.PHONY : src/api/color.c.o
+
+src/api/color.i: src/api/color.c.i
+.PHONY : src/api/color.i
+
+# target to preprocess a source file
+src/api/color.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/color.c.i
+.PHONY : src/api/color.c.i
+
+src/api/color.s: src/api/color.c.s
+.PHONY : src/api/color.s
+
+# target to generate assembly for a file
+src/api/color.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/color.c.s
+.PHONY : src/api/color.c.s
+
 src/api/document.o: src/api/document.c.o
 .PHONY : src/api/document.o
 
@@ -262,6 +347,30 @@ src/api/document.s: src/api/document.c.s
 src/api/document.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/document.c.s
 .PHONY : src/api/document.c.s
+
+src/api/fill.o: src/api/fill.c.o
+.PHONY : src/api/fill.o
+
+# target to build an object file
+src/api/fill.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/fill.c.o
+.PHONY : src/api/fill.c.o
+
+src/api/fill.i: src/api/fill.c.i
+.PHONY : src/api/fill.i
+
+# target to preprocess a source file
+src/api/fill.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/fill.c.i
+.PHONY : src/api/fill.c.i
+
+src/api/fill.s: src/api/fill.c.s
+.PHONY : src/api/fill.s
+
+# target to generate assembly for a file
+src/api/fill.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/fill.c.s
+.PHONY : src/api/fill.c.s
 
 src/api/layer.o: src/api/layer.c.o
 .PHONY : src/api/layer.o
@@ -335,6 +444,30 @@ src/api/object.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/object.c.s
 .PHONY : src/api/object.c.s
 
+src/api/outline.o: src/api/outline.c.o
+.PHONY : src/api/outline.o
+
+# target to build an object file
+src/api/outline.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/outline.c.o
+.PHONY : src/api/outline.c.o
+
+src/api/outline.i: src/api/outline.c.i
+.PHONY : src/api/outline.i
+
+# target to preprocess a source file
+src/api/outline.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/outline.c.i
+.PHONY : src/api/outline.c.i
+
+src/api/outline.s: src/api/outline.c.s
+.PHONY : src/api/outline.s
+
+# target to generate assembly for a file
+src/api/outline.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/outline.c.s
+.PHONY : src/api/outline.c.s
+
 src/api/page.o: src/api/page.c.o
 .PHONY : src/api/page.o
 
@@ -383,29 +516,53 @@ src/api/save.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/save.c.s
 .PHONY : src/api/save.c.s
 
-src/api/style.o: src/api/style.c.o
-.PHONY : src/api/style.o
+src/api/shape.o: src/api/shape.c.o
+.PHONY : src/api/shape.o
 
 # target to build an object file
-src/api/style.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/style.c.o
-.PHONY : src/api/style.c.o
+src/api/shape.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/shape.c.o
+.PHONY : src/api/shape.c.o
 
-src/api/style.i: src/api/style.c.i
-.PHONY : src/api/style.i
+src/api/shape.i: src/api/shape.c.i
+.PHONY : src/api/shape.i
 
 # target to preprocess a source file
-src/api/style.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/style.c.i
-.PHONY : src/api/style.c.i
+src/api/shape.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/shape.c.i
+.PHONY : src/api/shape.c.i
 
-src/api/style.s: src/api/style.c.s
-.PHONY : src/api/style.s
+src/api/shape.s: src/api/shape.c.s
+.PHONY : src/api/shape.s
 
 # target to generate assembly for a file
-src/api/style.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/style.c.s
-.PHONY : src/api/style.c.s
+src/api/shape.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/shape.c.s
+.PHONY : src/api/shape.c.s
+
+src/api/transform.o: src/api/transform.c.o
+.PHONY : src/api/transform.o
+
+# target to build an object file
+src/api/transform.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/transform.c.o
+.PHONY : src/api/transform.c.o
+
+src/api/transform.i: src/api/transform.c.i
+.PHONY : src/api/transform.i
+
+# target to preprocess a source file
+src/api/transform.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/transform.c.i
+.PHONY : src/api/transform.c.i
+
+src/api/transform.s: src/api/transform.c.s
+.PHONY : src/api/transform.s
+
+# target to generate assembly for a file
+src/api/transform.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/api/transform.c.s
+.PHONY : src/api/transform.c.s
 
 src/builder/builder.o: src/builder/builder.c.o
 .PHONY : src/builder/builder.o
@@ -838,30 +995,6 @@ src/codec/zip/zip.s: src/codec/zip/zip.c.s
 src/codec/zip/zip.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/codec/zip/zip.c.s
 .PHONY : src/codec/zip/zip.c.s
-
-src/color/color.o: src/color/color.c.o
-.PHONY : src/color/color.o
-
-# target to build an object file
-src/color/color.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/color.c.o
-.PHONY : src/color/color.c.o
-
-src/color/color.i: src/color/color.c.i
-.PHONY : src/color/color.i
-
-# target to preprocess a source file
-src/color/color.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/color.c.i
-.PHONY : src/color/color.c.i
-
-src/color/color.s: src/color/color.c.s
-.PHONY : src/color/color.s
-
-# target to generate assembly for a file
-src/color/color.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/color/color.c.s
-.PHONY : src/color/color.c.s
 
 src/color/icc.o: src/color/icc.c.o
 .PHONY : src/color/icc.o
@@ -1511,30 +1644,6 @@ src/math/measure.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/measure.c.s
 .PHONY : src/math/measure.c.s
 
-src/math/transform.o: src/math/transform.c.o
-.PHONY : src/math/transform.o
-
-# target to build an object file
-src/math/transform.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/transform.c.o
-.PHONY : src/math/transform.c.o
-
-src/math/transform.i: src/math/transform.c.i
-.PHONY : src/math/transform.i
-
-# target to preprocess a source file
-src/math/transform.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/transform.c.i
-.PHONY : src/math/transform.c.i
-
-src/math/transform.s: src/math/transform.c.s
-.PHONY : src/math/transform.s
-
-# target to generate assembly for a file
-src/math/transform.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/math/transform.c.s
-.PHONY : src/math/transform.c.s
-
 src/parser/bitmaps/bitmaps.o: src/parser/bitmaps/bitmaps.c.o
 .PHONY : src/parser/bitmaps/bitmaps.o
 
@@ -1582,6 +1691,30 @@ src/parser/color/parser_color.s: src/parser/color/parser_color.c.s
 src/parser/color/parser_color.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/color/parser_color.c.s
 .PHONY : src/parser/color/parser_color.c.s
+
+src/parser/content/chunks/chunk_bmp.o: src/parser/content/chunks/chunk_bmp.c.o
+.PHONY : src/parser/content/chunks/chunk_bmp.o
+
+# target to build an object file
+src/parser/content/chunks/chunk_bmp.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_bmp.c.o
+.PHONY : src/parser/content/chunks/chunk_bmp.c.o
+
+src/parser/content/chunks/chunk_bmp.i: src/parser/content/chunks/chunk_bmp.c.i
+.PHONY : src/parser/content/chunks/chunk_bmp.i
+
+# target to preprocess a source file
+src/parser/content/chunks/chunk_bmp.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_bmp.c.i
+.PHONY : src/parser/content/chunks/chunk_bmp.c.i
+
+src/parser/content/chunks/chunk_bmp.s: src/parser/content/chunks/chunk_bmp.c.s
+.PHONY : src/parser/content/chunks/chunk_bmp.s
+
+# target to generate assembly for a file
+src/parser/content/chunks/chunk_bmp.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/parser/content/chunks/chunk_bmp.c.s
+.PHONY : src/parser/content/chunks/chunk_bmp.c.s
 
 src/parser/content/chunks/chunk_doc.o: src/parser/content/chunks/chunk_doc.c.o
 .PHONY : src/parser/content/chunks/chunk_doc.o
@@ -2055,11 +2188,24 @@ help:
 	@echo "... cdr2svg"
 	@echo "... cdrconcat"
 	@echo "... cdrunzip"
+	@echo "... embed_icc_tool"
 	@echo "... folder2cdr"
 	@echo "... miniz"
+	@echo "... generated/profiles.o"
+	@echo "... generated/profiles.i"
+	@echo "... generated/profiles.s"
+	@echo "... scripts/embed_icc.o"
+	@echo "... scripts/embed_icc.i"
+	@echo "... scripts/embed_icc.s"
+	@echo "... src/api/color.o"
+	@echo "... src/api/color.i"
+	@echo "... src/api/color.s"
 	@echo "... src/api/document.o"
 	@echo "... src/api/document.i"
 	@echo "... src/api/document.s"
+	@echo "... src/api/fill.o"
+	@echo "... src/api/fill.i"
+	@echo "... src/api/fill.s"
 	@echo "... src/api/layer.o"
 	@echo "... src/api/layer.i"
 	@echo "... src/api/layer.s"
@@ -2069,15 +2215,21 @@ help:
 	@echo "... src/api/object.o"
 	@echo "... src/api/object.i"
 	@echo "... src/api/object.s"
+	@echo "... src/api/outline.o"
+	@echo "... src/api/outline.i"
+	@echo "... src/api/outline.s"
 	@echo "... src/api/page.o"
 	@echo "... src/api/page.i"
 	@echo "... src/api/page.s"
 	@echo "... src/api/save.o"
 	@echo "... src/api/save.i"
 	@echo "... src/api/save.s"
-	@echo "... src/api/style.o"
-	@echo "... src/api/style.i"
-	@echo "... src/api/style.s"
+	@echo "... src/api/shape.o"
+	@echo "... src/api/shape.i"
+	@echo "... src/api/shape.s"
+	@echo "... src/api/transform.o"
+	@echo "... src/api/transform.i"
+	@echo "... src/api/transform.s"
 	@echo "... src/builder/builder.o"
 	@echo "... src/builder/builder.i"
 	@echo "... src/builder/builder.s"
@@ -2132,9 +2284,6 @@ help:
 	@echo "... src/codec/zip/zip.o"
 	@echo "... src/codec/zip/zip.i"
 	@echo "... src/codec/zip/zip.s"
-	@echo "... src/color/color.o"
-	@echo "... src/color/color.i"
-	@echo "... src/color/color.s"
 	@echo "... src/color/icc.o"
 	@echo "... src/color/icc.i"
 	@echo "... src/color/icc.s"
@@ -2216,15 +2365,15 @@ help:
 	@echo "... src/math/measure.o"
 	@echo "... src/math/measure.i"
 	@echo "... src/math/measure.s"
-	@echo "... src/math/transform.o"
-	@echo "... src/math/transform.i"
-	@echo "... src/math/transform.s"
 	@echo "... src/parser/bitmaps/bitmaps.o"
 	@echo "... src/parser/bitmaps/bitmaps.i"
 	@echo "... src/parser/bitmaps/bitmaps.s"
 	@echo "... src/parser/color/parser_color.o"
 	@echo "... src/parser/color/parser_color.i"
 	@echo "... src/parser/color/parser_color.s"
+	@echo "... src/parser/content/chunks/chunk_bmp.o"
+	@echo "... src/parser/content/chunks/chunk_bmp.i"
+	@echo "... src/parser/content/chunks/chunk_bmp.s"
 	@echo "... src/parser/content/chunks/chunk_doc.o"
 	@echo "... src/parser/content/chunks/chunk_doc.i"
 	@echo "... src/parser/content/chunks/chunk_doc.s"

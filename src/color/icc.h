@@ -6,7 +6,7 @@
 
 #include "color.h"
 
-typedef struct
+typedef struct CDR_Color_Engine
 {
     char grayscale_profile[64];
 
@@ -22,27 +22,27 @@ typedef struct
     cmsHPROFILE rgb_profile;
     cmsHTRANSFORM transform;
     int using_icc;
-} CDR_ColorEngine;
+} CDR_Color_Engine;
 
-CDR_ColorEngine *cdr_icc_init(const unsigned char *icc_data, size_t icc_size);
+CDR_Color_Engine *cdr_icc_init(const unsigned char *icc_data, size_t icc_size);
 
-int cdr_icc_is_using_icc(const CDR_ColorEngine *engine);
+int cdr_icc_is_using_icc(const CDR_Color_Engine *engine);
 
-void cdr_icc_cmyk_to_rgb(CDR_ColorEngine *engine,
+void cdr_icc_cmyk_to_rgb(CDR_Color_Engine *engine,
                          float c, float m, float y, float k,
-                         unsigned char *r, unsigned char *g, unsigned char *b);
+                         uint8_t *r, uint8_t *g, uint8_t *b);
 
-void cdr_icc_destroy(CDR_ColorEngine *engine);
+void cdr_icc_destroy(CDR_Color_Engine *engine);
 
 void cdr_icc_cmyk_to_cmyk(
-    CDR_ColorEngine *engine,
+    CDR_Color_Engine *engine,
     float c, float m, float y, float k,
     float *out_c, float *out_m,
     float *out_y, float *out_k);
 
-CDR_ColorEngine * cdr_icc_init_from_file(const char *path);
+CDR_Color_Engine * cdr_icc_init_from_file(const char *path);
 
 
-CDR_ColorEngine *cdr_icc_init_default(void);
+CDR_Color_Engine *cdr_icc_init_default(void);
 
 #endif /* CDR_ICC_H */

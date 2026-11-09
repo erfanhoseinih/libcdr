@@ -19,5 +19,4 @@ typedef struct CDR_Layer
 
 CDR_Layer *cdr_layer_add(CDR_Page *page, const char *name);
 
-
 #endif

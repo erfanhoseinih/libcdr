@@ -1,4 +1,3 @@
-/* builder_color.c */
 #include <string.h>
 #include "builder_color.h"
 #include "color/icc.h"
@@ -19,7 +18,7 @@ int cdr_builder_color_init(CDR_Context_Color_Setting *color)
         color->cmyk_icc = cdr_icc_init(color->cmyk_icc_data.data,
                                        color->cmyk_icc_data.size);
 
-#if CDR_EMBED_ICC_SWOP
+#if CDR_HAS_EMBEDDED_ICC
     if (!color->cmyk_icc)
         color->cmyk_icc = cdr_icc_init_default();
 #endif

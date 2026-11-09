@@ -818,8 +818,8 @@ int cdr_debug_context_print(CDR *cdr)
                     printf("            Param1       : %u\n", p->setting.param1);
                     printf("            Param2       : %u\n", p->setting.param2);
                     printf("            Param3       : %u\n", p->setting.param3);
-                    printf("            Param4       : %f\n", p->setting.param4);
-                    printf("            Param5       : %f\n", p->setting.param5);
+                    printf("            scale_x       : %f\n", p->setting.scale_x);
+                    printf("            scale_y       : %f\n", p->setting.scale_y);
                     printf("            Param6       : %d\n", p->setting.param6);
                     printf("            Param7       : %d\n", p->setting.param7);
                     // printf("            Param8       : %d\n", p->setting.param8);
@@ -1176,5 +1176,5 @@ void cdr_debug_print(CDR *cdr)
 
     printf("\n");
 
-    cdr_debug_context_print(cdr);
+    // cdr_debug_context_print(cdr);
 }
