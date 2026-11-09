@@ -335,7 +335,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
         loda->shape_type = cdr_read_uint(ptr + pos, 4);
         pos += 4;
 
-        printf("loda->table_count %d loda->table_offset %d loda->table_size %d\n", loda->table_count, loda->table_offset, loda->table_size);
+        // printf("loda->table_count %d loda->table_offset %d loda->table_size %d\n", loda->table_count, loda->table_offset, loda->table_size);
         loda->tables = calloc(loda->table_count + 1, sizeof(CDR_Context_Table));
         size_t table_count = 0;
 
@@ -349,7 +349,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
             loda->tables[i].size = loda->tables[i + 1].offset - loda->tables[i].offset;
             loda->tables[i].data = ptr + loda->tables[i].offset;
             loda->tables[i].type = cdr_read_uint(ptr + loda->table_size + ((loda->table_count - i - 1) * 4), 4);
-            printf("loda->tables[i].type %d offset %ld\n", loda->tables[i].type, loda->tables[i].offset);
+            printf("loda->tables[i].type %d offset %ld size %ld\n", loda->tables[i].type, loda->tables[i].offset, loda->tables[i].size);
         }
 
         pos += loda->table_size - loda->table_offset;
@@ -379,7 +379,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                 // ---- Geometry (Ellipse) ----
                 if (type == 30) // Geometry Ellipse Type 30
                 {
-                    printf("CDR_Context_Loda_Geometry_Ellipse type %d\n", type);
+                    // printf("CDR_Context_Loda_Geometry_Ellipse type %d\n", type);
                     memcpy(&loda->data.ellipse.geometry, tdata, sizeof(CDR_Context_Loda_Geometry_Ellipse));
                     continue;
                 }
@@ -387,7 +387,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                 // ---- JSON styles ----
                 if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {
-                    printf("json Ellipse type %d\n", type);
+                    // printf("json Ellipse type %d\n", type);
 
                     cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
@@ -418,7 +418,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
                 if (type == 11000) //  Setting Polygon Type 11000
                 {
-                    printf("CDR_Context_Loda_Setting_Polygon type %d\n", type);
+                    // printf("CDR_Context_Loda_Setting_Polygon type %d\n", type);
 
                     if (version < 1300)
                     {
@@ -448,7 +448,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                         node_count_size = 4;
                     }
                     node_count = cdr_read_uint(tdata, node_count_size);
-                    printf("CDR_Context_Loda_Geometry_Polygon node_count %d\n", node_count);
+                    // printf("CDR_Context_Loda_Geometry_Polygon node_count %d\n", node_count);
                     loda->data.polygon.geometry.point_count = node_count;
 
                     const uint8_t *coord_ptr = tdata + 4;
@@ -472,7 +472,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
                 if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {
-                    printf("json Polygon type %d\n", type);
+                    // printf("json Polygon type %d\n", type);
 
                     cdr_parse_json_style(context, loda, tsize, tdata);
                     continue;
@@ -563,7 +563,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                 if (type == 30) // Geometry Curve Type 30
                 {
                     uint32_t node_count = cdr_read_uint(tdata, 4);
-                    printf("CDR_Context_Loda_Geometry_Curve type %d\n", type);
+                    // printf("CDR_Context_Loda_Geometry_Curve type %d\n", type);
                     loda->data.curve.geometry.point_count = node_count;
 
                     const uint8_t *coord_ptr = tdata + 4;
@@ -623,7 +623,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
                 if (loda->tables[i].size + loda->tables[i + 1].size + loda->tables[i + 2].size == 20)
                 {
-                    printf("CDR_Context_Loda_Setting_Text type %d\n", type);
+                    // printf("CDR_Context_Loda_Setting_Text type %d\n", type);
                     memcpy(&loda->data.text.setting, tdata, sizeof(CDR_Context_Loda_Setting_Text));
                 }
             }
@@ -670,7 +670,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
                 CDR_Context_Table_Type type = loda->tables[i].type;
 
-                printf("CDR_Context_Loda Bitmap  offset %ld type %d\n", loda->tables[i].offset, type);
+                // printf("CDR_Context_Loda Bitmap  offset %ld type %d\n", loda->tables[i].offset, type);
 
                 if (type == CDR_CCONTEXT_TABLE_FILL)
                 {
@@ -746,6 +746,8 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                     continue;
                 }
 
+
+
                 if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {
                     // printf("json Polygon type %d\n", type);
@@ -789,7 +791,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
             loda->tables[i].size = loda->tables[i + 1].offset - loda->tables[i].offset;
             loda->tables[i].data = ptr + loda->tables[i].offset;
             loda->tables[i].type = cdr_read_uint(ptr + loda->table_size + ((loda->table_count - i - 1) * 2), 2);
-            printf("loda->tables[i].type %d offset %d\n", loda->tables[i].type, loda->table_size + ((loda->table_count - i - 1) * 2));
+            // printf("loda->tables[i].type %d offset %d\n", loda->tables[i].type, loda->table_size + ((loda->table_count - i - 1) * 2));
         }
 
         switch (loda->shape_type)
@@ -884,7 +886,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                 if (type == 30) // Geometry Curve Type 30
                 {
                     uint32_t node_count = cdr_read_uint(tdata, 4);
-                    printf("CDR_Context_Loda_Geometry_Curve type %d\n", type);
+                    // printf("CDR_Context_Loda_Geometry_Curve type %d\n", type);
                     loda->data.curve.geometry.point_count = node_count;
 
                     const uint8_t *coord_ptr = tdata + 4;
@@ -948,7 +950,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
 
                 CDR_Context_Table_Type type = loda->tables[i].type;
 
-                printf("CDR_Context_Loda Bitmap  offset %ld type %d\n", loda->tables[i].offset, type);
+                // printf("CDR_Context_Loda Bitmap  offset %ld type %d\n", loda->tables[i].offset, type);
 
                 if (type == CDR_CCONTEXT_TABLE_FILL)
                 {

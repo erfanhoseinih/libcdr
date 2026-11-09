@@ -196,7 +196,7 @@ void cdr_builder_style(
         int outline_id;
 
         cdr_get_style_ids(src_obj, obj_type, &fill_id, &outline_id);
-        printf("fill_id %d  outline_id %d \n", fill_id, outline_id);
+        // printf("fill_id %d  outline_id %d \n", fill_id, outline_id);
         /* ---- fill ---- */
         if (fill_id != 0)
         {
@@ -259,7 +259,7 @@ void cdr_builder_style(
 
                     if (filt.fill[i].id != fill_id)
                         continue;
-                    printf("filt.fill[i].id %d  fill_id %d\n", filt.fill[i].id, fill_id);
+                    // printf("filt.fill[i].id %d  fill_id %d\n", filt.fill[i].id, fill_id);
                     CDR_Color fill_color;
                     CDR_Context_Fill fill = filt.fill[i];
 
@@ -317,7 +317,7 @@ void cdr_builder_style(
         {
             for (size_t i = 0; i < otlt.outl_count; i++)
             {
-                printf("otlt.outl[i].id %d  outline_id %d\n", otlt.outl[i].id, outline_id);
+                // printf("otlt.outl[i].id %d  outline_id %d\n", otlt.outl[i].id, outline_id);
 
                 if (otlt.outl[i].id != outline_id)
                     continue;

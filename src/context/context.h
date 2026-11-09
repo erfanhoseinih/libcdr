@@ -968,7 +968,7 @@ typedef struct
     uint8_t *pixels;
     uint32_t pixel_count;
 
-    uint8_t *alphas;
+    int8_t *alphas;
     uint32_t alpha_count;
     bool has_alpha;
 

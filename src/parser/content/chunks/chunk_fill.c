@@ -513,9 +513,9 @@ static int cdr_parse_fill_uniform(CDR_Context *context, CDR_Context_Fill *fild,
         pos = 23;
     }
 
-    printf("fild->uniform_fill.mode: %s (%u)\n",
-           cdr_uniform_fill_name(fild->uniform_fill.mode),
-           (unsigned)fild->uniform_fill.mode);
+    // printf("fild->uniform_fill.mode: %s (%u)\n",
+    //        cdr_uniform_fill_name(fild->uniform_fill.mode),
+    //        (unsigned)fild->uniform_fill.mode);
 
 #if CDR_ENABLE_PALETTES
     if (fild->uniform_fill.mode == CDR_CONTEXT_FILL_PALETTE)
@@ -529,7 +529,7 @@ static int cdr_parse_fill_uniform(CDR_Context *context, CDR_Context_Fill *fild,
         return 0;
 
     cdr_apply_color_to_uniform_fill(fild, &v);
-    cdr_print_color_value("fill->uniform", &v);
+    // cdr_print_color_value("fill->uniform", &v);
     return 0;
 }
 
@@ -557,13 +557,13 @@ static int cdr_parse_fild_gradient(CDR_Context_Fild *fild, const uint8_t *ptr)
     g->midpoint = cdr_read_uint(ptr + CDR_GRAD_MID_OFFSET, 2);
     g->count = cdr_read_uint(ptr + CDR_GRAD_COUNT_OFFSET, 2);
 
-    printf("fild->gradient.type %u angle %.3f midpoint %u count %u\n",
-           (unsigned)g->type, g->angle, (unsigned)g->midpoint, (unsigned)g->count);
+    // printf("fild->gradient.type %u angle %.3f midpoint %u count %u\n",
+    //        (unsigned)g->type, g->angle, (unsigned)g->midpoint, (unsigned)g->count);
 
     if (g->count == 0 ||
         CDR_GRAD_STOPS_OFFSET + (size_t)g->count * CDR_GRAD_STOP_SIZE > fild->size)
     {
-        fprintf(stderr, "[FILD] invalid gradient stop count %u\n", (unsigned)g->count);
+        // fprintf(stderr, "[FILD] invalid gradient stop count %u\n", (unsigned)g->count);
         g->count = 0;
         return 0;
     }
@@ -616,13 +616,13 @@ static int cdr_parse_fill_gradient(CDR_Context_Fill *fild, const uint8_t *ptr)
     g->midpoint = cdr_read_uint(ptr + CDR_GRAD_MID_OFFSET, 2);
     g->count = cdr_read_uint(ptr + CDR_GRAD_COUNT_OFFSET, 2);
 
-    printf("fild->gradient.type %u angle %.3f midpoint %u count %u\n",
-           (unsigned)g->type, g->angle, (unsigned)g->midpoint, (unsigned)g->count);
+    // printf("fild->gradient.type %u angle %.3f midpoint %u count %u\n",
+    //        (unsigned)g->type, g->angle, (unsigned)g->midpoint, (unsigned)g->count);
 
     if (g->count == 0 ||
         CDR_GRAD_STOPS_OFFSET + (size_t)g->count * CDR_GRAD_STOP_SIZE > fild->size)
     {
-        fprintf(stderr, "[FILD] invalid gradient stop count %u\n", (unsigned)g->count);
+        // fprintf(stderr, "[FILD] invalid gradient stop count %u\n", (unsigned)g->count);
         g->count = 0;
         return 0;
     }
@@ -764,7 +764,7 @@ int cdr_parse_chunk_fill(CDR_Context *context, CDR_Context_Fill *fill, CDR_Riff_
 
     int pos = 0;
     fill->id = cdr_read_uint(ptr + pos, 4);
-    printf("fill->id %d\n", fill->id);
+    // printf("fill->id %d\n", fill->id);
     pos += 4;
 
     if (context->version <= CDR_VER_600)

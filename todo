@@ -1,49 +1,47 @@
-پیدا کردن درست id های fill و outline تویه loda تویه تمام ورژن ها 
 
 
+rule one : no calculate in parser section
 
+fix pdf
 
+یکی کردن chunk fill fild
 
-
-
-
-
-
-
-
-
-
-just focus on 13 and up
- 
-add gridient color
 add common shapes
-
-حذف کردن پالت رنگ ها و پروفایل رنگ به جاش از تابع استفاده کنیم که هر وقت خواستیم ازش استفاده کنیم یا  کامپایل شده این داده هارو استفاده کنیم هم برای cdr هم ai 
-
-لایه‌ها: visible، locked، printable، لایه‌ی master.
-
-گروه‌ها و ماتریس تبدیل تو در تو (parent × child).
-
-Curve (انواع node)، مستطیل با گوشه‌ی گرد، بیضی/arc/pie، polygon/star، spiral.
-
-رکیب‌ها: combine، weld/trim نتیجه‌ها، PowerClip (کلیپ داخل container)، clone/symbol.
-
-قاعده‌ی fill winding (even-odd یا nonzero).
-
-Fill: یکدست، gradient (خطی، radial، conical، square؛ نودهای رنگ، زاویه، مرکز، edge pad)، pattern، texture، mesh، tint.
+ 
 
 Outline: عرض، رنگ، cap/join/miter، dash، arrowhead، calligraphic، «behind fill»، «scale with object».
 
-رنگ: همه‌ی مدل‌ها (که نوشتی)، پالت‌ها، spot color (برای PDF بهتره Separation بشه)، پروفایل ICC.
+ 
+transparent or opacity شفافیت: uniform و fountain، blend mode، overprint.
 
-شفافیت: uniform و fountain، blend mode، overprint.
 
-استایل‌ها: stylesheet گرافیکی/متنی و وراثت‌شون.
+Fill: یکدست، gradient (خطی، radial، conical، square؛ نودهای رنگ، زاویه، مرکز، edge pad)، pattern، texture، mesh، tint.
 
-متن: artistic و paragraph، نام و استایل فونت، اندازه، kerning/tracking/leading، تراز، ستون، text on path، underline، Unicode. برای embed فونت می‌تونی از libfont خودت استفاده کنی، وگرنه باید فونت سیستم رو پیدا کنی یا متن رو به outline تبدیل کنی.
 
-بیت‌مپ: embedded و linked، حالت رنگ (CMYK، Gray، palette، 1-bit)، mask/alpha، crop، transform. دیکودرهای image-lib خودت اینجا به کار میان.
+لایه‌ها: visible، locked، printable، لایه‌ی master.
 
-افکت‌ها: drop shadow، blend، contour، extrude، envelope، perspective، lens، bevel. توی خیلی از این‌ها فایل علاوه بر توصیف افکت، آبجکت‌های رندرشده‌ی نتیجه رو هم ذخیره می‌کنه، که اگه صدق کنه می‌تونی همون‌ها رو رسم کنی. روی فایل‌های خودت چک کن. افکت‌های سخت (lens، bitmap effects) رو بعداً با raster fallback بگذار.
+
+گروه‌ها و ماتریس تبدیل تو در تو (parent × child).
+
+
+
+رکیب‌ها: combine، weld/trim نتیجه‌ها، PowerClip (کلیپ داخل container)، clone/symbol.
+
+
+
+
+قاعده‌ی fill winding (even-odd یا nonzero).
+
+
+
+ 
+
+
+text font: artistic و paragraph، نام و استایل فونت، اندازه، kerning/tracking/leading، تراز، ستون، text on path، underline، Unicode. برای embed فونت می‌تونی از libfont خودت استفاده کنی، وگرنه باید فونت سیستم رو پیدا کنی یا متن رو به outline تبدیل کنی.
+
+
+
+ 
+effects: drop shadow، blend، contour، extrude، envelope، perspective، lens، bevel. توی خیلی از این‌ها فایل علاوه بر توصیف افکت، آبجکت‌های رندرشده‌ی نتیجه رو هم ذخیره می‌کنه، که اگه صدق کنه می‌تونی همون‌ها رو رسم کنی. روی فایل‌های خودت چک کن. افکت‌های سخت (lens، bitmap effects) رو بعداً با raster fallback بگذار.
 
 
