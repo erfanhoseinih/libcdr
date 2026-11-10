@@ -162,17 +162,16 @@ typedef struct
 
 } CDR_Context_Loda_Ellipse;
 
-typedef struct
-{
-    int32_t x;
-    int32_t y;
-    uint8_t type;
-} CDR_Context_Point;
-
 typedef enum
 {
+    // 0x00 = نقطهٔ غیرمسیر (وسط ضلع‌ها در common shape)
+    CDR_CONTEXT_NODE_NONE = 0x00,
+
     // 0x04 = On-Curve Start Point
     CDR_CONTEXT_NODE_START = 0x04,
+
+    // 0x08 = Start Point + Close Flag (شروع مسیر در common shape)
+    CDR_CONTEXT_NODE_START_CLOSE_FLAG = 0x08,
 
     // 0x0C = On-Curve Start + Close Flag
     CDR_CONTEXT_NODE_START_CLOSE_DIRECT = 0x0C,
@@ -180,11 +179,8 @@ typedef enum
     // 0x0D = On-Curve Start + Close Flag + Duplicate First Point
     CDR_CONTEXT_NODE_START_CLOSE_DUPLICATE = 0x0D,
 
-    // 0x64 = Anchor/segment marker associated with Bezier handles
-    CDR_CONTEXT_NODE_BEZIER_ANCHOR = 0x64,
-
-    // 0xA4 = Anchor/segment marker associated with Bezier handles
-    CDR_CONTEXT_NODE_BEZIER_ANCHOR_END = 0xA4,
+    // 0x40 = قطعهٔ خطی (common shape)
+    CDR_CONTEXT_NODE_LINE = 0x40,
 
     // 0x44 = On-Curve Smooth Point
     CDR_CONTEXT_NODE_SMOOTH = 0x44,
@@ -195,6 +191,9 @@ typedef enum
     // 0x49 = Smooth End Point + Close Flag + Duplicate First Point
     CDR_CONTEXT_NODE_END_CLOSE_DUPLICATE = 0x49,
 
+    // 0x64 = Anchor/segment marker associated with Bezier handles
+    CDR_CONTEXT_NODE_BEZIER_ANCHOR = 0x64,
+
     // 0x84 = On-Curve Anchor with Handle Info
     CDR_CONTEXT_NODE_ANCHOR_WITH_HANDLE = 0x84,
 
@@ -204,6 +203,9 @@ typedef enum
     // 0x94 = On-Curve Cusp Anchor with Handles
     CDR_CONTEXT_NODE_CUSP_WITH_HANDLE = 0x94,
 
+    // 0xA4 = Anchor/segment marker associated with Bezier handles
+    CDR_CONTEXT_NODE_BEZIER_ANCHOR_END = 0xA4,
+
     // 0xC0 = Off-Curve Bezier Handle
     CDR_CONTEXT_NODE_HANDLE = 0xC0,
 
@@ -211,6 +213,13 @@ typedef enum
     CDR_CONTEXT_NODE_HANDLE_DUP = 0xC5
 
 } CDR_Context_Loda_Geometry_Curve_Type;
+
+typedef struct
+{
+    int32_t x;
+    int32_t y;
+    uint8_t type; 
+} CDR_Context_Point;
 
 typedef struct
 {
@@ -240,8 +249,8 @@ typedef struct
     uint32_t param3;
     double scale_x; // 8 bytes
     double scale_y; // 8 bytes
-    int param6;    // 4 bytes
-    int param7;    // 4 bytes
+    int param6;     // 4 bytes
+    int param7;     // 4 bytes
     // int param8;    // 4 bytes
     // int param9;    // 4 bytes
 
@@ -341,10 +350,22 @@ typedef struct
 
 typedef struct
 {
+    uint32_t id;
+    uint16_t point_count;    
+    uint16_t handle_count;   
+    uint32_t path_count;      
+    int32_t  box[4];         
+    CDR_Context_Point *points;   
+} CDR_Context_Loda_Geometry_Common_Shape;
+
+typedef struct
+{
     CDR_JSON *styles;
 
     int32_t fill_id;
     int32_t outline_id;
+
+    CDR_Context_Loda_Geometry_Common_Shape geometry;
 } CDR_Context_Loda_Common_Shape;
 
 typedef union
@@ -755,8 +776,8 @@ typedef struct CDR_Context_Fild_Uniform
 
 typedef struct
 {
-    uint16_t mode;   
-    uint8_t raw[4];  
+    uint16_t mode;
+    uint8_t raw[4];
     uint8_t r, g, b;
     uint8_t c, m, y, k;
     uint16_t h;
@@ -788,8 +809,8 @@ typedef enum
 
 typedef struct
 {
-    CDR_Context_Gradient_Type type;  
-    double angle;                    
+    CDR_Context_Gradient_Type type;
+    double angle;
     uint16_t midpoint;
     uint16_t count;
     CDR_Context_Gradient_Spread spread;
@@ -1090,12 +1111,11 @@ typedef struct CDR_Context_Meta
 
 typedef struct CDR_Context_Color_Setting
 {
- 
+
     CDR_Buffer rgb_icc_data;
     CDR_Buffer cmyk_icc_data;
     CDR_Buffer gray_icc_data;
 
-   
     CDR_Color_Engine *rgb_icc;
     CDR_Color_Engine *cmyk_icc;
     CDR_Color_Engine *gray_icc;

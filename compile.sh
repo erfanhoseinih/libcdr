@@ -23,30 +23,30 @@ if [ "$1" == "-build" ]; then
  
 elif [ "$1" == "-run" ]; then
     
-    if [ ! -d "$BUILD_DIR" ]; then
-        build_project
-    else
-        cmake --build $BUILD_DIR -j$(nproc)  
-        cmake --install $BUILD_DIR
-    fi
+    # if [ ! -d "$BUILD_DIR" ]; then
+    #     build_project
+    # else
+    #     cmake --build $BUILD_DIR -j$(nproc)  
+    #     cmake --install $BUILD_DIR
+    # fi
 
-    if [ -f "$BUILD_DIR/cdr_test" ]; then
-        echo "--- Running Tests ---"
-        ./$BUILD_DIR/cdr_test
-    else
-        echo "--- Tests skipped (BUILD_TESTS=OFF) ---"
-    fi
+    # if [ -f "$BUILD_DIR/cdr_test" ]; then
+    #     echo "--- Running Tests ---"
+    #     ./$BUILD_DIR/cdr_test
+    # else
+    #     echo "--- Tests skipped (BUILD_TESTS=OFF) ---"
+    # fi
  
-    echo "--- Compiling main.c ---"
+    # echo "--- Compiling main.c ---"
     
-    gcc -O3 -Os -s main.c -o main \
-        -I$INSTALL_PREFIX/include \
-        -L$INSTALL_PREFIX/lib \
-        -L$INSTALL_PREFIX/miniz \
-        -lcdr \
-        -lminiz \
-        $(pkg-config --libs freetype2 fontconfig lcms2) \
-        -lm -lrt -lpng
+    # gcc -O3 -Os -s main.c -o main \
+    #     -I$INSTALL_PREFIX/include \
+    #     -L$INSTALL_PREFIX/lib \
+    #     -L$INSTALL_PREFIX/miniz \
+    #     -lcdr \
+    #     -lminiz \
+    #     $(pkg-config --libs freetype2 fontconfig lcms2) \
+    #     -lm -lrt -lpng
 
 
  

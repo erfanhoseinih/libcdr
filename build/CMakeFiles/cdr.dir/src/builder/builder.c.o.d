@@ -120,6 +120,7 @@ CMakeFiles/cdr.dir/src/builder/builder.c.o: \
  /mnt/e/projects/c/projects/libcdr/include/cdr/transform.h \
  /mnt/e/projects/c/projects/libcdr/src/builder/builder.h \
  /mnt/e/projects/c/projects/libcdr/src/builder/builder_common.h \
+ /mnt/e/projects/c/projects/libcdr/src/builder/builder_common_shape.h \
  /mnt/e/projects/c/projects/libcdr/src/builder/builder_bitmap.h \
  /mnt/e/projects/c/projects/libcdr/src/builder/builder_curve.h \
  /mnt/e/projects/c/projects/libcdr/src/builder/builder_ellipse.h \

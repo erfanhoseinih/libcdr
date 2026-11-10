@@ -19,14 +19,12 @@ static void write_rgb(FILE *f, const char *attr, CDR_Color col, CDR_Color_Engine
     {
         cdr_color_resolve(&col, engine);
         fprintf(f, "%s=\"rgb(%d,%d,%d)\" ", attr, col.r, col.g, col.b);
-    //   fprintf(stderr, "%s: C=%.2f M=%.2f Y=%.2f K=%.2f -> rgb(%d,%d,%d)\n",
-    //     attr, col.c, col.m, col.y, col.k, col.r, col.g, col.b);
- 
+        //   fprintf(stderr, "%s: C=%.2f M=%.2f Y=%.2f K=%.2f -> rgb(%d,%d,%d)\n",
+        //     attr, col.c, col.m, col.y, col.k, col.r, col.g, col.b);
     }
     else if (col.mode == CDR_COLOR_MODE_RGB)
     {
         fprintf(f, "%s=\"rgb(%d,%d,%d)\" ", attr, col.r, col.g, col.b);
-          
     }
 }
 
@@ -55,22 +53,21 @@ static void write_svg_gradient_def(FILE *f, const CDR_Fill_Gradient *g,
                                                : "</radialGradient>\n");
 }
 
-void write_svg_style(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile)
+void write_svg_style(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile, bool closed)
 {
     const CDR_Fill *fill = &obj->fill;
 
-    /* Fill */
-    if (fill->type == CDR_FILL_UNIFORM && fill->uniform &&
+    /* Fill: only for closed paths */
+
+    if (closed && fill->type == CDR_FILL_UNIFORM && fill->uniform &&
         !cdr_color_is_none(&fill->uniform->color))
     {
         write_rgb(f, "fill", fill->uniform->color, color_profile->cmyk_icc);
         // fprintf(f, "fill-opacity=\"%.3f\" ", fill->opacity);
     }
-    else if (fill->type == CDR_FILL_GRADIENT && fill->gradient)
+    else if (closed && fill->type == CDR_FILL_GRADIENT && fill->gradient)
     {
-        /* defs باید قبلاً نوشته شده باشد؛ id را از شیء بسازید */
-        fprintf(f, "fill=\"url(#grad_%p)\"   ",
-                (const void *)fill->gradient );
+        fprintf(f, "fill=\"url(#grad_%p)\" ", (const void *)fill->gradient);
     }
     else
     {
@@ -78,7 +75,9 @@ void write_svg_style(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_
     }
 
     /* Stroke */
+
     const CDR_Outline *ol = &obj->outline;
+
     if (ol->type == CDR_OUTLINE_NONE || ol->width <= 0 ||
         cdr_color_is_none(&ol->color))
     {
@@ -87,8 +86,7 @@ void write_svg_style(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_
     else
     {
         write_rgb(f, "stroke", ol->color, color_profile->cmyk_icc);
-        fprintf(f, "stroke-width=\"%f\"  ",
-                ol->width / 10000.0f );
+        fprintf(f, "stroke-width=\"%f\" ", ol->width / 10000.0f);
     }
 }
 

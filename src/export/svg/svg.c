@@ -15,36 +15,35 @@
 #include "svg_text.h"
 #include "context/context.h"
 
-
 double svg_x;
 double svg_y;
 
 double g_page_h, g_page_w;
 
-static void svg_write_object(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile,CDR_Version version)
+static void svg_write_object(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile, CDR_Version version)
 {
     switch (obj->type)
     {
     case CDR_OBJ_RECT:
-        svg_write_rect(f, obj, color_profile,version);
+        svg_write_rect(f, obj, color_profile, version);
         break;
     case CDR_OBJ_ELLIPSE:
-        svg_write_ellipse(f, obj, color_profile,version);
+        svg_write_ellipse(f, obj, color_profile, version);
         break;
     case CDR_OBJ_CURVE:
-        svg_write_path(f, obj, color_profile,version);
+        svg_write_path(f, obj, color_profile, version);
         break;
     case CDR_OBJ_POLYGON:
-        svg_write_polygon(f, obj, color_profile,version);
+        svg_write_polygon(f, obj, color_profile, version);
         break;
     case CDR_OBJ_TEXT:
-        svg_write_text(f, obj, color_profile,version);
+        svg_write_text(f, obj, color_profile, version);
         break;
     case CDR_OBJ_BITMAP:
-        svg_write_image(f, obj, color_profile,version);
+        svg_write_image(f, obj, color_profile, version);
         break;
     case CDR_OBJ_COMMON_SHAPE:
-        svg_write_path(f, obj, color_profile,version);
+        svg_write_path(f, obj, color_profile, version);
         break;
     default:
         break;
@@ -64,8 +63,8 @@ int cdr_export_svg(CDR *cdr, const char *filename)
 
     CDR_Version version = cdr->version;
 
-    CDR_Context_Color_Setting  *color_profile= cdr->context->resources.color;
-    
+    CDR_Context_Color_Setting *color_profile = cdr->context->resources.color;
+
     double page_w = svg_unit(page->width);
     double page_h = svg_unit(page->height);
     g_page_h = page_h;
@@ -98,7 +97,7 @@ int cdr_export_svg(CDR *cdr, const char *filename)
 
         for (size_t j = layer->object_count; j-- > 0;)
         {
-            svg_write_object(f, &layer->objects[j], color_profile,version);
+            svg_write_object(f, &layer->objects[j], color_profile, version);
         }
 
         fprintf(f, "</g>\n");

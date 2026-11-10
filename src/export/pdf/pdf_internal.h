@@ -6,9 +6,10 @@
 
 #include "cdr.h"
 #include "font.h"
+#include "context/context.h"
 
 extern double g_pdf_page_w, g_pdf_page_h;
-
+extern CDR_Context_Color_Setting *g_pdf_color_profile;
 #define PT_PER_MM 2.834645669291339
 
 static inline double svg_unit(double v) { return (v / 10000.0); }

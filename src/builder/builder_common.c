@@ -44,6 +44,8 @@ CDR_ObjectType cdr_builder_map_shape_type(CDR_Context_Shape_Type shape_type)
         return CDR_OBJ_BITMAP;
     case CDR_LODA_POLYGON:
         return CDR_OBJ_POLYGON;
+    case CDR_LODA_COMMON_SHAPE:
+        return CDR_OBJ_COMMON_SHAPE;
 
     default:
         return CDR_OBJ_UNKNOWN;

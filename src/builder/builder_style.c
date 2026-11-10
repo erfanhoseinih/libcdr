@@ -144,6 +144,10 @@ static void cdr_get_style_ids(
         *fill_id = src_obj->loda.data.polygon.fill_id;
         *outline_id = src_obj->loda.data.polygon.outline_id;
         break;
+    case CDR_OBJ_COMMON_SHAPE:
+        *fill_id = src_obj->loda.data.common_shape.fill_id;
+        *outline_id = src_obj->loda.data.common_shape.outline_id;
+        break;
 
     case CDR_OBJ_UNKNOWN:
     default:
@@ -175,6 +179,8 @@ static CDR_JSON *cdr_get_object_styles(
     case CDR_OBJ_POLYGON:
         return src_obj->loda.data.polygon.styles;
 
+    case CDR_OBJ_COMMON_SHAPE:
+        return src_obj->loda.data.common_shape.styles;
     case CDR_OBJ_UNKNOWN:
     default:
         return NULL;
@@ -378,27 +384,7 @@ void cdr_builder_style(
             }
         }
     }
-
-    // else
-    // {
-
-    //     CDR_JSON *styles = cdr_get_object_styles(src_obj, obj_type);
-
-    //     if (!styles)
-    //         return;
-
-    //     CDR_Fill_Style fill = cdr_get_fill_style(styles, color_ctx);
-
-    //     // if (fill.enabled)
-    //     //     cdr_set_fill(object, &fill.color);
-    //     // else
-    //     //     cdr_set_no_fill(object);
-
-    //     CDR_Outline_Style outline = cdr_get_outline_style(styles, color_ctx);
-
-    //     // if (outline.enabled)
-    //     //     cdr_set_stroke(object, &outline.color, outline.width);
-    // }
+ 
 }
 
 /* ------------------------------------------------------------------ */

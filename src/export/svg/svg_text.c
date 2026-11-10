@@ -9,77 +9,40 @@
 #include "font.h"
 #include "context/context.h"
 
-static void write_svg_run_style(
-    FILE *f,
-    const CDR_Text_Run *run)
+static double svg_write_text_run(FILE *f, CDR_Object *obj, CDR_Text *t, CDR_Text_Run *run, double pen_x, CDR_Context_Color_Setting *color_profile)
 {
-    fprintf(
-        f,
-        "fill=\"rgb(%d,%d,%d)\" ",
-        run->fill_color.r,
-        run->fill_color.g,
-        run->fill_color.b);
+    char *buf = NULL;
+    size_t len = 0;
 
-    if (run->bold)
-    {
-        fprintf(f, "font-weight=\"bold\" ");
-    }
-
-    if (run->italic)
-    {
-        fprintf(f, "font-style=\"italic\" ");
-    }
-}
-
-static double svg_write_text_run(
-    FILE *f,
-    CDR_Object *obj,
-    CDR_Text *t,
-    CDR_Text_Run *run,
-    double pen_x)
-{
-    fprintf(f, "<path d=\"");
-
-    double new_pen_x = cdr_font_render_run(
-        f,
-        run,
-        t,
-        &obj->transform,
-        g_page_w,
-        g_page_h,
-        pen_x);
-
-    if (new_pen_x < 0.0)
-    {
-        fprintf(f, "\" />\n");
+    FILE *mem = open_memstream(&buf, &len);
+    if (!mem)
         return pen_x;
+
+    double new_pen_x = cdr_font_render_run(mem, run, t, &obj->transform, g_page_w, g_page_h, pen_x);
+    fclose(mem);
+
+    if (new_pen_x >= 0.0 && len > 0)
+    {
+        fprintf(f, "<path d=\"%s\" ", buf);
+        write_svg_style(f, obj, color_profile, true);
+        fprintf(f, "/>\n");
     }
 
-    fprintf(f, "\" ");
+    free(buf);
 
-    write_svg_run_style(f, run);
-
-    fprintf(f, "/>\n");
-
-    return new_pen_x;
+    return new_pen_x < 0.0 ? pen_x : new_pen_x;
 }
 
-void svg_write_text(
-    FILE *f,
-    CDR_Object *obj,
-    CDR_Context_Color_Setting * color_profile,CDR_Version version)
+void svg_write_text(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile, CDR_Version version)
 {
     CDR_Text *t = &obj->data.text;
-
-    if (!t || !t->runs || t->run_count == 0)
-        return;
-
     double pen_x = 0.0;
 
-    for (size_t i = 0; i < t->run_count; i++)
-    {
-        CDR_Text_Run *run = &t->runs[i];
+    (void)version;
 
-        pen_x = svg_write_text_run(f, obj, t, run, pen_x);
-    }
+    if (!t->runs || t->run_count == 0)
+        return;
+
+    for (size_t i = 0; i < t->run_count; i++)
+        pen_x = svg_write_text_run(f, obj, t, &t->runs[i], pen_x, color_profile);
 }

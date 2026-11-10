@@ -163,6 +163,6 @@ void svg_write_rect(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *engine,
                 a, b, c, d, e, ff);
     }
 
-    write_svg_style(f, obj, engine);
+    write_svg_style(f, obj, engine ,true);
     fprintf(f, "/>\n");
 }

@@ -24,26 +24,43 @@ void pdf_close(pdf_buf *b)
     buf_appendf(b, "h\n");
 }
 
+static bool pdf_color_to_rgb(CDR_Color col, double *r, double *g, double *b)
+{
+    if (col.mode == CDR_COLOR_MODE_CMYK)
+        cdr_color_resolve(&col, g_pdf_color_profile ? g_pdf_color_profile->cmyk_icc : NULL);
+    else if (col.mode != CDR_COLOR_MODE_RGB)
+        return false;
+
+    *r = col.r / 255.0;
+    *g = col.g / 255.0;
+    *b = col.b / 255.0;
+
+    return true;
+}
+
 PaintFlags pdf_write_style(pdf_buf *b, CDR_Object *obj)
 {
     PaintFlags pf = {0, 0};
+    double r, g, bl;
 
-    if (obj->fill.type != CDR_FILL_NONE)
+    const CDR_Fill *fill = &obj->fill;
+
+    if (fill->type == CDR_FILL_UNIFORM && fill->uniform &&
+        !cdr_color_is_none(&fill->uniform->color) &&
+        pdf_color_to_rgb(fill->uniform->color, &r, &g, &bl))
     {
-        buf_appendf(b, "%.4f %.4f %.4f rg\n",
-                    obj->fill.uniform->color.r / 255.0,
-                    obj->fill.uniform->color.g / 255.0,
-                    obj->fill.uniform->color.b / 255.0);
+        buf_appendf(b, "%.4f %.4f %.4f rg\n", r, g, bl);
         pf.has_fill = 1;
     }
 
-    if (obj->outline.type != CDR_OUTLINE_NONE && obj->outline.width > 0)
+    const CDR_Outline *ol = &obj->outline;
+
+    if (ol->type != CDR_OUTLINE_NONE && ol->width > 0 &&
+        !cdr_color_is_none(&ol->color) &&
+        pdf_color_to_rgb(ol->color, &r, &g, &bl))
     {
-        buf_appendf(b, "%.4f %.4f %.4f RG\n",
-                    obj->outline.color.r / 255.0,
-                    obj->outline.color.g / 255.0,
-                    obj->outline.color.b / 255.0);
-        buf_appendf(b, "%.4f w\n", (obj->outline.width / 10000.0) * PT_PER_MM);
+        buf_appendf(b, "%.4f %.4f %.4f RG\n", r, g, bl);
+        buf_appendf(b, "%.4f w\n", (ol->width / 10000.0) * PT_PER_MM);
         pf.has_stroke = 1;
     }
 

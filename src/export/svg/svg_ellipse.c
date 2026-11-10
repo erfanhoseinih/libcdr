@@ -53,6 +53,6 @@ void svg_write_ellipse(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting * col
 
     // write_svg_transform(f, obj);
     write_svg_ellipse_transform(f, obj);
-    write_svg_style(f, obj, color_profile);
+    write_svg_style(f, obj, color_profile ,true);
     fprintf(f, "/>\n");
 }

@@ -110,11 +110,7 @@ static CDR_Node *compute_polygon_local_points(CDR_Object *obj,
         return NULL;
     }
 
-    /*
-     * زیرمسیر s: دسته‌های s, s+g, s+2g, ...
-     * دسته‌ی k با چرخش ساعت‌گرد k*step؛ اینجا k از شمارندهٔ «قدم» می‌آید:
-     * دسته‌ی m ام زیرمسیر s در موقعیت زاویه‌ای (s + m*steps) * base قرار دارد.
-     */
+ 
     for (int s = 0; s < g; s++)
     {
         for (int m = 0; m < per; m++)
@@ -131,7 +127,7 @@ static CDR_Node *compute_polygon_local_points(CDR_Object *obj,
 
     for (size_t i = 0; i < acc.n; i++)
     {
-        printf("p->scale_x %f p->scale_y %f\n",p->scale_x,p->scale_y);
+        // printf("p->scale_x %f p->scale_y %f\n",p->scale_x,p->scale_y);
         acc.pts[i].x = (acc.pts[i].x - cx) * p->scale_x;
         acc.pts[i].y = (acc.pts[i].y - cy) * p->scale_y;
     }
@@ -176,7 +172,7 @@ void svg_write_polygon(FILE *f, CDR_Object *obj,
 
     /* چند زیرمسیر فقط با <path> ممکن است */
     fprintf(f, "<path ");
-    write_svg_style(f, obj, color_profile);
+    write_svg_style(f, obj, color_profile ,true);
     fprintf(f, "d=\"");
 
     for (int s = 0; s < subpaths; s++)

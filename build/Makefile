@@ -660,6 +660,30 @@ src/builder/builder_common.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_common.c.s
 .PHONY : src/builder/builder_common.c.s
 
+src/builder/builder_common_shape.o: src/builder/builder_common_shape.c.o
+.PHONY : src/builder/builder_common_shape.o
+
+# target to build an object file
+src/builder/builder_common_shape.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_common_shape.c.o
+.PHONY : src/builder/builder_common_shape.c.o
+
+src/builder/builder_common_shape.i: src/builder/builder_common_shape.c.i
+.PHONY : src/builder/builder_common_shape.i
+
+# target to preprocess a source file
+src/builder/builder_common_shape.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_common_shape.c.i
+.PHONY : src/builder/builder_common_shape.c.i
+
+src/builder/builder_common_shape.s: src/builder/builder_common_shape.c.s
+.PHONY : src/builder/builder_common_shape.s
+
+# target to generate assembly for a file
+src/builder/builder_common_shape.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/builder/builder_common_shape.c.s
+.PHONY : src/builder/builder_common_shape.c.s
+
 src/builder/builder_curve.o: src/builder/builder_curve.c.o
 .PHONY : src/builder/builder_curve.o
 
@@ -1092,6 +1116,30 @@ src/debug/debug.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/debug/debug.c.s
 .PHONY : src/debug/debug.c.s
 
+src/export/pdf/pdf.o: src/export/pdf/pdf.c.o
+.PHONY : src/export/pdf/pdf.o
+
+# target to build an object file
+src/export/pdf/pdf.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.o
+.PHONY : src/export/pdf/pdf.c.o
+
+src/export/pdf/pdf.i: src/export/pdf/pdf.c.i
+.PHONY : src/export/pdf/pdf.i
+
+# target to preprocess a source file
+src/export/pdf/pdf.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.i
+.PHONY : src/export/pdf/pdf.c.i
+
+src/export/pdf/pdf.s: src/export/pdf/pdf.c.s
+.PHONY : src/export/pdf/pdf.s
+
+# target to generate assembly for a file
+src/export/pdf/pdf.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf.c.s
+.PHONY : src/export/pdf/pdf.c.s
+
 src/export/pdf/pdf_content.o: src/export/pdf/pdf_content.c.o
 .PHONY : src/export/pdf/pdf_content.o
 
@@ -1115,30 +1163,6 @@ src/export/pdf/pdf_content.s: src/export/pdf/pdf_content.c.s
 src/export/pdf/pdf_content.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_content.c.s
 .PHONY : src/export/pdf/pdf_content.c.s
-
-src/export/pdf/pdf_export.o: src/export/pdf/pdf_export.c.o
-.PHONY : src/export/pdf/pdf_export.o
-
-# target to build an object file
-src/export/pdf/pdf_export.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_export.c.o
-.PHONY : src/export/pdf/pdf_export.c.o
-
-src/export/pdf/pdf_export.i: src/export/pdf/pdf_export.c.i
-.PHONY : src/export/pdf/pdf_export.i
-
-# target to preprocess a source file
-src/export/pdf/pdf_export.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_export.c.i
-.PHONY : src/export/pdf/pdf_export.c.i
-
-src/export/pdf/pdf_export.s: src/export/pdf/pdf_export.c.s
-.PHONY : src/export/pdf/pdf_export.s
-
-# target to generate assembly for a file
-src/export/pdf/pdf_export.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/cdr.dir/build.make CMakeFiles/cdr.dir/src/export/pdf/pdf_export.c.s
-.PHONY : src/export/pdf/pdf_export.c.s
 
 src/export/pdf/pdf_image.o: src/export/pdf/pdf_image.c.o
 .PHONY : src/export/pdf/pdf_image.o
@@ -2242,6 +2266,9 @@ help:
 	@echo "... src/builder/builder_common.o"
 	@echo "... src/builder/builder_common.i"
 	@echo "... src/builder/builder_common.s"
+	@echo "... src/builder/builder_common_shape.o"
+	@echo "... src/builder/builder_common_shape.i"
+	@echo "... src/builder/builder_common_shape.s"
 	@echo "... src/builder/builder_curve.o"
 	@echo "... src/builder/builder_curve.i"
 	@echo "... src/builder/builder_curve.s"
@@ -2296,12 +2323,12 @@ help:
 	@echo "... src/debug/debug.o"
 	@echo "... src/debug/debug.i"
 	@echo "... src/debug/debug.s"
+	@echo "... src/export/pdf/pdf.o"
+	@echo "... src/export/pdf/pdf.i"
+	@echo "... src/export/pdf/pdf.s"
 	@echo "... src/export/pdf/pdf_content.o"
 	@echo "... src/export/pdf/pdf_content.i"
 	@echo "... src/export/pdf/pdf_content.s"
-	@echo "... src/export/pdf/pdf_export.o"
-	@echo "... src/export/pdf/pdf_export.i"
-	@echo "... src/export/pdf/pdf_export.s"
 	@echo "... src/export/pdf/pdf_image.o"
 	@echo "... src/export/pdf/pdf_image.i"
 	@echo "... src/export/pdf/pdf_image.s"

@@ -69,6 +69,8 @@ static const char *cdr_uniform_fill_name(uint16_t mode)
 {
     switch (mode)
     {
+    case CDR_CONTEXT_COLOR_CMYK100:
+        return "CMYK100";
 
     case CDR_CONTEXT_COLOR_CMYK255:
         return "CMYK";
@@ -111,7 +113,6 @@ static const char *cdr_uniform_fill_name(uint16_t mode)
     }
 }
 
-/* تعداد بایت لازم برای هر مدل؛ 0 یعنی مدل پشتیبانی نمی‌شود */
 static size_t cdr_color_mode_size(uint16_t mode)
 {
     switch (mode)
@@ -134,7 +135,6 @@ static size_t cdr_color_mode_size(uint16_t mode)
     }
 }
 
-/* p به ابتدای بایت‌های رنگ اشاره می‌کند. avail = بایت‌های باقی‌مانده تا آخر داده */
 static int cdr_read_color_by_mode(uint16_t mode, const uint8_t *p, size_t avail,
                                   CDR_Context_Color_Value *out)
 {
@@ -149,7 +149,7 @@ static int cdr_read_color_by_mode(uint16_t mode, const uint8_t *p, size_t avail,
 
     switch (mode)
     {
-    case CDR_CONTEXT_COLOR_RGB: /* ترتیب فایل: B, G, R */
+    case CDR_CONTEXT_COLOR_RGB:
         out->b = p[0];
         out->g = p[1];
         out->r = p[2];
@@ -178,7 +178,7 @@ static int cdr_read_color_by_mode(uint16_t mode, const uint8_t *p, size_t avail,
         out->y = p[2];
         break;
     case CDR_CONTEXT_COLOR_GRAY:
-        out->k = p[0]; /* نیاز به تأیید با dump */
+        out->k = p[0];
         break;
     case CDR_CONTEXT_COLOR_HSB:
         out->h = (uint16_t)cdr_read_uint(p, 2);
@@ -253,12 +253,11 @@ static void cdr_print_color_value(const char *prefix, const CDR_Context_Color_Va
     if (n == 0 || n > sizeof v->raw)
         n = sizeof v->raw;
 
-    /* بایت‌های خام به صورت یک رشته‌ی hex */
     char raw[4 * 3 + 1] = {0};
     for (size_t i = 0; i < n; i++)
         snprintf(raw + i * 3, sizeof raw - i * 3, "%02X ", v->raw[i]);
     if (n > 0)
-        raw[n * 3 - 1] = '\0'; /* حذف فاصله‌ی آخر */
+        raw[n * 3 - 1] = '\0';
 
     const char *name = cdr_uniform_fill_name(v->mode);
 
@@ -274,6 +273,12 @@ static void cdr_print_color_value(const char *prefix, const CDR_Context_Color_Va
                prefix, name,
                v->c / 255.0 * 100, v->m / 255.0 * 100,
                v->y / 255.0 * 100, v->k / 255.0 * 100, raw);
+        break;
+    case CDR_CONTEXT_COLOR_CMYK100:
+        printf("%s %s c=%.d m=%.d y=%d k=%d  [raw %s]\n",
+               prefix, name,
+               v->c, v->m,
+               v->y, v->k, raw);
         break;
     case CDR_CONTEXT_COLOR_CMYK255:
         printf("%s %s c=%.1f%% m=%.1f%% y=%.1f%% k=%.1f%%  [raw %s]\n",
@@ -780,53 +785,3 @@ int cdr_parse_chunk_fill(CDR_Context *context, CDR_Context_Fill *fill, CDR_Riff_
 
     return 0;
 }
-
-// int cdr_parse_chunk_fild(CDR_Context *context, CDR_Context_Fild *fild, CDR_Riff_Node *node)
-// {
-//     int pos = 0;
-//     uint8_t *ptr = node->data;
-
-//     if (context->generation == CDR_FORMAT_GEN_4)
-//     {
-//         fild->file_id = cdr_read_uint(ptr + 0, 4);
-//         fild->size = cdr_read_uint(ptr + 4, 4);
-//         fild->offset = cdr_read_uint(ptr + 8, 4);
-//         fild->root_size = node->size;
-//         fild->root_offset = node->offset;
-//         ptr = context->resources.content_files[fild->file_id].raw.data + fild->offset;
-//     }
-//     else
-//     {
-//         fild->size = node->size;
-//         fild->offset = node->offset;
-//     }
-
-//     fild->id = cdr_read_uint(ptr + pos, 4);
-//     // printf("fild->id %d\n", fild->id);
-//     pos += 4;
-
-//     fild->version = cdr_read_uint(ptr + pos, 4); // 1 , 1300 , 2400 ,
-//     // printf("fild->version %d\n", fild->version);
-
-//     if (context->version >= CDR_VER_1300 && context->version <= CDR_VER_1700)
-//     {
-//         pos += 4;
-//         fild->param3 = cdr_read_uint(ptr + pos, 4);
-//         pos += 4;
-//         fild->mode = cdr_read_uint(ptr + pos, 2);
-//     }
-//     else if (context->version == CDR_VER_1200 || context->version == CDR_VER_1100)
-//     {
-//         fild->mode = cdr_read_uint(ptr + pos, 2);
-//     }
-
-//     // printf("fild->mode: %s (%u)\n", cdr_fill_name(fild->mode), (unsigned)fild->mode);
-
-//     if (fild->mode == CDR_CONTEXT_FILL_UNIFORM)
-//         return cdr_parse_fild_uniform(context, fild, ptr);
-
-//     if (fild->mode == CDR_CONTEXT_FILL_GRADIENT)
-//         return cdr_parse_fild_gradient(fild, ptr);
-
-//     return 0;
-// }

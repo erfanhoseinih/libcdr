@@ -4,10 +4,8 @@ rule one : no calculate in parser section
 
 fix pdf
 
-یکی کردن chunk fill fild
 
-add common shapes
- 
+text font: artistic و paragraph، نام و استایل فونت، اندازه، kerning/tracking/leading، تراز، ستون، text on path، underline، Unicode. برای embed فونت می‌تونی از libfont خودت استفاده کنی، وگرنه باید فونت سیستم رو پیدا کنی یا متن رو به outline تبدیل کنی.
 
 Outline: عرض، رنگ، cap/join/miter، dash، arrowhead، calligraphic، «behind fill»، «scale with object».
 
@@ -16,6 +14,14 @@ transparent or opacity شفافیت: uniform و fountain، blend mode، overprin
 
 
 Fill: یکدست، gradient (خطی، radial، conical، square؛ نودهای رنگ، زاویه، مرکز، edge pad)، pattern، texture، mesh، tint.
+
+
+یکی کردن chunk fill fild
+ 
+
+
+
+
 
 
 لایه‌ها: visible، locked، printable، لایه‌ی master.
@@ -27,18 +33,9 @@ Fill: یکدست، gradient (خطی، radial، conical، square؛ نودهای �
 
 رکیب‌ها: combine، weld/trim نتیجه‌ها، PowerClip (کلیپ داخل container)، clone/symbol.
 
-
-
-
-قاعده‌ی fill winding (even-odd یا nonzero).
-
-
-
  
 
-
-text font: artistic و paragraph، نام و استایل فونت، اندازه، kerning/tracking/leading، تراز، ستون، text on path، underline، Unicode. برای embed فونت می‌تونی از libfont خودت استفاده کنی، وگرنه باید فونت سیستم رو پیدا کنی یا متن رو به outline تبدیل کنی.
-
+قاعده‌ی fill winding (even-odd یا nonzero).
 
 
  

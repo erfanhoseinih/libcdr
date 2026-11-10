@@ -106,6 +106,7 @@ set(LIBCDR_SOURCES
 
     src/builder/builder_bitmap.c
     src/builder/builder_common.c
+    src/builder/builder_common_shape.c
     src/builder/builder_curve.c
     src/builder/builder_ellipse.c
     src/builder/builder_polygon.c
@@ -146,11 +147,11 @@ set(LIBCDR_SOURCES
 
 
     src/export/pdf/pdf_content.c
-    src/export/pdf/pdf_export.c
     src/export/pdf/pdf_image.c
     src/export/pdf/pdf_shapes.c
     src/export/pdf/pdf_text.c
     src/export/pdf/pdf_writer.c
+    src/export/pdf/pdf.c
 
     src/font/font_axes.c
     src/font/font_face.c

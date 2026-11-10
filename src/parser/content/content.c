@@ -160,7 +160,6 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
     while (node)
     {
 
-
         if (node->token == CDR_TOKEN_ICCP)
         {
             cdr_parse_list_iccp(context, &context->root->iccp, node->children);
@@ -168,15 +167,13 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
             continue;
         }
 
-        
         else if (node->token == CDR_TOKEN_BMPT)
         {
-       
-            cdr_parse_list_bmpt(context,&context->root->bmpt, node->children);
+            cdr_parse_list_bmpt(context, &context->root->bmpt, node->children);
             node = node->next;
             continue;
         }
-        
+
         else if (node->token == CDR_TOKEN_CMPR)
         {
             context->source.riffs_cmpr = realloc(
@@ -187,13 +184,13 @@ int cdr_parse_content_tree(CDR_Context *context, CDR_Riff_Node *node)
 
             cdr_decode_cmpr(node, &riff_cmpr);
 
-            char filename[64];
-            snprintf(
-                filename,
-                sizeof(filename),
-                "./riff_cmpr_%ld.dat",
-                context->source.riff_cmpr_count);
-            cdr_riff_dump_raw_data(riff_cmpr, filename);
+            // char filename[64];
+            // snprintf(
+            //     filename,
+            //     sizeof(filename),
+            //     "./riff_cmpr_%ld.dat",
+            //     context->source.riff_cmpr_count);
+            // cdr_riff_dump_raw_data(riff_cmpr, filename);
 
             context->source.riffs_cmpr[context->source.riff_cmpr_count++] = riff_cmpr;
 

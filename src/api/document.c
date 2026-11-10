@@ -360,8 +360,14 @@ static const char *cdr_node_type_name(CDR_Node_Type type)
 {
     switch (type)
     {
+    case CDR_NODE_NONE:
+        return "NONE";
+
     case CDR_NODE_START:
         return "START";
+
+    case CDR_NODE_START_CLOSE_FLAG:
+        return "START_CLOSE_FLAG";
 
     case CDR_NODE_START_CLOSE_DIRECT:
         return "START_CLOSE_DIRECT";
@@ -371,6 +377,9 @@ static const char *cdr_node_type_name(CDR_Node_Type type)
 
     case CDR_NODE_START_CLOSE_CUSP:
         return "START_CLOSE_CUSP";
+
+    case CDR_NODE_LINE:
+        return "LINE";
 
     case CDR_NODE_SMOOTH:
         return "SMOOTH";

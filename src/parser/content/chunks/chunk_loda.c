@@ -349,7 +349,7 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
             loda->tables[i].size = loda->tables[i + 1].offset - loda->tables[i].offset;
             loda->tables[i].data = ptr + loda->tables[i].offset;
             loda->tables[i].type = cdr_read_uint(ptr + loda->table_size + ((loda->table_count - i - 1) * 4), 4);
-            printf("loda->tables[i].type %d offset %ld size %ld\n", loda->tables[i].type, loda->tables[i].offset, loda->tables[i].size);
+            // printf("loda->tables[i].type %d offset %ld size %ld\n", loda->tables[i].type, loda->tables[i].offset, loda->tables[i].size);
         }
 
         pos += loda->table_size - loda->table_offset;
@@ -746,7 +746,50 @@ int cdr_parse_chunk_loda(CDR_Context *context, CDR_Context_Loda *loda, CDR_Riff_
                     continue;
                 }
 
+                if (type == 30)
+                {
+                    // printf("CDR_Context_Loda_Geometry_common_shape type %d\n", type);
 
+                    CDR_Context_Loda_Geometry_Common_Shape *g = &loda->data.common_shape.geometry;
+
+                    if (tsize < 24)
+                        return -1;
+
+                    g->id = cdr_read_uint(tdata, 4);
+                    g->point_count = cdr_read_uint(tdata + 4, 2);
+                    g->handle_count = cdr_read_uint(tdata + 6, 2);
+
+                    uint32_t total = g->point_count + g->handle_count;
+
+                    const uint8_t *coord_ptr = tdata + 24;
+                    const uint8_t *flag_ptr = coord_ptr + (size_t)total * 8; // بعد از دستگیره‌ها
+
+                    if ((size_t)(flag_ptr - tdata) + g->point_count > tsize)
+                        return -1;
+
+                    g->points = malloc(sizeof(CDR_Context_Point) * total);
+                    if (!g->points)
+                        return -1;
+
+                    for (uint32_t n = 0; n < total; n++)
+                    {
+                        g->points[n].x = (int32_t)cdr_read_uint(coord_ptr, 4);
+                        g->points[n].y = (int32_t)cdr_read_uint(coord_ptr + 4, 4);
+                        g->points[n].type = (n < g->point_count) ? flag_ptr[n] : 0;
+                        coord_ptr += 8;
+                    }
+
+                    // پایان مسیر: اولین نقطه (بعد از نقطهٔ اول) با فلگ بستن 0x08
+                    g->path_count = g->point_count;
+                    for (uint32_t n = 1; n < g->point_count; n++)
+                    {
+                        if (g->points[n].type & 0x08)
+                        {
+                            g->path_count = n + 1;
+                            break;
+                        }
+                    }
+                }
 
                 if (type == CDR_CONTEXT_TABLE_JSON_STYLE) // JSON styles Type 201
                 {

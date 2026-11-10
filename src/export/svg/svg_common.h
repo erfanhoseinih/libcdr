@@ -22,7 +22,7 @@ typedef struct
 
 
 double svg_unit(double v);
-void write_svg_style(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile);
+void write_svg_style(FILE *f, CDR_Object *obj, CDR_Context_Color_Setting *color_profile,bool closed);
 void write_svg_transform(FILE *f, CDR_Object *obj);
 
 #endif

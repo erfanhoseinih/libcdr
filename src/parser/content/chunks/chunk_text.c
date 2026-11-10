@@ -27,16 +27,16 @@
 
 #include "math/measure.h"
 
-#define ISJSON(p) (*p == '{' || *p == '[')
-
+ 
 
 int cdr_parse_chunk_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, CDR_Riff_Node *node)
 {
     uint8_t *ptr = node->data;
+    int version = context->version;
 
     if (context->generation == CDR_FORMAT_GEN_4)
     {
-        /* parsing root chunk */
+        /* root chunk: points into a content file */
         txsm->file_id = cdr_read_uint(ptr + 0, 4);
         txsm->size = cdr_read_uint(ptr + 4, 4);
         txsm->offset = cdr_read_uint(ptr + 8, 4);
@@ -54,224 +54,88 @@ int cdr_parse_chunk_txsm(CDR_Context *context, CDR_Context_Txsm *txsm, CDR_Riff_
 
     txsm->style_count = 0;
 
-    int pos = 0;
-
-    if (context->state->current_shape_type != CDR_LODA_TEXT)
+    if (context->state->current_shape_type != CDR_LODA_TEXT || version <= CDR_VER_600)
         return 0;
 
-    if (context->version <= CDR_VER_600)
-        return 0;
+    size_t pos = 0;      /* offset of text_size */
+    size_t stride = 8;   /* bytes per character slot */
 
-    /* ================= CDR 16 (JSON, UTF-16) ================= */
-    if (context->version == CDR_VER_1600)
-    {
-        int json_offset = 119;
-        uint32_t json_size = cdr_read_uint(ptr + json_offset, 4);
-        json_size *= 2;
-
-        int json_pos = 0;
-
-        pos += json_offset + 4;
-
-        const uint8_t CDR_TXSM_OBJ_2[3] = {0x7B, 0x00, 0x0A};
-
-        txsm->styles = calloc((txsm->style_count + 1), sizeof(CDR_JSON *));
-
-        /* اولین بلوک JSON (قبل از حلقه) */
-        char *json_utf8 = cdr_utf16le_to_utf8(ptr + pos, json_size);
-        if (json_utf8)
-        {
-            txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
-            txsm->style_count++;
-            free(json_utf8);
-        }
-
-        pos += json_size;
-
-        while (pos + json_pos < txsm->size)
-        {
-            if (CDR_MATCH(ptr + pos + json_pos, CDR_TXSM_OBJ_2, 3))
-            {
-                pos += json_pos;
-
-                json_size = cdr_read_uint(ptr + pos - 4, 4);
-                json_size *= 2;
-
-                json_utf8 = cdr_utf16le_to_utf8(ptr + pos, json_size);
-                if (json_utf8)
-                {
-                    txsm->styles = realloc(txsm->styles, (txsm->style_count + 1) * sizeof(CDR_JSON *));
-                    txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
-                    txsm->style_count++;
-                    free(json_utf8);
-                }
-
-                pos += json_size;
-                json_pos = 0;
-            }
-
-            json_pos++;
-        }
-
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        txsm->text = calloc((size_t)text_size + 1, sizeof(char));
-
-        uint32_t text_offset = pos + (text_size * 8 + 8);
-        memcpy(txsm->text, ptr + text_offset, text_size);
-        txsm->text[text_size] = '\0';
-
-        return 0;
-    }
-
-    /* ================= CDR 15 ================= */
-    if (context->version == CDR_VER_1500)
-    {
+    if (version == CDR_VER_1500)
         pos = 137;
-
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        // printf("text_size %d\n", text_size);
-
-        txsm->text = calloc((size_t)text_size + 1, sizeof(char));
-
-        uint32_t text_offset = pos + (text_size * 8 + 8);
-        memcpy(txsm->text, ptr + text_offset, text_size);
-        txsm->text[text_size] = '\0';
-
-        return 0;
-    }
-
-    /* ================= CDR 14 / 13 ================= */
-    if (context->version == CDR_VER_1400 || context->version == CDR_VER_1300)
-    {
+    else if (version == CDR_VER_1400 || version == CDR_VER_1300)
         pos = 124;
-
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        // printf("text_size %d\n", text_size);
-
-        txsm->text = calloc((size_t)text_size + 1, sizeof(char));
-
-        uint32_t text_offset = pos + (text_size * 8 + 8);
-        memcpy(txsm->text, ptr + text_offset, text_size);
-        txsm->text[text_size] = '\0';
-
-        return 0;
-    }
-
-    /* ================= CDR 12 ================= */
-    if (context->version == CDR_VER_1200)
-    {
+    else if (version == CDR_VER_1200)
         pos = 117;
-
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        // printf("text_size %d\n", text_size);
-
-        txsm->text = calloc((size_t)text_size + 1, sizeof(char));
-
-        uint32_t text_offset = pos + (text_size * 8 + 8);
-        memcpy(txsm->text, ptr + text_offset, text_size);
-        txsm->text[text_size] = '\0';
-
-        return 0;
-    }
-
-    /* ================= CDR 11 / 10 ================= */
-    if (context->version == CDR_VER_1100 || context->version == CDR_VER_1000)
+    else if (version == CDR_VER_1100 || version == CDR_VER_1000)
+        pos = 117, stride = 4;
+    else if (version == CDR_VER_900 || version == CDR_VER_800)
+        pos = 113, stride = 4;
+    else if (version == CDR_VER_700)
+        pos = 112, stride = 4;
+    else
     {
-        pos = 117;
+        /* CDR 16 (JSON, UTF-16) and 17+ (JSON, UTF-8): multi-style */
+        static const uint8_t obj_utf16[3] = {0x7B, 0x00, 0x0A};
 
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        // printf("text_size %d\n", text_size);
+        bool utf16 = (version == CDR_VER_1600);
+        const uint8_t *pattern = utf16 ? obj_utf16 : (const uint8_t *)CDR_TXSM_OBJ;
+        size_t pattern_len = utf16 ? 3 : 2;
+        uint32_t unit = utf16 ? 2 : 1;
 
-        txsm->text = calloc((size_t)text_size + 1, sizeof(char));
+        uint32_t json_size = cdr_read_uint(ptr + 119, 4) * unit;
+        pos = 119 + 4;
 
-        uint32_t text_offset = pos + (text_size * 4 + 4);
-        memcpy(txsm->text, ptr + text_offset, text_size);
-        txsm->text[text_size] = '\0';
+        txsm->styles = NULL;
 
-        return 0;
-    }
-
-    /* ================= CDR 9 / 8 ================= */
-    if (context->version == CDR_VER_900 || context->version == CDR_VER_800)
-    {
-        pos = 113;
-
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        // printf("text_size %d\n", text_size);
-
-        txsm->text = calloc((size_t)text_size + 1, sizeof(char));
-
-        uint32_t text_offset = pos + (text_size * 4 + 4);
-        memcpy(txsm->text, ptr + text_offset, text_size);
-        txsm->text[text_size] = '\0';
-
-        return 0;
-    }
-
-    /* ================= CDR 7 ================= */
-    if (context->version == CDR_VER_700)
-    {
-        pos = 112;
-
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        // printf("text_size %d\n", text_size);
-
-        txsm->text = calloc((size_t)text_size + 1, sizeof(char));
-
-        uint32_t text_offset = pos + (text_size * 4 + 4);
-        memcpy(txsm->text, ptr + text_offset, text_size);
-        txsm->text[text_size] = '\0';
-
-        return 0;
-    }
-
-    /* ================= Older versions (JSON, UTF-8, multi-style) ================= */
-    {
-        int json_offset = 119;
-        uint32_t json_size = cdr_read_uint(ptr + json_offset, 4);
-
-        int json_pos = 0;
-
-        char *json_utf8 = malloc(json_size + 1);
-        txsm->styles = calloc((txsm->style_count + 1), sizeof(CDR_JSON *));
-        pos += json_offset + 4;
-
-        memcpy(json_utf8, ptr + pos, json_size);
-        json_utf8[json_size] = '\0';
-        txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
-        txsm->style_count++;
-
-        free(json_utf8);
-        pos += json_size;
-
-        while (pos + json_pos < txsm->size)
+        for (;;)
         {
-            if (CDR_MATCH(ptr + pos + json_pos, CDR_TXSM_OBJ, 2))
+            char *json = NULL;
+
+            if (utf16)
             {
-                pos += json_pos;
-
-                json_size = cdr_read_uint(ptr + pos - 4, 4);
-                // printf("json_size %d\n", json_size);
-
-                json_utf8 = malloc(json_size + 1);
-                memcpy(json_utf8, ptr + pos, json_size);
-                json_utf8[json_size] = '\0';
-
-                txsm->styles = realloc(txsm->styles, (txsm->style_count + 1) * sizeof(CDR_JSON *));
-                txsm->styles[txsm->style_count] = cdr_json_parse(json_utf8);
-                txsm->style_count++;
-
-                pos += json_size;
-                json_pos = 0;
-                free(json_utf8);
+                json = cdr_utf16le_to_utf8(ptr + pos, json_size);
+            }
+            else if ((json = malloc((size_t)json_size + 1)))
+            {
+                memcpy(json, ptr + pos, json_size);
+                json[json_size] = '\0';
             }
 
-            json_pos++;
-        }
+            if (json)
+            {
+                CDR_JSON **styles = realloc(txsm->styles, (txsm->style_count + 1) * sizeof(*styles));
+                if (styles)
+                {
+                    txsm->styles = styles;
+                    txsm->styles[txsm->style_count++] = cdr_json_parse(json);
+                }
+                free(json);
+            }
 
-        uint32_t text_size = cdr_read_uint(ptr + pos, 4);
-        txsm->text = ptr + pos + (text_size * 8 + 8);
+            pos += json_size;
+
+            /* next JSON: its 4-byte size field comes right before it */
+            size_t next = pos + 4;
+            while (next + pattern_len <= txsm->size && !CDR_MATCH(ptr + next, pattern, pattern_len))
+                next++;
+
+            if (next + pattern_len > txsm->size)
+                break;
+
+            json_size = cdr_read_uint(ptr + next - 4, 4) * unit;
+            pos = next;
+        }
     }
+
+    /* text: size at ptr+pos, bytes at pos + (size + 1) * stride */
+    uint32_t text_size = cdr_read_uint(ptr + pos, 4);
+    size_t text_offset = pos + ((size_t)text_size + 1) * stride;
+
+    txsm->text = calloc((size_t)text_size + 1, 1);
+    if (!txsm->text)
+        return -1;
+
+    memcpy(txsm->text, ptr + text_offset, text_size);
 
     return 0;
 }

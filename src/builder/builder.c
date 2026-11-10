@@ -17,6 +17,7 @@
 
 #include "builder.h"
 #include "builder_common.h"
+#include "builder_common_shape.h"
 #include "builder_bitmap.h"
 #include "builder_curve.h"
 #include "builder_ellipse.h"
@@ -95,6 +96,9 @@ int cdr_builder(CDR *cdr)
                     break;
                 case CDR_OBJ_POLYGON:
                     dst_obj = cdr_builder_polygon(src_obj, dst_layer, context);
+                    break;
+                case CDR_OBJ_COMMON_SHAPE:
+                    dst_obj = cdr_builder_common_shape(src_obj, dst_layer, context);
                     break;
                 case CDR_OBJ_UNKNOWN:
                 default:
