@@ -56,6 +56,10 @@ if(CDR_EMBED_ICC_SWOP)
         scripts/embed_icc.c
     )
 
+    if(EMSCRIPTEN)
+        target_link_options(embed_icc_tool PRIVATE -sNODERAWFS=1 -sENVIRONMENT=node)
+    endif()
+
     # Generate C source and header from ICC files.
     add_custom_command(
         OUTPUT
@@ -67,7 +71,7 @@ if(CDR_EMBED_ICC_SWOP)
             "${ICC_GENERATED_DIR}"
 
         COMMAND
-            $<TARGET_FILE:embed_icc_tool>
+            embed_icc_tool
             "${ICC_RESOURCE_DIR}"
             "${ICC_GENERATED_C}"
             "${ICC_GENERATED_H}"
@@ -196,12 +200,28 @@ set(LIBCDR_SOURCES
 
 )
 
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(FREETYPE REQUIRED freetype2)
-pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
-pkg_check_modules(LCMS2 REQUIRED lcms2)
-pkg_check_modules(PNG REQUIRED libpng)
+if(EMSCRIPTEN)
+    if(NOT CDR_WASM_DEPS)
+        message(FATAL_ERROR "Pass -DCDR_WASM_DEPS=<dir containing lib/liblcms2.a and include/lcms2.h>")
+    endif()
 
+    # freetype/libpng/zlib از پورت‌های emscripten می‌آن (بدون include dir جدا)
+    set(CDR_PORT_FLAGS -sUSE_FREETYPE=1 -sUSE_LIBPNG=1 -sUSE_ZLIB=1)
+    add_compile_options(${CDR_PORT_FLAGS})
+    add_link_options(${CDR_PORT_FLAGS})
+
+    set(FREETYPE_INCLUDE_DIRS "")
+    set(FONTCONFIG_INCLUDE_DIRS "")
+    set(PNG_INCLUDE_DIRS "")
+    set(LCMS2_INCLUDE_DIRS "${CDR_WASM_DEPS}/include")
+    set(LCMS2_LIBRARIES "${CDR_WASM_DEPS}/lib/liblcms2.a")
+else()
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(FREETYPE REQUIRED freetype2)
+    pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
+    pkg_check_modules(LCMS2 REQUIRED lcms2)
+    pkg_check_modules(PNG REQUIRED libpng)
+endif()
 
 # NOTE: no quotes around ${ICC_GENERATED_C}: when the option is OFF it is empty,
 # and an empty quoted string would be an empty source file name (CMake error).
@@ -232,6 +252,7 @@ target_include_directories(cdr
         ${PROJECT_SOURCE_DIR}/src
         ${PROJECT_SOURCE_DIR}/src/builder
         ${PROJECT_SOURCE_DIR}/src/codec
+        ${PROJECT_SOURCE_DIR}/src/codec/zip
         ${PROJECT_SOURCE_DIR}/src/color
         ${PROJECT_SOURCE_DIR}/src/context
         ${PROJECT_SOURCE_DIR}/src/debug
@@ -254,9 +275,15 @@ target_include_directories(cdr
 
 target_compile_definitions(cdr PRIVATE _XOPEN_SOURCE=700)
 
-add_subdirectory(tools)
+if(NOT EMSCRIPTEN)
+    add_subdirectory(tools)
+endif()
 
 add_subdirectory(miniz)
+
+if(EMSCRIPTEN)
+    target_compile_definitions(cdr PRIVATE CDR_NO_FONTCONFIG=1)
+endif()
 
 target_link_libraries(cdr PRIVATE
     miniz

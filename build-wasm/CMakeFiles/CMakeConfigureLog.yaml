@@ -1,0 +1,135 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:228 (message)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      The target system is: Emscripten - 1 - x86
+      The host system is: Linux - 6.6.114.1-microsoft-standard-WSL2 - x86_64
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCompilerFlag.cmake:52 (cmake_check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:242 (check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:419 (_test_compiler_hidden_visibility)"
+      - "miniz/CMakeLists.txt:145 (generate_export_header)"
+    checks:
+      - "Performing Test COMPILER_HAS_HIDDEN_VISIBILITY"
+    directories:
+      source: "/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-Ol6wxN"
+      binary: "/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-Ol6wxN"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/home/erfan/emsdk/upstream/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: " -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules"
+    buildResult:
+      variable: "COMPILER_HAS_HIDDEN_VISIBILITY"
+      cached: true
+      stdout: |
+        Change Dir: '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-Ol6wxN'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_82502/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_82502.dir/build.make CMakeFiles/cmTC_82502.dir/build
+        gmake[1]: Entering directory '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-Ol6wxN'
+        Building C object CMakeFiles/cmTC_82502.dir/src.c.o
+        /home/erfan/emsdk/upstream/emscripten/emcc -DCOMPILER_HAS_HIDDEN_VISIBILITY  -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic    -fvisibility=hidden -MD -MT CMakeFiles/cmTC_82502.dir/src.c.o -MF CMakeFiles/cmTC_82502.dir/src.c.o.d -o CMakeFiles/cmTC_82502.dir/src.c.o -c /mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-Ol6wxN/src.c
+        Linking C executable cmTC_82502.js
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_82502.dir/link.txt --verbose=1
+        /home/erfan/emsdk/upstream/emscripten/emcc  -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic  CMakeFiles/cmTC_82502.dir/src.c.o -o cmTC_82502.js 
+        gmake[1]: Leaving directory '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-Ol6wxN'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCompilerFlag.cmake:52 (cmake_check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:243 (check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:419 (_test_compiler_hidden_visibility)"
+      - "miniz/CMakeLists.txt:145 (generate_export_header)"
+    checks:
+      - "Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY"
+    directories:
+      source: "/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-GTK8y2"
+      binary: "/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-GTK8y2"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/home/erfan/emsdk/upstream/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: " -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules"
+    buildResult:
+      variable: "COMPILER_HAS_HIDDEN_INLINE_VISIBILITY"
+      cached: true
+      stdout: |
+        Change Dir: '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-GTK8y2'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_eb561/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_eb561.dir/build.make CMakeFiles/cmTC_eb561.dir/build
+        gmake[1]: Entering directory '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-GTK8y2'
+        Building C object CMakeFiles/cmTC_eb561.dir/src.c.o
+        /home/erfan/emsdk/upstream/emscripten/emcc -DCOMPILER_HAS_HIDDEN_INLINE_VISIBILITY  -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic    -fvisibility-inlines-hidden -MD -MT CMakeFiles/cmTC_eb561.dir/src.c.o -MF CMakeFiles/cmTC_eb561.dir/src.c.o.d -o CMakeFiles/cmTC_eb561.dir/src.c.o -c /mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-GTK8y2/src.c
+        Linking C executable cmTC_eb561.js
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_eb561.dir/link.txt --verbose=1
+        /home/erfan/emsdk/upstream/emscripten/emcc  -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic  CMakeFiles/cmTC_eb561.dir/src.c.o -o cmTC_eb561.js 
+        gmake[1]: Leaving directory '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-GTK8y2'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSourceCompiles.cmake:77 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:213 (check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:273 (_check_c_compiler_attribute)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:420 (_test_compiler_has_deprecated)"
+      - "miniz/CMakeLists.txt:145 (generate_export_header)"
+    checks:
+      - "Performing Test COMPILER_HAS_DEPRECATED_ATTR"
+    directories:
+      source: "/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U"
+      binary: "/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/home/erfan/emsdk/upstream/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: " -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules;/home/erfan/emsdk/upstream/emscripten/cmake/Modules"
+    buildResult:
+      variable: "COMPILER_HAS_DEPRECATED_ATTR"
+      cached: true
+      stdout: |
+        Change Dir: '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9a8dd/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9a8dd.dir/build.make CMakeFiles/cmTC_9a8dd.dir/build
+        gmake[1]: Entering directory '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U'
+        Building C object CMakeFiles/cmTC_9a8dd.dir/src.c.o
+        /home/erfan/emsdk/upstream/emscripten/emcc -DCOMPILER_HAS_DEPRECATED_ATTR  -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic  -MD -MT CMakeFiles/cmTC_9a8dd.dir/src.c.o -MF CMakeFiles/cmTC_9a8dd.dir/src.c.o.d -o CMakeFiles/cmTC_9a8dd.dir/src.c.o -c /mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U/src.c
+        /mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U/src.c:1:45: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+            1 | __attribute__((__deprecated__)) int somefunc() { return 0; }
+              |                                             ^
+              |                                              void
+        /mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U/src.c:2:13: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+            2 |     int main() { return somefunc();}
+              |             ^
+              |              void
+        /mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U/src.c:2:25: warning: 'somefunc' is deprecated [-Wdeprecated-declarations]
+            2 |     int main() { return somefunc();}
+              |                         ^
+        /mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U/src.c:1:16: note: 'somefunc' has been explicitly marked deprecated here
+            1 | __attribute__((__deprecated__)) int somefunc() { return 0; }
+              |                ^
+        3 warnings generated.
+        Linking C executable cmTC_9a8dd.js
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9a8dd.dir/link.txt --verbose=1
+        /home/erfan/emsdk/upstream/emscripten/emcc  -Wshadow -Wformat=2 -Wall -Wno-overlength-strings -pedantic  CMakeFiles/cmTC_9a8dd.dir/src.c.o -o cmTC_9a8dd.js 
+        gmake[1]: Leaving directory '/mnt/e/projects/c/projects/libcdr/build-wasm/CMakeFiles/CMakeScratch/TryCompile-dE420U'
+        
+      exitCode: 0
+...
