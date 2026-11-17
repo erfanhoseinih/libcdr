@@ -1,1 +1,0 @@
-/usr/bin/cc -O3 -DNDEBUG CMakeFiles/cdrconcat.dir/cdrconcat.c.o -o cdrconcat  ../libcdr.a ../miniz/libminiz.a -lm -llcms2 

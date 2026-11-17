@@ -1,121 +1,124 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
- 
-BUILD_DIR="build"
-INSTALL_PREFIX="${PWD}/${BUILD_DIR}"
-TOOLS_DIR="${BUILD_DIR}/tools"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
 
- 
-build_project() {
-    echo "--- Building Project ---"
-    rm -rf $BUILD_DIR
-    mkdir -p $BUILD_DIR
-    cmake . -B $BUILD_DIR -DCMAKE_INSTALL_PREFIX=$INSTALL_PREFIX -DBUILD_TESTS=OFF
-    cmake --build $BUILD_DIR -j$(nproc)
-    cmake --install $BUILD_DIR
-    echo "--- Build Complete ---"
+BUILD_LINUX="build/linux"
+BUILD_WASM="build/wasm"
+DIST_LINUX="dist/linux"
+DIST_WASM="dist/wasm"
+JOBS="$(nproc)"
+
+# ------------------------------------------------------------
+# Linux
+# ------------------------------------------------------------
+
+configure_linux() {
+    cmake -S . -B "$BUILD_LINUX" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX="$ROOT/$BUILD_LINUX/install" \
+        -DBUILD_TESTS="${BUILD_TESTS:-OFF}"
 }
 
- 
-if [ "$1" == "-build" ]; then
-    build_project
+build_linux() {          # $1 = clean | incremental
+    echo "--- Building (linux) ---"
+    [ "${1:-}" = "clean" ] && rm -rf "$BUILD_LINUX"
+    [ -f "$BUILD_LINUX/CMakeCache.txt" ] || configure_linux
+    cmake --build "$BUILD_LINUX" -j"$JOBS"
+    cmake --install "$BUILD_LINUX"
+    echo "--- Build complete ---"
+}
 
- 
-elif [ "$1" == "-run" ]; then
-    
-    if [ ! -d "$BUILD_DIR" ]; then
-        build_project
-    else
-        cmake --build $BUILD_DIR -j$(nproc)  
-        cmake --install $BUILD_DIR
-    fi
-
-    if [ -f "$BUILD_DIR/cdr_test" ]; then
-        echo "--- Running Tests ---"
-        ./$BUILD_DIR/cdr_test
-    else
-        echo "--- Tests skipped (BUILD_TESTS=OFF) ---"
-    fi
- 
+compile_main_linux() {
     echo "--- Compiling main.c ---"
-    
-    gcc -O3 -Os -s main.c -o main \
-        -I$INSTALL_PREFIX/include \
-        -L$INSTALL_PREFIX/lib \
-        -L$INSTALL_PREFIX/miniz \
-        -lcdr \
-        -lminiz \
-        $(pkg-config --libs freetype2 fontconfig lcms2) \
-        -lm -lrt -lpng
+    local prefix="$ROOT/$BUILD_LINUX/install"
+    local miniz lcms2
+    miniz="$(find "$BUILD_LINUX/libs" -name 'libminiz.a' | head -n1)"
+    lcms2="$(find "$BUILD_LINUX/libs" -name 'liblcms2.a' | head -n1)"
+    [ -n "$miniz" ] && [ -n "$lcms2" ] || { echo "static libs not found" >&2; exit 1; }
 
+    gcc -O3 -s "$DIST_LINUX/main.c" -o "$DIST_LINUX/main" \
+        -I"$prefix/include" \
+        "$prefix/lib/libcdr.a" "$miniz" "$lcms2" \
+        $(pkg-config --libs freetype2 fontconfig libpng) \
+        -lm -lrt -lpthread
+}
 
- 
-    ./main ./tests/assets/v26/3_shapes/rect_15.cdr
-    # ./main ./tests/assets/v26/3_shapes/rect_15_2400_fill.cdr
-
-
-
-elif [ "$1" == "-run-wasm" ]; then
-
-    WASM_BUILD="build-wasm"
-    WASM_DEPS="${PWD}/wasm-deps"
-    WASM_PREFIX="${PWD}/${WASM_BUILD}"
-
-    # # --- 1. lcms2 (فقط یک بار) ---
-    # if [ ! -f "$WASM_DEPS/lib/liblcms2.a" ]; then
-    #     echo "--- Building lcms2 for wasm ---"
-    #     mkdir -p "$WASM_DEPS/src" "$WASM_DEPS/lib" "$WASM_DEPS/include"
-    #     [ -d "$WASM_DEPS/src/Little-CMS" ] || \
-    #         git clone --depth 1 https://github.com/mm2/Little-CMS.git "$WASM_DEPS/src/Little-CMS"
-    #     pushd "$WASM_DEPS/src/Little-CMS" > /dev/null
-    #     mkdir -p obj
-    #     for f in src/*.c; do
-    #         emcc -O3 -Iinclude -c "$f" -o "obj/$(basename "$f" .c).o" || exit 1
-    #     done
-    #     emar rcs "$WASM_DEPS/lib/liblcms2.a" obj/*.o
-    #     cp include/lcms2.h include/lcms2_plugin.h "$WASM_DEPS/include/"
-    #     popd > /dev/null
-    # fi
-
-    # # --- 2. خود libcdr + miniz ---
-    # echo "--- Building libcdr (wasm) ---"
-    # rm -rf "$WASM_BUILD"
-    # emcmake cmake . -B "$WASM_BUILD" \
-    #     -DCMAKE_BUILD_TYPE=Release \
-    #     -DCMAKE_INSTALL_PREFIX="$WASM_PREFIX" \
-    #     -DCDR_WASM_DEPS="$WASM_DEPS" \
-    #     -DBUILD_TESTS=OFF || exit 1
-    # cmake --build "$WASM_BUILD" -j$(nproc) || exit 1
-    # cmake --install "$WASM_BUILD"
-
-    # # --- 3. لینک main.c به wasm ---
-    # echo "--- Linking main.c -> main.js/main.wasm ---"
-emcc -O3 main-wasm.c -o cdr.js \
-    -I"$WASM_PREFIX/include" -I"$WASM_DEPS/include" \
-    -L"$WASM_PREFIX/lib" -L"$WASM_PREFIX/miniz" \
-    -lcdr -lminiz "$WASM_DEPS/lib/liblcms2.a" \
-    -sUSE_FREETYPE=1 -sUSE_LIBPNG=1 -sUSE_ZLIB=1 \
-    -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=64MB -sSTACK_SIZE=2MB \
-    -sEXPORTED_FUNCTIONS=_convert_cdr,_malloc,_free \
-    -sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS \
-    -sFORCE_FILESYSTEM=1 \
-    -sMODULARIZE=1 -sEXPORT_NAME=createCdrModule \
-    -sENVIRONMENT=web,worker || exit 1
-    # --- 4. اجرا با node ---
-    # node main.js ./tests/assets/v26/3_shapes/rect_15.cdr
-
-
-elif [ "$1" == "-tools" ]; then
- 
-    shift
-    TOOL_NAME=$1
-    shift
-    if [ -f "$TOOLS_DIR/$TOOL_NAME" ]; then
-        ./"$TOOLS_DIR/$TOOL_NAME" "$@"
+run_tests() {
+    local t="$BUILD_LINUX/cdr_test"
+    if [ -x "$t" ]; then
+        echo "--- Running tests ---"
+        "$t"
     else
-        echo "Error: Tool $TOOL_NAME not found in $TOOLS_DIR"
+        echo "--- Tests skipped (configure with BUILD_TESTS=ON) ---"
     fi
+}
 
-else
-    echo "Usage: ./compile.sh {-build | -run | -tools <tool_name> [args]}"
-fi
+# ------------------------------------------------------------
+# WASM
+# ------------------------------------------------------------
+build_wasm() {
+    echo "--- Building (wasm) ---"
+    rm -rf "$BUILD_WASM"
+    emcmake cmake -S . -B "$BUILD_WASM" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX="$ROOT/$BUILD_WASM/install" \
+        -DBUILD_TESTS=OFF
+    cmake --build "$BUILD_WASM" -j"$JOBS"
+    cmake --install "$BUILD_WASM"
+
+    echo "--- Linking main-wasm.c ---"
+    local prefix="$ROOT/$BUILD_WASM/install"
+    local miniz lcms2
+    miniz="$(find "$BUILD_WASM/libs" -name 'libminiz.a' | head -n1)"
+    lcms2="$(find "$BUILD_WASM/libs" -name 'liblcms2.a' | head -n1)"
+    [ -n "$miniz" ] && [ -n "$lcms2" ] || { echo "wasm static libs not found" >&2; exit 1; }
+
+    mkdir -p "$DIST_WASM"
+    emcc -O3 "$DIST_WASM/main-wasm.c" -o "$DIST_WASM/cdr.js" \
+        -I"$prefix/include" \
+        "$prefix/lib/libcdr.a" "$miniz" "$lcms2" \
+        -sUSE_FREETYPE=1 -sUSE_LIBPNG=1 -sUSE_ZLIB=1 \
+        -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=64MB -sSTACK_SIZE=2MB \
+        -sEXPORTED_FUNCTIONS=_convert_cdr,_malloc,_free \
+        -sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS \
+        -sFORCE_FILESYSTEM=1 \
+        -sMODULARIZE=1 -sEXPORT_NAME=createCdrModule \
+        -sENVIRONMENT=web,worker
+}
+
+# ------------------------------------------------------------
+# Tools
+# ------------------------------------------------------------
+
+run_tool() {
+    local name="${1:-}"; shift || true
+    local path="$BUILD_LINUX/tools/$name"
+    if [ -z "$name" ] || [ ! -x "$path" ]; then
+        echo "Error: tool '$name' not found in $BUILD_LINUX/tools" >&2
+        exit 1
+    fi
+    "$path" "$@"
+}
+
+usage() {
+    cat <<EOF
+Usage: ./compile.sh <command>
+
+  -build              clean build (linux)
+  -run                incremental build, run tests, compile dist/linux/main
+  -test               run dist/linux/main on the sample file
+  -run-wasm           build wasm and produce dist/wasm/cdr.js
+  -tools <name> ...   run a tool from $BUILD_LINUX/tools
+EOF
+}
+
+case "${1:-}" in
+    -build)    build_linux clean ;;
+    -run)      build_linux incremental; run_tests; compile_main_linux ;;
+    -test)     "$DIST_LINUX/main" ./tests/assets/v26/3_shapes/rect_15.cdr ;;
+    -run-wasm) build_wasm ;;
+    -tools)    shift; run_tool "$@" ;;
+    *)         usage ;;
+esac

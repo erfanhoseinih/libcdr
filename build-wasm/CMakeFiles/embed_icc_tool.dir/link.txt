@@ -1,1 +1,0 @@
-/home/erfan/emsdk/upstream/emscripten/emcc -O3 -DNDEBUG -sNODERAWFS=1 -sENVIRONMENT=node CMakeFiles/embed_icc_tool.dir/scripts/embed_icc.c.o -o embed_icc_tool.js 

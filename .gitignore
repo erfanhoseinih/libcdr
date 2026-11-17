@@ -5,3 +5,5 @@ miniz/build/
 main
 *.a
 *.o
+build/
+build-*/

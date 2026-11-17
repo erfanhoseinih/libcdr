@@ -53,7 +53,7 @@ if(CDR_EMBED_ICC_SWOP)
 
     # Build the ICC generator using the native compiler.
     add_executable(embed_icc_tool
-        scripts/embed_icc.c
+        tools/embed_icc.c
     )
 
     if(EMSCRIPTEN)
@@ -78,7 +78,7 @@ if(CDR_EMBED_ICC_SWOP)
 
         DEPENDS
             embed_icc_tool
-            "${PROJECT_SOURCE_DIR}/scripts/embed_icc.c"
+            "${PROJECT_SOURCE_DIR}/tools/embed_icc.c"
             ${ICC_PROFILE_FILES}
 
         COMMENT "Embedding ICC color profiles"
@@ -199,29 +199,46 @@ set(LIBCDR_SOURCES
     src/writer/writer.c
 
 )
+ 
+ 
+# ============================================================
+# Dependencies
+# ============================================================
+
+# Static-only for the bundled libs. Must come before add_subdirectory().
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+
+# lcms2: only the static library, no tools/tests
+set(LCMS2_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+set(LCMS2_BUILD_STATIC ON  CACHE BOOL "" FORCE)
+set(LCMS2_BUILD_TOOLS  OFF CACHE BOOL "" FORCE)
+set(LCMS2_BUILD_TESTS  OFF CACHE BOOL "" FORCE)
+
+add_subdirectory(libs/miniz)
+add_subdirectory(libs/lcms2 EXCLUDE_FROM_ALL)
+
+ 
 
 if(EMSCRIPTEN)
-    if(NOT CDR_WASM_DEPS)
-        message(FATAL_ERROR "Pass -DCDR_WASM_DEPS=<dir containing lib/liblcms2.a and include/lcms2.h>")
-    endif()
-
-    # freetype/libpng/zlib از پورت‌های emscripten می‌آن (بدون include dir جدا)
+    # freetype/libpng/zlib come from Emscripten ports
     set(CDR_PORT_FLAGS -sUSE_FREETYPE=1 -sUSE_LIBPNG=1 -sUSE_ZLIB=1)
     add_compile_options(${CDR_PORT_FLAGS})
     add_link_options(${CDR_PORT_FLAGS})
 
-    set(FREETYPE_INCLUDE_DIRS "")
-    set(FONTCONFIG_INCLUDE_DIRS "")
-    set(PNG_INCLUDE_DIRS "")
-    set(LCMS2_INCLUDE_DIRS "${CDR_WASM_DEPS}/include")
-    set(LCMS2_LIBRARIES "${CDR_WASM_DEPS}/lib/liblcms2.a")
+    set(CDR_NATIVE_LIBS "")
 else()
     find_package(PkgConfig REQUIRED)
-    pkg_check_modules(FREETYPE REQUIRED freetype2)
-    pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
-    pkg_check_modules(LCMS2 REQUIRED lcms2)
-    pkg_check_modules(PNG REQUIRED libpng)
+    pkg_check_modules(FREETYPE   REQUIRED IMPORTED_TARGET freetype2)
+    pkg_check_modules(FONTCONFIG REQUIRED IMPORTED_TARGET fontconfig)
+    pkg_check_modules(PNG        REQUIRED IMPORTED_TARGET libpng)
+
+    set(CDR_NATIVE_LIBS
+        PkgConfig::FREETYPE PkgConfig::FONTCONFIG PkgConfig::PNG)
 endif()
+
+# ============================================================
+# Library
+# ============================================================
 
 # NOTE: no quotes around ${ICC_GENERATED_C}: when the option is OFF it is empty,
 # and an empty quoted string would be an empty source file name (CMake error).
@@ -233,7 +250,6 @@ add_library(cdr STATIC
 if(CDR_EMBED_ICC_SWOP)
     add_dependencies(cdr embed_icc_tool)
     target_include_directories(cdr PRIVATE "${ICC_GENERATED_DIR}")
-    # use PUBLIC instead of PRIVATE if a header in include/ tests this macro
     target_compile_definitions(cdr PRIVATE CDR_HAS_EMBEDDED_ICC=1)
 else()
     target_compile_definitions(cdr PRIVATE CDR_HAS_EMBEDDED_ICC=0)
@@ -244,6 +260,12 @@ if(CDR_ENABLE_PALETTES)
 else()
     target_compile_definitions(cdr PRIVATE CDR_HAS_PALETTES=0)
 endif()
+
+if(EMSCRIPTEN)
+    target_compile_definitions(cdr PRIVATE CDR_NO_FONTCONFIG=1)
+endif()
+
+target_compile_definitions(cdr PRIVATE _XOPEN_SOURCE=700)
 
 target_include_directories(cdr
     PUBLIC
@@ -263,34 +285,25 @@ target_include_directories(cdr
         ${PROJECT_SOURCE_DIR}/src/parser
         ${PROJECT_SOURCE_DIR}/src/utils
         ${PROJECT_SOURCE_DIR}/src/writer
-        ${PROJECT_SOURCE_DIR}/miniz
-        ${PROJECT_SOURCE_DIR}/miniz/build
     PRIVATE
-        ${FREETYPE_INCLUDE_DIRS}
-        ${FONTCONFIG_INCLUDE_DIRS}
-        ${LCMS2_INCLUDE_DIRS}
-        ${PNG_INCLUDE_DIRS}
+        # fallback in case the lcms2 target doesn't export its include dir
+        ${PROJECT_SOURCE_DIR}/libs/lcms2/include
 )
 
-
-target_compile_definitions(cdr PRIVATE _XOPEN_SOURCE=700)
+target_link_libraries(cdr PRIVATE
+    miniz
+    lcms2
+    m
+    ${CDR_NATIVE_LIBS}
+)
 
 if(NOT EMSCRIPTEN)
     add_subdirectory(tools)
 endif()
 
-add_subdirectory(miniz)
-
-if(EMSCRIPTEN)
-    target_compile_definitions(cdr PRIVATE CDR_NO_FONTCONFIG=1)
-endif()
-
-target_link_libraries(cdr PRIVATE
-    miniz
-    m
-    ${LCMS2_LIBRARIES}
-)
-
+# ============================================================
+# Tests / install
+# ============================================================
 
 option(BUILD_TESTS "Build cdr_test executable" OFF)
 
@@ -301,10 +314,8 @@ if(BUILD_TESTS)
         tests/core/test_detect.c
         tests/parser/test_parse_file.c
     )
-
     target_link_libraries(cdr_test PRIVATE cdr)
 endif()
-
 
 install(TARGETS cdr DESTINATION lib)
 

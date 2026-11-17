@@ -1,1 +1,0 @@
-/usr/bin/cc -O3 -DNDEBUG CMakeFiles/cdrunzip.dir/cdrunzip.c.o -o cdrunzip  ../libcdr.a ../miniz/libminiz.a -lm -llcms2 
